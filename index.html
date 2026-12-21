@@ -202,7 +202,7 @@ textarea{width:100%;margin-top:8px;background:#0e0f10;border:1px solid #3a3d41;c
 <div class="fnote" id="fnote" hidden><b>Live guitar input is blocked in this viewer.</b> The Claude app shows pages inside a protected frame that never allows the microphone or USB audio inputs. Everything else works here. To play your guitar through HEXTONE, open this file in <b>Safari</b> from an https:// web address. Settings has the steps.</div>
 
 <section class="view on" id="v-board">
-<div class="card" id="c-live"><div class="lbr"><button class="tgbig" id="dryoff" aria-pressed="true"><i></i><span>Effects only<em>Dry guitar off</em></span></button><button class="tgbig" id="gateon" aria-pressed="true"><i></i><span>Noise gate<em id="gatelab">−62 dB</em></span></button><button class="btn" id="learn">Learn noise</button></div><div class="msg" id="livemsg" hidden></div></div>
+<div class="card" id="c-live"><div class="lbr"><button class="tgbig" id="dryoff" aria-pressed="true"><i></i><span>Effects only<em>Dry guitar off</em></span></button><button class="tgbig" id="gateon" aria-pressed="true"><i></i><span>Noise gate<em id="gatelab">−62 dB</em></span></button><button class="tgbig" id="usbonly" aria-pressed="true"><i></i><span>USB input only<em>iPhone mic off</em></span></button><button class="btn" id="learn">Learn noise</button></div><div class="msg" id="livemsg" hidden></div></div>
 <div class="card" id="c-art"><div class="cardh" data-go="presets"><b>ARTIST PRESETS</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></div><div class="artrow" id="artrow"></div></div>
 <div class="card" id="c-amp"><div class="cardh"><b>AMP VAULT</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div><div class="vault" id="vault"></div></div>
 <div class="card" id="c-cab"><div class="cardh"><b>CAB &amp; MIC</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div>
@@ -275,7 +275,7 @@ textarea{width:100%;margin-top:8px;background:#0e0f10;border:1px solid #3a3d41;c
 <div class="msg" id="outnote"></div>
 <div class="row"><span class="lab">Input level</span><div class="inmeter"><i id="inb"></i></div></div>
 <div class="big" id="ingain" style="margin-top:12px;justify-content:flex-start"></div>
-<div class="row"><button class="btn" id="humf" aria-pressed="false">Hum filter (50 Hz)</button><button class="btn" id="learn2">Learn noise</button></div>
+<div class="row"><button class="btn" id="usbonly2" aria-pressed="true">USB input only</button><button class="btn" id="humf" aria-pressed="false">Hum filter (50 Hz)</button><button class="btn" id="learn2">Learn noise</button></div>
 <div class="msg">Less hiss: turn the gain up on the recorder itself and keep HEXTONE’s Input knob lower. Then stay silent and tap Learn noise, so the gate closes just above your noise.</div>
 <div class="msg" id="msg" role="status">Plug the NUX into the iPhone by USB-C, then tap Use live input and allow audio access. On iPhone the USB amp becomes the input automatically.</div>
 <div class="diag" id="diag" hidden></div></div>
@@ -326,7 +326,7 @@ const AC=window.AudioContext||window.webkitAudioContext;
 let C=null,input,lim,amp,mixW,mixD,outG,vol=.6,EQ,LM,CU,CAB,an,tunA,keyA,NP={},MK,MWK,MDK,VK,PUI={},wantRate=0;
 const $=s=>document.querySelector(s);
 /* Live-input settings kept apart from presets: dry on/off, noise gate, hum filter. */
-const LV=(()=>{const d={dryOff:true,gate:true,thr:-62,hum:false};try{return{...d,...JSON.parse(localStorage.getItem("hextone.live.v1")||"{}")}}catch(e){return d}})();
+const LV=(()=>{const d={dryOff:true,gate:true,thr:-62,hum:false,usbOnly:true};try{return{...d,...JSON.parse(localStorage.getItem("hextone.live.v1")||"{}")}}catch(e){return d}})();
 const lvSave=()=>{try{localStorage.setItem("hextone.live.v1",JSON.stringify(LV))}catch(e){}};
 let LC=null;
 /* Sample-accurate noise gate: 1 ms attack, 60 ms hold, smooth release, with hysteresis so notes don't chatter. */
@@ -893,11 +893,13 @@ $("#tap").onclick=()=>{init();const t=performance.now();if(taps.length&&t-taps[t
 var liveAn=null,liveG=null,liveSrc=null,ibuf=null,ipk=0,liveWD=0;
 let micDev="",lvIn=.5;
 const mm=t=>{$("#msg").textContent=t};
+/* The phone's own microphones: never used in USB-only mode, so the speaker can't feed back into the rack. */
+const isPhoneMic=l=>/iphone|ipad|built-?in|internal|front|back|bottom|rear|top microphone|macbook|default/i.test(l||"");
 const diagLines=[];
 function diagLine(t){const d=$("#diag");if(!d)return;diagLines.push(t);while(diagLines.length>9)diagLines.shift();d.textContent=diagLines.join("\n");d.hidden=false}
 async function devList(){try{const d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==="audioinput"),el=$("#indev"),cur=el.value;el.innerHTML="";
  const o0=document.createElement("option");o0.value="";o0.textContent="Default input";el.appendChild(o0);
- d.forEach((x,i)=>{const o=document.createElement("option");o.value=x.deviceId;o.textContent=x.label||("Input "+(i+1));el.appendChild(o)});el.value=cur;try{outList()}catch(e){}return d}catch(e){return[]}}
+ d.forEach((x,i)=>{const o=document.createElement("option");o.value=x.deviceId;const pm=LV.usbOnly&&isPhoneMic(x.label);o.textContent=(x.label||("Input "+(i+1)))+(pm?" (phone mic, blocked)":"");o.disabled=pm;el.appendChild(o)});el.value=cur;try{outList()}catch(e){}return d}catch(e){return[]}}
 function stopLive(){clearTimeout(liveWD);if(LC){try{LC.out.disconnect()}catch(e){}LC=null}if(liveG){liveG.disconnect();liveG=null}if(liveSrc){liveSrc.disconnect();liveSrc=null}
  if(micP){micP.then(s=>s.getTracks().forEach(t=>t.stop())).catch(()=>{});micP=null}
  liveAn=null;ipk=0;$("#live").textContent="Use live input";pr("#live",false);$("#inb").style.width="0%"}
@@ -920,6 +922,13 @@ async function startLive(){
     try{s=await getMic()}catch(e){micDev="";$("#indev").value="";s=await getMic()}tr=s.getAudioTracks()[0];settings=tr&&tr.getSettings?tr.getSettings():{};
    }
   }
+  if(LV.usbOnly){let lab0=(tr&&tr.label)||"";
+   if(isPhoneMic(lab0)){const ext=d.filter(x=>x.label&&!isPhoneMic(x.label));
+    s.getTracks().forEach(t=>t.stop());micP=null;
+    if(!ext.length)throw Object.assign(new Error("only the phone microphone was offered"),{name:"UsbMissing"});
+    micDev=ext[0].deviceId;$("#indev").value=micDev;s=await getMic();tr=s.getAudioTracks()[0];settings=tr&&tr.getSettings?tr.getSettings():{};
+    if(isPhoneMic((tr&&tr.label)||"")){s.getTracks().forEach(t=>t.stop());micP=null;throw Object.assign(new Error("iPhone kept the built-in microphone"),{name:"UsbMissing"})}}
+   else if(!lab0)diagLine("The phone didn’t name this input, so HEXTONE can’t confirm it’s USB. If you hear feedback, unplug and replug the recorder.")}
   const rate=settings.sampleRate||0;
   if(rate&&C&&Math.abs(rate-C.sampleRate)>1){diagLine("Input runs at "+rate+" Hz, audio engine at "+C.sampleRate+" Hz: rebuilding the engine to match.");await rebuildCtx(rate)}
   if(C.state!=="running"){try{await C.resume()}catch(e){}}
@@ -940,7 +949,8 @@ async function startLive(){
  }
  catch(err){stopLive();const n=err&&err.name;diagLine("Error: "+(n||"unknown")+(err&&err.message?" · "+err.message:""));
   const fastDeny=performance.now()-tap0<400;
-  mm(n==="FramedBlocked"||(FRAMED&&(n==="NotAllowedError"||n==="SecurityError"))?"Blocked by the Claude app’s viewer. It never lets a page use the microphone or USB audio, so this can’t be fixed inside the app. Open HEXTONE in Safari from an https:// address (Settings shows how).":
+  mm(n==="UsbMissing"?"No USB input found, so HEXTONE kept the iPhone microphone switched off (this stops feedback and room noise). Check the recorder is switched on and set to USB audio, and that the USB-C cable carries data, not just charge. Unplug and replug it, then tap Use live input again.":
+   n==="FramedBlocked"||(FRAMED&&(n==="NotAllowedError"||n==="SecurityError"))?"Blocked by the Claude app’s viewer. It never lets a page use the microphone or USB audio, so this can’t be fixed inside the app. Open HEXTONE in Safari from an https:// address (Settings shows how).":
    n==="InsecureContextError"?"USB input is blocked here because the page isn’t on https. Open HEXTONE from an https:// address in Safari, not from the Files app.":
    n==="NotSupportedError"?"This browser doesn’t offer audio input. Open HEXTONE in Safari from an https:// address.":
    n==="NotAllowedError"||n==="SecurityError"?(fastDeny?"Safari refused audio access straight away, which usually means it was denied earlier. In Safari tap aA › Website Settings › Microphone › Allow, then reload.":"Audio access was denied. Allow the microphone for this site (Safari: aA › Website Settings), then reload."):
@@ -976,10 +986,12 @@ async function buildLiveChain(){const hp=F("highpass",70,.7),lp=F("lowpass",8500
 const lm=t=>{const e=$("#livemsg");e.textContent=t;e.hidden=!t};
 function liveApply(){if(C&&mixD)T(mixD.gain,LV.dryOff?0:st.md*2);
  if(LC){LC.ns.forEach(n=>{n.type=LV.hum?"notch":"allpass"});if(LC.gate){LC.gate.parameters.get("thr").setValueAtTime(LV.thr,C.currentTime);LC.gate.parameters.get("on").setValueAtTime(LV.gate?1:0,C.currentTime)}}
- pr("#dryoff",LV.dryOff);pr("#gateon",LV.gate);pr("#humf",LV.hum);$("#gatelab").textContent=LV.gate?Math.round(LV.thr)+" dB":"off";lvSave()}
+ pr("#dryoff",LV.dryOff);pr("#gateon",LV.gate);pr("#humf",LV.hum);pr("#usbonly",LV.usbOnly);pr("#usbonly2",LV.usbOnly);$("#gatelab").textContent=LV.gate?Math.round(LV.thr)+" dB":"off";lvSave()}
 $("#dryoff").onclick=()=>{init();LV.dryOff=!LV.dryOff;if(!LV.dryOff&&st.md<.05)MDK.set(.5);liveApply();
  lm(LV.dryOff?"Effects only: HEXTONE sends no dry guitar. If you can still hear your plain guitar, it’s coming from the recorder’s own monitoring, not the app. Turn that off on the recorder (often called Monitor, Direct or Mix: set it fully to playback, USB or computer).":"Dry guitar is blended in. Set how much with DRY in Settings › Master Mix.")};
 $("#gateon").onclick=()=>{init();LV.gate=!LV.gate;liveApply();lm(LV.gate?"Noise gate on. It closes between notes to stop the hiss.":"Noise gate off.")};
+const usbT=()=>{LV.usbOnly=!LV.usbOnly;liveApply();const t=LV.usbOnly?"USB input only: the iPhone microphone will never be used. Tap Use live input again if it’s already on.":"USB input only is off: HEXTONE may use the iPhone microphone if nothing is plugged in. Use headphones to avoid feedback.";lm(t);mm(t);if(liveG){stopLive();startLive()}};
+$("#usbonly").onclick=usbT;$("#usbonly2").onclick=usbT;
 $("#humf").onclick=()=>{init();LV.hum=!LV.hum;liveApply();mm(LV.hum?"Hum filter on: removes UK mains hum at 50, 100, 150 and 200 Hz.":"Hum filter off.")};
 async function learnNoise(){if(!LC||!LC.gate){lm("Turn on live input first (Tuner / Meters › Use live input), then tap Learn noise.");mm("Turn on live input first, then tap Learn noise.");return}
  const say=t=>{lm(t);mm(t)};say("Listening to your noise for 2 seconds. Don’t play, and keep your hands off the strings…");const v=[];const id=setInterval(()=>v.push(LC.env),50);
