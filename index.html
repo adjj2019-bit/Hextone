@@ -213,7 +213,7 @@ textarea{width:100%;margin-top:8px;background:#0e0f10;border:1px solid #3a3d41;c
 <div class="row"><button class="btn" id="orbit" aria-pressed="false">⟳ Mic Orbit</button><span class="lab">Speed</span><input type="range" id="orsp" min="0" max="100" value="30" aria-label="Orbit speed" style="flex:1;min-width:80px"></div><button class="lon" id="cabon" aria-pressed="true">CAB SIM ON</button></div>
 <div class="duo">
 <div class="card" id="c-eq"><div class="cardh"><b>GRAPHIC EQ</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div><div class="eqwrap"><div class="faders" id="faders"></div><div class="eqside"><canvas id="eqv"></canvas><button class="clar" id="clarity" aria-pressed="true">CLARITY</button><div class="ccap">AUTO ANTI-MUD<br>EQ TUNING</div></div></div></div>
-<div class="card" id="c-lim"><div class="cardh"><b>LIMITER</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div><canvas id="vu"></canvas><div class="lk" id="lknobs"></div><button class="lon" id="lmon" aria-pressed="true">LIMITER ON</button></div>
+<div class="card" id="c-lim"><div class="cardh"><b>LIMITER</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div><canvas id="vu"></canvas><div class="lk" id="lknobs"></div><button class="lon" id="lmon" aria-pressed="false">LIMITER OFF</button></div>
 </div>
 <div class="card" id="c-fx"><div class="cardh"><b>EFFECTS CHAIN</b><button class="pill" id="bpall">ALL OFF</button><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div><div class="chainw" id="chain"></div></div>
 </section>
@@ -323,7 +323,7 @@ textarea{width:100%;margin-top:8px;background:#0e0f10;border:1px solid #3a3d41;c
 </nav>
 <script>
 const AC=window.AudioContext||window.webkitAudioContext;
-let C=null,input,lim,amp,mixW,mixD,outG,vol=.6,EQ,LM,CU,CAB,an,tunA,keyA,NP={},MK,MWK,MDK,VK,PUI={},wantRate=0;
+let limWS,C=null,input,lim,amp,mixW,mixD,outG,vol=.6,EQ,LM,CU,CAB,an,tunA,keyA,NP={},MK,MWK,MDK,VK,PUI={},wantRate=0;
 const $=s=>document.querySelector(s);
 /* Live-input settings kept apart from presets: dry on/off, noise gate, hum filter. */
 const LV=(()=>{const d={dryOff:true,gate:true,thr:-62,hum:false,usbOnly:true};try{return{...d,...JSON.parse(localStorage.getItem("hextone.live.v1")||"{}")}}catch(e){return d}})();
@@ -348,6 +348,8 @@ const tube=(k,b=0)=>{const n=2048,c=new Float32Array(n),o=Math.tanh(k*b);for(let
 const triode=k=>{const n=4096,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/(n-1)-1;c[i]=x>=0?Math.tanh(k*x):-(1-Math.exp(1.5*k*x))/1.5}return c};
 const diode=k=>{const n=2048,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/(n-1)-1;c[i]=Math.sign(x)*(1-Math.exp(-k*Math.abs(x)))}return c};
 const ger=()=>{const n=2048,c=new Float32Array(n),vt=.35;for(let i=0;i<n;i++){const x=i*2/(n-1)-1;c[i]=Math.sign(x)*vt*(1-Math.exp(-Math.abs(x)/vt))}return c};
+/* Zero-latency output guard: clean below -2 dBFS, then rounds off smoothly instead of a look-ahead compressor. */
+const softClip=()=>{const n=4096,c=new Float32Array(n);for(let i=0;i<n;i++){const y=(i*2/(n-1)-1)*2,a=Math.abs(y),k=.8;c[i]=Math.sign(y)*(a<k?a:k+(1-k)*Math.tanh((a-k)/(1-k)))}return c};
 const SW=c=>{const w=C.createWaveShaper();w.curve=c;w.oversample="4x";return w};
 const chain=(...n)=>{for(let i=0;i<n.length-1;i++)n[i].connect(n[i+1])};
 const T=(p,v)=>p.setTargetAtTime(v,C.currentTime,.02);
@@ -526,8 +528,8 @@ function tsMakeup(name){if(tsMkCache[name])return tsMkCache[name];const c=tsAnal
  for(let f=80;f<=6000;f*=1.12){const w=2*Math.PI*f,nr=c.b[0]-c.b[2]*w*w,ni=c.b[1]*w-c.b[3]*w*w*w,dr=c.a[0]-c.a[2]*w*w,di=c.a[1]*w-c.a[3]*w*w*w;mx=Math.max(mx,20*Math.log10(Math.hypot(nr,ni)/Math.hypot(dr,di)))}
  return tsMkCache[name]=Math.pow(10,-mx/20)}
 function buildAmp(){const i=G(),hp=F("highpass",70),bri=F("highshelf",2500,.7),pre=G(),sh=C.createWaveShaper(),cpl=F("highpass",40,.6),kb=F("lowshelf",250,.7),pre2=G(),sh1b=C.createWaveShaper(),dc=F("highpass",30),tsIn=G(),tsOut=G(),tsMk=G(1),
- vb=F("lowshelf",120),vx=F("peaking",650,.9),br=F("highshelf",2500),rj=F("highshelf",4000),st2=G(1),sh2=C.createWaveShaper(),sag=C.createDynamicsCompressor(),res=F("peaking",110,1),dip=F("peaking",420,1),pres=F("peaking",2800,1),cab=F("lowpass",5000,.9),cab2=F("lowpass",7500,.7),o=G();
- sh.oversample=sh1b.oversample=sh2.oversample="4x";res.gain.value=3;dip.gain.value=-3;sag.threshold.value=-20;sag.ratio.value=3;sag.knee.value=12;sag.attack.value=.01;sag.release.value=.15;
+ vb=F("lowshelf",120),vx=F("peaking",650,.9),br=F("highshelf",2500),rj=F("highshelf",4000),st2=G(1),sh2=C.createWaveShaper(),sag=G(1),res=F("peaking",110,1),dip=F("peaking",420,1),pres=F("peaking",2800,1),cab=F("lowpass",5000,.9),cab2=F("lowpass",7500,.7),o=G();
+ sh.oversample=sh1b.oversample=sh2.oversample="4x";res.gain.value=3;dip.gain.value=-3;
  chain(i,hp,bri,pre,sh,cpl,kb,pre2,sh1b,dc,tsIn);chain(tsOut,tsMk,vb,vx,br,rj,st2,sh2,sag,res,dip,pres,cab,cab2,o);
  const A={in:i,out:o,hp,bri,pre,sh,cpl,kb,pre2,sh1b,tsIn,tsOut,tsMk,sh2,st2,vb,vx,br,rj,pres,cab,cab2,o,res,dip,sag,cur:null,tsKey:"",tsCur:null,tsT:0,iir:typeof C.createIIRFilter==="function"};
  if(!A.iir)tsIn.connect(tsOut);return A}
@@ -535,11 +537,11 @@ function tsSet(name,t,m,l){if(!C||!amp||!amp.iir)return;let n;try{const d=tsDigi
  const g=G(0),now=C.currentTime;amp.tsIn.connect(n);n.connect(g);g.connect(amp.tsOut);g.gain.setTargetAtTime(1,now,.008);
  const old=amp.tsCur,A0=amp;if(old){old.g.gain.setTargetAtTime(0,now,.008);setTimeout(()=>{try{A0.tsIn.disconnect(old.n);old.g.disconnect()}catch(e){}},150)}amp.tsCur={n,g}}
 function ampApply(){if(!C)return;const a=AMPS[st.amp],v=st.av,S=st.sw,dv=!!a.dumble,[g0,g1]=a.g,PT=PRET[st.tubes.pre]||PRET["12AX7"],PW=PWRT[st.tubes.pw]||PWRT["6L6"],cabOn=!!(st.cab&&st.cab.on),key=a.name+st.tubes.pre+st.tubes.pw;
- if(amp.cur!==key){amp.sh.curve=triode(a.k*PT.k*.8);amp.sh1b.curve=triode(a.k*PT.k);amp.sh2.curve=tube(a.k2*PW.k,.04);T(amp.vx.frequency,a.vf||650);T(amp.cpl.frequency,a.cpl||40);amp.cur=key;amp.tsKey=""}
+ if(amp.cur!==key){amp.sh.curve=triode(a.k*PT.k*.8);amp.sh1b.curve=triode(a.k*PT.k);amp.sh2.curve=tube(a.k2*PW.k*(1+PW.sag*.35),.04);T(amp.vx.frequency,a.vf||650);T(amp.cpl.frequency,a.cpl||40);amp.cur=key;amp.tsKey=""}
  const tot=g0*Math.pow(g1/g0,v.Gain)*PT.g*(dv&&!S.rock?.6:1),sq=Math.sqrt(tot);
  T(amp.pre.gain,sq);T(amp.pre2.gain,sq);T(amp.hp.frequency,a.hp);T(amp.bri.gain,(a.bc||0)*(1-v.Gain));T(amp.kb.gain,-(a.kb||2)*v.Gain);
  T(amp.cab.frequency,cabOn?20000:a.cab);T(amp.cab2.frequency,cabOn?22000:a.cab*1.5);
- T(amp.res.gain,cabOn?0:3);T(amp.dip.gain,cabOn?0:-3);T(amp.sag.threshold,-14-PW.sag*10);T(amp.sag.ratio,1.5+PW.sag*4);T(amp.pres.gain,v.Presence*8);
+ T(amp.res.gain,cabOn?0:3);T(amp.dip.gain,cabOn?0:-3);T(amp.pres.gain,v.Presence*8);
  const tn=a.ts||"fender",tk=tn+"|"+v.Treble.toFixed(3)+"|"+v.Mid.toFixed(3)+"|"+v.Bass.toFixed(3);T(amp.tsMk.gain,amp.iir?tsMakeup(tn):1);
  if(tk!==amp.tsKey){amp.tsKey=tk;clearTimeout(amp.tsT);const go=()=>tsSet(tn,v.Treble,v.Mid,v.Bass);if(amp.tsCur)amp.tsT=setTimeout(go,25);else go()}
  const c=a.vc||[0,0,0,0];
@@ -550,10 +552,10 @@ function wire(){const on=g=>PEDALS.filter(p=>p.group===g&&st.pd[p.id].on).map(p=
  let n=input;if(st.cu.on){n.connect(CU.gate);n=CU.gate}on("pre").forEach(p=>{n.connect(p.in);n=p.out});n.connect(amp.in);
  n=amp.out;if(st.cab.on){n.connect(CAB.in);n=CAB.out}on("post").forEach(p=>{n.connect(p.in);n=p.out});if(st.cu.on){n.connect(CU.in);n=CU.out}if(st.eq.on){n.connect(EQ.in);n=EQ.out}if(st.lm.on){n.connect(LM.in);n=LM.out}n.connect(mixW);flowUpd()}
 
-function newCtx(){const o={latencyHint:"interactive"};if(wantRate)o.sampleRate=wantRate;try{return new AC(o)}catch(e){try{return new AC({latencyHint:"interactive"})}catch(e2){return new AC()}}}
+function newCtx(){const o={latencyHint:0};if(wantRate)o.sampleRate=wantRate;try{return new AC(o)}catch(e){try{return new AC({latencyHint:"interactive"})}catch(e2){return new AC()}}}
 function init(){if(C){if(C.state!=="running")C.resume().catch(()=>{});return}
  C=newCtx();input=G(.35);tunA=C.createAnalyser();tunA.fftSize=4096;keyA=C.createAnalyser();keyA.fftSize=16384;keyA.smoothingTimeConstant=.7;recG=G(rLevel*3);recG.connect(input);amp=buildAmp();
- lim=C.createDynamicsCompressor();lim.threshold.value=-8;lim.ratio.value=12;lim.attack.value=.003;outG=G(muted?0:vol*2);lim.connect(outG);outG.connect(C.destination);dest=C.createMediaStreamDestination();outG.connect(dest);an=C.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.8;lim.connect(an);EQ=buildEQ();LM=buildLM();CU=buildCU();CAB=buildCab();tmInit();mixW=G(st.mw);mixD=G(LV.dryOff?0:st.md*2);mixW.connect(lim);mixD.connect(lim);
+ lim=G(.5);limWS=C.createWaveShaper();limWS.curve=softClip();lim.connect(limWS);outG=G(muted?0:vol*2);limWS.connect(outG);outG.connect(C.destination);dest=C.createMediaStreamDestination();outG.connect(dest);an=C.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.8;limWS.connect(an);EQ=buildEQ();LM=buildLM();CU=buildCU();CAB=buildCab();tmInit();mixW=G(st.mw);mixD=G(LV.dryOff?0:st.md*2);mixW.connect(lim);mixD.connect(lim);
  PEDALS.forEach(p=>{NP[p.id]=withMix(p.make());for(const k in p.k)NP[p.id][k](st.pd[p.id].v[k]);if(NP[p.id].setSw)NP[p.id].setSw(!!st.pd[p.id].sw)});
  ampApply();cabApply();wire();$("#stat").textContent=Math.round(C.sampleRate/1000)+"kHz • ultra low latency • output level";
  C.onstatechange=()=>{if(C&&C.state!=="running"&&liveG)diagLine("Audio was paused by iOS (state: "+C.state+"). Tap anywhere to resume.")}}
@@ -668,7 +670,7 @@ function setAmp(i,fromUser){st.amp=i;document.querySelectorAll("#vault .at").for
 buildCabUI();setAmp(1,false);
 
 const BF=[31,63,125,250,500,1000,2000,4000,8000,16000],BL=["31Hz","63Hz","125Hz","250Hz","500Hz","1kHz","2kHz","4kHz","8kHz","16kHz"];
-st.cu={on:true,amt:.6,link:true};st.eq={on:true,g:BF.map(()=>0)};st.lm={on:true,Gain:.15,Ceil:.85,Rel:.3};
+st.cu={on:true,amt:.6,link:true};st.eq={on:true,g:BF.map(()=>0)};st.lm={on:false,Gain:.15,Ceil:.85,Rel:.3};
 function buildEQ(){const f=BF.map((hz,i)=>{const n=F("peaking",hz,1.4);n.gain.value=st.eq.g[i];return n});chain(...f);return{in:f[0],out:f[9],f}}
 function buildLM(){const i=G(),g=G(),c=C.createDynamicsCompressor(),o=G();c.ratio.value=20;c.knee.value=0;c.attack.value=.001;chain(i,g,c,o);
  const a={in:i,out:o,c,Gain:v=>T(g.gain,Math.pow(10,v*18/20)),Ceil:v=>T(c.threshold,-24+v*24),Rel:v=>T(c.release,.02+v*.48)};
@@ -846,7 +848,7 @@ function applyPreset(q,name){init();
   st.pd[p.id].sw=!!z.sw;if(u.vs)u.vs.setAttribute("aria-pressed",!!z.sw);if(NP[p.id]&&NP[p.id].setSw)NP[p.id].setSw(!!z.sw)});
  MWK.set(q.mw==null?1:q.mw);MDK.set(q.md==null?0:q.md);VK.set(q.vol==null?.6:q.vol);
  const e=q.eq||{};faders.forEach((d,i)=>d.set(e.g?e.g[i]:0));st.eq.on=e.on!==false;
- const l=q.lm||{},ld={Gain:.15,Ceil:.85,Rel:.3};["Gain","Ceil","Rel"].forEach(k=>LK[k].set(l[k]!=null?l[k]:ld[k]));st.lm.on=l.on!==false;syncLm();
+ const l=q.lm||{},ld={Gain:.15,Ceil:.85,Rel:.3};["Gain","Ceil","Rel"].forEach(k=>LK[k].set(l[k]!=null?l[k]:ld[k]));st.lm.on=l.on===true;syncLm();
  const cq=q.cu||{};CK.set(cq.amt==null?.6:cq.amt);st.cu.on=cq.on!==false;st.cu.link=cq.link!==false;syncLink();if(CU)CU.eqg=[...st.eq.g];
  wire();drawEQ();document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("sel",!!name&&c.dataset.n===name));
  if(name&&ARTIST[name]&&ARTIST[name].info)$("#artinfo").textContent=name.charAt(0)+name.slice(1).toLowerCase().replace(/ (\w)/g,(m,c)=>" "+c.toUpperCase())+": "+ARTIST[name].info}
@@ -932,14 +934,14 @@ async function startLive(){
   const rate=settings.sampleRate||0;
   if(rate&&C&&Math.abs(rate-C.sampleRate)>1){diagLine("Input runs at "+rate+" Hz, audio engine at "+C.sampleRate+" Hz: rebuilding the engine to match.");await rebuildCtx(rate)}
   if(C.state!=="running"){try{await C.resume()}catch(e){}}
-  liveSrc=C.createMediaStreamSource(s);liveG=G(lvIn*8);liveG.channelCount=1;liveG.channelCountMode="explicit";liveG.channelInterpretation="speakers";
+  liveSrc=C.createMediaStreamSource(s);liveG=G(lvIn*8);try{s.getAudioTracks()[0].applyConstraints({latency:0}).catch(()=>{})}catch(e){}liveG.channelCount=1;liveG.channelCountMode="explicit";liveG.channelInterpretation="speakers";
   liveAn=C.createAnalyser();liveAn.fftSize=2048;liveAn.smoothingTimeConstant=.15;
   liveSrc.connect(liveAn);liveSrc.connect(liveG);const L=await buildLiveChain();liveG.connect(L.in);L.out.connect(input);diagLine("Noise gate: "+(L.gate?"sample-accurate":"not available in this browser")+" · hum filter "+(LV.hum?"on":"off")+" · dry guitar "+(LV.dryOff?"off":"on"));
   $("#live").textContent="Live input on";pr("#live",true);
   const lab=(tr&&tr.label)||"Default audio input",channels=settings.channelCount||1;
   diagLine("Input device: "+lab);diagLine("Track state: "+(tr?tr.readyState+(tr.muted?" (muted by the system)":""):"none"));
   diagLine("Input rate: "+(rate||"not reported")+" · engine: "+C.sampleRate+" Hz · channels: "+channels);
-  diagLine("Audio engine: "+C.state+" · inputs the phone lists: "+(d.length?d.map(x=>x.label||"unnamed").join(", "):"none"));
+  const lat=((C.baseLatency||0)+(C.outputLatency||0))*1000,tl=tr&&tr.getSettings?(tr.getSettings().latency||0)*1000:0;diagLine("Latency the browser reports: input "+(tl?tl.toFixed(0)+" ms":"not reported")+" · output "+(lat?lat.toFixed(0)+" ms":"not reported"));diagLine("Audio engine: "+C.state+" · inputs the phone lists: "+(d.length?d.map(x=>x.label||"unnamed").join(", "):"none"));
   if(tr){tr.onmute=()=>diagLine("iPhone muted the input (another app or a call may have taken the audio).");tr.onunmute=()=>diagLine("Input un-muted.");tr.onended=()=>{diagLine("Input ended. The cable may have been unplugged.");stopLive()}}
   mm("INPUT ACTIVE · "+lab+". Play a note and watch the Input level meter.");
   ipk=0;clearTimeout(liveWD);
