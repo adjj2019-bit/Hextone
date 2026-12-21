@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>HEXTONE · Six-String Atelier</title>
-<meta name="claude:search" content="HEXTONE Six-String Atelier, a phone guitar rack app in dark brushed metal with a tuner, artist presets, an amp vault of eight amp models with circuit-modelled tone stacks, a graphic EQ with an auto Clarity button, a limiter with a VU meter, and a grid of twenty realistic pedals including compressor, treble booster, fuzz, sustainer fuzz, univibe, phaser, octavia, wah, chorus, delay, tremolo and rotary. Plug in a guitar or amp, strum a virtual guitar, or load a track; similar to a guitar amp modeler or multi-effects app.">
+<meta name="claude:search" content="HEXTONE Six-String Atelier, a phone guitar rack app in dark brushed metal with a tuner, artist presets, an amp vault of eight amp models with circuit-modelled tone stacks, a graphic EQ with an auto Clarity button, a limiter with a VU meter, a noise gate and an effects-only switch, and a grid of twenty realistic pedals including compressor, treble booster, fuzz, sustainer fuzz, univibe, phaser, octavia, wah, chorus, delay, tremolo and rotary. Plug in a guitar or amp, strum a virtual guitar, or load a track; similar to a guitar amp modeler or multi-effects app.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#121314;--ink:#e8eaee;--mut:#8d929c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
@@ -184,6 +184,7 @@ html,body{overflow-x:hidden}
 textarea{width:100%;margin-top:8px;background:#0e0f10;border:1px solid #3a3d41;color:#e6e8ec;border-radius:10px;padding:10px 12px;font:11px/1.35 ui-monospace,Menlo,monospace;resize:vertical}
 .kwrap{display:flex;gap:12px;align-items:center}#kwheel{width:150px;height:150px;flex:none}.kside{flex:1;min-width:0}.keyname{font-size:20px;font-weight:800;margin-bottom:8px;color:#fff}.kside select{width:100%;padding:8px;font-size:12px}
 .fnote{margin:0 0 8px;padding:10px 12px;border-radius:12px;border:1px solid #ff9f0a;background:#2a1d07;color:#ffd9a0;font-size:12px;line-height:1.4}.fnote b{color:#fff}
+.lbr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tgbig{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;border:1px solid #44474c;background:linear-gradient(#34363a,#232427);text-align:left;flex:1 1 130px;min-height:44px}.tgbig i{width:30px;height:16px;border-radius:9px;background:#0d0d0d;position:relative;flex:none;box-shadow:inset 0 0 0 1px #555}.tgbig i::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#777;transition:left .12s}.tgbig[aria-pressed="true"] i{background:#1d5c2c}.tgbig[aria-pressed="true"] i::after{left:16px;background:#5df08a}.tgbig span{font-weight:700;font-size:11.5px;color:#eef0f4}.tgbig em{display:block;font-style:normal;font-weight:500;font-size:9.5px;color:#8d929c}
 .diag{margin-top:8px;padding:8px 10px;border-radius:10px;background:#0b0c0d;border:1px solid #34363a;font:10.5px/1.45 ui-monospace,Menlo,monospace;color:#b9c0cc;white-space:pre-wrap}
 @media(max-width:380px){.tnote{font-size:26px}.thz{min-width:48px;font-size:11px}}
 </style>
@@ -201,6 +202,7 @@ textarea{width:100%;margin-top:8px;background:#0e0f10;border:1px solid #3a3d41;c
 <div class="fnote" id="fnote" hidden><b>Live guitar input is blocked in this viewer.</b> The Claude app shows pages inside a protected frame that never allows the microphone or USB audio inputs. Everything else works here. To play your guitar through HEXTONE, open this file in <b>Safari</b> from an https:// web address. Settings has the steps.</div>
 
 <section class="view on" id="v-board">
+<div class="card" id="c-live"><div class="lbr"><button class="tgbig" id="dryoff" aria-pressed="true"><i></i><span>Effects only<em>Dry guitar off</em></span></button><button class="tgbig" id="gateon" aria-pressed="true"><i></i><span>Noise gate<em id="gatelab">−62 dB</em></span></button><button class="btn" id="learn">Learn noise</button></div><div class="msg" id="livemsg" hidden></div></div>
 <div class="card" id="c-art"><div class="cardh" data-go="presets"><b>ARTIST PRESETS</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></div><div class="artrow" id="artrow"></div></div>
 <div class="card" id="c-amp"><div class="cardh"><b>AMP VAULT</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div><div class="vault" id="vault"></div></div>
 <div class="card" id="c-cab"><div class="cardh"><b>CAB &amp; MIC</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div>
@@ -273,6 +275,8 @@ textarea{width:100%;margin-top:8px;background:#0e0f10;border:1px solid #3a3d41;c
 <div class="msg" id="outnote"></div>
 <div class="row"><span class="lab">Input level</span><div class="inmeter"><i id="inb"></i></div></div>
 <div class="big" id="ingain" style="margin-top:12px;justify-content:flex-start"></div>
+<div class="row"><button class="btn" id="humf" aria-pressed="false">Hum filter (50 Hz)</button><button class="btn" id="learn2">Learn noise</button></div>
+<div class="msg">Less hiss: turn the gain up on the recorder itself and keep HEXTONE’s Input knob lower. Then stay silent and tap Learn noise, so the gate closes just above your noise.</div>
 <div class="msg" id="msg" role="status">Plug the NUX into the iPhone by USB-C, then tap Use live input and allow audio access. On iPhone the USB amp becomes the input automatically.</div>
 <div class="diag" id="diag" hidden></div></div>
 <div class="card"><div class="cardh"><b>AUTO CLARITY</b></div><div class="big" id="cknobs" style="justify-content:flex-start"></div><div class="msg" id="cmsg">Listening…</div></div>
@@ -321,6 +325,17 @@ textarea{width:100%;margin-top:8px;background:#0e0f10;border:1px solid #3a3d41;c
 const AC=window.AudioContext||window.webkitAudioContext;
 let C=null,input,lim,amp,mixW,mixD,outG,vol=.6,EQ,LM,CU,CAB,an,tunA,keyA,NP={},MK,MWK,MDK,VK,PUI={},wantRate=0;
 const $=s=>document.querySelector(s);
+/* Live-input settings kept apart from presets: dry on/off, noise gate, hum filter. */
+const LV=(()=>{const d={dryOff:true,gate:true,thr:-62,hum:false};try{return{...d,...JSON.parse(localStorage.getItem("hextone.live.v1")||"{}")}}catch(e){return d}})();
+const lvSave=()=>{try{localStorage.setItem("hextone.live.v1",JSON.stringify(LV))}catch(e){}};
+let LC=null;
+/* Sample-accurate noise gate: 1 ms attack, 60 ms hold, smooth release, with hysteresis so notes don't chatter. */
+const GATE_SRC=`class HxGate extends AudioWorkletProcessor{static get parameterDescriptors(){return[{name:"thr",defaultValue:-62},{name:"on",defaultValue:1}]}
+constructor(){super();this.env=0;this.g=1;this.hold=0;this.open=true;this.cnt=0}
+process(ins,outs,p){const i=ins[0],o=outs[0];if(!o||!o[0])return true;const y=o[0];if(!i||!i[0]){y.fill(0);return true}const x=i[0],sr=sampleRate,thr=p.thr[0],on=p.on[0],aE=Math.exp(-1/(sr*.0015)),rE=Math.exp(-1/(sr*.04)),at=1-Math.exp(-1/(sr*.001)),rl=1-Math.exp(-1/(sr*.12)),hs=sr*.06,tO=Math.pow(10,thr/20),tC=tO*.5;
+for(let n=0;n<x.length;n++){const a=x[n]<0?-x[n]:x[n];this.env=a>this.env?a+(this.env-a)*aE:a+(this.env-a)*rE;if(this.env>tO){this.open=true;this.hold=hs}else if(this.env<tC){if(this.hold>0)this.hold--;else this.open=false}const tg=on<.5||this.open?1:0;this.g+=(tg-this.g)*(tg>this.g?at:rl);y[n]=x[n]*this.g}
+for(let c=1;c<o.length;c++)o[c].set(y);this.cnt+=x.length;if(this.cnt>=1920){this.cnt=0;this.port.postMessage(20*Math.log10(this.env+1e-9))}return true}}
+registerProcessor("hx-gate",HxGate);`;
 /* The Claude app (and any sandboxed iframe) refuses microphone/USB capture for every page. Detect it so the user is told plainly. */
 const FRAMED=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 const micAllowedHere=()=>{try{const fp=document.permissionsPolicy||document.featurePolicy;if(fp&&fp.allowsFeature)return fp.allowsFeature("microphone")}catch(e){}return !FRAMED};
@@ -538,7 +553,7 @@ function wire(){const on=g=>PEDALS.filter(p=>p.group===g&&st.pd[p.id].on).map(p=
 function newCtx(){const o={latencyHint:"interactive"};if(wantRate)o.sampleRate=wantRate;try{return new AC(o)}catch(e){try{return new AC({latencyHint:"interactive"})}catch(e2){return new AC()}}}
 function init(){if(C){if(C.state!=="running")C.resume().catch(()=>{});return}
  C=newCtx();input=G(.35);tunA=C.createAnalyser();tunA.fftSize=4096;keyA=C.createAnalyser();keyA.fftSize=16384;keyA.smoothingTimeConstant=.7;recG=G(rLevel*3);recG.connect(input);amp=buildAmp();
- lim=C.createDynamicsCompressor();lim.threshold.value=-8;lim.ratio.value=12;lim.attack.value=.003;outG=G(muted?0:vol*2);lim.connect(outG);outG.connect(C.destination);dest=C.createMediaStreamDestination();outG.connect(dest);an=C.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.8;lim.connect(an);EQ=buildEQ();LM=buildLM();CU=buildCU();CAB=buildCab();tmInit();mixW=G(st.mw);mixD=G(st.md*2);mixW.connect(lim);mixD.connect(lim);
+ lim=C.createDynamicsCompressor();lim.threshold.value=-8;lim.ratio.value=12;lim.attack.value=.003;outG=G(muted?0:vol*2);lim.connect(outG);outG.connect(C.destination);dest=C.createMediaStreamDestination();outG.connect(dest);an=C.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.8;lim.connect(an);EQ=buildEQ();LM=buildLM();CU=buildCU();CAB=buildCab();tmInit();mixW=G(st.mw);mixD=G(LV.dryOff?0:st.md*2);mixW.connect(lim);mixD.connect(lim);
  PEDALS.forEach(p=>{NP[p.id]=withMix(p.make());for(const k in p.k)NP[p.id][k](st.pd[p.id].v[k]);if(NP[p.id].setSw)NP[p.id].setSw(!!st.pd[p.id].sw)});
  ampApply();cabApply();wire();$("#stat").textContent=Math.round(C.sampleRate/1000)+"kHz • ultra low latency • output level";
  C.onstatechange=()=>{if(C&&C.state!=="running"&&liveG)diagLine("Audio was paused by iOS (state: "+C.state+"). Tap anywhere to resume.")}}
@@ -642,7 +657,7 @@ const AK={};
 ["Gain","Bass","Mid","Treble","Presence"].forEach(n=>{AK[n]=knob(n.toUpperCase(),st.av[n],v=>{st.av[n]=v;ampApply()});$("#aknobs").appendChild(AK[n])});
 MK=knob("MASTER",st.m,v=>{st.m=v;ampApply()});$("#aknobs").appendChild(MK);
 MWK=knob("WET",st.mw,v=>{st.mw=v;if(C)T(mixW.gain,v)});$("#mknobs").appendChild(MWK);
-MDK=knob("DRY",st.md,v=>{st.md=v;if(C)T(mixD.gain,v*2)});$("#mknobs").appendChild(MDK);
+MDK=knob("DRY",st.md,v=>{st.md=v;if(C)T(mixD.gain,LV.dryOff?0:v*2)});$("#mknobs").appendChild(MDK);
 const AMPUI=[["avox","VOX AC30"],["aods","DUMBLE ODS"],["abm","FENDER BASSMAN"],["adc","MATCHLESS DC30"],["ahe","HEART 100"],["amp5","MARSHALL PLEXI"],["asilv","SILVERTONE 100"],["aamp","AMPEG V-4"]];
 AMPUI.forEach(([cls,t],i)=>{const b=document.createElement("button");b.className="at "+cls;b.setAttribute("aria-label",t);
  b.innerHTML=(cls==="aods"?'<span class="tubes"><i></i><i></i><i></i></span>':'')+'<span class="ttl">'+t+'</span>'+(cls==="avox"?'<span class="grille"></span>':'<span class="pan">'+'<i></i>'.repeat(cls==="abm"?5:6)+'</span>');
@@ -883,7 +898,7 @@ function diagLine(t){const d=$("#diag");if(!d)return;diagLines.push(t);while(dia
 async function devList(){try{const d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==="audioinput"),el=$("#indev"),cur=el.value;el.innerHTML="";
  const o0=document.createElement("option");o0.value="";o0.textContent="Default input";el.appendChild(o0);
  d.forEach((x,i)=>{const o=document.createElement("option");o.value=x.deviceId;o.textContent=x.label||("Input "+(i+1));el.appendChild(o)});el.value=cur;try{outList()}catch(e){}return d}catch(e){return[]}}
-function stopLive(){clearTimeout(liveWD);if(liveG){liveG.disconnect();liveG=null}if(liveSrc){liveSrc.disconnect();liveSrc=null}
+function stopLive(){clearTimeout(liveWD);if(LC){try{LC.out.disconnect()}catch(e){}LC=null}if(liveG){liveG.disconnect();liveG=null}if(liveSrc){liveSrc.disconnect();liveSrc=null}
  if(micP){micP.then(s=>s.getTracks().forEach(t=>t.stop())).catch(()=>{});micP=null}
  liveAn=null;ipk=0;$("#live").textContent="Use live input";pr("#live",false);$("#inb").style.width="0%"}
 async function startLive(){
@@ -910,7 +925,7 @@ async function startLive(){
   if(C.state!=="running"){try{await C.resume()}catch(e){}}
   liveSrc=C.createMediaStreamSource(s);liveG=G(lvIn*8);liveG.channelCount=1;liveG.channelCountMode="explicit";liveG.channelInterpretation="speakers";
   liveAn=C.createAnalyser();liveAn.fftSize=2048;liveAn.smoothingTimeConstant=.15;
-  liveSrc.connect(liveAn);liveSrc.connect(liveG);liveG.connect(input);
+  liveSrc.connect(liveAn);liveSrc.connect(liveG);const L=await buildLiveChain();liveG.connect(L.in);L.out.connect(input);diagLine("Noise gate: "+(L.gate?"sample-accurate":"not available in this browser")+" · hum filter "+(LV.hum?"on":"off")+" · dry guitar "+(LV.dryOff?"off":"on"));
   $("#live").textContent="Live input on";pr("#live",true);
   const lab=(tr&&tr.label)||"Default audio input",channels=settings.channelCount||1;
   diagLine("Input device: "+lab);diagLine("Track state: "+(tr?tr.readyState+(tr.muted?" (muted by the system)":""):"none"));
@@ -951,6 +966,26 @@ async function outList(){const row=$("#outrow"),note=$("#outnote");
 $("#outdev").onchange=async e=>{try{await C.setSinkId(e.target.value)}catch(err){$("#outnote").textContent="Couldn’t switch output: "+((err&&err.name)||"error")}};
 $("#indev").onchange=e=>{micDev=e.target.value;const was=!!liveG;stopLive();if(was)startLive()};
 $("#ingain").appendChild(knob("Input",lvIn,v=>{lvIn=v;if(liveG)T(liveG.gain,v*8)}));
+const GK=knob("GATE",(LV.thr+80)/50,v=>{LV.thr=-80+v*50;liveApply()});$("#ingain").appendChild(GK);
+/* Input clean-up before the amp: rumble cut, hiss cut above the guitar's range, optional 50 Hz mains-hum notches, then the gate. */
+async function buildLiveChain(){const hp=F("highpass",70,.7),lp=F("lowpass",8500,.6),ns=[50,100,150,200].map(f=>F(LV.hum?"notch":"allpass",f,12));let gate=null;
+ try{if(C.audioWorklet&&!C._hxGate){const url=URL.createObjectURL(new Blob([GATE_SRC],{type:"application/javascript"}));await C.audioWorklet.addModule(url);C._hxGate=1}
+  if(C._hxGate)gate=new AudioWorkletNode(C,"hx-gate",{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]})}catch(e){gate=null}
+ chain(hp,lp,...ns);const out=gate||G(1);ns[ns.length-1].connect(out);
+ const L={in:hp,out,ns,gate,env:-90};if(gate)gate.port.onmessage=e=>{L.env=e.data};LC=L;liveApply();return L}
+const lm=t=>{const e=$("#livemsg");e.textContent=t;e.hidden=!t};
+function liveApply(){if(C&&mixD)T(mixD.gain,LV.dryOff?0:st.md*2);
+ if(LC){LC.ns.forEach(n=>{n.type=LV.hum?"notch":"allpass"});if(LC.gate){LC.gate.parameters.get("thr").setValueAtTime(LV.thr,C.currentTime);LC.gate.parameters.get("on").setValueAtTime(LV.gate?1:0,C.currentTime)}}
+ pr("#dryoff",LV.dryOff);pr("#gateon",LV.gate);pr("#humf",LV.hum);$("#gatelab").textContent=LV.gate?Math.round(LV.thr)+" dB":"off";lvSave()}
+$("#dryoff").onclick=()=>{init();LV.dryOff=!LV.dryOff;if(!LV.dryOff&&st.md<.05)MDK.set(.5);liveApply();
+ lm(LV.dryOff?"Effects only: HEXTONE sends no dry guitar. If you can still hear your plain guitar, it’s coming from the recorder’s own monitoring, not the app. Turn that off on the recorder (often called Monitor, Direct or Mix: set it fully to playback, USB or computer).":"Dry guitar is blended in. Set how much with DRY in Settings › Master Mix.")};
+$("#gateon").onclick=()=>{init();LV.gate=!LV.gate;liveApply();lm(LV.gate?"Noise gate on. It closes between notes to stop the hiss.":"Noise gate off.")};
+$("#humf").onclick=()=>{init();LV.hum=!LV.hum;liveApply();mm(LV.hum?"Hum filter on: removes UK mains hum at 50, 100, 150 and 200 Hz.":"Hum filter off.")};
+async function learnNoise(){if(!LC||!LC.gate){lm("Turn on live input first (Tuner / Meters › Use live input), then tap Learn noise.");mm("Turn on live input first, then tap Learn noise.");return}
+ const say=t=>{lm(t);mm(t)};say("Listening to your noise for 2 seconds. Don’t play, and keep your hands off the strings…");const v=[];const id=setInterval(()=>v.push(LC.env),50);
+ await new Promise(r=>setTimeout(r,2000));clearInterval(id);if(!v.length){say("Couldn’t measure. Try again.");return}v.sort((a,b)=>a-b);const p95=v[Math.min(v.length-1,Math.floor(v.length*.95))];
+ if(p95>-46){say("That was too loud for background noise ("+Math.round(p95)+" dB). Mute the strings with your hand, turn the guitar volume down, and tap Learn noise again.");return}LV.thr=Math.max(-80,Math.min(-30,p95+6));GK.set((LV.thr+80)/50);LV.gate=true;liveApply();say("Gate set to "+Math.round(LV.thr)+" dB, just above your noise ("+Math.round(p95)+" dB). If quiet notes get cut off, turn GATE down a little.")}
+$("#learn").onclick=learnNoise;$("#learn2").onclick=learnNoise;
 function inMeter(){const b=$("#inb");if(!b||!liveAn)return;ibuf=ibuf||new Float32Array(liveAn.fftSize);liveAn.getFloatTimeDomainData(ibuf);let p=0;for(let k=0;k<ibuf.length;k++){const a=Math.abs(ibuf[k]);if(a>p)p=a}
  ipk=Math.max(p,ipk*.9);b.style.width=Math.min(100,Math.max(0,(20*Math.log10(ipk+1e-5)+60)/60*100))+"%"}
 function buildCU(){const gate=G(1),i=G(),hp=F("highpass",40,.7),mud=F("peaking",300,1),harsh=F("peaking",3600,1.4),lp=F("lowpass",16000,.7),trim=G(1),o=G(),
@@ -1083,6 +1118,7 @@ $("#met").onclick=()=>{init();MET.on=!MET.on;pr("#met",MET.on);$("#met").textCon
 $("#metbpm").oninput=e=>metSet(+e.target.value);metSet(100);
 document.addEventListener("pointerdown",async()=>{try{if(navigator.wakeLock&&!WL)WL=await navigator.wakeLock.request("screen")}catch(e){}},{once:true});
 if(FRAMED&&!micAllowedHere()){$("#fnote").hidden=false;$("#fnote2").hidden=false}
+liveApply();
 const SAVEK="hextone.session.v1";let lastSaved="";
 setInterval(()=>{try{const j=JSON.stringify(snap());if(j!==lastSaved){localStorage.setItem(SAVEK,j);lastSaved=j}}catch(e){}},3000);
 let sess=null;try{sess=JSON.parse(localStorage.getItem(SAVEK))}catch(e){}
