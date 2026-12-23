@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>HEXTONE · Six-String Atelier</title>
-<meta name="claude:search" content="HEXTONE Six-String Atelier, a phone guitar rack app in dark brushed metal with a tuner, artist presets, an amp vault of eight amp models with circuit-modelled tone stacks, a graphic EQ with an auto Clarity button, a limiter with a VU meter, a noise gate and an effects-only switch, and a grid of twenty realistic pedals including compressor, treble booster, fuzz, sustainer fuzz, univibe, phaser, octavia, wah, chorus, delay, tremolo and rotary. Plug in a guitar or amp, strum a virtual guitar, or load a track; similar to a guitar amp modeler or multi-effects app.">
+<meta name="claude:search" content="HEXTONE Six-String Atelier, a luxury graphite-and-gold guitar rig app with eleven circuit-modelled amps, a capture lab that plays NAM amp captures and cabinet IRs, twenty-three pedals including a pitch-warp whammy-style pedal and a 60s British fuzz, dual amps, scenes and a tone writer that builds a sound from a description. Similar to a guitar amp modeler or multi-effects app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#121314;--ink:#e8eaee;--mut:#8d929c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
@@ -187,10 +188,79 @@ textarea{width:100%;margin-top:8px;background:#0e0f10;border:1px solid #3a3d41;c
 .lbr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tgbig{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;border:1px solid #44474c;background:linear-gradient(#34363a,#232427);text-align:left;flex:1 1 130px;min-height:44px}.tgbig i{width:30px;height:16px;border-radius:9px;background:#0d0d0d;position:relative;flex:none;box-shadow:inset 0 0 0 1px #555}.tgbig i::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#777;transition:left .12s}.tgbig[aria-pressed="true"] i{background:#1d5c2c}.tgbig[aria-pressed="true"] i::after{left:16px;background:#5df08a}.tgbig span{font-weight:700;font-size:11.5px;color:#eef0f4}.tgbig em{display:block;font-style:normal;font-weight:500;font-size:9.5px;color:#8d929c}
 .diag{margin-top:8px;padding:8px 10px;border-radius:10px;background:#0b0c0d;border:1px solid #34363a;font:10.5px/1.45 ui-monospace,Menlo,monospace;color:#b9c0cc;white-space:pre-wrap}
 @media(max-width:380px){.tnote{font-size:26px}.thz{min-width:48px;font-size:11px}}
+/* ===== HEXTONE Atelier makeover: graphite, champagne gold, ivory ===== */
+:root{--ink:#efe9de;--mut:#9b978f;--gold:#d6b36a;--gold2:#f3dfae;--line:rgba(214,179,106,.18)}
+body{font-family:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12.5px;background:#09090a;background-image:radial-gradient(90% 45% at 50% -8%,rgba(214,179,106,.17),transparent 62%),radial-gradient(70% 40% at 110% 35%,rgba(140,100,50,.10),transparent 70%),linear-gradient(#0e0e10,#070708);background-attachment:fixed}
+#app{max-width:460px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 6px 14px}
+.mark{display:block;font-family:"Cinzel",Georgia,serif;font-weight:600;font-size:27px;letter-spacing:.34em;line-height:1;background:linear-gradient(180deg,#fff6dc,#d6b36a 55%,#8a6a2c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub2{display:block;font-size:9.5px;letter-spacing:.44em;text-transform:uppercase;color:var(--mut);margin-top:7px}
+.hstat{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;padding:8px 12px;border-radius:999px;border:1px solid var(--line);color:var(--gold2);background:rgba(214,179,106,.06);white-space:nowrap}
+.hstat.live{color:#141007;background:linear-gradient(#f6e4b8,#c99a45);border-color:transparent;box-shadow:0 0 22px rgba(214,179,106,.45)}
+.tuner,.metr,.card{border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01)),linear-gradient(180deg,#18181b,#0f0f11);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 30px rgba(0,0,0,.55)}
+.card{padding:14px;margin-bottom:10px}
+.cardh{margin:-2px 0 12px;padding-bottom:10px;border-bottom:1px solid rgba(214,179,106,.12)}
+.cardh b{font-weight:600;font-size:10.5px;letter-spacing:.3em;color:var(--gold2)}
+.cardh svg{color:var(--gold)}
+.desc{color:#b4afa5;font-size:12px;line-height:1.5}.msg{color:var(--mut);font-size:11.5px;line-height:1.45}
+.lab{color:var(--gold)}
+.btn,.chord{border-radius:12px;border:1px solid rgba(214,179,106,.22);background:linear-gradient(#1f1f22,#141416);color:var(--ink);font-weight:500;letter-spacing:.02em;min-height:40px}
+.btn.gold{background:linear-gradient(#f6e4b8,#c99a45);color:#1a1307;border-color:transparent;font-weight:600;box-shadow:0 6px 18px rgba(214,179,106,.25)}
+.btn[aria-pressed="true"],.chord:active{border-color:var(--gold);background:linear-gradient(#3a301d,#241d10);color:#fff3d4}
+.chip{border:1px solid rgba(214,179,106,.32);background:linear-gradient(#24211a,#14120e);color:var(--gold2);font-weight:600;letter-spacing:.12em;border-radius:12px;font-size:9.5px;padding:10px 9px}
+.chip.sel{background:linear-gradient(#f6e4b8,#c99a45);color:#1a1307;border-color:transparent;box-shadow:0 0 0 1px rgba(255,240,200,.4),0 0 24px rgba(214,179,106,.45)}
+.tabbar{background:rgba(13,13,15,.74);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-top:1px solid var(--line);max-width:460px}
+.tab{color:#8a867e}.tab.on{color:var(--gold2)}.tab.on svg{background:linear-gradient(#f6e4b8,#c99a45);color:#16120a}
+.stat{color:#6f6b63}
+.card select,.card input[type=text],textarea{border-radius:12px;border:1px solid rgba(214,179,106,.2);background:#0c0c0e;color:var(--ink);font-family:inherit}
+.tgbig{border-color:rgba(214,179,106,.2);background:linear-gradient(#1b1b1e,#121214);border-radius:14px}.tgbig[aria-pressed="true"] i{background:#5a4416}.tgbig[aria-pressed="true"] i::after{background:#f3dfae}
+.fnote{border-color:var(--gold);background:#1c160b;color:#f1dcae}
+.inmeter{border-color:rgba(214,179,106,.2)}
+.at{border-radius:10px}.at.sel{box-shadow:0 0 0 2px var(--gold),0 0 26px rgba(214,179,106,.45)}
+.at .badge{position:absolute;right:5px;top:5px;font-size:7px;letter-spacing:.14em;padding:2px 5px;border-radius:5px;background:linear-gradient(#f6e4b8,#c99a45);color:#1a1307;font-weight:700;z-index:2}
+.adlx{background:#0c0c0d}.adlx .ttl{color:#eef2f7;padding:11px 0 10px;background:linear-gradient(#1b1b1c,#0c0c0d)}.adlx .pan{height:36px;background:linear-gradient(#d3d8de,#8d96a1);border-top:2px solid #2a6dd6}
+.asup{background:#0c0c0d}.asup .ttl{color:#eef2f7;padding:11px 0 10px;background:linear-gradient(#1b1b1c,#0c0c0d)}.asup .pan{height:36px;background:linear-gradient(#e2e6ea,#9aa3ad);border-top:2px solid #c0392b}
+.a800{background:#0b0b0b}.a800 .ttl{color:#f4e7c3;padding:11px 0 10px;background:#0b0b0b}.a800 .pan{height:36px;background:linear-gradient(#ead391,#a88534);border-top:2px solid #222}
+.ampface{padding:0;overflow:hidden}
+.tolex{padding:14px 14px 12px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.028) 0 2px,transparent 2px 5px),linear-gradient(#16130f,#0a0908)}
+.ftop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fname{font-family:"Cinzel",Georgia,serif;font-size:19px;letter-spacing:.18em;color:var(--gold2);line-height:1.1}
+.finfo{font-size:11px;color:var(--mut);margin-top:4px}
+.ftubes{display:flex;gap:9px;flex:none}.ftubes i{width:12px;height:24px;border-radius:7px 7px 3px 3px;background:linear-gradient(#ffe2a6,#ff9a32 55%,#9b4a0a);box-shadow:0 0 calc(8px + var(--lvl,0)*22px) calc(1px + var(--lvl,0)*4px) rgba(255,150,50,.75);filter:brightness(calc(.72 + var(--lvl,0)*.65))}
+.plate{padding:14px 8px 12px;background:linear-gradient(180deg,#ecdab0,#b99555 48%,#dcc48f);border-top:1px solid #fff2cc;box-shadow:inset 0 -1px 0 rgba(0,0,0,.35)}
+.faceknobs{display:flex;justify-content:space-around;flex-wrap:wrap;gap:10px 4px}
+.plate .kn b{color:#2a1f0c;font-size:8.5px;letter-spacing:.12em}
+.plate .dial{width:46px;height:46px;background:conic-gradient(#2c2c2c,#0f0f0f,#3c3c3c,#111,#2c2c2c);box-shadow:0 4px 8px rgba(0,0,0,.45)}
+.plate .dial::after{inset:5px;background:radial-gradient(circle at 35% 28%,#3b3733,#0c0b0a 72%)}
+.plate .dial i::before{background:#f3dfae;top:6px;height:13px;width:3px}
+.kn.dis{opacity:.3;pointer-events:none}
+.lib{display:grid;gap:6px;margin-top:10px}
+.li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 9px;align-items:center;padding:9px 10px;border-radius:12px;background:#0c0c0e;border:1px solid rgba(214,179,106,.12)}
+.li b{font-weight:500;font-size:12.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}.li small{display:block;color:var(--mut);font-size:10.5px}
+.li .acts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.li .acts button{font:inherit;font-size:11px;padding:8px 10px;min-height:36px;border-radius:10px;border:1px solid rgba(214,179,106,.25);background:#17171a;color:var(--ink)}
+.li .acts button[aria-pressed="true"]{background:linear-gradient(#f6e4b8,#c99a45);color:#1a1307;border-color:transparent}
+.tag{font-size:8.5px;font-weight:700;letter-spacing:.14em;padding:4px 6px;border-radius:6px}.tag.nam{background:#123a37;color:#86f3e8}.tag.ir{background:#3b2a16;color:#f3c98a}
+.capline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:10px 12px;border-radius:12px;background:#0c0c0e;border:1px solid rgba(214,179,106,.14)}
+.capline b{color:var(--gold2);font-weight:600;font-size:12px}
+.scn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.scn button{height:54px;border-radius:14px;border:1px solid rgba(214,179,106,.22);background:linear-gradient(#1c1c1f,#111113);font-family:"Cinzel",Georgia,serif;font-size:21px;color:#6f6b63;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.scn button.full{color:var(--gold2);border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(214,179,106,.25),0 0 16px rgba(214,179,106,.2)}
+.caplab{font-size:7px;letter-spacing:.06em;color:var(--ink);background:rgba(0,0,0,.4);padding:4px 6px;border-radius:6px;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ped{border-radius:12px;box-shadow:0 10px 18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22)}
+.pwh{background:linear-gradient(160deg,#2a0d1a,#7a1636 55%,#ff3b6b);border:2px solid #1a0610;--ink:#ffe3ec}
+.ptbd{background:linear-gradient(135deg,#dcc58f,#9c7b3d 50%,#cfb47b);border:2px solid #5e4a20;--ink:#1d1406}
+.pnm2{background:linear-gradient(160deg,#071d1c,#0f4f4b 60%,#1f8f87);border:2px solid #0a2d2b;--ink:#dffcf8}
+.writer{display:grid;gap:8px}.writer textarea{font:13px/1.45 "Outfit",sans-serif;min-height:64px}
+.wtags{display:flex;flex-wrap:wrap;gap:6px}.wtags button{font:inherit;font-size:11px;padding:7px 10px;border-radius:999px;border:1px solid rgba(214,179,106,.25);background:#141416;color:#cfc9bd}
+.cabk .kn b{font-size:8px;letter-spacing:.1em;color:#cfc9bd}.cabk .dial{width:36px;height:36px}
+.duorow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app">
+<header class="hero"><div><span class="mark">HEXTONE</span><span class="sub2">Six-String Atelier</span></div><button class="hstat" id="hstat">Tap to start</button></header>
 <div class="topbar">
 <div class="tuner idle" id="tuner" title="Tap to mute while you tune"><div class="tnote" id="tnote">E</div><div class="thz" id="thz">82.4 Hz</div>
 <div class="tscale"><span class="tm l">−</span><div class="tbar"><i class="tneedle" id="tneedle"></i></div><span class="tm r">+</span></div>
@@ -203,12 +273,26 @@ textarea{width:100%;margin-top:8px;background:#0e0f10;border:1px solid #3a3d41;c
 
 <section class="view on" id="v-board">
 <div class="card" id="c-live"><div class="lbr"><button class="tgbig" id="dryoff" aria-pressed="true"><i></i><span>Effects only<em>Dry guitar off</em></span></button><button class="tgbig" id="gateon" aria-pressed="true"><i></i><span>Noise gate<em id="gatelab">−62 dB</em></span></button><button class="tgbig" id="usbonly" aria-pressed="true"><i></i><span>USB input only<em>iPhone mic off</em></span></button><button class="btn" id="learn">Learn noise</button></div><div class="msg" id="livemsg" hidden></div></div>
-<div class="card" id="c-art"><div class="cardh" data-go="presets"><b>ARTIST PRESETS</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></div><div class="artrow" id="artrow"></div></div>
+<div class="card" id="c-scn"><div class="cardh"><b>SCENES</b></div><div class="scn" id="scn"><button aria-label="Scene A">A</button><button aria-label="Scene B">B</button><button aria-label="Scene C">C</button><button aria-label="Scene D">D</button></div><div class="msg" id="scnmsg">Press and hold a letter to store your whole rig. Tap it to recall instantly.</div></div>
+<div class="card" id="c-art"><div class="cardh" data-go="presets"><b>SIGNATURE TONES</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></div><div class="artrow" id="artrow"></div></div>
 <div class="card" id="c-amp"><div class="cardh"><b>AMP VAULT</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div><div class="vault" id="vault"></div></div>
+<div class="card ampface" id="c-face"><div class="tolex"><div class="ftop"><div><div class="fname" id="facename">CREAM OD 100</div><div class="finfo" id="faceinfo"></div></div><div class="ftubes" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div></div><div class="plate"><div class="faceknobs" id="faceknobs"></div></div></div>
+<div class="card" id="c-cap"><div class="cardh"><b>CAPTURE LAB · NAM &amp; IR</b></div>
+<div class="desc">Play real amp, pedal and cabinet captures. Download free .nam captures and .wav IRs from tone3000.com, import them here, then make any amp in the vault play them.</div>
+<div class="row"><button class="btn gold" id="namimp">Import captures (.nam)</button><button class="btn" id="irimp">Import IRs (.wav)</button></div>
+<input type="file" id="namfile" accept=".nam,application/json,application/octet-stream,text/plain" multiple hidden><input type="file" id="irfiles" accept=".wav,audio/wav,audio/x-wav" multiple hidden>
+<div class="capline"><span class="lab">THIS AMP PLAYS</span><b id="capnow">Circuit model</b></div>
+<div class="row"><button class="tgbig" id="capfull" aria-pressed="false"><i></i><span>Capture includes a cab<em>Skip the cab sim and IRs</em></span></button></div>
+<div class="lk cabk" id="capknobs"></div>
+<div class="lib" id="lib"></div>
+<div class="msg" id="capmsg" role="status"></div></div>
+<div class="card" id="c-dual"><div class="cardh"><b>DUAL AMP · STEREO STAGE</b></div>
+<div class="duorow"><button class="tgbig" id="dualon" aria-pressed="false"><i></i><span>Dual amp<em>Run a second amp beside this one</em></span></button><select id="dualsel" aria-label="Second amp"></select></div>
+<div class="lk cabk" id="dualk"></div><div class="msg">Blend two amps like a studio double-mic. Spread pans them apart and Stage Width adds room ambience for headphones.</div></div>
 <div class="card" id="c-cab"><div class="cardh"><b>CAB &amp; MIC</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div>
 <div class="cabwrap"><div class="spkw"><div class="spk" id="spk"><i class="cone"></i><i class="dcap"></i><b class="pin a" id="pinA" tabindex="0">A</b><b class="pin b" id="pinB" tabindex="0">B</b></div><div class="zone">CENTER = BRIGHT · EDGE = WARM</div></div>
 <div class="cabsel"><label>Cabinet<select id="cabsel"></select></label><label>Speaker<select id="spksel"></select></label><label>Mic A<select id="micA"></select></label><label>Mic B<select id="micB"></select></label></div></div>
-<div class="row"><button class="btn" id="irload">Load cabinet IR (.wav)</button><button class="btn" id="irclear">Use built-in cab</button><input id="irfile" type="file" accept=".wav,audio/wav,audio/x-wav" hidden><span class="msg" id="irstatus">Built-in cabinet simulation active.</span></div>
+<div class="row"><button class="btn" id="irload">Import IRs (.wav)</button><button class="btn" id="irclear">Use built-in cab</button><span class="msg" id="irstatus">Built-in cabinet simulation active.</span></div>
 <div class="lk cabk" id="cabknobs"></div>
 <div class="row"><button class="btn" id="orbit" aria-pressed="false">⟳ Mic Orbit</button><span class="lab">Speed</span><input type="range" id="orsp" min="0" max="100" value="30" aria-label="Orbit speed" style="flex:1;min-width:80px"></div><button class="lon" id="cabon" aria-pressed="true">CAB SIM ON</button></div>
 <div class="duo">
@@ -219,15 +303,18 @@ textarea{width:100%;margin-top:8px;background:#0e0f10;border:1px solid #3a3d41;c
 </section>
 
 <section class="view" id="v-amps">
-<div class="card"><div class="cardh"><b id="aname">DUMBLE ODS</b></div><div class="desc" id="desc"></div>
+<div class="card"><div class="cardh"><b id="aname">CREAM OD 100</b></div><div class="desc" id="desc"></div>
 <div class="row" id="asw" hidden><button class="btn" id="swb" aria-pressed="false">Bright</button><button class="btn" id="swd" aria-pressed="false">Deep</button><button class="btn" id="swr" aria-pressed="true">Rock</button></div>
-<div class="big" id="aknobs" style="margin-top:14px"></div>
+<div class="big" id="aknobs" style="margin-top:14px"></div><div class="msg">The Gain, EQ and Master knobs live on the gold control panel on the Pedalboard.</div>
 <div class="msg">Bass, Middle and Treble drive a model of this amp's own tone-stack circuit, built from its published component values, so the knobs interact the way they do on the real amp. Master also pushes the power tubes harder.</div></div>
 <div class="card"><div class="cardh"><b>TUBES</b></div><div class="lab">Preamp tube</div><div class="tubes" id="tpre"></div><div class="lab" style="margin-top:10px">Power tube</div><div class="tubes" id="tpw"></div><div class="msg" id="tmsg"></div></div>
 </section>
 
 <section class="view" id="v-presets">
-<div class="card"><div class="cardh"><b>ARTIST PRESETS</b></div><div class="chipgrid" id="artgrid"></div><div class="msg" id="artinfo">Tones built from each player’s documented rig: the amp family, the pedals and how they set them. Tap one to load it. Your guitar and pickups still shape the sound, so fine-tune Gain and Treble to taste.</div></div>
+<div class="card" id="c-writer"><div class="cardh"><b>TONE WRITER</b></div><div class="writer"><textarea id="dtxt" rows="2" placeholder="Describe a sound, e.g. warm bluesy crunch with a touch of echo"></textarea><button class="btn gold" id="dgo">Create this tone</button>
+<div class="wtags" id="dtags"><button>glassy clean with chorus and lush reverb</button><button>70s fuzz with a throbbing vibe</button><button>tight high-gain metal</button><button>surf twang with spring and tremolo</button><button>ambient swells with long delay</button><button>creamy singing lead</button></div>
+<div class="msg" id="dmsg">Type how you want it to sound. HEXTONE picks the amp, gain, EQ and pedals for you.</div></div></div>
+<div class="card"><div class="cardh"><b>SIGNATURE TONES</b></div><div class="chipgrid" id="artgrid"></div><div class="msg" id="artinfo">Signature tones built from famous rigs and eras: the amp family, the pedals and how they were set. Tap one to load it, then fine-tune Gain and Treble for your guitar.</div></div>
 <div class="card"><div class="cardh"><b>MY PRESETS</b></div>
 <div class="row" style="margin-top:0"><select id="plist" aria-label="Presets"></select><button class="btn" id="pload">Load</button><button class="btn" id="pdel">Delete</button></div>
 <div class="row"><input type="text" id="pname" placeholder="Name your sound" maxlength="32" aria-label="Preset name"><button class="btn" id="psave">Save</button></div>
@@ -323,7 +410,7 @@ textarea{width:100%;margin-top:8px;background:#0e0f10;border:1px solid #3a3d41;c
 </nav>
 <script>
 const AC=window.AudioContext||window.webkitAudioContext;
-let limWS,C=null,input,lim,amp,mixW,mixD,outG,vol=.6,EQ,LM,CU,CAB,an,tunA,keyA,NP={},MK,MWK,MDK,VK,PUI={},wantRate=0;
+let ampB=null,CAPT=null,DUAL=null,STG=null,limWS,C=null,input,lim,amp,mixW,mixD,outG,vol=.6,EQ,LM,CU,CAB,an,tunA,keyA,NP={},MK,MWK,MDK,VK,PUI={},wantRate=0;
 const $=s=>document.querySelector(s);
 /* Live-input settings kept apart from presets: dry on/off, noise gate, hum filter. */
 const LV=(()=>{const d={dryOff:true,gate:true,thr:-62,hum:false,usbOnly:true};try{return{...d,...JSON.parse(localStorage.getItem("hextone.live.v1")||"{}")}}catch(e){return d}})();
@@ -335,7 +422,145 @@ constructor(){super();this.env=0;this.g=1;this.hold=0;this.open=true;this.cnt=0}
 process(ins,outs,p){const i=ins[0],o=outs[0];if(!o||!o[0])return true;const y=o[0];if(!i||!i[0]){y.fill(0);return true}const x=i[0],sr=sampleRate,thr=p.thr[0],on=p.on[0],aE=Math.exp(-1/(sr*.0015)),rE=Math.exp(-1/(sr*.04)),at=1-Math.exp(-1/(sr*.001)),rl=1-Math.exp(-1/(sr*.12)),hs=sr*.06,tO=Math.pow(10,thr/20),tC=tO*.5;
 for(let n=0;n<x.length;n++){const a=x[n]<0?-x[n]:x[n];this.env=a>this.env?a+(this.env-a)*aE:a+(this.env-a)*rE;if(this.env>tO){this.open=true;this.hold=hs}else if(this.env<tC){if(this.hold>0)this.hold--;else this.open=false}const tg=on<.5||this.open?1:0;this.g+=(tg-this.g)*(tg>this.g?at:rl);y[n]=x[n]*this.g}
 for(let c=1;c<o.length;c++)o[c].set(y);this.cnt+=x.length;if(this.cnt>=1920){this.cnt=0;this.port.postMessage(20*Math.log10(this.env+1e-9))}return true}}
-registerProcessor("hx-gate",HxGate);`;
+registerProcessor("hx-gate",HxGate);
+
+/* ===== Capture player: runs Neural Amp Modeler (.nam) WaveNet and LSTM models, sample by sample ===== */
+function hxTanh(x){if(x>5)return 1;if(x<-5)return -1;const x2=x*x;return x*(135135+x2*(17325+x2*(378+x2)))/(135135+x2*(62370+x2*(3150+x2*28)))}
+function hxSig(x){return 1/(1+Math.exp(-x))}
+function hxActId(c){const n=typeof c==="string"?c:(c&&(c.type||c.name))||"Tanh";
+ switch(n){case"Tanh":case"Fasttanh":case"FastTanh":return 0;case"ReLU":return 1;case"Hardtanh":case"HardTanh":return 2;case"LeakyReLU":return 3;case"Sigmoid":return 4;case"SiLU":case"Swish":return 5;case"Softsign":return 6;case"Identity":case"None":return 7;
+ default:throw new Error("This capture uses the "+n+" activation, which HEXTONE can't run yet.")}}
+function hxAct(k,x){switch(k){case 0:return hxTanh(x);case 1:return x>0?x:0;case 2:return x<-1?-1:x>1?1:x;case 3:return x>0?x:.01*x;case 4:return hxSig(x);case 5:return x*hxSig(x);case 6:return x/(1+Math.abs(x));default:return x}}
+function hxWaveNet(cfg,W){
+ let p=0;const take=n=>{if(p+n>W.length)throw new Error("This capture's weights are shorter than its layout says.");const a=Float64Array.from(W.subarray(p,p+n));p+=n;return a};
+ if(cfg.head!=null)throw new Error("This capture uses a newer post-head layout that HEXTONE can't run yet.");
+ if(cfg.condition_dsp!=null)throw new Error("This capture uses a conditioning network that HEXTONE can't run yet.");
+ const FILM=["conv_pre_film","conv_post_film","input_mixin_pre_film","input_mixin_post_film","activation_pre_film","activation_post_film","layer1x1_post_film","head1x1_post_film"];
+ const MX=128,arrs=[];let rf=0;
+ for(const L of cfg.layers){
+  const I=L.input_size,Cn=L.condition_size,C=L.channels,B=L.bottleneck||C,dil=L.dilations;
+  let K=L.kernel_size;if(!K&&Array.isArray(L.kernel_sizes)){K=L.kernel_sizes[0];if(L.kernel_sizes.some(k=>k!==K))throw new Error("Mixed kernel sizes aren't supported yet.")}
+  if(!K||!Array.isArray(dil))throw new Error("This doesn't look like a WaveNet capture.");
+  if((L.groups_input||1)!==1||(L.groups_input_mixin||1)!==1)throw new Error("Grouped convolutions aren't supported yet.");
+  for(const f of FILM)if(L[f]&&L[f].active)throw new Error("This capture uses FiLM conditioning, which HEXTONE can't run yet.");
+  if(L.head1x1&&L.head1x1.active)throw new Error("This capture uses a head 1x1 layer, which HEXTONE can't run yet.");
+  let gated=!!L.gated;
+  if(L.gating_mode!=null){const g=Array.isArray(L.gating_mode)?L.gating_mode[0]:L.gating_mode;if(g==="gated"||g===true)gated=true;else if(g==="none"||g===false)gated=false;else throw new Error("Blended gating isn't supported yet.")}
+  let actc=L.activation;if(Array.isArray(actc)){const s=JSON.stringify(actc[0]);if(actc.some(a=>JSON.stringify(a)!==s))throw new Error("Per-layer activations aren't supported yet.");actc=actc[0]}
+  const act=hxActId(actc);
+  let H,hb,hk=1;if(L.head&&typeof L.head==="object"){H=L.head.out_channels;hb=!!L.head.bias;hk=L.head.kernel_size||1}else{H=L.head_size;hb=!!L.head_bias}
+  if(hk!==1)throw new Error("Wide head kernels aren't supported yet.");
+  const l1=!(L.layer1x1&&L.layer1x1.active===false);
+  const Z=gated?2*B:B,re=take(C*I),layers=[];
+  for(const d of dil){
+   const cw=take(Z*C*K),cb=take(Z),mw=take(Z*Cn),lw=l1?take(C*B):new Float32Array(0),lb=l1?take(C):new Float32Array(0);
+   const PAD=d*(K-1);rf+=PAD;
+   const X=[];for(let j=0;j<C;j++)X.push(new Float64Array(PAD+MX));
+   layers.push({d,PAD,cw,cb,mw,lw,lb,l1,X});
+  }
+  const hw=take(H*B),hbs=hb?take(H):new Float32Array(H);
+  const mk=(r)=>{const a=[];for(let i=0;i<r;i++)a.push(new Float64Array(MX));return a};
+  arrs.push({I,Cn,C,B,K,Z,H,gated,act,re,layers,hw,hb:hbs,z:mk(Z),a:mk(B),h:mk(B),out:mk(C),hout:mk(H)});
+ }
+ const headScale=W[p++];if(p!==W.length)throw new Error("This capture's weights don't match its layout ("+p+" of "+W.length+").");
+ for(let i=0;i<arrs.length;i++){const A=arrs[i];
+  if(i===0&&A.I!==1)throw new Error("Unexpected input size.");
+  if(i>0&&(A.I!==arrs[i-1].C||A.B!==arrs[i-1].H))throw new Error("Layer arrays don't chain together.")}
+ if(arrs[arrs.length-1].H!==1)throw new Error("Only single-output captures are supported.");
+ const scale=Number.isFinite(headScale)?headScale:(cfg.head_scale||1);
+ function runBlock(x,y,n,y0){
+  for(let ai=0;ai<arrs.length;ai++){const A=arrs[ai],C=A.C,B=A.B,Z=A.Z,K=A.K,Cn=A.Cn,act=A.act,z=A.z,a=A.a,h=A.h,Ls=A.layers;
+   /* rechannel into the first layer's input history */
+   const X0=Ls[0].X,P0=Ls[0].PAD;
+   if(ai===0){for(let c=0;c<C;c++){const w=A.re[c],Xc=X0[c];for(let t=0;t<n;t++)Xc[P0+t]=w*x[t]}for(let b=0;b<B;b++)h[b].fill(0,0,n)}
+   else{const Pv=arrs[ai-1].out,Ip=A.I;for(let c=0;c<C;c++){const Xc=X0[c];Xc.fill(0,P0,P0+n);for(let j=0;j<Ip;j++){const w=A.re[c*Ip+j],Pj=Pv[j];for(let t=0;t<n;t++)Xc[P0+t]+=w*Pj[t]}}
+    const ph=arrs[ai-1].hout;for(let b=0;b<B;b++)h[b].set(ph[b].subarray(0,n))}
+   for(let li=0;li<Ls.length;li++){const L=Ls[li],X=L.X,PAD=L.PAD,d=L.d,cw=L.cw,cb=L.cb,mw=L.mw;
+    for(let o=0;o<Z;o++){const zo=z[o],b0=cb[o];
+     if(Cn===1){const m=mw[o];for(let t=0;t<n;t++)zo[t]=b0+m*x[t]}else{zo.fill(b0,0,n)}}
+    if(K===3){const o0=PAD-2*d,o1=PAD-d,o2=PAD;
+     for(let j=0;j<C;j++){const Xj=X[j];
+      for(let o=0;o<Z;o++){const q=(o*C+j)*3,w0=cw[q],w1=cw[q+1],w2=cw[q+2],zo=z[o];
+       for(let t=0;t<n;t++)zo[t]+=w0*Xj[o0+t]+w1*Xj[o1+t]+w2*Xj[o2+t]}}}
+    else for(let j=0;j<C;j++){const Xj=X[j];
+     for(let k=0;k<K;k++){const off=PAD-d*(K-1-k);
+      for(let o=0;o<Z;o++){const w=cw[(o*C+j)*K+k];if(w===0)continue;const zo=z[o];for(let t=0;t<n;t++)zo[t]+=w*Xj[off+t]}}}
+    for(let b=0;b<B;b++){const ab=a[b],zb=z[b],hb=h[b];
+     if(A.gated){const zg=z[b+B];for(let t=0;t<n;t++){const v=(act===0?hxTanh(zb[t]):hxAct(act,zb[t]))*hxSig(zg[t]);ab[t]=v;hb[t]+=v}}
+     else if(act===0){for(let t=0;t<n;t++){const v=hxTanh(zb[t]);ab[t]=v;hb[t]+=v}}
+     else{for(let t=0;t<n;t++){const v=hxAct(act,zb[t]);ab[t]=v;hb[t]+=v}}}
+    /* residual output → next layer's input history (or this array's output) */
+    const last=li===Ls.length-1,NX=last?null:Ls[li+1].X,NP=last?0:Ls[li+1].PAD;
+    for(let c=0;c<C;c++){const dst=last?A.out[c]:NX[c],o0=last?0:NP,src=X[c];
+     for(let t=0;t<n;t++)dst[o0+t]=src[PAD+t];
+     if(L.l1){const lb=L.lb[c];for(let t=0;t<n;t++)dst[o0+t]+=lb;for(let b=0;b<B;b++){const w=L.lw[c*B+b];if(w===0)continue;const ab=a[b];for(let t=0;t<n;t++)dst[o0+t]+=w*ab[t]}}}
+    /* keep the tail of this layer's history for the next block */
+    if(PAD>0)for(let c=0;c<C;c++)X[c].copyWithin(0,n,n+PAD)}
+   for(let q=0;q<A.H;q++){const hq=A.hout[q],bq=A.hb[q];hq.fill(bq,0,n);for(let b=0;b<B;b++){const w=A.hw[q*B+b],hb=h[b];for(let t=0;t<n;t++)hq[t]+=w*hb[t]}}
+  }
+  const out=arrs[arrs.length-1].hout[0];for(let t=0;t<n;t++)y[y0+t]=scale*out[t]}
+ const xb=new Float32Array(MX);
+ return{rf,arch:"WaveNet",
+  reset(){for(const A of arrs)for(const L of A.layers)for(const Xc of L.X)Xc.fill(0)},
+  run(x,y,n,ig,og){for(let s=0;s<n;s+=MX){const m=Math.min(MX,n-s);for(let t=0;t<m;t++)xb[t]=x[s+t]*ig;runBlock(xb,y,m,s);for(let t=0;t<m;t++)y[s+t]*=og}},
+  step(v){xb[0]=v;const yy=[0];runBlock(xb,yy,1,0);return yy[0]}}}
+function hxLSTM(cfg,W){
+ let p=0;const take=n=>{if(p+n>W.length)throw new Error("This capture's weights are shorter than its layout says.");const a=Float64Array.from(W.subarray(p,p+n));p+=n;return a};
+ const NL=cfg.num_layers,I=cfg.input_size||1,H=cfg.hidden_size;if(!NL||!H)throw new Error("This doesn't look like an LSTM capture.");
+ const Ls=[];for(let l=0;l<NL;l++){const In=l?H:I;const w=take(4*H*(In+H)),b=take(4*H),h0=take(H),c0=take(H);Ls.push({In,w,b,h:h0,c:c0,h0:Float32Array.from(h0),c0:Float32Array.from(c0),xh:new Float32Array(In+H),g:new Float32Array(4*H)})}
+ const hw=take(H),hb=take(1)[0];if(p!==W.length)throw new Error("This capture's weights don't match its layout ("+p+" of "+W.length+").");
+ return{rf:1,arch:"LSTM",reset(){for(const L of Ls){L.h.set(L.h0);L.c.set(L.c0)}},step(x){let prev=null;
+  for(let l=0;l<NL;l++){const L=Ls[l],In=L.In,xh=L.xh,g=L.g,w=L.w,N=In+H;
+   if(l===0)xh[0]=x;else for(let j=0;j<In;j++)xh[j]=prev[j];
+   for(let j=0;j<H;j++)xh[In+j]=L.h[j];
+   for(let r=0;r<4*H;r++){let s=L.b[r];const o=r*N;for(let j=0;j<N;j++)s+=w[o+j]*xh[j];g[r]=s}
+   for(let j=0;j<H;j++){L.c[j]=hxSig(g[H+j])*L.c[j]+hxSig(g[j])*hxTanh(g[2*H+j]);L.h[j]=hxSig(g[3*H+j])*hxTanh(L.c[j])}
+   prev=L.h}
+  let s=hb;for(let j=0;j<H;j++)s+=hw[j]*prev[j];return s}}}
+class HxNam extends AudioWorkletProcessor{
+ static get parameterDescriptors(){return[{name:"inGain",defaultValue:1},{name:"outGain",defaultValue:1}]}
+ constructor(){super();this.m=null;this.t=0;this.n=0;
+  this.port.onmessage=e=>{const d=e.data;
+   if(d.type==="load"){try{const W=d.weights instanceof Float32Array?d.weights:Float32Array.from(d.weights);
+     const m=d.arch==="LSTM"?hxLSTM(d.config,W):d.arch==="WaveNet"?hxWaveNet(d.config,W):null;
+     if(!m)throw new Error("HEXTONE can run WaveNet and LSTM captures. This one is "+d.arch+".");
+     {const z=new Float32Array(128),zz=new Float32Array(128);if(m.run){for(let i=0;i<m.rf+256;i+=128)m.run(z,zz,128,1,1)}else for(let i=0;i<m.rf+256;i++)m.step(0)}
+     this.m=m;this.port.postMessage({type:"ok",rf:m.rf,arch:m.arch})}
+    catch(err){this.m=null;this.port.postMessage({type:"error",msg:String(err&&err.message||err)})}}
+   else if(d.type==="clear"){this.m=null}}}
+ process(ins,outs,P){const o=outs[0];if(!o||!o[0])return true;const y=o[0],i=ins[0],x=i&&i[0];
+  if(!x){y.fill(0);return true}
+  const m=this.m;if(!m){y.set(x);return true}
+  const ig=P.inGain[0],og=P.outGain[0],t0=Date.now();
+  if(m.run)m.run(x,y,x.length,ig,og);else for(let n=0;n<x.length;n++)y[n]=m.step(x[n]*ig)*og;
+  for(let n=0;n<x.length;n++){const v=y[n];if(v!==v||v>40||v<-40){y.fill(0);m.reset();break}}
+  this.t+=Date.now()-t0;this.n+=x.length;if(this.n>=sampleRate){this.port.postMessage({type:"cpu",load:this.t/1000});this.t=0;this.n=0}
+  return true}}
+registerProcessor("hx-nam",HxNam);
+/* ===== WARP: expression pitch shifter (two crossfaded grains), with auto-dive ramp on each pick attack ===== */
+class HxWarp extends AudioWorkletProcessor{
+ static get parameterDescriptors(){return[{name:"shift",defaultValue:12},{name:"mix",defaultValue:1},{name:"ramp",defaultValue:0}]}
+ constructor(){super();this.N=1<<16;this.b=new Float32Array(this.N);this.w=0;this.p=0;this.cur=0;this.env=0;this.slow=0;this.rp=0;this.r=1;this.k=0}
+ rd(d){const N=this.N,M=N-1;let pos=this.w-d;const i=Math.floor(pos),f=pos-i,a=this.b[i&M],c=this.b[(i+1)&M];return a+(c-a)*f}
+ process(ins,outs,P){const o=outs[0];if(!o||!o[0])return true;const y=o[0],i=ins[0],x=i&&i[0];if(!x){y.fill(0);return true}
+  const M=this.N-1,b=this.b,mix=P.mix[0],ramp=P.ramp[0],sr=sampleRate;
+  const rel=ramp>0?1-1/(sr*(0.04+ramp*1.6)):0;
+  for(let n=0;n<x.length;n++){const s=x[n];b[this.w]=s;
+   const a=s<0?-s:s;this.env=a>this.env?a:this.env*0.9993;this.slow+=(this.env-this.slow)*0.0004;
+   const tgt=P.shift.length>1?P.shift[n]:P.shift[0];let eff=tgt;
+   if(ramp>0){if(this.env>this.slow*2.2+0.004&&this.rp<0.3)this.rp=1;this.rp*=rel;eff=tgt*this.rp}
+   this.cur+=(eff-this.cur)*0.0025;
+   if((this.k++&15)===0)this.r=Math.pow(2,this.cur/12);
+   const r=this.r,Wn=(r<1?0.06:0.035)*sr;
+   this.p+=(1-r)/Wn;if(this.p>=1)this.p-=1;else if(this.p<0)this.p+=1;
+   const p1=this.p,p2=p1<.5?p1+.5:p1-.5,w1=Math.sin(Math.PI*p1),w2=Math.sin(Math.PI*p2);
+   const wet=this.rd(p1*Wn+2)*w1*w1+this.rd(p2*Wn+2)*w2*w2;
+   const amt=Math.min(1,Math.abs(this.cur)*2)*mix;
+   y[n]=s*(1-amt)+wet*amt;
+   this.w=(this.w+1)&M}
+  return true}}
+registerProcessor("hx-warp",HxWarp);
+`;
 /* The Claude app (and any sandboxed iframe) refuses microphone/USB capture for every page. Detect it so the user is told plainly. */
 const FRAMED=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 const micAllowedHere=()=>{try{const fp=document.permissionsPolicy||document.featurePolicy;if(fp&&fp.allowsFeature)return fp.allowsFeature("microphone")}catch(e){}return !FRAMED};
@@ -359,6 +584,12 @@ const PEDALS=[
 {id:"cp",group:"pre",name:"Compressor",color:"#ff5a5a",k:{Sustain:.45,Attack:.35,Level:.55,Wet:1,Dry:0},
  make(){const i=G(),c=C.createDynamicsCompressor(),mk=G(),lp=F("lowpass",9000,.6),o=G();c.knee.value=8;c.ratio.value=8;c.release.value=.28;chain(i,c,mk,lp,o);
   return{in:i,out:o,Sustain:v=>{T(c.threshold,-10-v*38);T(mk.gain,1+v*v*6)},Attack:v=>T(c.attack,.0008+v*.04),Level:v=>T(o.gain,v*1.6)}}},
+{id:"wh",group:"pre",name:"Warp Pitch",color:"#ff3b6b",k:{Treadle:1,Mode:.05,Mix:1,Ramp:0,Wet:1,Dry:0},
+ make(){/* Whammy-style expression pitch shifter running in the HX audio worklet; until it loads the signal passes straight through. */
+  const i=G(),o=G();i.connect(o);const pv={Treadle:1,Mode:.05,Mix:1,Ramp:0};let node=null;
+  const send=()=>{if(!node)return;const md=WM[Math.min(WM.length-1,Math.floor(pv.Mode*WM.length))],t=C.currentTime;node.parameters.get("shift").setTargetAtTime(md.s*pv.Treadle,t,.01);node.parameters.get("mix").setTargetAtTime(md.h?.5*pv.Mix:pv.Mix,t,.02);node.parameters.get("ramp").setValueAtTime(pv.Ramp,t)};
+  return{in:i,out:o,attach(){if(node)return;node=new AudioWorkletNode(C,"hx-warp",{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});i.disconnect();i.connect(node);node.connect(o);send()},
+   Treadle:v=>{pv.Treadle=v;send()},Mode:v=>{pv.Mode=v;send()},Mix:v=>{pv.Mix=v;send()},Ramp:v=>{pv.Ramp=v;send()}}}},
 {id:"aw",group:"pre",name:"Auto Wah",color:"#ff8a65",sw:"Clyde",k:{Pedal:.35,Auto:.7,Sens:.5,Rock:0,Rate:.3,Vocal:.5,Wet:1,Dry:0},
  make(){const i=G(),o=G(),pk=F("peaking",800,2),lp=F("lowpass",2000,.7),hp=F("highpass",90),lv=G(.55),an=C.createAnalyser(),l=C.createOscillator(),ld=G(0),b=new Float32Array(1024);
   an.fftSize=1024;l.frequency.value=2;l.connect(ld);ld.connect(pk.detune);ld.connect(lp.detune);l.start();chain(i,pk,lp,hp,lv,o);i.connect(an);
@@ -372,6 +603,11 @@ const PEDALS=[
   const i=G(),hp=F("highpass",1100,.55),body=F("lowshelf",300),pre=G(),sh=SW(tube(2.6,.18)),dc=F("highpass",35),lp=F("lowpass",9000,.6),o=G();body.gain.value=-2;
   chain(i,hp,body,pre,sh,dc,lp,o);
   return{in:i,out:o,Boost:v=>T(pre.gain,1+v*v*14),Level:v=>T(o.gain,v*1.3),setSw:on=>{T(hp.frequency,on?140:1100);T(body.gain,on?0:-2)}}}},
+{id:"tbd",group:"pre",name:"Bender MkII",color:"#c8a25a",sw:"MkI",k:{Attack:.7,Level:.5,Bias:.5,Wet:1,Dry:0},
+ make(){/* Three-transistor germanium fuzz of the mid-60s British kind: two biased clipping stages, thick and raspy; Bias starves it into sputter. */
+  const i=G(),hp=F("highpass",90,.6),pre=G(),s1=SW(tube(6,.2)),c1=F("highpass",60),g2=G(3),s2=SW(curve(5,true)),lp=F("lowpass",5200,.6),mid=F("peaking",900,.9),lv=G(),o=G();mid.gain.value=2;
+  chain(i,hp,pre,s1,c1,g2,s2,lp,mid,lv,o);let bias=.5;const sb=()=>{s1.curve=tube(6+bias*4,.32-bias*.3)};sb();
+  return{in:i,out:o,Attack:v=>T(pre.gain,3+v*v*60),Level:v=>T(lv.gain,v*1.1),Bias:v=>{bias=v;sb()},setSw:on=>{T(hp.frequency,on?380:90);T(lp.frequency,on?6800:5200);T(mid.gain,on?5:2)}}}},
 {id:"fz",group:"pre",name:"Fuzz",color:"#c77dff",sw:"Silicon",k:{Fuzz:.7,Tone:.5,Level:.4,Wet:1,Dry:0},
  make(){const i=G(),pre=G(),s1=SW(curve(8,true)),hp=F("highpass",90),g2=G(2.5),s2=SW(tube(5)),lpf=F("lowpass",700),hpf=F("highpass",1600),lg=G(.6),hg=G(.5),mix=G(),lv=G(),o=G();
   chain(i,pre,s1,hp,g2,s2);s2.connect(lpf);s2.connect(hpf);lpf.connect(lg);hpf.connect(hg);lg.connect(mix);hg.connect(mix);chain(mix,lv,o);
@@ -382,7 +618,12 @@ const PEDALS=[
   const i=G(),hp=F("highpass",90),g1=G(),c1=SW(diode(4)),hp2=F("highpass",110),g2=G(7),c2=SW(diode(4)),lp=F("lowpass",480,.6),hpt=F("highpass",1150,.6),lg=G(),hg=G(),sum=G(),mid=F("peaking",850,.7),lp2=F("lowpass",6500,.6),lv=G(),o=G();
   chain(i,hp,g1,c1,hp2,g2,c2);c2.connect(lp);c2.connect(hpt);lp.connect(lg);hpt.connect(hg);lg.connect(sum);hg.connect(sum);chain(sum,mid,lp2,lv,o);
   return{in:i,out:o,Sustain:v=>T(g1.gain,3+v*v*50),Tone:v=>{T(lg.gain,1.1-v*.95);T(hg.gain,.15+v*1.15)},Volume:v=>T(lv.gain,v*1.2),setSw:on=>T(mid.gain,on?7:0)}}},
-{id:"oc",group:"pre",name:"Octavia",color:"#f0e14a",k:{Fuzz:.6,Octave:.7,Tone:.5,Level:.5,Wet:1,Dry:0},
+{id:"nm",group:"pre",name:"Capture Pedal",color:"#3fd0c9",k:{Input:.5,Level:.5,Wet:1,Dry:0},
+ make(){/* Plays a NAM pedal capture from your library (drive, fuzz, boost). Empty until you load one in the Capture Lab. */
+  const i=G(),o=G();i.connect(o);const slot={node:null,inG:0,outG:0,norm:1,name:"",cpu:0};
+  return{in:i,out:o,slot,attach(){if(slot.node)return;slot.node=new AudioWorkletNode(C,"hx-nam",{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});slot.node.port.onmessage=e=>capReply(slot,e.data);i.disconnect();i.connect(slot.node);slot.node.connect(o);slotGains(slot)},
+   Input:v=>{slot.inG=(v-.5)*24;slotGains(slot)},Level:v=>{slot.outG=(v-.5)*24;slotGains(slot)}}}},
+{id:"oc",group:"pre",name:"Octave Fuzz",color:"#f0e14a",k:{Fuzz:.6,Octave:.7,Tone:.5,Level:.5,Wet:1,Dry:0},
  make(){const i=G(),pre=G(),bh=F("highpass",130),bl=F("lowpass",2400),rect=C.createWaveShaper(),hp=F("highpass",180),oct=G(.7),orig=G(.3),sum=G(),sh=SW(tube(6)),lp=F("lowpass",3200),o=G();
   rect.curve=Float32Array.from({length:1024},(_,k)=>Math.abs(k*2/1023-1));rect.oversample="4x";
   i.connect(pre);chain(pre,bh,bl,rect,hp,oct);oct.connect(sum);pre.connect(orig);orig.connect(sum);chain(sum,sh,lp,o);
@@ -410,7 +651,7 @@ const PEDALS=[
    chain(hp,lp,lv);lv.connect(o);const set=x=>dg.forEach(d=>{d.gain.value=(r(x)-1)*W});set(semi);return{lv,set}};
   const v3=voice(4),v5=voice(7),v6=voice(9);
   return{in:i,out:o,"3rd":v=>T(v3.lv.gain,v),"5th":v=>T(v5.lv.gain,v),"6th":v=>T(v6.lv.gain,v),setSw:on=>{v3.set(on?3:4);v6.set(on?8:9)}}}},
-{id:"uv",group:"pre",name:"Univibe",color:"#e6e9ef",sw:"Vibrato",k:{Speed:.4,Depth:.6,Wet:1,Dry:0},
+{id:"uv",group:"pre",name:"Vibe Machine",color:"#e6e9ef",sw:"Vibrato",k:{Speed:.4,Depth:.6,Wet:1,Dry:0},
  make(){const i=G(),o=G(),dryg=G(.7),ph=G(1),l=C.createOscillator(),ld=G(0);
   const ap=[180,450,1100,2600].map(f=>{const a=F("allpass",f,.7);ld.connect(a.detune);return a});
   l.frequency.value=1.5;l.connect(ld);l.start();chain(i,...ap);ap[3].connect(ph);ph.connect(o);i.connect(dryg);dryg.connect(o);
@@ -488,16 +729,22 @@ const TSV={
  vox:{R1:1e6,R2:1e6,R3:10e3,R4:100e3,C1:50e-12,C2:22e-9,C3:22e-9},
  dumble:{R1:250e3,R2:250e3,R3:25e3,R4:100e3,C1:250e-12,C2:22e-9,C3:22e-9},
  hiwatt:{R1:220e3,R2:1e6,R3:22e3,R4:47e3,C1:680e-12,C2:22e-9,C3:22e-9},
- ampeg:{R1:250e3,R2:1e6,R3:10e3,R4:10e3,C1:500e-12,C2:47e-9,C3:22e-9}};
+ ampeg:{R1:250e3,R2:1e6,R3:10e3,R4:10e3,C1:500e-12,C2:47e-9,C3:22e-9},
+ blackface:{R1:250e3,R2:250e3,R3:6800,R4:100e3,C1:250e-12,C2:100e-9,C3:47e-9},
+ blackfaceMid:{R1:250e3,R2:250e3,R3:10e3,R4:100e3,C1:250e-12,C2:100e-9,C3:47e-9},
+ lead800:{R1:220e3,R2:1e6,R3:22e3,R4:33e3,C1:470e-12,C2:22e-9,C3:22e-9}};
 const AMPS=[
-{name:"Vox AC30",ts:"vox",bc:3,kb:2,cpl:60,d:"Chimey Class A sparkle from cathode-biased EL84s, with a bright top end that breaks up musically. The tone controls model the Top Boost circuit. Think jangle and sweet breakup.",g:[1.2,14],k:1.5,k2:1.8,g2:2,hp:110,cab:6200,trim:.9,vc:[-3,3,3,2],vf:1800,def:{Gain:.5,Bass:.4,Mid:.6,Treble:.65,Presence:.6},tl:{pre:["12AX7","12AT7","12AU7"],pw:["EL84","6V6","EL34"]},tb:["12AX7","EL84"],dc:["2x12 Open","Celestion Alnico Blue","Shure SM57","Royer R-121"]},
-{name:"Dumble ODS",dumble:true,ts:"dumble",bc:2,kb:3,cpl:45,d:"Mid-forward, creamy cascading overdrive on a big clean base. Try the Bright, Deep and Rock/Jazz switches. Inspired by the Dumble Overdrive Special.",g:[1.2,18],k:1.1,k2:2.2,g2:3.5,hp:80,cab:5600,trim:.8,vc:[0,0,0,0],vf:650,def:{Gain:.6,Bass:.5,Mid:.7,Treble:.35,Presence:.6},tl:{pre:["12AX7","12AT7","12AU7","5751"],pw:["6L6","KT66","EL34","KT88"]},tb:["12AX7","6L6"],dc:["2x12 Open","JBL D120F","Shure SM57","Sennheiser MD421"]},
-{name:"Fender Bassman",ts:"fender",bc:4,kb:2,cpl:35,d:"Big, warm tweed with the 5F6-A tone stack: thick lows, and a loose, rounded crunch when you push it.",g:[.7,8],k:1.3,k2:1.1,g2:1.5,hp:70,cab:5600,trim:1,vc:[3,1,-1,-3],vf:500,def:{Gain:.4,Bass:.6,Mid:.5,Treble:.5,Presence:.45},tl:{pre:["12AX7","12AT7","5751"],pw:["6L6","6V6","KT66","6550"]},tb:["12AX7","6L6"],dc:["4x10 Open","Jensen C12N","Shure SM57","Royer R-121"]},
-{name:"Matchless DC30",ts:"vox",bc:3,kb:2,cpl:55,d:"Refined Class A shimmer with glassy highs and a tight, articulate crunch.",g:[1.3,12],k:1.5,k2:1.7,g2:2.2,hp:100,cab:6500,trim:.85,vc:[-1,2,2,3],vf:2200,def:{Gain:.5,Bass:.45,Mid:.6,Treble:.6,Presence:.55},tl:{pre:["12AX7","12AT7","12AU7"],pw:["EL84","EL34"]},tb:["12AX7","EL84"],dc:["2x12 Open","Celestion G12H-30","Shure SM57","Sennheiser MD421"]},
-{name:"Heart 100",ts:"hiwatt",bc:2,kb:4,cpl:50,d:"Huge clean headroom with tight bass and a bright, punchy attack, in the British 100-watt studio-amp tradition. Great with fuzz and delay.",g:[.8,10],k:1.1,k2:1.5,g2:1.8,hp:90,cab:5800,trim:.9,vc:[1,1,2,4],vf:1500,def:{Gain:.45,Bass:.55,Mid:.55,Treble:.6,Presence:.55},tl:{pre:["12AX7","12AT7","5751"],pw:["EL34","KT88","6550"]},tb:["12AX7","EL34"],dc:["4x12 Closed","Celestion G12H-30","Shure SM57","Sennheiser MD421"]},
-{name:"Marshall Plexi",ts:"marshall",bc:6,kb:4,cpl:70,d:"Classic roaring British crunch with a mid-forward bark that cleans up with your guitar's volume. Uses the 1959 Super Lead tone stack and bright cap.",g:[2,22],k:2.4,k2:2.2,g2:2.5,hp:100,cab:5000,trim:.7,vc:[0,3,2,0],vf:900,def:{Gain:.55,Bass:.5,Mid:.65,Treble:.55,Presence:.55},tl:{pre:["12AX7","12AT7","5751"],pw:["EL34","KT66","KT88","6L6"]},tb:["12AX7","EL34"],dc:["4x12 Closed","Celestion Greenback","Shure SM57","Sennheiser MD421"]},
-{name:"Silvertone 100",ts:"fender",bc:3,kb:2,cpl:40,d:"A big 100-watt vintage-style tube amp with lots of clean headroom, glassy highs and a gritty, open edge when pushed.",g:[.8,10],k:1.2,k2:1.5,g2:1.8,hp:80,cab:6000,trim:.95,vc:[1,-1,2,1],vf:700,def:{Gain:.45,Bass:.55,Mid:.45,Treble:.6,Presence:.5},tl:{pre:["12AX7","12AT7","5751"],pw:["6L6","6550","KT88","EL34"]},tb:["12AX7","6L6"],dc:["2x12 Open","Jensen C12N","Shure SM57","Royer R-121"]},
-{name:"Ampeg V-4",ts:"ampeg",bc:2,kb:1,cpl:30,d:"A 100-watt hi-fi clean amp with huge headroom and a thick low end that turns heavy with fuzz and volume. Inspired by the Ampeg V-4.",g:[.8,9],k:1.2,k2:1.4,g2:1.6,hp:70,cab:5500,trim:1,vc:[2,2,1,-1],vf:600,def:{Gain:.5,Bass:.6,Mid:.6,Treble:.5,Presence:.45},tl:{pre:["12AX7","12AT7","5751"],pw:["6L6","KT88","6550","EL34"]},tb:["12AX7","6L6"],dc:["8x10 SVT","Ampeg SVT 8x10","Sennheiser MD421","Shure SM57"]}
+{name:"Brit Chime 30",ts:"vox",bc:3,kb:2,cpl:60,d:"Chimey Class A sparkle from cathode-biased EL84s, with a bright top end that breaks up musically. The tone controls model its treble-boost circuit. Think jangle and sweet breakup.",g:[1.2,14],k:1.5,k2:1.8,g2:2,hp:110,cab:6200,trim:.9,vc:[-3,3,3,2],vf:1800,def:{Gain:.5,Bass:.4,Mid:.6,Treble:.65,Presence:.6},tl:{pre:["12AX7","12AT7","12AU7"],pw:["EL84","6V6","EL34"]},tb:["12AX7","EL84"],dc:["2x12 Open","Celestion Alnico Blue","Shure SM57","Royer R-121"]},
+{name:"Cream OD 100",dumble:true,ts:"dumble",bc:2,kb:3,cpl:45,d:"Mid-forward, creamy cascading overdrive on a big clean base. Try the Bright, Deep and Rock/Jazz switches.",g:[1.2,18],k:1.1,k2:2.2,g2:3.5,hp:80,cab:5600,trim:.8,vc:[0,0,0,0],vf:650,def:{Gain:.6,Bass:.5,Mid:.7,Treble:.35,Presence:.6},tl:{pre:["12AX7","12AT7","12AU7","5751"],pw:["6L6","KT66","EL34","KT88"]},tb:["12AX7","6L6"],dc:["2x12 Open","JBL D120F","Shure SM57","Sennheiser MD421"]},
+{name:"Tweed Bass 59",ts:"fender",bc:4,kb:2,cpl:35,d:"Big, warm tweed with the 5F6-A tone stack: thick lows, and a loose, rounded crunch when you push it.",g:[.7,8],k:1.3,k2:1.1,g2:1.5,hp:70,cab:5600,trim:1,vc:[3,1,-1,-3],vf:500,def:{Gain:.4,Bass:.6,Mid:.5,Treble:.5,Presence:.45},tl:{pre:["12AX7","12AT7","5751"],pw:["6L6","6V6","KT66","6550"]},tb:["12AX7","6L6"],dc:["4x10 Open","Jensen C12N","Shure SM57","Royer R-121"]},
+{name:"Glass C30",ts:"vox",bc:3,kb:2,cpl:55,d:"Refined Class A shimmer with glassy highs and a tight, articulate crunch.",g:[1.3,12],k:1.5,k2:1.7,g2:2.2,hp:100,cab:6500,trim:.85,vc:[-1,2,2,3],vf:2200,def:{Gain:.5,Bass:.45,Mid:.6,Treble:.6,Presence:.55},tl:{pre:["12AX7","12AT7","12AU7"],pw:["EL84","EL34"]},tb:["12AX7","EL84"],dc:["2x12 Open","Celestion G12H-30","Shure SM57","Sennheiser MD421"]},
+{name:"Studio 100",ts:"hiwatt",bc:2,kb:4,cpl:50,d:"Huge clean headroom with tight bass and a bright, punchy attack, in the British 100-watt studio-amp tradition. Great with fuzz and delay.",g:[.8,10],k:1.1,k2:1.5,g2:1.8,hp:90,cab:5800,trim:.9,vc:[1,1,2,4],vf:1500,def:{Gain:.45,Bass:.55,Mid:.55,Treble:.6,Presence:.55},tl:{pre:["12AX7","12AT7","5751"],pw:["EL34","KT88","6550"]},tb:["12AX7","EL34"],dc:["4x12 Closed","Celestion G12H-30","Shure SM57","Sennheiser MD421"]},
+{name:"Brit Plexi 100",ts:"marshall",bc:6,kb:4,cpl:70,d:"Classic roaring British crunch with a mid-forward bark that cleans up with your guitar's volume. Uses the classic 100-watt British lead tone stack and bright cap.",g:[2,22],k:2.4,k2:2.2,g2:2.5,hp:100,cab:5000,trim:.7,vc:[0,3,2,0],vf:900,def:{Gain:.55,Bass:.5,Mid:.65,Treble:.55,Presence:.55},tl:{pre:["12AX7","12AT7","5751"],pw:["EL34","KT66","KT88","6L6"]},tb:["12AX7","EL34"],dc:["4x12 Closed","Celestion Greenback","Shure SM57","Sennheiser MD421"]},
+{name:"Catalog 100",ts:"fender",bc:3,kb:2,cpl:40,d:"A big 100-watt vintage-style tube amp with lots of clean headroom, glassy highs and a gritty, open edge when pushed.",g:[.8,10],k:1.2,k2:1.5,g2:1.8,hp:80,cab:6000,trim:.95,vc:[1,-1,2,1],vf:700,def:{Gain:.45,Bass:.55,Mid:.45,Treble:.6,Presence:.5},tl:{pre:["12AX7","12AT7","5751"],pw:["6L6","6550","KT88","EL34"]},tb:["12AX7","6L6"],dc:["2x12 Open","Jensen C12N","Shure SM57","Royer R-121"]},
+{name:"Hi-Fi 100",ts:"ampeg",bc:2,kb:1,cpl:30,d:"A 100-watt hi-fi clean amp with huge headroom and a thick low end that turns heavy with fuzz and volume.",g:[.8,9],k:1.2,k2:1.4,g2:1.6,hp:70,cab:5500,trim:1,vc:[2,2,1,-1],vf:600,def:{Gain:.5,Bass:.6,Mid:.6,Treble:.5,Presence:.45},tl:{pre:["12AX7","12AT7","5751"],pw:["6L6","KT88","6550","EL34"]},tb:["12AX7","6L6"],dc:["8x10 SVT","Ampeg SVT 8x10","Sennheiser MD421","Shure SM57"]},
+{name:"Blackface Dlx 22",nomid:true,ts:"blackface",bc:4,kb:2,cpl:40,d:"A 22-watt blackface combo with two 6V6s and a 12-inch speaker: sparkly cleans that break up early into a sweet, touch-sensitive growl. Like the original, it has no Middle control.",g:[.8,10],k:1.3,k2:1.25,g2:1.7,hp:80,cab:6000,trim:.95,vc:[1,-1,1.5,1],vf:650,def:{Gain:.4,Bass:.45,Mid:.5,Treble:.6,Presence:.5},tl:{pre:["12AX7","12AT7","5751"],pw:["6V6","6L6"]},tb:["12AX7","6V6"],dc:["1x12 Open","Jensen C12N","Shure SM57","Royer R-121"]},
+{name:"Blackface Super",ts:"blackfaceMid",bc:4,kb:2,cpl:35,d:"A 45-watt blackface combo with 6L6s into four 10-inch speakers: huge, glassy headroom and a deep, bouncy low end. A Texas blues favourite.",g:[.7,9],k:1.2,k2:1.15,g2:1.6,hp:70,cab:6200,trim:1,vc:[1,-1,1.5,1],vf:700,def:{Gain:.38,Bass:.45,Mid:.45,Treble:.6,Presence:.5},tl:{pre:["12AX7","12AT7","5751"],pw:["6L6","6V6","KT66"]},tb:["12AX7","6L6"],dc:["4x10 Open","Jensen C12N","Shure SM57","Royer R-121"]},
+{name:"Brit Lead 800",ts:"lead800",bc:5,kb:6,cpl:90,d:"The 80s British master-volume head: a cascaded preamp with tight lows and a cutting upper-mid roar for hard rock and metal.",g:[3,40],k:2.8,k2:2.1,g2:2.6,hp:120,cab:4800,trim:.6,vc:[-1,3,2,1],vf:750,def:{Gain:.6,Bass:.45,Mid:.7,Treble:.6,Presence:.55},tl:{pre:["12AX7","12AT7","5751"],pw:["EL34","6550","KT88"]},tb:["12AX7","EL34"],dc:["4x12 Closed","Celestion Vintage 30","Shure SM57","Sennheiser MD421"]}
 ];
 const PRET={"12AX7":{g:1,k:1,br:0,d:"Highest gain, thick and full saturation."},"12AT7":{g:.55,k:.85,br:1.5,d:"Lower gain and brighter, with more headroom."},"12AU7":{g:.32,k:.75,br:-1,d:"Low gain and clean, very smooth."},"5751":{g:.75,k:.95,br:-.5,d:"Gentler 12AX7 with a rounder breakup."}};
 const PWRT={"EL34":{sag:.5,k:1,lo:0,mid:2.5,hf:1,d:"British mid-forward crunch and bark."},"6L6":{sag:.2,k:.85,lo:1.5,mid:-1.5,hf:0,d:"Tight, clean and scooped with firm lows."},"EL84":{sag:.75,k:1.1,lo:-1.5,mid:1.5,hf:2,d:"Chimey and compressed, early breakup."},"6V6":{sag:.85,k:1.05,lo:.5,mid:.5,hf:-1.5,d:"Warm, saggy and soft, breaks up early."},"KT66":{sag:.45,k:.95,lo:1,mid:1,hf:-.5,d:"Round and full, between EL34 and 6L6."},"KT88":{sag:.15,k:.8,lo:1.5,mid:0,hf:.5,d:"Big, loud and clean with tight lows."},"6550":{sag:.15,k:.8,lo:2,mid:-.5,hf:0,d:"Huge, stiff and powerful, lots of bass."}};
@@ -508,6 +755,11 @@ const RVN=["SPRING","HALL","DAMP","ROOM","BATHROOM"];
 const st={amp:1,av:{Gain:.6,Bass:.5,Mid:.7,Treble:.35,Presence:.6},sw:{bright:false,deep:false,rock:true},m:.5,mw:1,md:0,pd:{}};
 PEDALS.forEach(p=>st.pd[p.id]={on:false,sw:false,v:{...p.k}});
 st.tubes={pre:"12AX7",pw:"6L6"};
+st.dual={on:false,amp:2,blend:.5,spread:.6};st.stage=0;
+var LINKS={},CAPS={in:0,out:0,irBlend:.5},PEDCAP="",DK={};
+try{LINKS=JSON.parse(localStorage.getItem("hextone.links.v1")||"{}")||{};CAPS={...CAPS,...JSON.parse(localStorage.getItem("hextone.cap.v1")||"{}")};PEDCAP=localStorage.getItem("hextone.pedcap.v1")||""}catch(e){}
+const WM=[{n:"OCT UP",s:12},{n:"2 OCT UP",s:24},{n:"5TH UP",s:7},{n:"4TH UP",s:5},{n:"OCT DOWN",s:-12},{n:"2 OCT DOWN",s:-24},{n:"DIVE BOMB",s:-36},{n:"3RD HARMONY",s:4,h:1},{n:"5TH HARMONY",s:7,h:1},{n:"DETUNE",s:.18,h:1}];
+const DN={"Celestion Greenback":"Brit G25 Vintage","Celestion Vintage 30":"Brit V30 Modern","Celestion G12H-30":"Brit H30 Heavy","Celestion Alnico Blue":"Brit Alnico 15","Jensen C12N":"US Ceramic C12","Celestion G12T-75":"Brit T75","JBL D120F":"US Hi-Fi 120","Ampeg SVT 8x10":"Bass 8x10 Fridge","Shure SM57":"Dynamic 57","Sennheiser MD421":"Dynamic 421","Sennheiser e609":"Dynamic 609 Flat","Royer R-121":"Ribbon 121","Coles 4038":"Ribbon 4038","Neumann U87":"Large Condenser 87","AKG C414":"Condenser 414","Shure SM7B":"Broadcast Dynamic 7"};
 st.cab={on:true,type:"2x12 Open",spk:"Celestion Greenback",A:{mic:"Shure SM57",x:.4,y:.1,d:5},B:{mic:"Royer R-121",x:.6,y:.4,d:14,on:false},angle:0,blend:.5,room:.15};
 /* Passive treble-middle-bass tone stack, solved as a 3rd-order filter (Yeh & Smith's analysis) and turned into a digital IIR with the bilinear transform. */
 const taper=x=>(Math.pow(10,2*x)-1)/99;
@@ -533,31 +785,32 @@ function buildAmp(){const i=G(),hp=F("highpass",70),bri=F("highshelf",2500,.7),p
  chain(i,hp,bri,pre,sh,cpl,kb,pre2,sh1b,dc,tsIn);chain(tsOut,tsMk,vb,vx,br,rj,st2,sh2,sag,res,dip,pres,cab,cab2,o);
  const A={in:i,out:o,hp,bri,pre,sh,cpl,kb,pre2,sh1b,tsIn,tsOut,tsMk,sh2,st2,vb,vx,br,rj,pres,cab,cab2,o,res,dip,sag,cur:null,tsKey:"",tsCur:null,tsT:0,iir:typeof C.createIIRFilter==="function"};
  if(!A.iir)tsIn.connect(tsOut);return A}
-function tsSet(name,t,m,l){if(!C||!amp||!amp.iir)return;let n;try{const d=tsDigital(TSV[name],t,m,l,C.sampleRate);n=C.createIIRFilter(d.B,d.A)}catch(e){if(!amp.tsCur){amp.tsIn.connect(amp.tsOut);amp.iir=false}return}
+function tsSet(name,t,m,l,amp){if(!C||!amp||!amp.iir)return;let n;try{const d=tsDigital(TSV[name],t,m,l,C.sampleRate);n=C.createIIRFilter(d.B,d.A)}catch(e){if(!amp.tsCur){amp.tsIn.connect(amp.tsOut);amp.iir=false}return}
  const g=G(0),now=C.currentTime;amp.tsIn.connect(n);n.connect(g);g.connect(amp.tsOut);g.gain.setTargetAtTime(1,now,.008);
  const old=amp.tsCur,A0=amp;if(old){old.g.gain.setTargetAtTime(0,now,.008);setTimeout(()=>{try{A0.tsIn.disconnect(old.n);old.g.disconnect()}catch(e){}},150)}amp.tsCur={n,g}}
-function ampApply(){if(!C)return;const a=AMPS[st.amp],v=st.av,S=st.sw,dv=!!a.dumble,[g0,g1]=a.g,PT=PRET[st.tubes.pre]||PRET["12AX7"],PW=PWRT[st.tubes.pw]||PWRT["6L6"],cabOn=!!(st.cab&&st.cab.on),key=a.name+st.tubes.pre+st.tubes.pw;
+function ampApplyTo(amp,ai,tubes){if(!C||!amp)return;const a=AMPS[ai],v=st.av,S=st.sw,dv=!!a.dumble,[g0,g1]=a.g,PT=PRET[tubes.pre]||PRET["12AX7"],PW=PWRT[tubes.pw]||PWRT["6L6"],cabOn=!!(st.cab&&st.cab.on),key=a.name+tubes.pre+tubes.pw,mid=a.nomid?.99:v.Mid;
  if(amp.cur!==key){amp.sh.curve=triode(a.k*PT.k*.8);amp.sh1b.curve=triode(a.k*PT.k);amp.sh2.curve=tube(a.k2*PW.k*(1+PW.sag*.35),.04);T(amp.vx.frequency,a.vf||650);T(amp.cpl.frequency,a.cpl||40);amp.cur=key;amp.tsKey=""}
  const tot=g0*Math.pow(g1/g0,v.Gain)*PT.g*(dv&&!S.rock?.6:1),sq=Math.sqrt(tot);
  T(amp.pre.gain,sq);T(amp.pre2.gain,sq);T(amp.hp.frequency,a.hp);T(amp.bri.gain,(a.bc||0)*(1-v.Gain));T(amp.kb.gain,-(a.kb||2)*v.Gain);
  T(amp.cab.frequency,cabOn?20000:a.cab);T(amp.cab2.frequency,cabOn?22000:a.cab*1.5);
  T(amp.res.gain,cabOn?0:3);T(amp.dip.gain,cabOn?0:-3);T(amp.pres.gain,v.Presence*8);
- const tn=a.ts||"fender",tk=tn+"|"+v.Treble.toFixed(3)+"|"+v.Mid.toFixed(3)+"|"+v.Bass.toFixed(3);T(amp.tsMk.gain,amp.iir?tsMakeup(tn):1);
- if(tk!==amp.tsKey){amp.tsKey=tk;clearTimeout(amp.tsT);const go=()=>tsSet(tn,v.Treble,v.Mid,v.Bass);if(amp.tsCur)amp.tsT=setTimeout(go,25);else go()}
+ const tn=a.ts||"fender",tk=tn+"|"+v.Treble.toFixed(3)+"|"+mid.toFixed(3)+"|"+v.Bass.toFixed(3);T(amp.tsMk.gain,amp.iir?tsMakeup(tn):1);
+ if(tk!==amp.tsKey){amp.tsKey=tk;clearTimeout(amp.tsT);const go=()=>tsSet(tn,v.Treble,mid,v.Bass,amp);if(amp.tsCur)amp.tsT=setTimeout(go,25);else go()}
  const c=a.vc||[0,0,0,0];
  T(amp.vb.gain,c[0]+PW.lo+(dv?(S.deep?5:-4):0));T(amp.vx.gain,c[1]+PW.mid+(dv?(S.deep?-4:4):0));T(amp.br.gain,c[2]+PT.br+PW.hf*.5+(dv&&S.bright?5:0));T(amp.rj.gain,c[3]+PW.hf*.5+(dv?(S.rock?2:-5):0));
  const pd=.55+.9*st.m;T(amp.st2.gain,a.g2*pd);T(amp.o.gain,1.5*a.trim*st.m/pd)}
+function ampApply(){if(!C)return;ampApplyTo(amp,st.amp,st.tubes);if(ampB){const b=AMPS[st.dual.amp];ampApplyTo(ampB,st.dual.amp,{pre:b.tb[0],pw:b.tb[1]})}dualApply()}
 function wire(){const on=g=>PEDALS.filter(p=>p.group===g&&st.pd[p.id].on).map(p=>NP[p.id]);
- input.disconnect();input.connect(mixD);input.connect(CU.gA);input.connect(tunA);if(keyA)input.connect(keyA);if(TM.sp)input.connect(TM.sp);CU.gate.disconnect();CU.out.disconnect();amp.out.disconnect();PEDALS.forEach(p=>NP[p.id].out.disconnect());EQ.out.disconnect();LM.out.disconnect();CAB.out.disconnect();
- let n=input;if(st.cu.on){n.connect(CU.gate);n=CU.gate}on("pre").forEach(p=>{n.connect(p.in);n=p.out});n.connect(amp.in);
- n=amp.out;if(st.cab.on){n.connect(CAB.in);n=CAB.out}on("post").forEach(p=>{n.connect(p.in);n=p.out});if(st.cu.on){n.connect(CU.in);n=CU.out}if(st.eq.on){n.connect(EQ.in);n=EQ.out}if(st.lm.on){n.connect(LM.in);n=LM.out}n.connect(mixW);flowUpd()}
+ input.disconnect();input.connect(mixD);input.connect(CU.gA);input.connect(tunA);if(keyA)input.connect(keyA);if(TM.sp)input.connect(TM.sp);CU.gate.disconnect();CU.out.disconnect();amp.out.disconnect();if(ampB)ampB.out.disconnect();if(CAPT)CAPT.out.disconnect();if(DUAL)DUAL.out.disconnect();PEDALS.forEach(p=>NP[p.id].out.disconnect());EQ.out.disconnect();LM.out.disconnect();CAB.out.disconnect();
+ let n=input;if(st.cu.on){n.connect(CU.gate);n=CU.gate}on("pre").forEach(p=>{n.connect(p.in);n=p.out});n=ampStage(n);
+ if(st.cab.on&&!(CAPT&&CAPT.active&&CAPT.full)){n.connect(CAB.in);n=CAB.out}on("post").forEach(p=>{n.connect(p.in);n=p.out});if(st.cu.on){n.connect(CU.in);n=CU.out}if(st.eq.on){n.connect(EQ.in);n=EQ.out}if(st.lm.on){n.connect(LM.in);n=LM.out}n.connect(mixW);flowUpd()}
 
 function newCtx(){const o={latencyHint:0};if(wantRate)o.sampleRate=wantRate;try{return new AC(o)}catch(e){try{return new AC({latencyHint:"interactive"})}catch(e2){return new AC()}}}
 function init(){if(C){if(C.state!=="running")C.resume().catch(()=>{});return}
- C=newCtx();input=G(.35);tunA=C.createAnalyser();tunA.fftSize=4096;keyA=C.createAnalyser();keyA.fftSize=16384;keyA.smoothingTimeConstant=.7;recG=G(rLevel*3);recG.connect(input);amp=buildAmp();
- lim=G(.5);limWS=C.createWaveShaper();limWS.curve=softClip();lim.connect(limWS);outG=G(muted?0:vol*2);limWS.connect(outG);outG.connect(C.destination);dest=C.createMediaStreamDestination();outG.connect(dest);an=C.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.8;limWS.connect(an);EQ=buildEQ();LM=buildLM();CU=buildCU();CAB=buildCab();tmInit();mixW=G(st.mw);mixD=G(LV.dryOff?0:st.md*2);mixW.connect(lim);mixD.connect(lim);
+ C=newCtx();input=G(.35);tunA=C.createAnalyser();tunA.fftSize=4096;keyA=C.createAnalyser();keyA.fftSize=16384;keyA.smoothingTimeConstant=.7;recG=G(rLevel*3);recG.connect(input);amp=buildAmp();ampB=buildAmp();
+ lim=G(.5);limWS=C.createWaveShaper();limWS.curve=softClip();lim.connect(limWS);outG=G(muted?0:vol*2);limWS.connect(outG);dest=C.createMediaStreamDestination();STG=buildStage();outG.connect(STG.in);STG.out.connect(C.destination);STG.out.connect(dest);an=C.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.8;limWS.connect(an);EQ=buildEQ();LM=buildLM();CU=buildCU();CAB=buildCab();CAPT=buildCapt();DUAL=buildDual();tmInit();mixW=G(st.mw);mixD=G(LV.dryOff?0:st.md*2);mixW.connect(lim);mixD.connect(lim);
  PEDALS.forEach(p=>{NP[p.id]=withMix(p.make());for(const k in p.k)NP[p.id][k](st.pd[p.id].v[k]);if(NP[p.id].setSw)NP[p.id].setSw(!!st.pd[p.id].sw)});
- ampApply();cabApply();wire();$("#stat").textContent=Math.round(C.sampleRate/1000)+"kHz • ultra low latency • output level";
+ ampApply();cabApply();wire();$("#stat").textContent=Math.round(C.sampleRate/1000)+"kHz • ultra low latency • output level";afterInit();
  C.onstatechange=()=>{if(C&&C.state!=="running"&&liveG)diagLine("Audio was paused by iOS (state: "+C.state+"). Tap anywhere to resume.")}}
 /* Rebuild the whole audio engine at a new sample rate so it matches the USB amp exactly. A mismatch is a known cause of silent or crackly USB input on iPhone. */
 async function rebuildCtx(rate){stopPlay();const old=C;wantRate=rate;C=null;amp=null;TM.buf=null;TM.sp=null;TM.n=0;TM.w=0;tbuf=tb1=tb2=tnBuf=null;KF.fd=null;
@@ -577,14 +830,14 @@ function knob(label,v0,cb){const w=document.createElement("div");w.className="kn
 function buildCab(){const i=G(),o=G(),hp=F("highpass",70,.7),cl=F("lowshelf",150),cr=F("peaking",100,1.2),cb=F("peaking",250,1),sr=F("peaking",100,1.3),s1=F("peaking",400,1),s2=F("peaking",2000,1.2),s3=F("peaking",4000,1.2),l1=F("lowpass",5000,.7),l2=F("lowpass",6500,.7);
  chain(i,hp,cl,cr,cb,sr,s1,s2,s3,l1,l2);
  const ir=C.createConvolver(),irWet=G(0),cabDry=G(1),cabSum=G();
- hp.connect(ir);ir.connect(irWet);irWet.connect(cabSum);l2.connect(cabDry);cabDry.connect(cabSum);
+ const irB=C.createConvolver(),irBWet=G(0);ir.normalize=false;irB.normalize=false;hp.connect(ir);ir.connect(irWet);irWet.connect(o);hp.connect(irB);irB.connect(irBWet);irBWet.connect(o);l2.connect(cabDry);cabDry.connect(cabSum);
  const mk=()=>{const mi=G(),dl=C.createDelay(.01),plp=F("lowpass",8000,.7),ppk=F("peaking",3500,1),plo=F("lowshelf",150),pmid=F("peaking",1200,1),m=[F("peaking",100,1),F("peaking",500,1),F("peaking",3000,1),F("peaking",8000,1)],mhp=F("highpass",80,.7),mlp=F("lowpass",12000,.7),prox=F("lowshelf",200),ang=F("highshelf",4000),mo=G();
   chain(mi,dl,plp,ppk,plo,pmid,...m,mhp,mlp,prox,ang,mo);return{in:mi,out:mo,dl,plp,ppk,plo,pmid,m,mhp,mlp,prox,ang}};
  const A=mk(),B=mk(),ga=G(1),gb=G(0),sum=G(),rs=G(.4),conv=C.createConvolver(),rg=G(.15);
  cabSum.connect(A.in);cabSum.connect(B.in);A.out.connect(ga);B.out.connect(gb);ga.connect(sum);gb.connect(sum);sum.connect(o);
  const n=C.sampleRate*.45|0,b=C.createBuffer(2,n,C.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);let y=0;for(let k=0;k<n;k++){const t=k/n;y+=((Math.random()*2-1)-y)*(.5-.35*t);d[k]=y*Math.pow(1-t,3)*2}}
  conv.buffer=b;sum.connect(rs);rs.connect(conv);conv.connect(rg);rg.connect(o);
- return{in:i,out:o,o,hp,cl,cr,cb,sr,s1,s2,s3,l1,l2,A,B,ga,gb,rg,ir,irWet,cabDry}}
+ return{in:i,out:o,o,hp,cl,cr,cb,sr,s1,s2,s3,l1,l2,A,B,ga,gb,rg,ir,irWet,cabDry,irB,irBWet}}
 function cabApply(){if(!C||!CAB)return;const c=st.cab,ct=CABT[c.type]||CABT["2x12 Open"],sp=SPK[c.spk]||SPK["Celestion Greenback"],lerp=(a,b,t)=>a+(b-a)*t;
  T(CAB.hp.frequency,ct.hp);T(CAB.cl.gain,ct.lo);CAB.cr.frequency.value=ct.res[0];T(CAB.cr.gain,ct.res[1]);CAB.cb.frequency.value=ct.box[0];T(CAB.cb.gain,ct.box[1]);
  CAB.sr.frequency.value=sp.r[0];T(CAB.sr.gain,sp.r[1]);CAB.sr.Q.value=sp.r[2];
@@ -603,7 +856,7 @@ function pinsPlace(){["A","B"].forEach(k=>{const p=$("#pin"+k);if(!p)return;cons
 function cabSync(){if(!$("#cabsel"))return;const c=st.cab;$("#cabsel").value=c.type;$("#spksel").value=c.spk;$("#micA").value=c.A.mic;$("#micB").value=c.B.on?c.B.mic:"";pinsPlace();
  if(CABK.dA){CABK.dA.set((c.A.d-1)/29);CABK.dB.set((c.B.d-1)/29);CABK.an.set(c.angle/45);CABK.bl.set(c.blend);CABK.rm.set(c.room)}
  const b=$("#cabon");b.setAttribute("aria-pressed",c.on);b.textContent=c.on?"CAB SIM ON":"CAB SIM OFF"}
-function buildCabUI(){const opt=(sel,list,off)=>{sel.innerHTML="";if(off){const o=document.createElement("option");o.value="";o.textContent="Off";sel.appendChild(o)}list.forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=n;sel.appendChild(o)})};
+function buildCabUI(){const opt=(sel,list,off)=>{sel.innerHTML="";if(off){const o=document.createElement("option");o.value="";o.textContent="Off";sel.appendChild(o)}list.forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=DN[n]||n;sel.appendChild(o)})};
  opt($("#cabsel"),Object.keys(CABT));opt($("#spksel"),Object.keys(SPK));opt($("#micA"),Object.keys(MICS));opt($("#micB"),Object.keys(MICS),1);
  $("#cabsel").onchange=e=>{st.cab.type=e.target.value;cabApply()};$("#spksel").onchange=e=>{st.cab.spk=e.target.value;cabApply()};
  $("#micA").onchange=e=>{st.cab.A.mic=e.target.value;cabApply()};
@@ -625,8 +878,11 @@ const FACE={
  bm:{cls:"pbm",top:[["Volume","VOLUME"],["Tone","TONE"],["Sustain","SUSTAIN"]],mid:[{sw:1,t:"MIDS",l:["SCOOP","FLAT"]}],name:"SUSTAINER"},
  ph:{cls:"pph",top:[["Speed","SPEED"]],mid:[{sw:1,l:["BLOCK","SCRIPT"]}],name:"PHASER"},
  fz:{cls:"pfz",top:[["Level","VOLUME"],["Fuzz","FUZZ"]],mid:[{sw:1,t:"TONE",l:["Germanium","Silicon"]}],name:"FUZZ"},
- uv:{cls:"puv",top:[["Speed","SPEED"],["Depth","INTENSITY"]],mid:[{sw:1,l:["CHORUS","VIBRATO"]}],name:"UNIVIBE"},
- oc:{cls:"poc",top:[["Fuzz","DRIVE"],["Level","VOLUME"]],mid:[],name:"OCTAVIA"},
+ uv:{cls:"puv",top:[["Speed","SPEED"],["Depth","INTENSITY"]],mid:[{sw:1,l:["CHORUS","VIBRATO"]}],name:"VIBE MACHINE"},
+ wh:{cls:"pwh",top:[["Treadle","TREADLE"],["Mode","MODE"]],mid:[["Mix","MIX"],["Ramp","AUTO DIVE"]],name:"WARP"},
+ tbd:{cls:"ptbd",top:[["Level","LEVEL"],["Attack","ATTACK"]],mid:[["Bias","BIAS"],{sw:1,l:["MKII","MKI"]}],name:"BENDER MKII"},
+ nm:{cls:"pnm2",top:[["Input","INPUT"],["Level","LEVEL"]],mid:[{lab:1}],name:"CAPTURE"},
+ oc:{cls:"poc",top:[["Fuzz","DRIVE"],["Level","VOLUME"]],mid:[],name:"OCTAVE FUZZ"},
  aw:{cls:"paw",top:[["Sens","SENSITIVITY"],["Vocal","PEAK"]],mid:[["Auto","RANGE"]],name:"AUTO-WAH"},
  ch:{cls:"pch",top:[["Rate","RATE"],["Depth","DEPTH"]],mid:[["Wet","MIX"]],name:"CHORUS"},
  dl:{cls:"pdl2",top:[["Time","TIME"],["Feedback","FEEDBACK"]],mid:[["Wet","MIX"]],tap:1,name:"DELAY"},
@@ -640,33 +896,35 @@ const FACE={
  sy:{cls:"psy",top:[["Strings","STRINGS"],["Drone","DRONE"]],mid:[["Bloom","BLOOM"],{kl:1}],frz:"HOLD",name:"SYMPATHY"},
  at:{cls:"pat",top:[["Speed","SPEED"],["Chaos","CHAOS"]],mid:[["Depth","DEPTH"],{cv:1}],name:"ATTRACTOR"},
  gr:{cls:"pgr",top:[["Size","SIZE"],["Dens","DENSITY"]],mid:[["Pitch","PITCH"],["Spread","SPREAD"]],frz:1,name:"GRANULAR"}};
-const DISP=["cp","tb","fz","bm","aw","uv","ph","oc","ch","dl","tr","ro","td","od","ds","hm","gr","at","sy","rv"];
+const DISP=["cp","wh","tb","tbd","fz","bm","nm","aw","uv","ph","oc","ch","dl","tr","ro","td","od","ds","hm","gr","at","sy","rv"];
 DISP.forEach(id=>{const p=PEDALS.find(x=>x.id===id),fc=FACE[id],el=document.createElement("div");
  el.className="ped "+fc.cls+" pdl";el.style.setProperty("--c",p.color);el.classList.toggle("on",st.pd[id].on);
  el.innerHTML='<i class="jk l"></i><i class="jk r"></i><span class="pled"></span><div class="krow"></div><div class="mrow2"></div><div class="pnm">'+fc.name+'</div><div class="fsr"><button class="fsw" aria-label="'+fc.name+' on/off" aria-pressed="'+st.pd[id].on+'"></button></div>';
  PUI[id]={k:{},el};const LAB={};[...fc.top,...fc.mid].forEach(x=>{if(Array.isArray(x))LAB[x[0]]=x[1]});
- for(const k in p.k){const kn=knob(LAB[k]||k,p.k[k],v=>{st.pd[id].v[k]=v;if(NP[id])NP[id][k](v);if(id==="ch"&&k==="Wet")PUI.ch.k.Dry.set(1-v*.4);if(id==="rv"&&k==="Type"){const bb=PUI.rv.k.Type.querySelector("b");if(bb)bb.textContent=RVN[Math.min(4,Math.floor(v*5))]}});PUI[id].k[k]=kn}
- const mk=x=>{if(Array.isArray(x))return PUI[id].k[x[0]];if(x.kl){const sp=document.createElement("span");sp.className="keyl";sp.textContent="—";PUI[id].kl=sp;return sp}if(x.cv){const cv=document.createElement("canvas");cv.className="atr";cv.width=72;cv.height=56;PUI[id].cv=cv;return cv}
+ for(const k in p.k){const kn=knob(LAB[k]||k,p.k[k],v=>{st.pd[id].v[k]=v;if(NP[id])NP[id][k](v);if(id==="ch"&&k==="Wet")PUI.ch.k.Dry.set(1-v*.4);if(id==="rv"&&k==="Type"){const bb=PUI.rv.k.Type.querySelector("b");if(bb)bb.textContent=RVN[Math.min(4,Math.floor(v*5))]}if(id==="wh"&&k==="Mode"){const bb=PUI.wh.k.Mode.querySelector("b");if(bb)bb.textContent=WM[Math.min(WM.length-1,Math.floor(v*WM.length))].n}});PUI[id].k[k]=kn}
+ const mk=x=>{if(Array.isArray(x))return PUI[id].k[x[0]];if(x.lab){const sp=document.createElement("span");sp.className="caplab";sp.textContent="NO CAPTURE";PUI[id].lab=sp;return sp}if(x.kl){const sp=document.createElement("span");sp.className="keyl";sp.textContent="—";PUI[id].kl=sp;return sp}if(x.cv){const cv=document.createElement("canvas");cv.className="atr";cv.width=72;cv.height=56;PUI[id].cv=cv;return cv}
   const w=document.createElement("div");w.innerHTML=(x.t?'<div class="tgt">'+x.t+'</div>':'')+'<div class="tgw"><span class="tl">'+x.l[0]+'</span><button class="tg" aria-pressed="false" aria-label="'+x.l.join(" / ")+'"><i></i></button><span class="tl">'+x.l[1]+'</span></div>';
   const b=w.querySelector(".tg");b.onclick=()=>{init();const s=st.pd[id];s.sw=!s.sw;b.setAttribute("aria-pressed",s.sw);if(NP[id]&&NP[id].setSw)NP[id].setSw(s.sw)};PUI[id].vs=b;return w};
  fc.top.forEach(x=>el.querySelector(".krow").appendChild(mk(x)));fc.mid.forEach(x=>el.querySelector(".mrow2").appendChild(mk(x)));
  const f=el.querySelector(".fsw");PUI[id].f=f;f.onclick=()=>{if(navigator.vibrate)navigator.vibrate(12);init();const s=st.pd[id];s.on=!s.on;f.setAttribute("aria-pressed",s.on);el.classList.toggle("on",s.on);wire()};
  if(fc.frz){el.querySelector(".fsr").insertAdjacentHTML("beforeend",'<div class="tapw"><button class="tapb" id="frzb-'+id+'" aria-pressed="false" aria-label="Freeze"></button><span>'+(fc.frz===1?'FREEZE':fc.frz)+'</span></div>');const fb=el.querySelector("#frzb-"+id);fb.onclick=()=>{init();const q=st.pd[id];q.sw=!q.sw;fb.setAttribute("aria-pressed",q.sw);if(NP[id]&&NP[id].setSw)NP[id].setSw(q.sw)};PUI[id].vs=fb}
  if(id==="rv"){const bb=PUI.rv.k.Type.querySelector("b");if(bb)bb.textContent=RVN[Math.min(4,Math.floor(p.k.Type*5))]}
+ if(id==="wh"){const bb=PUI.wh.k.Mode.querySelector("b");if(bb)bb.textContent=WM[0].n}
  if(fc.tap)el.querySelector(".fsr").insertAdjacentHTML("beforeend",'<div class="tapw"><button class="tapb" id="tap" aria-label="Tap tempo"></button><span id="tapl">TAP TEMPO</span></div>');
  $("#chain").appendChild(el)});
 const AK={};
 ["Gain","Bass","Mid","Treble","Presence"].forEach(n=>{AK[n]=knob(n.toUpperCase(),st.av[n],v=>{st.av[n]=v;ampApply()});$("#aknobs").appendChild(AK[n])});
 MK=knob("MASTER",st.m,v=>{st.m=v;ampApply()});$("#aknobs").appendChild(MK);
+{const FK=$("#faceknobs");["Gain","Bass","Mid","Treble","Presence"].forEach(n=>FK.appendChild(AK[n]));FK.appendChild(MK)}
 MWK=knob("WET",st.mw,v=>{st.mw=v;if(C)T(mixW.gain,v)});$("#mknobs").appendChild(MWK);
 MDK=knob("DRY",st.md,v=>{st.md=v;if(C)T(mixD.gain,LV.dryOff?0:v*2)});$("#mknobs").appendChild(MDK);
-const AMPUI=[["avox","VOX AC30"],["aods","DUMBLE ODS"],["abm","FENDER BASSMAN"],["adc","MATCHLESS DC30"],["ahe","HEART 100"],["amp5","MARSHALL PLEXI"],["asilv","SILVERTONE 100"],["aamp","AMPEG V-4"]];
+const AMPUI=[["avox","BRIT CHIME 30"],["aods","CREAM OD 100"],["abm","TWEED BASS 59"],["adc","GLASS C30"],["ahe","STUDIO 100"],["amp5","BRIT PLEXI 100"],["asilv","CATALOG 100"],["aamp","HI-FI 100"],["adlx","BLACKFACE DLX 22"],["asup","BLACKFACE SUPER"],["a800","BRIT LEAD 800"]];
 AMPUI.forEach(([cls,t],i)=>{const b=document.createElement("button");b.className="at "+cls;b.setAttribute("aria-label",t);
  b.innerHTML=(cls==="aods"?'<span class="tubes"><i></i><i></i><i></i></span>':'')+'<span class="ttl">'+t+'</span>'+(cls==="avox"?'<span class="grille"></span>':'<span class="pan">'+'<i></i>'.repeat(cls==="abm"?5:6)+'</span>');
- b.onclick=()=>setAmp(i,true);$("#vault").appendChild(b)});
+ b.insertAdjacentHTML("afterbegin",'<span class="badge" hidden>CAPTURE</span>');b.onclick=()=>setAmp(i,true);$("#vault").appendChild(b)});
 function setAmp(i,fromUser){st.amp=i;document.querySelectorAll("#vault .at").forEach((b,j)=>b.classList.toggle("sel",j===i));
  $("#aname").textContent=AMPUI[i][1];$("#desc").textContent=AMPS[i].d;$("#asw").hidden=!AMPS[i].dumble;const d=AMPS[i].def;for(const n in d){st.av[n]=d[n];AK[n].set(d[n])}
- ampDefaults(i);tubeUI();cabSync();if(fromUser)init();ampApply();cabApply();flowUpd()}
+ ampDefaults(i);tubeUI();cabSync();if(fromUser)init();ampApply();cabApply();flowUpd();faceUpd();capUI();if(C&&CAPT)applyLinks(i);else libRender()}
 buildCabUI();setAmp(1,false);
 
 const BF=[31,63,125,250,500,1000,2000,4000,8000,16000],BL=["31Hz","63Hz","125Hz","250Hz","500Hz","1kHz","2kHz","4kHz","8kHz","16kHz"];
@@ -803,19 +1061,19 @@ function tunerTick(){if(!C||!tunA)return;if(++tnN%4)return;tnBuf=tnBuf||new Floa
 
 /* Artist presets, built from each player's documented signature rig. amp: 0 AC30, 1 ODS, 2 Bassman, 3 DC30, 4 Heart 100, 5 Plexi, 6 Silvertone, 7 V-4. */
 const ARTIST={
-"PETER GREEN":{info:"Late-60s blues: a Bassman-derived British head at low gain, neck pickup, a touch of room. Roll your guitar volume back for the clean sustain.",amp:5,m:.6,av:{Gain:.42,Bass:.4,Mid:.6,Treble:.45,Presence:.4},cab:{type:"4x12 Closed",spk:"Celestion Greenback"},pd:{rv:{on:true,v:{Decay:.4,Type:.65,Wet:.22}}}},
-"DAVID GILMOUR":{info:"British 100-watt clean amp with headroom, a compressor into a sustain fuzz, then a long delay and hall reverb.",amp:4,m:.55,av:{Gain:.3,Bass:.5,Mid:.45,Treble:.62,Presence:.6},cab:{type:"4x12 Closed",spk:"Celestion G12H-30"},pd:{cp:{on:true,v:{Sustain:.45,Attack:.3,Level:.6}},bm:{on:true,v:{Sustain:.55,Tone:.55,Volume:.42}},dl:{on:true,v:{Time:.46,Feedback:.38,Wet:.3}},rv:{on:true,v:{Decay:.65,Type:.3,Wet:.3}}}},
-"JIMMY PAGE":{info:"Early Zeppelin: a cranked British head pushed by a treble booster, with a short tape-style slapback.",amp:5,m:.6,av:{Gain:.62,Bass:.45,Mid:.65,Treble:.6,Presence:.55},pd:{tb:{on:true,v:{Boost:.55,Level:.55}},dl:{on:true,v:{Time:.1,Feedback:.18,Wet:.26}},rv:{on:true,v:{Decay:.35,Type:.65,Wet:.15}}}},
-"JIMI HENDRIX":{info:"100-watt British stack, wah into a germanium fuzz, then the rotating-speaker univibe.",amp:5,m:.65,av:{Gain:.62,Bass:.45,Mid:.6,Treble:.62,Presence:.6},pd:{aw:{on:true,sw:true,v:{Pedal:.45,Auto:.15,Rock:.55,Rate:.3,Vocal:.6}},fz:{on:true,v:{Fuzz:.72,Tone:.55,Level:.38}},uv:{on:true,v:{Speed:.35,Depth:.6}},rv:{on:true,v:{Decay:.4,Wet:.18}}}},
-"JOE BONAMASSA":{info:"Overdrive Special-style amp in Rock mode with a transparent drive pushing it, light delay and reverb.",amp:1,av:{Gain:.6,Bass:.5,Mid:.7,Treble:.35,Presence:.6},sw:{bright:false,deep:false,rock:true},pd:{td:{on:true,v:{Gain:.25,Treble:.5,Output:.7}},dl:{on:true,v:{Time:.35,Feedback:.3,Wet:.25}},rv:{on:true,v:{Decay:.5,Wet:.28}}}},
-"MARK KNOPFLER":{info:"Bright, compressed American clean with spring reverb. Play with your fingers, middle-and-bridge pickups together.",amp:2,m:.55,av:{Gain:.28,Bass:.4,Mid:.45,Treble:.62,Presence:.55},pd:{cp:{on:true,v:{Sustain:.35,Attack:.5,Level:.55}},rv:{on:true,v:{Decay:.45,Type:.05,Wet:.22}}}},
-"EDDIE VAN HALEN":{info:"Early-era cranked British head run at lower voltage, a phaser in front, short echo and plate-style reverb.",amp:5,m:.7,av:{Gain:.82,Bass:.5,Mid:.65,Treble:.6,Presence:.5},pd:{ph:{on:true,v:{Speed:.3}},dl:{on:true,v:{Time:.22,Feedback:.2,Wet:.16}},rv:{on:true,v:{Decay:.4,Type:.3,Wet:.16}}}},
-"ERIC CLAPTON":{info:"Mid-60s Bluesbreaker sound: a small British combo turned all the way up with a Les Paul, treble rolled back a little.",amp:5,m:.75,av:{Gain:.72,Bass:.55,Mid:.62,Treble:.45,Presence:.4},cab:{type:"2x12 Open",spk:"Celestion Greenback"},pd:{tb:{on:true,sw:true,v:{Boost:.35,Level:.6}},rv:{on:true,v:{Decay:.35,Type:.65,Wet:.15}}}},
-"BRIAN MAY":{info:"Class A combo cranked by a treble booster, with a long, layered delay.",amp:0,m:.7,av:{Gain:.62,Bass:.45,Mid:.6,Treble:.55,Presence:.5},pd:{tb:{on:true,v:{Boost:.75,Level:.55}},dl:{on:true,v:{Time:.55,Feedback:.35,Wet:.3}},rv:{on:true,v:{Decay:.45,Type:.3,Wet:.18}}}},
-"STEVIE RAY VAUGHAN":{info:"Loud American clean amp, a mid-hump overdrive with low drive and high level, and spring reverb. Heavy strings help.",amp:2,m:.7,av:{Gain:.5,Bass:.5,Mid:.55,Treble:.6,Presence:.5},pd:{od:{on:true,v:{Drive:.15,Tone:.6,Level:.85}},rv:{on:true,v:{Decay:.45,Type:.05,Wet:.25}}}},
-"SLASH":{info:"Hot-rodded British head with plenty of preamp gain and mids, a little delay. Neck humbucker for leads.",amp:5,m:.6,av:{Gain:.88,Bass:.55,Mid:.72,Treble:.55,Presence:.5},cab:{type:"4x12 Closed",spk:"Celestion Vintage 30"},pd:{dl:{on:true,v:{Time:.38,Feedback:.25,Wet:.2}},rv:{on:true,v:{Decay:.4,Type:.3,Wet:.14}}}},
-"MARK RONSON":{info:"Retro soul clean: an American amp with tremolo, a quick slapback and a roomy reverb.",amp:2,av:{Gain:.3,Bass:.5,Mid:.5,Treble:.55,Presence:.5},cab:{type:"2x12 Open",spk:"Jensen C12N",A:{mic:"Shure SM57",x:.45,y:.1,d:6},B:{mic:"Royer R-121",x:.55,y:.35,d:14,on:true},blend:.5,room:.25},pd:{tr:{on:true,v:{Rate:.3,Depth:.35,Wave:.2}},dl:{on:true,v:{Time:.07,Feedback:.12,Wet:.2}},rv:{on:true,v:{Decay:.5,Type:.1,Wet:.4}}}},
-"JOSH HOMME":{info:"Hi-fi American amp into a bass cab, silicon fuzz and octave up, a little vibe and delay.",amp:7,av:{Gain:.55,Bass:.6,Mid:.65,Treble:.45,Presence:.4},cab:{type:"8x10 SVT",spk:"Ampeg SVT 8x10",A:{mic:"Sennheiser MD421",x:.3,y:.1,d:4},B:{mic:"Shure SM57",x:.6,y:0,d:8,on:true},blend:.4,room:.2},pd:{fz:{on:true,sw:true,v:{Fuzz:.75,Level:.35}},oc:{on:true,v:{Octave:.5,Level:.35}},uv:{on:true,v:{Speed:.35,Depth:.5}},dl:{on:true,v:{Time:.35,Feedback:.3,Wet:.22}},rv:{on:true,v:{Decay:.35,Type:.1,Wet:.15}}}}
+"SIXTIES BLUES":{info:"Late-60s blues: a Bassman-derived British head at low gain, neck pickup, a touch of room. Roll your guitar volume back for the clean sustain.",amp:5,m:.6,av:{Gain:.42,Bass:.4,Mid:.6,Treble:.45,Presence:.4},cab:{type:"4x12 Closed",spk:"Celestion Greenback"},pd:{rv:{on:true,v:{Decay:.4,Type:.65,Wet:.22}}}},
+"FLOATING LEAD":{info:"British 100-watt clean amp with headroom, a compressor into a sustain fuzz, then a long delay and hall reverb.",amp:4,m:.55,av:{Gain:.3,Bass:.5,Mid:.45,Treble:.62,Presence:.6},cab:{type:"4x12 Closed",spk:"Celestion G12H-30"},pd:{cp:{on:true,v:{Sustain:.45,Attack:.3,Level:.6}},bm:{on:true,v:{Sustain:.55,Tone:.55,Volume:.42}},dl:{on:true,v:{Time:.46,Feedback:.38,Wet:.3}},rv:{on:true,v:{Decay:.65,Type:.3,Wet:.3}}}},
+"STADIUM CRUNCH":{info:"Seventies stadium rock: a cranked British head pushed by a treble booster, with a short tape-style slapback.",amp:5,m:.6,av:{Gain:.62,Bass:.45,Mid:.65,Treble:.6,Presence:.55},pd:{tb:{on:true,v:{Boost:.55,Level:.55}},dl:{on:true,v:{Time:.1,Feedback:.18,Wet:.26}},rv:{on:true,v:{Decay:.35,Type:.65,Wet:.15}}}},
+"PSYCHEDELIC FUZZ":{info:"100-watt British stack, wah into a germanium fuzz, then a throbbing vibe.",amp:5,m:.65,av:{Gain:.62,Bass:.45,Mid:.6,Treble:.62,Presence:.6},pd:{aw:{on:true,sw:true,v:{Pedal:.45,Auto:.15,Rock:.55,Rate:.3,Vocal:.6}},fz:{on:true,v:{Fuzz:.72,Tone:.55,Level:.38}},uv:{on:true,v:{Speed:.35,Depth:.6}},rv:{on:true,v:{Decay:.4,Wet:.18}}}},
+"BOUTIQUE BLUES":{info:"Cream-style overdrive amp in Rock mode with a transparent drive pushing it, light delay and reverb.",amp:1,av:{Gain:.6,Bass:.5,Mid:.7,Treble:.35,Presence:.6},sw:{bright:false,deep:false,rock:true},pd:{td:{on:true,v:{Gain:.25,Treble:.5,Output:.7}},dl:{on:true,v:{Time:.35,Feedback:.3,Wet:.25}},rv:{on:true,v:{Decay:.5,Wet:.28}}}},
+"FINGERSTYLE SPARKLE":{info:"Bright, compressed American clean with spring reverb. Play with your fingers, middle-and-bridge pickups together.",amp:9,m:.55,av:{Gain:.28,Bass:.4,Mid:.45,Treble:.62,Presence:.55},pd:{cp:{on:true,v:{Sustain:.35,Attack:.5,Level:.55}},rv:{on:true,v:{Decay:.45,Type:.05,Wet:.22}}}},
+"BROWN SOUND":{info:"Early-era cranked British head run at lower voltage, a phaser in front, short echo and plate-style reverb.",amp:5,m:.7,av:{Gain:.82,Bass:.5,Mid:.65,Treble:.6,Presence:.5},pd:{ph:{on:true,v:{Speed:.3}},dl:{on:true,v:{Time:.22,Feedback:.2,Wet:.16}},rv:{on:true,v:{Decay:.4,Type:.3,Wet:.16}}}},
+"CRANKED COMBO":{info:"Mid-60s British blues: a small combo turned all the way up with a humbucker guitar, treble rolled back a little.",amp:5,m:.75,av:{Gain:.72,Bass:.55,Mid:.62,Treble:.45,Presence:.4},cab:{type:"2x12 Open",spk:"Celestion Greenback"},pd:{tb:{on:true,sw:true,v:{Boost:.35,Level:.6}},rv:{on:true,v:{Decay:.35,Type:.65,Wet:.15}}}},
+"BOOSTED CHIME":{info:"Class A combo cranked by a treble booster, with a long, layered delay.",amp:0,m:.7,av:{Gain:.62,Bass:.45,Mid:.6,Treble:.55,Presence:.5},pd:{tb:{on:true,v:{Boost:.75,Level:.55}},dl:{on:true,v:{Time:.55,Feedback:.35,Wet:.3}},rv:{on:true,v:{Decay:.45,Type:.3,Wet:.18}}}},
+"TEXAS BLUES":{info:"Loud American clean amp, a mid-hump overdrive with low drive and high level, and spring reverb. Heavy strings help.",amp:9,m:.7,av:{Gain:.5,Bass:.5,Mid:.55,Treble:.6,Presence:.5},pd:{od:{on:true,v:{Drive:.15,Tone:.6,Level:.85}},rv:{on:true,v:{Decay:.45,Type:.05,Wet:.25}}}},
+"SUNSET LEAD":{info:"Hot-rodded British head with plenty of preamp gain and mids, a little delay. Neck humbucker for leads.",amp:5,m:.6,av:{Gain:.88,Bass:.55,Mid:.72,Treble:.55,Presence:.5},cab:{type:"4x12 Closed",spk:"Celestion Vintage 30"},pd:{dl:{on:true,v:{Time:.38,Feedback:.25,Wet:.2}},rv:{on:true,v:{Decay:.4,Type:.3,Wet:.14}}}},
+"RETRO SOUL":{info:"Retro soul clean: an American amp with tremolo, a quick slapback and a roomy reverb.",amp:8,av:{Gain:.3,Bass:.5,Mid:.5,Treble:.55,Presence:.5},cab:{type:"2x12 Open",spk:"Jensen C12N",A:{mic:"Shure SM57",x:.45,y:.1,d:6},B:{mic:"Royer R-121",x:.55,y:.35,d:14,on:true},blend:.5,room:.25},pd:{tr:{on:true,v:{Rate:.3,Depth:.35,Wave:.2}},dl:{on:true,v:{Time:.07,Feedback:.12,Wet:.2}},rv:{on:true,v:{Decay:.5,Type:.1,Wet:.4}}}},
+"DESERT FUZZ":{info:"Hi-fi American amp into a bass cab, silicon fuzz and octave up, a little vibe and delay.",amp:7,av:{Gain:.55,Bass:.6,Mid:.65,Treble:.45,Presence:.4},cab:{type:"8x10 SVT",spk:"Ampeg SVT 8x10",A:{mic:"Sennheiser MD421",x:.3,y:.1,d:4},B:{mic:"Shure SM57",x:.6,y:0,d:8,on:true},blend:.4,room:.2},pd:{fz:{on:true,sw:true,v:{Fuzz:.75,Level:.35}},oc:{on:true,v:{Octave:.5,Level:.35}},uv:{on:true,v:{Speed:.35,Depth:.5}},dl:{on:true,v:{Time:.35,Feedback:.3,Wet:.22}},rv:{on:true,v:{Decay:.35,Type:.1,Wet:.15}}}}
 };
 const FACT={
 "Chime Clean":{amp:0,av:{Gain:.35,Bass:.45,Mid:.55,Treble:.65,Presence:.6},pd:{ch:{on:true,v:{Rate:.25,Depth:.4,Wet:.35,Dry:.9}},rv:{on:true,v:{Decay:.55,Wet:.35}}}},
@@ -829,14 +1087,19 @@ const FACT={
 "Frozen Pad":{amp:0,av:{Gain:.25,Bass:.45,Mid:.5,Treble:.55,Presence:.5},pd:{gr:{on:true,sw:true,v:{Size:.7,Dens:.7,Pitch:.5,Spread:.2,Wet:.9,Dry:.2}},rv:{on:true,v:{Decay:.9,Type:.2,Wet:.5}}}},
 "Leslie Organ-ish":{amp:2,av:{Gain:.3,Bass:.5,Mid:.5,Treble:.5,Presence:.4},pd:{ro:{on:true,sw:true,v:{Drive:.4,Balance:.5}},rv:{on:true,v:{Decay:.4,Wet:.2}}}},
 "Phased Brown":{amp:5,m:.65,av:{Gain:.8,Bass:.5,Mid:.6,Treble:.6,Presence:.5},pd:{ph:{on:true,v:{Speed:.25}},rv:{on:true,v:{Decay:.4,Type:.3,Wet:.15}}}},
-"Sustain Lead":{amp:4,av:{Gain:.3,Bass:.5,Mid:.5,Treble:.6,Presence:.55},pd:{cp:{on:true,v:{Sustain:.4,Level:.6}},bm:{on:true,v:{Sustain:.7,Tone:.5,Volume:.42}},dl:{on:true,v:{Time:.45,Feedback:.35,Wet:.3}},rv:{on:true,v:{Decay:.6,Type:.3,Wet:.3}}}}
+"Sustain Lead":{amp:4,av:{Gain:.3,Bass:.5,Mid:.5,Treble:.6,Presence:.55},pd:{cp:{on:true,v:{Sustain:.4,Level:.6}},bm:{on:true,v:{Sustain:.7,Tone:.5,Volume:.42}},dl:{on:true,v:{Time:.45,Feedback:.35,Wet:.3}},rv:{on:true,v:{Decay:.6,Type:.3,Wet:.3}}}},
+"Dive Bomb":{amp:10,m:.55,av:{Gain:.75,Bass:.45,Mid:.7,Treble:.6,Presence:.55},pd:{wh:{on:true,v:{Treadle:1,Mode:.65,Mix:1,Ramp:.45}},dl:{on:true,v:{Time:.35,Feedback:.3,Wet:.22}},rv:{on:true,v:{Decay:.4,Wet:.15}}}},
+"Octave Squeal":{amp:5,m:.6,av:{Gain:.7,Bass:.5,Mid:.65,Treble:.6,Presence:.55},pd:{wh:{on:true,v:{Treadle:1,Mode:.05,Mix:1,Ramp:0}},rv:{on:true,v:{Decay:.35,Wet:.15}}}},
+"Bender Riff":{amp:5,m:.6,av:{Gain:.45,Bass:.5,Mid:.65,Treble:.55,Presence:.5},pd:{tbd:{on:true,v:{Attack:.8,Level:.45,Bias:.5}},rv:{on:true,v:{Decay:.35,Type:.65,Wet:.15}}}},
+"Surf Splash":{amp:8,m:.6,av:{Gain:.3,Bass:.45,Mid:.5,Treble:.68,Presence:.55},pd:{tr:{on:true,v:{Rate:.5,Depth:.4,Wave:.2}},rv:{on:true,v:{Decay:.6,Type:.05,Wet:.45}}}},
+"Big Clean":{amp:9,m:.55,av:{Gain:.28,Bass:.45,Mid:.45,Treble:.6,Presence:.5},pd:{cp:{on:true,v:{Sustain:.3,Attack:.5,Level:.55}},ch:{on:true,v:{Rate:.2,Depth:.3,Wet:.25,Dry:.9}},rv:{on:true,v:{Decay:.5,Type:.05,Wet:.3}}}}
 };
 [...Object.values(ARTIST),...Object.values(FACT)].forEach(q=>q.ver=2);
 const LEG=[2,5,5,1],ampIdx=q=>q.ver>=2?(q.amp==null?1:q.amp):(LEG[q.amp==null?1:q.amp]!=null?LEG[q.amp==null?1:q.amp]:5);
 const PK="dsrack.presets.v1";let mem={};
 const store={get(){try{return JSON.parse(localStorage.getItem(PK)||"{}")}catch(e){return mem}},set(o){mem=o;try{localStorage.setItem(PK,JSON.stringify(o));return true}catch(e){return false}}};
 function snap(){return{ver:2,amp:st.amp,av:{...st.av},m:st.m,mw:st.mw,md:st.md,vol,sw:{...st.sw},
- pd:Object.fromEntries(PEDALS.map(p=>[p.id,{on:st.pd[p.id].on,sw:st.pd[p.id].sw,v:{...st.pd[p.id].v}}])),eq:{on:st.eq.on,g:[...st.eq.g]},lm:{...st.lm},cu:{...st.cu},cab:JSON.parse(JSON.stringify(st.cab)),tb:{...st.tubes}}}
+ dual:{...st.dual},stage:st.stage,pd:Object.fromEntries(PEDALS.map(p=>[p.id,{on:st.pd[p.id].on,sw:st.pd[p.id].sw,v:{...st.pd[p.id].v}}])),eq:{on:st.eq.on,g:[...st.eq.g]},lm:{...st.lm},cu:{...st.cu},cab:JSON.parse(JSON.stringify(st.cab)),tb:{...st.tubes}}}
 function syncSw(){pr("#swb",st.sw.bright);pr("#swd",st.sw.deep);pr("#swr",st.sw.rock);$("#swr").textContent=st.sw.rock?"Rock":"Jazz"}
 [["#swb","bright"],["#swd","deep"],["#swr","rock"]].forEach(([id,k])=>{$(id).onclick=()=>{init();st.sw[k]=!st.sw[k];syncSw();ampApply()}});
 function applyPreset(q,name){init();
@@ -846,7 +1109,7 @@ function applyPreset(q,name){init();
   for(const k in p.k)u.k[k].set(z.v&&z.v[k]!=null?z.v[k]:p.k[k]);
   const on=!!z.on;st.pd[p.id].on=on;u.f.setAttribute("aria-pressed",on);u.el.classList.toggle("on",on);
   st.pd[p.id].sw=!!z.sw;if(u.vs)u.vs.setAttribute("aria-pressed",!!z.sw);if(NP[p.id]&&NP[p.id].setSw)NP[p.id].setSw(!!z.sw)});
- MWK.set(q.mw==null?1:q.mw);MDK.set(q.md==null?0:q.md);VK.set(q.vol==null?.6:q.vol);
+ MWK.set(q.mw==null?1:q.mw);if(q.dual){st.dual={...st.dual,...q.dual};pr("#dualon",st.dual.on);$("#dualsel").value=st.dual.amp;if(DK.bl)DK.bl.set(st.dual.blend);if(DK.sp)DK.sp.set(st.dual.spread);ampApply()}if(q.stage!=null&&DK.w)DK.w.set(q.stage);MDK.set(q.md==null?0:q.md);VK.set(q.vol==null?.6:q.vol);
  const e=q.eq||{};faders.forEach((d,i)=>d.set(e.g?e.g[i]:0));st.eq.on=e.on!==false;
  const l=q.lm||{},ld={Gain:.15,Ceil:.85,Rel:.3};["Gain","Ceil","Rel"].forEach(k=>LK[k].set(l[k]!=null?l[k]:ld[k]));st.lm.on=l.on===true;syncLm();
  const cq=q.cu||{};CK.set(cq.amt==null?.6:cq.amt);st.cu.on=cq.on!==false;st.cu.link=cq.link!==false;syncLink();if(CU)CU.eqg=[...st.eq.g];
@@ -864,7 +1127,7 @@ $("#psave").onclick=()=>{const n=$("#pname").value.trim();if(!n){pm("Type a name
 $("#pdel").onclick=()=>{const v=$("#plist").value;if(v.slice(0,2)!=="u:"){pm("Only your own presets can be deleted.");return}const n=v.slice(2),u=store.get();delete u[n];store.set(u);refresh();pm("Deleted “"+n+"”.")};
 
 function flowUpd(){const el=$("#flow");if(!el)return;const on=g=>PEDALS.filter(p=>p.group===g&&st.pd[p.id].on).map(p=>[p.name,p.color]);
- const it=[["In","#8b93a7"],...on("pre"),[AMPS[st.amp].name,"#7df9ff"],...(st.cab&&st.cab.on?[["Cab + Mic","#ffb84d"]]:[]),...on("post")];if(st.cu&&st.cu.on)it.push(["Clarity","#5ff0e6"]);if(st.eq&&st.eq.on)it.push(["EQ","#9be5ff"]);if(st.lm&&st.lm.on)it.push(["Limiter","#c8d0ff"]);it.push(["Out","#8b93a7"]);
+ const it=[["In","#8b93a7"],...on("pre"),[CAPT&&CAPT.active?"Capture · "+CAPT.name:(st.dual&&st.dual.on?AMPS[st.amp].name+" + "+AMPS[st.dual.amp].name:AMPS[st.amp].name),"#7df9ff"],...(st.cab&&st.cab.on?[["Cab + Mic","#ffb84d"]]:[]),...on("post")];if(st.cu&&st.cu.on)it.push(["Clarity","#5ff0e6"]);if(st.eq&&st.eq.on)it.push(["EQ","#9be5ff"]);if(st.lm&&st.lm.on)it.push(["Limiter","#c8d0ff"]);it.push(["Out","#8b93a7"]);
  el.innerHTML="";it.forEach((x,i)=>{if(i){const a=document.createElement("s");a.textContent="›";el.appendChild(a)}const sp=document.createElement("span");sp.textContent=x[0];sp.style.setProperty("--c",x[1]);sp.style.animationDelay=(i*.15)+"s";el.appendChild(sp)})}
 const mixv=(a,b,t)=>a+(b-a)*t;
 function full(q){const pd={};PEDALS.forEach(p=>{const z=(q.pd&&q.pd[p.id])||{};pd[p.id]={on:!!z.on,sw:!!z.sw,v:{...p.k,...(z.v||{})}}});
@@ -879,14 +1142,14 @@ function morph(A,B,t){A=full(A);B=full(B);const hi=t>=.5?B:A,pd={};
 let mq=0;
 $("#mx").oninput=()=>{if(mq)return;mq=requestAnimationFrame(()=>{mq=0;const a=getP($("#ma").value),b=getP($("#mb").value);if(a&&b)applyPreset(morph(a,b,$("#mx").value/1000))})};
 $("#rnd").onclick=()=>{const R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],pd={};
- const dr=pick([null,"od","td","ds","fz","oc","bm","tb"]);if(dr)pd[dr]={on:true,v:{}};
+ const dr=pick([null,"od","td","ds","fz","oc","bm","tb","tbd"]);if(dr)pd[dr]={on:true,v:{}};
  if(Math.random()<.35)pd.td={on:true,v:{}};if(Math.random()<.3)pd[pick(["uv","aw","ro","at","ph"])]={on:true,v:{}};
  if(Math.random()<.25)pd.cp={on:true,v:{}};
  ["tr","ch","dl","rv"].forEach(id=>{if(Math.random()<(id==="rv"?.8:.4))pd[id]={on:true,v:{}}});
  if(Math.random()<.2)pd.hm={on:true,v:{"3rd":R(.3,.6),"5th":R(.2,.5)}};
  Object.keys(pd).forEach(id=>{const p=PEDALS.find(x=>x.id===id);for(const k in p.k){if(k==="Wet"||k==="Dry"||pd[id].v[k]!=null)continue;pd[id].v[k]=R(.25,.75)}
   if(id==="rv"||id==="dl")pd[id].v.Wet=R(.2,.45);if(id==="ch")pd[id].v.Wet=R(.25,.5);if(id==="dl")pd[id].v.Feedback=R(.2,.5);if(id==="td")pd[id].v.Gain=R(.15,.45)});
- const am=pick([0,1,2,3,4,5,6,7]);applyPreset({ver:2,amp:am,av:{Gain:R(.3,.7),Bass:R(.4,.6),Mid:R(.45,.7),Treble:R(.35,.65),Presence:R(.4,.7)},pd});
+ const am=pick([0,1,2,3,4,5,6,7,8,9,10]);applyPreset({ver:2,amp:am,av:{Gain:R(.3,.7),Bass:R(.4,.6),Mid:R(.45,.7),Treble:R(.35,.65),Presence:R(.4,.7)},pd});
  $("#xmsg").textContent="Rolled a new sound on the "+AMPS[am].name+". Tap again for another, and save it if you love it."};
 let taps=[];
 $("#tap").onclick=()=>{init();const t=performance.now();if(taps.length&&t-taps[taps.length-1]>2000)taps=[];taps.push(t);if(taps.length>6)taps.shift();
@@ -961,15 +1224,8 @@ async function startLive(){
    n==="OverconstrainedError"?"That input isn’t available. Choose Default input and try again.":
    "Could not open audio input ("+(n||"unknown error")+"). Check the cable and try again.");
  }}
-$("#irload").onclick=()=>$("#irfile").click();
-$("#irfile").onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{
- init();if(C.state!=="running")await C.resume();
- const b=await C.decodeAudioData(await f.arrayBuffer());
- if(b.duration>3)throw new Error("Please use a cabinet IR no longer than 3 seconds.");
- CAB.ir.buffer=b;T(CAB.cabDry.gain,0);T(CAB.irWet.gain,1);
- $("#irstatus").textContent="Loaded "+f.name+" · "+b.duration.toFixed(2)+" s · convolution cab active.";
- }catch(err){$("#irstatus").textContent="Could not load IR: "+(err.message||err.name||"invalid WAV");}e.target.value=""};
-$("#irclear").onclick=()=>{if(CAB){CAB.ir.buffer=null;T(CAB.irWet.gain,0);T(CAB.cabDry.gain,1)}$("#irstatus").textContent="Built-in cabinet simulation active."};
+$("#irload").onclick=()=>{init();$("#irfiles").click()};
+$("#irclear").onclick=()=>{const L=LINKS[st.amp]||{};delete L.irA;delete L.irB;LINKS[st.amp]=L;saveLinks();applyIR();libRender()};
 $("#live").onclick=()=>{if(liveG)stopLive();else startLive()};
 $("#scan").onclick=async()=>{if(FRAMED&&!micAllowedHere()){mm("Inputs can’t be listed inside the Claude app’s viewer. Open HEXTONE in Safari.");return}const d=await devList();mm(d.length?"Found "+d.length+" input"+(d.length>1?"s":"")+". On iPhone, keep Default input: the USB amp takes over automatically.":"No inputs listed yet. Tap Use live input first so the browser can ask for permission.")};
 async function outList(){const row=$("#outrow"),note=$("#outnote");
@@ -981,7 +1237,7 @@ $("#ingain").appendChild(knob("Input",lvIn,v=>{lvIn=v;if(liveG)T(liveG.gain,v*8)
 const GK=knob("GATE",(LV.thr+80)/50,v=>{LV.thr=-80+v*50;liveApply()});$("#ingain").appendChild(GK);
 /* Input clean-up before the amp: rumble cut, hiss cut above the guitar's range, optional 50 Hz mains-hum notches, then the gate. */
 async function buildLiveChain(){const hp=F("highpass",70,.7),lp=F("lowpass",8500,.6),ns=[50,100,150,200].map(f=>F(LV.hum?"notch":"allpass",f,12));let gate=null;
- try{if(C.audioWorklet&&!C._hxGate){const url=URL.createObjectURL(new Blob([GATE_SRC],{type:"application/javascript"}));await C.audioWorklet.addModule(url);C._hxGate=1}
+ try{if(C.audioWorklet)await hxLoad();
   if(C._hxGate)gate=new AudioWorkletNode(C,"hx-gate",{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]})}catch(e){gate=null}
  chain(hp,lp,...ns);const out=gate||G(1);ns[ns.length-1].connect(out);
  const L={in:hp,out,ns,gate,env:-90};if(gate)gate.port.onmessage=e=>{L.env=e.data};LC=L;liveApply();return L}
@@ -1133,10 +1389,166 @@ $("#metbpm").oninput=e=>metSet(+e.target.value);metSet(100);
 document.addEventListener("pointerdown",async()=>{try{if(navigator.wakeLock&&!WL)WL=await navigator.wakeLock.request("screen")}catch(e){}},{once:true});
 if(FRAMED&&!micAllowedHere()){$("#fnote").hidden=false;$("#fnote2").hidden=false}
 liveApply();
+/* ===================== CAPTURE LAB · NAM captures + IR library ===================== */
+function hxLoad(){if(!C||!C.audioWorklet)return Promise.reject(new Error("no worklet"));
+ if(!C._hxP){const url=URL.createObjectURL(new Blob([GATE_SRC],{type:"application/javascript"}));C._hxP=C.audioWorklet.addModule(url).then(()=>{C._hxGate=1})}return C._hxP}
+const capMsg=t=>{const e=$("#capmsg");if(e)e.textContent=t};
+function saveLinks(){try{localStorage.setItem("hextone.links.v1",JSON.stringify(LINKS));localStorage.setItem("hextone.cap.v1",JSON.stringify(CAPS))}catch(e){}}
+function slotGains(s){if(!s||!s.node||!C)return;const t=C.currentTime;s.node.parameters.get("inGain").setTargetAtTime(Math.pow(10,(s.inG||0)/20),t,.02);s.node.parameters.get("outGain").setTargetAtTime((s.norm||1)*Math.pow(10,(s.outG||0)/20),t,.02)}
+function buildCapt(){const s={in:G(1),out:G(1),node:null,active:false,full:false,inG:CAPS.in,outG:CAPS.out,norm:1,name:"",id:null,cpu:0,sr:0};s.in.connect(s.out);return s}
+function buildDual(){const d={in:G(1),pA:C.createStereoPanner(),pB:C.createStereoPanner(),gA:G(.7),gB:G(.7),out:G(1)};d.pA.connect(d.gA);d.pB.connect(d.gB);d.gA.connect(d.out);d.gB.connect(d.out);return d}
+function buildStage(){const s={in:G(1),sp:C.createChannelSplitter(2),mg:C.createChannelMerger(2),d1:C.createDelay(.05),d2:C.createDelay(.05),l1:F("lowpass",5200,.6),l2:F("lowpass",4600,.6),g1:G(0),g2:G(0)};
+ s.d1.delayTime.value=.013;s.d2.delayTime.value=.019;s.in.connect(s.sp);s.sp.connect(s.mg,0,0);s.sp.connect(s.mg,1,1);
+ s.sp.connect(s.d1,0);s.d1.connect(s.l1);s.l1.connect(s.g1);s.g1.connect(s.mg,0,1);s.sp.connect(s.d2,1);s.d2.connect(s.l2);s.l2.connect(s.g2);s.g2.connect(s.mg,0,0);s.out=s.mg;return s}
+function stageApply(){if(!STG)return;const w=st.stage||0;T(STG.g1.gain,w*.55);T(STG.g2.gain,w*.55)}
+function dualApply(){if(!DUAL)return;const b=st.dual.blend;T(DUAL.gA.gain,Math.cos(b*Math.PI/2));T(DUAL.gB.gain,Math.sin(b*Math.PI/2));
+ DUAL.pA.pan.setTargetAtTime(-st.dual.spread*.85,C.currentTime,.03);DUAL.pB.pan.setTargetAtTime(st.dual.spread*.85,C.currentTime,.03)}
+function ampStage(n){
+ if(CAPT&&CAPT.active){if(DUAL)DUAL.in.disconnect();n.connect(CAPT.in);return CAPT.out}
+ if(DUAL&&ampB&&st.dual.on){DUAL.in.disconnect();n.connect(DUAL.in);DUAL.in.connect(amp.in);DUAL.in.connect(ampB.in);amp.out.connect(DUAL.pA);ampB.out.connect(DUAL.pB);return DUAL.out}
+ if(DUAL)DUAL.in.disconnect();n.connect(amp.in);return amp.out}
+function capReply(s,d){if(d.type==="ok"){if(s.res)s.res({ok:true,arch:d.arch})}else if(d.type==="error"){if(s.res)s.res({ok:false,msg:d.msg})}
+ else if(d.type==="cpu"){s.cpu=d.load;if(s===CAPT)capUI();if(d.load>.85)capMsg("This capture is too heavy for this device ("+Math.round(d.load*100)+"% of the audio time). On TONE3000, download the Lite or Feather version of it.")}}
+var LIBMEM=new Map(),LIBP=null;
+function idb(){if(!LIBP)LIBP=new Promise((res,rej)=>{try{const r=indexedDB.open("hextone",1);r.onupgradeneeded=()=>r.result.createObjectStore("lib",{keyPath:"id"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});return LIBP}
+function libTx(mode,fn){return idb().then(db=>new Promise((res,rej)=>{const t=db.transaction("lib",mode),q=fn(t.objectStore("lib"));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})).catch(()=>null)}
+async function libAll(){const r=await libTx("readonly",s=>s.getAll());return r||[...LIBMEM.values()]}
+async function libGet(id){const r=await libTx("readonly",s=>s.get(id));return r||LIBMEM.get(id)}
+async function libPut(it){LIBMEM.set(it.id,it);await libTx("readwrite",s=>s.put(it))}
+async function libDel(id){LIBMEM.delete(id);await libTx("readwrite",s=>s.delete(id))}
+async function loadCapture(s,id){const it=await libGet(id);if(!it||it.kind!=="nam")throw new Error("That capture isn't in your library any more.");
+ const j=JSON.parse(it.data),W=Float32Array.from(j.weights),md=j.metadata||{};
+ const p=new Promise(r=>{s.res=r});s.node.port.postMessage({type:"load",arch:j.architecture,config:j.config,weights:W},[W.buffer]);
+ const r=await p;s.res=null;if(!r.ok)throw new Error(r.msg);
+ s.norm=typeof md.loudness==="number"?Math.pow(10,(-18-md.loudness)/20):1;s.name=it.name;s.id=id;s.sr=j.sample_rate||md.sample_rate||48000;slotGains(s);return r}
+var IRCACHE=new Map(),REBUILT={};
+async function irBuf(id){const k=id+"@"+C.sampleRate;if(IRCACHE.has(k))return IRCACHE.get(k);const it=await libGet(id);if(!it||it.kind!=="ir")return null;
+ const b=await C.decodeAudioData(it.data.slice(0));
+ /* level-match every IR: scale to unit energy so all cabs sit at the same loudness as the built-in cab */
+ let e=0;for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c);for(let i=0;i<d.length;i++)e+=d[i]*d[i]}e=Math.sqrt(e/b.numberOfChannels)||1;
+ for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c);for(let i=0;i<d.length;i++)d[i]/=e}IRCACHE.set(k,b);return b}
+async function applyIR(){if(!C||!CAB)return;const L=LINKS[st.amp]||{};let a=null,b=null;
+ try{if(L.irA)a=await irBuf(L.irA);if(L.irB)b=await irBuf(L.irB)}catch(e){capMsg("Couldn't read an IR: "+(e.message||e))}
+ CAB.ir.buffer=a;CAB.irB.buffer=b;const bl=CAPS.irBlend,any=!!(a||b);
+ T(CAB.irWet.gain,a?(b?Math.cos(bl*Math.PI/2):1):0);T(CAB.irBWet.gain,b?(a?Math.sin(bl*Math.PI/2):1):0);T(CAB.cabDry.gain,any?0:1);
+ const nm=id=>{const it=LIBNAMES[id];return it||"IR"};
+ $("#irstatus").textContent=any?"IR cab: "+[a&&nm(L.irA),b&&nm(L.irB)].filter(Boolean).join(" + ")+" (built-in cab and mic sim bypassed)":"Built-in cabinet simulation active."}
+async function applyLinks(i){if(!C)return;const L=LINKS[i]||{};
+ if(L.nam&&CAPT&&CAPT.node){try{capMsg("Loading capture…");await loadCapture(CAPT,L.nam);CAPT.active=true;CAPT.full=!!L.full;
+   if(CAPT.sr&&Math.abs(CAPT.sr-C.sampleRate)>1){if(!liveG&&!REBUILT[CAPT.sr]){REBUILT[CAPT.sr]=1;capMsg("Switching the engine to "+CAPT.sr+" Hz to match the capture…");await rebuildCtx(CAPT.sr);return}
+    capMsg("Note: this capture was made at "+CAPT.sr+" Hz but the engine runs at "+C.sampleRate+" Hz, so it may sound slightly off.")}
+   else capMsg("Playing your "+CAPT.name+" capture as the "+AMPS[i].name+".")}
+  catch(e){CAPT.active=false;capMsg("The capture couldn't load: "+e.message)}}
+ else if(CAPT){CAPT.active=false;if(CAPT.node)CAPT.node.port.postMessage({type:"clear"})}
+ await applyIR();wire();capUI();faceUpd()}
+async function afterInit(){const c=C;STG&&stageApply();dualApply();
+ try{await hxLoad()}catch(e){capMsg("This browser can't run captures or the Warp pedal (no AudioWorklet).");applyIR();return}
+ if(c!==C)return;
+ if(!CAPT.node){CAPT.node=new AudioWorkletNode(C,"hx-nam",{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});CAPT.node.port.onmessage=e=>capReply(CAPT,e.data);CAPT.in.disconnect();CAPT.in.connect(CAPT.node);CAPT.node.connect(CAPT.out);slotGains(CAPT)}
+ PEDALS.forEach(p=>{if(NP[p.id]&&NP[p.id].attach)NP[p.id].attach()});
+ if(PEDCAP&&NP.nm&&NP.nm.slot.node)loadCapture(NP.nm.slot,PEDCAP).then(()=>{PUI.nm.lab.textContent=NP.nm.slot.name}).catch(()=>{PUI.nm.lab.textContent="NO CAPTURE"});
+ libRender();applyLinks(st.amp)}
+var LIBNAMES={};
+async function libRender(){const box=$("#lib");if(!box)return;const items=await libAll();items.sort((a,b)=>a.kind<b.kind?1:a.kind>b.kind?-1:a.name.localeCompare(b.name));
+ const L=LINKS[st.amp]||{};LIBNAMES={};items.forEach(it=>{LIBNAMES[it.id]=it.name});
+ if(!items.length){box.innerHTML='<div class="msg">Your library is empty. Download .nam captures and .wav IRs from tone3000.com, then import them here. They stay on this device.</div>';return}
+ box.innerHTML="";items.forEach(it=>{const d=document.createElement("div");d.className="li";
+  const tg=document.createElement("span");tg.className="tag "+it.kind;tg.textContent=it.kind==="nam"?"NAM":"IR";
+  const nm=document.createElement("div"),b=document.createElement("b"),sm=document.createElement("small");b.textContent=it.name;
+  sm.textContent=it.kind==="nam"?[it.arch,it.type,(it.n/1000).toFixed(1)+"k weights",it.sr?Math.round(it.sr/1000)+" kHz":""].filter(Boolean).join(" · "):(it.dur?it.dur.toFixed(2)+" s impulse":"impulse response");nm.append(b,sm);
+  const acts=document.createElement("div");acts.className="acts";
+  const btn=(t,on,f)=>{const x=document.createElement("button");x.textContent=t;x.setAttribute("aria-pressed",!!on);x.onclick=f;acts.appendChild(x)};
+  if(it.kind==="nam"){btn(L.nam===it.id?"On this amp ✓":"Use as this amp",L.nam===it.id,()=>linkNam(it.id));btn(PEDCAP===it.id?"In Capture pedal ✓":"Use in pedal",PEDCAP===it.id,()=>pedNam(it.id))}
+  else{btn(L.irA===it.id?"IR A ✓":"IR A",L.irA===it.id,()=>linkIR("irA",it.id));btn(L.irB===it.id?"IR B ✓":"IR B",L.irB===it.id,()=>linkIR("irB",it.id))}
+  btn("Remove",false,async()=>{await libDel(it.id);for(const k in LINKS){const l=LINKS[k];["nam","irA","irB"].forEach(f=>{if(l[f]===it.id)delete l[f]})}if(PEDCAP===it.id){PEDCAP="";try{localStorage.setItem("hextone.pedcap.v1","")}catch(e){}}saveLinks();libRender();applyLinks(st.amp)});
+  d.append(tg,nm,acts);box.appendChild(d)});
+ document.querySelectorAll("#vault .at").forEach((b,j)=>{const l=LINKS[j]||{},bd=b.querySelector(".badge");if(bd)bd.hidden=!(l.nam||l.irA||l.irB);if(bd)bd.textContent=l.nam?"CAPTURE":"IR"})}
+function linkNam(id){init();const L=LINKS[st.amp]=LINKS[st.amp]||{};if(L.nam===id)delete L.nam;else L.nam=id;saveLinks();libRender();applyLinks(st.amp)}
+function linkIR(k,id){init();const L=LINKS[st.amp]=LINKS[st.amp]||{};if(L[k]===id)delete L[k];else L[k]=id;saveLinks();libRender();applyIR()}
+async function pedNam(id){init();if(PEDCAP===id){PEDCAP=""}else PEDCAP=id;try{localStorage.setItem("hextone.pedcap.v1",PEDCAP)}catch(e){}
+ const s=NP.nm&&NP.nm.slot;if(s&&s.node){if(PEDCAP){try{await loadCapture(s,PEDCAP);PUI.nm.lab.textContent=s.name;if(!st.pd.nm.on)setOn("nm",true);capMsg("The Capture pedal is now "+s.name+".")}catch(e){capMsg("Couldn't load it into the pedal: "+e.message)}}
+  else{s.node.port.postMessage({type:"clear"});PUI.nm.lab.textContent="NO CAPTURE"}}libRender()}
+function capUI(){const n=$("#capnow");if(!n)return;const L=LINKS[st.amp]||{};
+ n.textContent=CAPT&&CAPT.active?"Capture · "+CAPT.name+(CAPT.cpu?" · CPU "+Math.round(CAPT.cpu*100)+"%":""):"Circuit model";
+ const f=$("#capfull");if(f){f.setAttribute("aria-pressed",!!L.full);f.disabled=!L.nam}flowUpd()}
+$("#namimp").onclick=()=>{init();$("#namfile").click()};$("#irimp").onclick=()=>{init();$("#irfiles").click()};
+$("#namfile").onchange=async e=>{const fs=[...e.target.files];e.target.value="";let last=null;
+ for(const f of fs){try{const txt=await f.text();const j=JSON.parse(txt);if(!j||!j.architecture||!Array.isArray(j.weights)||!j.config)throw new Error("it isn't a NAM capture file");
+   if(j.architecture!=="WaveNet"&&j.architecture!=="LSTM")throw new Error("it uses the "+j.architecture+" format; HEXTONE plays WaveNet and LSTM captures");
+   const md=j.metadata||{},it={id:"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:"nam",name:String(md.name||f.name.replace(/\.nam$/i,"")).slice(0,60),arch:j.architecture,n:j.weights.length,sr:j.sample_rate||48000,type:md.gear_type||"",data:txt};
+   await libPut(it);last=it;capMsg("Added "+it.name+". Tap “Use as this amp” to play it.")}catch(err){capMsg("Couldn't add "+f.name+": "+(err.message||err)+".")}}
+ await libRender();if(last&&fs.length===1&&!(LINKS[st.amp]||{}).nam)linkNam(last.id)};
+$("#irfiles").onchange=async e=>{const fs=[...e.target.files];e.target.value="";init();let last=null;
+ for(const f of fs){try{const buf=await f.arrayBuffer();const b=await C.decodeAudioData(buf.slice(0));if(b.duration>3)throw new Error("it's longer than 3 seconds");
+   const it={id:"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:"ir",name:f.name.replace(/\.wav$/i,"").slice(0,60),dur:b.duration,data:buf};await libPut(it);last=it;capMsg("Added IR "+it.name+".")}
+  catch(err){capMsg("Couldn't add "+f.name+": "+(err.message||"not a readable WAV")+".")}}
+ await libRender();if(last&&fs.length===1){const L=LINKS[st.amp]||{};if(!L.irA)linkIR("irA",last.id);else if(!L.irB)linkIR("irB",last.id)}};
+$("#capfull").onclick=()=>{const L=LINKS[st.amp];if(!L||!L.nam)return;L.full=!L.full;if(CAPT)CAPT.full=L.full;saveLinks();capUI();wire()};
+const CAPK={in:knob("CAP IN",(CAPS.in+12)/24,v=>{CAPS.in=v*24-12;if(CAPT){CAPT.inG=CAPS.in;slotGains(CAPT)}saveLinks()}),
+ out:knob("CAP OUT",(CAPS.out+12)/24,v=>{CAPS.out=v*24-12;if(CAPT){CAPT.outG=CAPS.out;slotGains(CAPT)}saveLinks()}),
+ bl:knob("IR A ↔ B",CAPS.irBlend,v=>{CAPS.irBlend=v;saveLinks();applyIR()})};
+["in","out","bl"].forEach(k=>$("#capknobs").appendChild(CAPK[k]));
+/* ===================== DUAL AMP + STEREO STAGE ===================== */
+(function(){const s=$("#dualsel");AMPS.forEach((a,i)=>{const o=document.createElement("option");o.value=i;o.textContent=AMPUI[i][1];s.appendChild(o)});s.value=st.dual.amp;
+ s.onchange=()=>{init();st.dual.amp=+s.value;ampApply();flowUpd()};
+ $("#dualon").onclick=()=>{init();st.dual.on=!st.dual.on;pr("#dualon",st.dual.on);ampApply();wire()};
+ DK.bl=knob("BLEND",st.dual.blend,v=>{st.dual.blend=v;dualApply()});DK.sp=knob("SPREAD",st.dual.spread,v=>{st.dual.spread=v;dualApply()});DK.w=knob("STAGE WIDTH",st.stage,v=>{st.stage=v;stageApply()});
+ [DK.bl,DK.sp,DK.w].forEach(k=>$("#dualk").appendChild(k))})();
+/* ===================== SCENES ===================== */
+var SCN=[];try{SCN=JSON.parse(localStorage.getItem("hextone.scenes.v1")||"[]")||[]}catch(e){}
+function scnUI(){document.querySelectorAll("#scn button").forEach((b,i)=>b.classList.toggle("full",!!SCN[i]))}
+document.querySelectorAll("#scn button").forEach((b,i)=>{let tm=0,held=false;const L="ABCD"[i];
+ b.onpointerdown=()=>{held=false;clearTimeout(tm);tm=setTimeout(()=>{held=true;SCN[i]=snap();try{localStorage.setItem("hextone.scenes.v1",JSON.stringify(SCN))}catch(e){}scnUI();$("#scnmsg").textContent="Stored your current sound in scene "+L+".";if(navigator.vibrate)navigator.vibrate(25)},600)};
+ b.onpointerup=b.onpointerleave=b.onpointercancel=()=>clearTimeout(tm);
+ b.onclick=()=>{if(held)return;if(SCN[i]){applyPreset(SCN[i],"");$("#scnmsg").textContent="Scene "+L+" recalled."}else $("#scnmsg").textContent="Scene "+L+" is empty. Press and hold it to store your current sound."}});
+scnUI();
+/* ===================== TONE WRITER: describe a sound in words ===================== */
+function describeTone(txt){const t=" "+txt.toLowerCase()+" ",has=r=>r.test(t),pd={},notes=[];
+ let amp=5,why="classic British crunch";
+ const AM=[[/metal|djent|chug|high.?gain|heavy|thrash|shred|80s rock|hair|modern rock/,10,"high-gain British lead"],[/stoner|doom|desert|sludge|grunge|huge fuzz/,7,"hi-fi bass amp for fuzz"],
+  [/jangle|chime|chimey|sparkle|brit.?pop|indie|beatle/,0,"chimey Class A"],[/surf|twang|country|chicken|rockabilly|spring/,8,"blackface combo with spring"],
+  [/clean|glassy|jazz|neo.?soul|funk|r&b|gospel|worship/,9,"big blackface clean"],[/smooth|creamy|singing|violin|fusion|liquid/,1,"creamy cascading overdrive"],
+  [/blues|bluesy|texas|delta/,2,"tweed blues"],[/crunch|classic rock|rhythm|punk|grit|garage|ac.?dc/,5,"British plexi crunch"],[/ambient|shimmer|pad|post.?rock|space|dream|ethereal|cinematic/,4,"British studio clean"]];
+ for(const [r,i,w] of AM)if(has(r)){amp=i;why=w;break}
+ const a=AMPS[amp].def,av={...a};let gain=a.Gain;
+ if(has(/clean|pristine|sparkl|glassy|jazz/))gain=.22;if(has(/edge|break.?up|on the edge|bluesy/))gain=.45;if(has(/crunch|grit|dirty/))gain=.62;if(has(/lead|saturat|singing|sustain/))gain=Math.max(gain,.78);if(has(/high.?gain|metal|heavy|brutal/))gain=.9;av.Gain=gain;
+ if(has(/bright|glassy|crisp|cutting|sparkl|twang|spiky/)){av.Treble=.72;av.Presence=.68;notes.push("bright")}
+ if(has(/dark|warm|smooth|mellow|woody|round|vintage|jazz/)){av.Treble=.35;av.Presence=.35;notes.push("warm")}
+ if(has(/scoop|scooped/)){av.Mid=.28;notes.push("scooped mids")}if(has(/\bmids?\b|honk|punchy|nasal|cut through/)){av.Mid=.75;notes.push("strong mids")}
+ if(has(/tight|chug|djent/)){av.Bass=.38}if(has(/big|fat|huge|thick|heavy/)){av.Bass=.66}
+ const on=(id,v,sw)=>{pd[id]={on:true,v:v||{},sw:!!sw}};
+ if(has(/metal|djent|high.?gain|shred|tight/)){on("od",{Drive:.05,Tone:.65,Level:.85});notes.push("overdrive boost")}
+ if(has(/slap.?back|rockabilly|50s/)){on("dl",{Time:.09,Feedback:.1,Wet:.32});notes.push("slapback")}
+ else if(has(/delay|echo|repeat|ambient|space|post.?rock|lead|floating/)){on("dl",{Time:has(/ambient|space|post|dream/)?.62:.42,Feedback:has(/ambient|space|post|dream/)?.55:.32,Wet:.3});notes.push("delay")}
+ if(has(/spring|surf|twang/)){on("rv",{Decay:.5,Type:.05,Wet:.35});notes.push("spring reverb")}
+ else if(has(/reverb|room|hall|cathedral|space|ambient|wet|lush|dream|shimmer|church/)){on("rv",{Decay:has(/cathedral|ambient|space|shimmer|dream/)?.9:.55,Type:.3,Wet:.4});notes.push("reverb")}
+ else on("rv",{Decay:.35,Type:.65,Wet:.15});
+ if(has(/chorus|80s clean|shimmery|watery/)){on("ch",{Rate:.25,Depth:.45,Wet:.4});notes.push("chorus")}
+ if(has(/trem|tremolo|surf|pulsing|stutter/)){on("tr",{Rate:.45,Depth:.5,Wave:.2});notes.push("tremolo")}
+ if(has(/phase|phaser|swirl|swoosh|brown sound/)){on("ph",{Speed:.3});notes.push("phaser")}
+ if(has(/vibe|throb|leslie|uni/)){on("uv",{Speed:.35,Depth:.6});notes.push("vibe")}
+ if(has(/wah|quack|funk|cry/)){on("aw",{Pedal:.4,Auto:.7,Sens:.55,Vocal:.6});notes.push("auto-wah")}
+ if(has(/octave up|octavia|\bring mod/)){on("oc",{Fuzz:.6,Octave:.6,Level:.4});notes.push("octave fuzz")}
+ else if(has(/fuzz|fuzzy|sputter|velcro|stoner|desert/)){if(has(/bender|60s|british fuzz|raspy|tone ?bender/))on("tbd",{Attack:.75,Level:.45,Bias:.5});else on("fz",{Fuzz:.75,Tone:.5,Level:.38},has(/stoner|desert|silicon/));notes.push("fuzz")}
+ if(has(/whammy|pitch|dive|harmoni[sz]er|octave down|squeal/)){on("wh",{Treadle:1,Mode:has(/dive/)?.65:has(/down/)?.45:.05,Mix:1,Ramp:has(/dive/)?.5:0});notes.push("Warp pitch")}
+ if(has(/compress|squash|sustain|country|funk|chicken/)){on("cp",{Sustain:.45,Attack:.4,Level:.55});notes.push("compressor")}
+ if(has(/klon|transparent|push|boost/)&&!pd.od){on("td",{Gain:.3,Treble:.5,Output:.7});notes.push("transparent boost")}
+ if(has(/swell|pad|granular|texture|cloud/)){on("gr",{Size:.6,Dens:.6,Spread:.4,Wet:.6,Dry:.6});notes.push("granular texture")}
+ const q={ver:2,amp,m:.55,av,pd};return{q,summary:AMPUI[amp][1]+" ("+why+")"+(notes.length?", "+notes.join(", "):"")}}
+$("#dgo").onclick=()=>{const v=$("#dtxt").value.trim();if(!v){$("#dmsg").textContent="Describe a sound first, for example “warm bluesy crunch with a touch of echo”.";return}
+ const r=describeTone(v);applyPreset(r.q,"");$("#dmsg").textContent="Built: "+r.summary+". Fine-tune by ear, then save it in My Presets."};
+document.querySelectorAll("#dtags button").forEach(b=>b.onclick=()=>{$("#dtxt").value=b.textContent;$("#dgo").click()});
+/* ===================== AMP FACE + HEADER STATUS ===================== */
+function faceUpd(){const n=$("#facename");if(!n)return;const L=LINKS[st.amp]||{};n.textContent=AMPUI[st.amp][1];
+ $("#faceinfo").textContent=CAPT&&CAPT.active?"Running your capture: "+CAPT.name:(L.nam?"Capture linked: tap Start or play to load it":"Circuit model · "+((AMPS[st.amp].tb||[]).join(" / ")));
+ if(AK.Mid)AK.Mid.classList.toggle("dis",!!AMPS[st.amp].nomid)}
+setInterval(()=>{const h=$("#hstat");if(!h)return;const live=!!liveG;h.classList.toggle("live",live);h.textContent=live?"Live input":C&&C.state==="running"?"Engine ready":"Tap to start"},700);
+$("#hstat").onclick=()=>{init();if(!liveG)goTab("meters")};
+
 const SAVEK="hextone.session.v1";let lastSaved="";
 setInterval(()=>{try{const j=JSON.stringify(snap());if(j!==lastSaved){localStorage.setItem(SAVEK,j);lastSaved=j}}catch(e){}},3000);
 let sess=null;try{sess=JSON.parse(localStorage.getItem(SAVEK))}catch(e){}
-if(sess&&sess.pd){applyPreset(sess,"")}else applyPreset(ARTIST["DAVID GILMOUR"],"DAVID GILMOUR");
+if(sess&&sess.pd){applyPreset(sess,"")}else applyPreset(ARTIST["FLOATING LEAD"],"FLOATING LEAD");
 
 </script>
 </body>
