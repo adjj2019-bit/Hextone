@@ -435,81 +435,91 @@ registerProcessor("hx-gate",HxGate);
 /* ===== Capture player: runs Neural Amp Modeler (.nam) WaveNet and LSTM models, sample by sample ===== */
 function hxTanh(x){if(x>5)return 1;if(x<-5)return -1;const x2=x*x;return x*(135135+x2*(17325+x2*(378+x2)))/(135135+x2*(62370+x2*(3150+x2*28)))}
 function hxSig(x){return 1/(1+Math.exp(-x))}
-function hxActId(c){const n=typeof c==="string"?c:(c&&(c.type||c.name))||"Tanh";
- switch(n){case"Tanh":case"Fasttanh":case"FastTanh":return 0;case"ReLU":return 1;case"Hardtanh":case"HardTanh":return 2;case"LeakyReLU":return 3;case"Sigmoid":return 4;case"SiLU":case"Swish":return 5;case"Softsign":return 6;case"Identity":case"None":return 7;
- default:throw new Error("This capture uses the "+n+" activation, which HEXTONE can't run yet.")}}
-function hxAct(k,x){switch(k){case 0:return hxTanh(x);case 1:return x>0?x:0;case 2:return x<-1?-1:x>1?1:x;case 3:return x>0?x:.01*x;case 4:return hxSig(x);case 5:return x*hxSig(x);case 6:return x/(1+Math.abs(x));default:return x}}
+function hxActSpec(c){if(c==null||c==="")return{t:4};const n=typeof c==="string"?c:(c.type||c.name||"Tanh");
+ switch(n){case"Tanh":return{t:0};case"Fasttanh":case"FastTanh":return{t:0};case"ReLU":return{t:1};case"Hardtanh":case"HardTanh":return{t:2};
+  case"LeakyReLU":return{t:3,s:c.negative_slope!=null?c.negative_slope:0.01};case"Sigmoid":return{t:4};case"SiLU":case"Swish":return{t:5};case"Softsign":return{t:6};
+  case"Identity":case"None":return{t:7};case"PReLU":return{t:8,sl:Float64Array.from(c.negative_slopes||[c.negative_slope||0.01])};
+  case"LeakyHardtanh":case"LeakyHardTanh":return{t:9,mn:c.min_val!=null?c.min_val:-1,mx:c.max_val!=null?c.max_val:1,mns:c.min_slope!=null?c.min_slope:0.01,mxs:c.max_slope!=null?c.max_slope:0.01};
+  case"Hardswish":case"HardSwish":return{t:10};
+  default:throw new Error("This capture uses the "+n+" activation, which HEXTONE can't run yet.")}}
+function hxActF(sp,x,ch){switch(sp.t){case 0:return hxTanh(x);case 1:return x>0?x:0;case 2:return x<-1?-1:x>1?1:x;case 3:return x>0?x:sp.s*x;case 4:return hxSig(x);
+ case 5:return x*hxSig(x);case 6:return x/(1+(x<0?-x:x));case 8:{const s=sp.sl[ch<sp.sl.length?ch:sp.sl.length-1];return x>0?x:s*x}
+ case 9:return x<sp.mn?(x-sp.mn)*sp.mns+sp.mn:x>sp.mx?(x-sp.mx)*sp.mxs+sp.mx:x;case 10:{const c=x+3<0?0:x+3>6?6:x+3;return x*c/6}default:return x}}
+/* WaveNet player for both NAM generations: A1 (classic) and A2 (per-layer kernels and activations, bottlenecks, gating or blending, 1x1 heads, wide head convs, grouped convs). */
 function hxWaveNet(cfg,W){
  let p=0;const take=n=>{if(p+n>W.length)throw new Error("This capture's weights are shorter than its layout says.");const a=Float64Array.from(W.subarray(p,p+n));p+=n;return a};
- if(cfg.head!=null)throw new Error("This capture uses a newer post-head layout that HEXTONE can't run yet.");
+ /* grouped weights expanded to a full matrix: order is group, out, in, tap */
+ const takeG=(O,I,K,g)=>{g=g||1;if(O%g||I%g)throw new Error("Grouped layout doesn't divide evenly.");const M=new Float64Array(O*I*K),op=O/g,ip=I/g;
+  for(let G=0;G<g;G++)for(let i=0;i<op;i++)for(let j=0;j<ip;j++)for(let k=0;k<K;k++){if(p>=W.length)throw new Error("This capture's weights are shorter than its layout says.");M[((G*op+i)*I+G*ip+j)*K+k]=W[p++]}return M};
+ if(cfg.head!=null)throw new Error("This capture uses a post-stack head that HEXTONE can't run yet.");
  if(cfg.condition_dsp!=null)throw new Error("This capture uses a conditioning network that HEXTONE can't run yet.");
  const FILM=["conv_pre_film","conv_post_film","input_mixin_pre_film","input_mixin_post_film","activation_pre_film","activation_post_film","layer1x1_post_film","head1x1_post_film"];
  const MX=128,arrs=[];let rf=0;
+ const mk=(r,len)=>{const a=[];for(let i=0;i<r;i++)a.push(new Float64Array(len||MX));return a};
  for(const L of cfg.layers){
-  const I=L.input_size,Cn=L.condition_size,C=L.channels,B=L.bottleneck||C,dil=L.dilations;
-  let K=L.kernel_size;if(!K&&Array.isArray(L.kernel_sizes)){K=L.kernel_sizes[0];if(L.kernel_sizes.some(k=>k!==K))throw new Error("Mixed kernel sizes aren't supported yet.")}
-  if(!K||!Array.isArray(dil))throw new Error("This doesn't look like a WaveNet capture.");
-  if((L.groups_input||1)!==1||(L.groups_input_mixin||1)!==1)throw new Error("Grouped convolutions aren't supported yet.");
+  const I=L.input_size,Cn=L.condition_size||1,C=L.channels,B=L.bottleneck||C,dil=L.dilations;
+  if(!Array.isArray(dil)||!C)throw new Error("This doesn't look like a WaveNet capture.");
+  if(Cn!==1)throw new Error("This capture needs a conditioning network that HEXTONE can't run yet.");
   for(const f of FILM)if(L[f]&&L[f].active)throw new Error("This capture uses FiLM conditioning, which HEXTONE can't run yet.");
-  if(L.head1x1&&L.head1x1.active)throw new Error("This capture uses a head 1x1 layer, which HEXTONE can't run yet.");
-  let gated=!!L.gated;
-  if(L.gating_mode!=null){const g=Array.isArray(L.gating_mode)?L.gating_mode[0]:L.gating_mode;if(g==="gated"||g===true)gated=true;else if(g==="none"||g===false)gated=false;else throw new Error("Blended gating isn't supported yet.")}
-  let actc=L.activation;if(Array.isArray(actc)){const s=JSON.stringify(actc[0]);if(actc.some(a=>JSON.stringify(a)!==s))throw new Error("Per-layer activations aren't supported yet.");actc=actc[0]}
-  const act=hxActId(actc);
-  let H,hb,hk=1;if(L.head&&typeof L.head==="object"){H=L.head.out_channels;hb=!!L.head.bias;hk=L.head.kernel_size||1}else{H=L.head_size;hb=!!L.head_bias}
-  if(hk!==1)throw new Error("Wide head kernels aren't supported yet.");
-  const l1=!(L.layer1x1&&L.layer1x1.active===false);
-  const Z=gated?2*B:B,re=take(C*I),layers=[];
-  for(const d of dil){
-   const cw=take(Z*C*K),cb=take(Z),mw=take(Z*Cn),lw=l1?take(C*B):new Float32Array(0),lb=l1?take(C):new Float32Array(0);
+  const NL=dil.length,per=(v,def)=>{const out=[];for(let i=0;i<NL;i++)out.push(Array.isArray(v)?v[i]:(v==null?def:v));return out};
+  const Ks=Array.isArray(L.kernel_sizes)?L.kernel_sizes:per(L.kernel_size);
+  const acts=per(L.activation,"Tanh").map(hxActSpec);
+  let gms;if(L.gating_mode!=null)gms=per(L.gating_mode).map(g=>g==="gated"||g===true?1:g==="blended"?2:0);else gms=per(L.gated?1:0);
+  const secs=per(L.secondary_activation,null).map((s,i)=>gms[i]?hxActSpec(s==null||s===""?"Sigmoid":s):null);
+  const g1=L.groups_input||1,gm=L.groups_input_mixin||1,l1=!(L.layer1x1&&L.layer1x1.active===false),l1g=(L.layer1x1&&L.layer1x1.groups)||1;
+  const h1=!!(L.head1x1&&L.head1x1.active),Hh=h1?L.head1x1.out_channels:B,h1g=h1?(L.head1x1.groups||1):1;
+  let H,hb,hk=1,hd=1;if(L.head&&typeof L.head==="object"){H=L.head.out_channels;hb=!!L.head.bias;hk=L.head.kernel_size||1;hd=L.head.head_dilation||L.head.dilation||1}else{H=L.head_size;hb=!!L.head_bias}
+  const re=takeG(C,I,1,1),layers=[];
+  for(let li=0;li<NL;li++){const K=Ks[li],d=dil[li],gmode=gms[li],Z=gmode?2*B:B;
+   const cw=takeG(Z,C,K,g1),cb=take(Z),mw=takeG(Z,Cn,1,gm);
+   const lw=l1?takeG(C,B,1,l1g):null,lb=l1?take(C):null,hw1=h1?takeG(Hh,B,1,h1g):null,hb1=h1?take(Hh):null;
    const PAD=d*(K-1);rf+=PAD;
-   const X=[];for(let j=0;j<C;j++)X.push(new Float64Array(PAD+MX));
-   layers.push({d,PAD,cw,cb,mw,lw,lb,l1,X});
-  }
-  const hw=take(H*B),hbs=hb?take(H):new Float32Array(H);
-  const mk=(r)=>{const a=[];for(let i=0;i<r;i++)a.push(new Float64Array(MX));return a};
-  arrs.push({I,Cn,C,B,K,Z,H,gated,act,re,layers,hw,hb:hbs,z:mk(Z),a:mk(B),h:mk(B),out:mk(C),hout:mk(H)});
+   layers.push({K,d,PAD,Z,gmode,act:acts[li],sec:secs[li],cw,cb,mw,lw,lb,hw1,hb1,X:mk(C,PAD+MX),
+    nz:Array.from({length:Z*C},(_,q)=>{for(let k=0;k<K;k++)if(cw[q*K+k]!==0)return true;return false})})}
+  const hw=takeG(H,Hh,hk,1),hbs=hb?take(H):new Float64Array(H),HP=hd*(hk-1);rf+=HP;
+  arrs.push({I,C,B,H,Hh,h1,l1,re,layers,hw,hb:hbs,hk,hd,HP,hh:mk(Hh,HP+MX),z:mk(2*B),a:mk(B),out:mk(C),hout:mk(H)});
  }
  const headScale=W[p++];if(p!==W.length)throw new Error("This capture's weights don't match its layout ("+p+" of "+W.length+").");
  for(let i=0;i<arrs.length;i++){const A=arrs[i];
   if(i===0&&A.I!==1)throw new Error("Unexpected input size.");
-  if(i>0&&(A.I!==arrs[i-1].C||A.B!==arrs[i-1].H))throw new Error("Layer arrays don't chain together.")}
+  if(i>0&&(A.I!==arrs[i-1].C||A.Hh!==arrs[i-1].H))throw new Error("Layer arrays don't chain together.")}
  if(arrs[arrs.length-1].H!==1)throw new Error("Only single-output captures are supported.");
  const scale=Number.isFinite(headScale)?headScale:(cfg.head_scale||1);
  function runBlock(x,y,n,y0){
-  for(let ai=0;ai<arrs.length;ai++){const A=arrs[ai],C=A.C,B=A.B,Z=A.Z,K=A.K,Cn=A.Cn,act=A.act,z=A.z,a=A.a,h=A.h,Ls=A.layers;
-   /* rechannel into the first layer's input history */
+  for(let ai=0;ai<arrs.length;ai++){const A=arrs[ai],C=A.C,B=A.B,z=A.z,a=A.a,Ls=A.layers,Hh=A.Hh,HP=A.HP,hh=A.hh;
    const X0=Ls[0].X,P0=Ls[0].PAD;
-   if(ai===0){for(let c=0;c<C;c++){const w=A.re[c],Xc=X0[c];for(let t=0;t<n;t++)Xc[P0+t]=w*x[t]}for(let b=0;b<B;b++)h[b].fill(0,0,n)}
-   else{const Pv=arrs[ai-1].out,Ip=A.I;for(let c=0;c<C;c++){const Xc=X0[c];Xc.fill(0,P0,P0+n);for(let j=0;j<Ip;j++){const w=A.re[c*Ip+j],Pj=Pv[j];for(let t=0;t<n;t++)Xc[P0+t]+=w*Pj[t]}}
-    const ph=arrs[ai-1].hout;for(let b=0;b<B;b++)h[b].set(ph[b].subarray(0,n))}
-   for(let li=0;li<Ls.length;li++){const L=Ls[li],X=L.X,PAD=L.PAD,d=L.d,cw=L.cw,cb=L.cb,mw=L.mw;
-    for(let o=0;o<Z;o++){const zo=z[o],b0=cb[o];
-     if(Cn===1){const m=mw[o];for(let t=0;t<n;t++)zo[t]=b0+m*x[t]}else{zo.fill(b0,0,n)}}
-    if(K===3){const o0=PAD-2*d,o1=PAD-d,o2=PAD;
-     for(let j=0;j<C;j++){const Xj=X[j];
-      for(let o=0;o<Z;o++){const q=(o*C+j)*3,w0=cw[q],w1=cw[q+1],w2=cw[q+2],zo=z[o];
-       for(let t=0;t<n;t++)zo[t]+=w0*Xj[o0+t]+w1*Xj[o1+t]+w2*Xj[o2+t]}}}
-    else for(let j=0;j<C;j++){const Xj=X[j];
-     for(let k=0;k<K;k++){const off=PAD-d*(K-1-k);
-      for(let o=0;o<Z;o++){const w=cw[(o*C+j)*K+k];if(w===0)continue;const zo=z[o];for(let t=0;t<n;t++)zo[t]+=w*Xj[off+t]}}}
-    for(let b=0;b<B;b++){const ab=a[b],zb=z[b],hb=h[b];
-     if(A.gated){const zg=z[b+B];for(let t=0;t<n;t++){const v=(act===0?hxTanh(zb[t]):hxAct(act,zb[t]))*hxSig(zg[t]);ab[t]=v;hb[t]+=v}}
-     else if(act===0){for(let t=0;t<n;t++){const v=hxTanh(zb[t]);ab[t]=v;hb[t]+=v}}
-     else{for(let t=0;t<n;t++){const v=hxAct(act,zb[t]);ab[t]=v;hb[t]+=v}}}
-    /* residual output → next layer's input history (or this array's output) */
+   if(ai===0){for(let c=0;c<C;c++){const w=A.re[c],Xc=X0[c];for(let t=0;t<n;t++)Xc[P0+t]=w*x[t]}for(let q=0;q<Hh;q++)hh[q].fill(0,HP,HP+n)}
+   else{const Pv=arrs[ai-1].out,Ip=A.I;for(let c=0;c<C;c++){const Xc=X0[c];Xc.fill(0,P0,P0+n);for(let j=0;j<Ip;j++){const w=A.re[c*Ip+j];if(w===0)continue;const Pj=Pv[j];for(let t=0;t<n;t++)Xc[P0+t]+=w*Pj[t]}}
+    const ph=arrs[ai-1].hout;for(let q=0;q<Hh;q++){const d=hh[q],s=ph[q];for(let t=0;t<n;t++)d[HP+t]=s[t]}}
+   for(let li=0;li<Ls.length;li++){const L=Ls[li],X=L.X,PAD=L.PAD,d=L.d,K=L.K,Z=L.Z,cw=L.cw,cb=L.cb,mw=L.mw,nz=L.nz;
+    for(let o=0;o<Z;o++){const zo=z[o],b0=cb[o],m=mw[o];for(let t=0;t<n;t++)zo[t]=b0+m*x[t]}
+    for(let o=0;o<Z;o++){const zo=z[o];
+     for(let j=0;j<C;j++){if(!nz[o*C+j])continue;const Xj=X[j],q=(o*C+j)*K;
+      if(K===3){const w0=cw[q],w1=cw[q+1],w2=cw[q+2],o0=PAD-2*d,o1=PAD-d;for(let t=0;t<n;t++)zo[t]+=w0*Xj[o0+t]+w1*Xj[o1+t]+w2*Xj[PAD+t]}
+      else for(let k=0;k<K;k++){const w=cw[q+k];if(w===0)continue;const off=PAD-d*(K-1-k);for(let t=0;t<n;t++)zo[t]+=w*Xj[off+t]}}}
+    const act=L.act,sec=L.sec,gmode=L.gmode;
+    for(let b=0;b<B;b++){const ab=a[b],zb=z[b];
+     if(gmode===0){if(act.t===0)for(let t=0;t<n;t++)ab[t]=hxTanh(zb[t]);else if(act.t===3){const s=act.s;for(let t=0;t<n;t++){const v=zb[t];ab[t]=v>0?v:s*v}}else for(let t=0;t<n;t++)ab[t]=hxActF(act,zb[t],b)}
+     else{const zg=z[b+B];if(gmode===1)for(let t=0;t<n;t++)ab[t]=hxActF(act,zb[t],b)*hxActF(sec,zg[t],b);
+      else for(let t=0;t<n;t++){const al=hxActF(sec,zg[t],b),v=zb[t];ab[t]=al*hxActF(act,v,b)+(1-al)*v}}}
+    /* this layer's share of the head */
+    if(A.h1){for(let q=0;q<Hh;q++){const d2=hh[q],b1=L.hb1[q];for(let t=0;t<n;t++)d2[HP+t]+=b1;for(let b=0;b<B;b++){const w=L.hw1[q*B+b];if(w===0)continue;const ab=a[b];for(let t=0;t<n;t++)d2[HP+t]+=w*ab[t]}}}
+    else for(let b=0;b<B;b++){const d2=hh[b],ab=a[b];for(let t=0;t<n;t++)d2[HP+t]+=ab[t]}
+    /* residual into the next layer */
     const last=li===Ls.length-1,NX=last?null:Ls[li+1].X,NP=last?0:Ls[li+1].PAD;
     for(let c=0;c<C;c++){const dst=last?A.out[c]:NX[c],o0=last?0:NP,src=X[c];
      for(let t=0;t<n;t++)dst[o0+t]=src[PAD+t];
-     if(L.l1){const lb=L.lb[c];for(let t=0;t<n;t++)dst[o0+t]+=lb;for(let b=0;b<B;b++){const w=L.lw[c*B+b];if(w===0)continue;const ab=a[b];for(let t=0;t<n;t++)dst[o0+t]+=w*ab[t]}}}
-    /* keep the tail of this layer's history for the next block */
+     if(A.l1){const lb=L.lb[c];for(let t=0;t<n;t++)dst[o0+t]+=lb;for(let b=0;b<B;b++){const w=L.lw[c*B+b];if(w===0)continue;const ab=a[b];for(let t=0;t<n;t++)dst[o0+t]+=w*ab[t]}}}
     if(PAD>0)for(let c=0;c<C;c++)X[c].copyWithin(0,n,n+PAD)}
-   for(let q=0;q<A.H;q++){const hq=A.hout[q],bq=A.hb[q];hq.fill(bq,0,n);for(let b=0;b<B;b++){const w=A.hw[q*B+b],hb=h[b];for(let t=0;t<n;t++)hq[t]+=w*hb[t]}}
-  }
+   /* head convolution (1 tap in classic captures, up to 16 in A2) */
+   const hk=A.hk,hd=A.hd;
+   for(let q=0;q<A.H;q++){const hq=A.hout[q];hq.fill(A.hb[q],0,n);
+    for(let c=0;c<Hh;c++){const src=hh[c];for(let k=0;k<hk;k++){const w=A.hw[(q*Hh+c)*hk+k];if(w===0)continue;const off=HP-hd*(hk-1-k);for(let t=0;t<n;t++)hq[t]+=w*src[off+t]}}}
+   if(HP>0)for(let c=0;c<Hh;c++)hh[c].copyWithin(0,n,n+HP)}
   const out=arrs[arrs.length-1].hout[0];for(let t=0;t<n;t++)y[y0+t]=scale*out[t]}
  const xb=new Float32Array(MX);
  return{rf,arch:"WaveNet",
-  reset(){for(const A of arrs)for(const L of A.layers)for(const Xc of L.X)Xc.fill(0)},
+  reset(){for(const A of arrs){for(const L of A.layers)for(const Xc of L.X)Xc.fill(0);for(const h of A.hh)h.fill(0)}},
   run(x,y,n,ig,og){for(let s=0;s<n;s+=MX){const m=Math.min(MX,n-s);for(let t=0;t<m;t++)xb[t]=x[s+t]*ig;runBlock(xb,y,m,s);for(let t=0;t<m;t++)y[s+t]*=og}},
   step(v){xb[0]=v;const yy=[0];runBlock(xb,yy,1,0);return yy[0]}}}
 function hxLSTM(cfg,W){
@@ -1466,7 +1476,9 @@ function ampStage(n){
  if(DUAL&&ampB&&st.dual.on){DUAL.in.disconnect();n.connect(DUAL.in);DUAL.in.connect(amp.in);DUAL.in.connect(ampB.in);amp.out.connect(DUAL.pA);ampB.out.connect(DUAL.pB);return DUAL.out}
  if(DUAL)DUAL.in.disconnect();n.connect(amp.in);return amp.out}
 function capReply(s,d){if(d.type==="ok"){if(s.res)s.res({ok:true,arch:d.arch})}else if(d.type==="error"){if(s.res)s.res({ok:false,msg:d.msg})}
- else if(d.type==="cpu"){s.cpu=d.load;if(s===CAPT)capUI();if(d.load>.85)capMsg("This capture is too heavy for this device ("+Math.round(d.load*100)+"% of the audio time). On TONE3000, download the Lite or Feather version of it.")}}
+ else if(d.type==="cpu"){s.cpu=d.load;if(s===CAPT)capUI();
+  if(d.load>.8&&s.subs&&s.slim>0&&!s.step&&s.id){s.step=1;s.slim--;loadCapture(s,s.id).then(()=>capMsg("Switched to a lighter size of this capture ("+(s.slim+1)+" of "+s.subs+") so it plays smoothly on this device.")).catch(()=>{}).finally(()=>{setTimeout(()=>{s.step=0},3000)});return}
+  if(d.load>.85)capMsg("This capture is too heavy for this device ("+Math.round(d.load*100)+"% of the audio time). On TONE3000, download the Lite or Feather version of it.")}}
 var LIBMEM=new Map(),LIBP=null;
 function idb(){if(!LIBP)LIBP=new Promise((res,rej)=>{try{const r=indexedDB.open("hextone",1);r.onupgradeneeded=()=>r.result.createObjectStore("lib",{keyPath:"id"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});return LIBP}
 function libTx(mode,fn){return idb().then(db=>new Promise((res,rej)=>{const t=db.transaction("lib",mode),q=fn(t.objectStore("lib"));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})).catch(()=>null)}
@@ -1474,8 +1486,17 @@ async function libAll(){const r=await libTx("readonly",s=>s.getAll());return r||
 async function libGet(id){const r=await libTx("readonly",s=>s.get(id));return r||LIBMEM.get(id)}
 async function libPut(it){LIBMEM.set(it.id,it);await libTx("readwrite",s=>s.put(it))}
 async function libDel(id){LIBMEM.delete(id);await libTx("readwrite",s=>s.delete(id))}
+function namInfo(j){if(!j||!j.architecture)throw new Error("it isn't a NAM capture file");
+ if(j.architecture==="SlimmableContainer"){const S=(j.config&&j.config.submodels)||[];if(!S.length)throw new Error("this container has no models inside");
+  S.forEach(s=>{const a=s.model&&s.model.architecture;if(a!=="WaveNet"&&a!=="LSTM")throw new Error("one of its sizes uses the "+a+" format")});
+  const big=S[S.length-1].model;return{arch:"A2 · "+S.length+" sizes",n:big.weights.length,sr:big.sample_rate||j.sample_rate||48000,md:big.metadata||j.metadata||{}}}
+ if(j.architecture!=="WaveNet"&&j.architecture!=="LSTM")throw new Error("it uses the "+j.architecture+" format; HEXTONE plays WaveNet, LSTM and A2 slimmable captures");
+ if(!Array.isArray(j.weights)||!j.config)throw new Error("it isn't a NAM capture file");return{arch:j.architecture,n:j.weights.length,sr:j.sample_rate||48000,md:j.metadata||{}}}
 async function loadCapture(s,id){const it=await libGet(id);if(!it||it.kind!=="nam")throw new Error("That capture isn't in your library any more.");
- const j=JSON.parse(it.data),W=Float32Array.from(j.weights),md=j.metadata||{};
+ let j=JSON.parse(it.data);s.subs=null;
+ /* A2 slimmable container: several sizes of the same capture. Start with the biggest; step down by itself if the phone can't keep up. */
+ if(j.architecture==="SlimmableContainer"){const S=j.config.submodels;s.subs=S.length;if(s.slimFor!==id||s.slim==null||s.slim>=S.length){s.slim=S.length-1;s.slimFor=id}const top=j;j=S[s.slim].model;if(!j.sample_rate)j.sample_rate=top.sample_rate}
+ const W=Float32Array.from(j.weights),md=j.metadata||{};
  const p=new Promise(r=>{s.res=r});s.node.port.postMessage({type:"load",arch:j.architecture,config:j.config,weights:W},[W.buffer]);
  const r=await p;s.res=null;if(!r.ok)throw new Error(r.msg);
  s.norm=typeof md.loudness==="number"?Math.pow(10,(-18-md.loudness)/20):1;s.name=it.name;s.id=id;s.sr=j.sample_rate||md.sample_rate||48000;slotGains(s);return r}
@@ -1532,9 +1553,8 @@ function capUI(){const n=$("#capnow");if(!n)return;const L=LINKS[st.amp]||{};
  const f=$("#capfull");if(f){f.setAttribute("aria-pressed",!!L.full);f.disabled=!L.nam}flowUpd()}
 $("#namimp").onclick=()=>{init();$("#namfile").click()};$("#irimp").onclick=()=>{init();$("#irfiles").click()};
 $("#namfile").onchange=async e=>{const fs=[...e.target.files];e.target.value="";let last=null;
- for(const f of fs){try{const txt=await f.text();const j=JSON.parse(txt);if(!j||!j.architecture||!Array.isArray(j.weights)||!j.config)throw new Error("it isn't a NAM capture file");
-   if(j.architecture!=="WaveNet"&&j.architecture!=="LSTM")throw new Error("it uses the "+j.architecture+" format; HEXTONE plays WaveNet and LSTM captures");
-   const md=j.metadata||{},it={id:"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:"nam",name:String(md.name||f.name.replace(/\.nam$/i,"")).slice(0,60),arch:j.architecture,n:j.weights.length,sr:j.sample_rate||48000,type:md.gear_type||"",data:txt};
+ for(const f of fs){try{const txt=await f.text();const j=JSON.parse(txt);const nf=namInfo(j);
+   const md=nf.md,it={id:"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:"nam",name:String(md.name||f.name.replace(/\.nam$/i,"")).slice(0,60),arch:nf.arch,n:nf.n,sr:nf.sr,type:md.gear_type||"",data:txt};
    await libPut(it);last=it;capMsg("Added "+it.name+". Tap “Use as this amp” to play it.")}catch(err){capMsg("Couldn't add "+f.name+": "+(err.message||err)+".")}}
  await libRender();if(last&&fs.length===1&&!(LINKS[st.amp]||{}).nam)linkNam(last.id)};
 $("#irfiles").onchange=async e=>{const fs=[...e.target.files];e.target.value="";init();let last=null;
@@ -1666,7 +1686,7 @@ async function t3Go(kind){const key=(t3cfg().key||"").trim();
  const ch=b64u(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)));
  t3save({pend:{v,state,kind,amp:st.amp,t:Date.now()}});
  const q=new URLSearchParams({client_id:key,redirect_uri:t3redirect(),response_type:"code",code_challenge:ch,code_challenge_method:"S256",state,prompt:"select_tone",menubar:"true"});
- if(kind==="ir")q.set("format","ir");else{q.set("format","nam");q.set("architecture","1");q.set("gears","amp_amp-cab_pedal")}
+ if(kind==="ir")q.set("format","ir");else{q.set("format","nam");q.set("gears","amp_amp-cab_pedal")}
  location.href=T3+"/api/v1/oauth/authorize?"+q.toString()}
 async function t3Return(){const u=new URLSearchParams(location.search);if(!u.has("state")||!(u.has("code")||u.has("canceled")||u.has("error")))return;
  history.replaceState(null,"",t3redirect());const cfg=t3cfg(),p=cfg.pend;t3save({pend:null});goTab("board");setTimeout(()=>{const e=$("#c-cap");if(e)e.scrollIntoView({behavior:"smooth"})},300);
@@ -1686,8 +1706,8 @@ async function t3Return(){const u=new URLSearchParams(location.search);if(!u.has
    const nm=(title+(m.size&&m.size!=="custom"?" · "+m.size:m.name&&ms.length>1?" · "+m.name:"")).slice(0,60);
    if(u8[0]===82&&u8[1]===73&&u8[2]===70&&u8[3]===70){const b=await C.decodeAudioData(ab.slice(0));if(b.duration>3)throw new Error("IR longer than 3 s");
     const it={id:"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:"ir",name:nm,dur:b.duration,data:ab,src:"TONE3000"+(by?" · "+by:"")};await libPut(it);if(!firstI)firstI=it;n++}
-   else{const txt=new TextDecoder().decode(ab),j=JSON.parse(txt);if(j.architecture!=="WaveNet"&&j.architecture!=="LSTM"){skip=j.architecture;continue}
-    const md=j.metadata||{},it={id:"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:"nam",name:nm,arch:j.architecture,n:j.weights.length,sr:j.sample_rate||48000,type:md.gear_type||"",data:txt,src:"TONE3000"+(by?" · "+by:"")};
+   else{const txt=new TextDecoder().decode(ab),j=JSON.parse(txt);let nf;try{nf=namInfo(j)}catch(e){skip=j.architecture;continue}
+    const md=nf.md,it={id:"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:"nam",name:nm,arch:nf.arch,n:nf.n,sr:nf.sr,type:md.gear_type||"",data:txt,src:"TONE3000"+(by?" · "+by:"")};
     await libPut(it);if(!firstN)firstN=it;n++}}catch(e){skip=skip||(e.message||"")}}
   if(!n)throw new Error(skip?"its files use a format HEXTONE can’t play yet ("+skip+")":"no files downloaded");
   const L=LINKS[st.amp]=LINKS[st.amp]||{};if(firstN)L.nam=firstN.id;if(firstI)L.irA=firstI.id;saveLinks();await libRender();
