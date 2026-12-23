@@ -254,6 +254,8 @@ body{font-family:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-
 .writer{display:grid;gap:8px}.writer textarea{font:13px/1.45 "Outfit",sans-serif;min-height:64px}
 .wtags{display:flex;flex-wrap:wrap;gap:6px}.wtags button{font:inherit;font-size:11px;padding:7px 10px;border-radius:999px;border:1px solid rgba(214,179,106,.25);background:#141416;color:#cfc9bd}
 .cabk .kn b{font-size:8px;letter-spacing:.1em;color:#cfc9bd}.cabk .dial{width:36px;height:36px}
+.t3sp{margin-top:10px;padding:14px;border-radius:14px;border:1px solid rgba(214,179,106,.45);background:linear-gradient(160deg,rgba(214,179,106,.12),rgba(0,0,0,.25))}.t3sp p{margin:8px 0 0;color:#d9d2c4;font-size:12.5px;line-height:1.45}
+.t3logo{font:700 20px/1 Outfit,system-ui,sans-serif;letter-spacing:.04em;color:#f3efe6}.t3logo b{color:#ff4d2e}
 .duorow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -279,7 +281,8 @@ body{font-family:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-
 <div class="card ampface" id="c-face"><div class="tolex"><div class="ftop"><div><div class="fname" id="facename">CREAM OD 100</div><div class="finfo" id="faceinfo"></div></div><div class="ftubes" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div></div><div class="plate"><div class="faceknobs" id="faceknobs"></div></div></div>
 <div class="card" id="c-cap"><div class="cardh"><b>CAPTURE LAB · NAM &amp; IR</b></div>
 <div class="desc">Play real amp, pedal and cabinet captures. Download free .nam captures and .wav IRs from tone3000.com, import them here, then make any amp in the vault play them.</div>
-<div class="row"><button class="btn gold" id="namimp">Import captures (.nam)</button><button class="btn" id="irimp">Import IRs (.wav)</button></div>
+<div class="row"><button class="btn gold" id="t3nam">Browse TONE3000 captures</button><button class="btn" id="t3ir">TONE3000 IRs</button></div><div class="row"><button class="btn" id="namimp">Captures from Files</button><button class="btn" id="irimp">IRs from Files</button></div>
+<div class="t3sp" id="t3splash" hidden><div class="t3logo">TONE<b>3000</b></div><p>HEXTONE partners with TONE3000 for NAM captures and IRs: thousands of real amps, pedals and cabinets, captured by players and free to use. Sign in or make a free account, pick a tone, and it loads straight into HEXTONE.</p><div class="row"><button class="btn gold" id="t3go">Continue to TONE3000</button><button class="btn" id="t3no">Not now</button></div></div>
 <input type="file" id="namfile" accept=".nam,application/json,application/octet-stream,text/plain" multiple hidden><input type="file" id="irfiles" accept=".wav,audio/wav,audio/x-wav" multiple hidden>
 <div class="capline"><span class="lab">THIS AMP PLAYS</span><b id="capnow">Circuit model</b></div>
 <div class="row"><button class="tgbig" id="capfull" aria-pressed="false"><i></i><span>Capture includes a cab<em>Skip the cab sim and IRs</em></span></button></div>
@@ -292,7 +295,7 @@ body{font-family:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-
 <div class="card" id="c-cab"><div class="cardh"><b>CAB &amp; MIC</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div>
 <div class="cabwrap"><div class="spkw"><div class="spk" id="spk"><i class="cone"></i><i class="dcap"></i><b class="pin a" id="pinA" tabindex="0">A</b><b class="pin b" id="pinB" tabindex="0">B</b></div><div class="zone">CENTER = BRIGHT · EDGE = WARM</div></div>
 <div class="cabsel"><label>Cabinet<select id="cabsel"></select></label><label>Speaker<select id="spksel"></select></label><label>Mic A<select id="micA"></select></label><label>Mic B<select id="micB"></select></label></div></div>
-<div class="row"><button class="btn" id="irload">Import IRs (.wav)</button><button class="btn" id="irclear">Use built-in cab</button><span class="msg" id="irstatus">Built-in cabinet simulation active.</span></div>
+<div class="row"><button class="btn gold" id="irload">Load IR from TONE3000</button><button class="btn" id="irfile2">IR from Files</button><button class="btn" id="irclear">Use built-in cab</button><span class="msg" id="irstatus">Built-in cabinet simulation active.</span></div>
 <div class="lk cabk" id="cabknobs"></div>
 <div class="row"><button class="btn" id="orbit" aria-pressed="false">⟳ Mic Orbit</button><span class="lab">Speed</span><input type="range" id="orsp" min="0" max="100" value="30" aria-label="Orbit speed" style="flex:1;min-width:80px"></div><button class="lon" id="cabon" aria-pressed="true">CAB SIM ON</button></div>
 <div class="duo">
@@ -370,6 +373,11 @@ body{font-family:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-
 </section>
 
 <section class="view" id="v-settings">
+<div class="card" id="c-t3"><div class="cardh"><b>TONE3000</b></div><div class="t3logo">TONE<b>3000</b></div>
+<div class="desc">Connect once and “Browse TONE3000” opens their catalogue: pick a capture or IR and it drops straight into HEXTONE, no downloading. Free for independent players.</div>
+<ol class="steps"><li>Sign in at <b>tone3000.com</b>, open <b>Settings › API</b> and create a <b>publishable key</b> (it starts with t3k_pub or similar; never use the secret key).</li><li>Add this redirect URL there: <b id="t3ru"></b></li><li>Paste the publishable key here and tap Save.</li></ol>
+<div class="row"><input type="text" id="t3key" placeholder="TONE3000 publishable key" autocomplete="off" aria-label="TONE3000 publishable key"><button class="btn gold" id="t3save">Save</button></div>
+<div class="row"><button class="btn" id="t3nam2">Browse TONE3000 now</button></div><div class="msg" id="t3msg"></div></div>
 <div class="card"><div class="cardh"><b>NUX AMP + IPHONE SETUP</b></div>
 <ol class="steps">
 <li><b>Open HEXTONE in Safari, not in the Claude app.</b> The Claude app’s viewer blocks every page from the microphone and USB inputs. Put this HTML file on any https:// host (for example drag it onto Netlify Drop, or a GitHub Pages site), then open that address in Safari. A file opened from the Files app won’t work either, because it isn’t https.</li>
@@ -540,26 +548,75 @@ registerProcessor("hx-nam",HxNam);
 /* ===== WARP: expression pitch shifter (two crossfaded grains), with auto-dive ramp on each pick attack ===== */
 class HxWarp extends AudioWorkletProcessor{
  static get parameterDescriptors(){return[{name:"shift",defaultValue:12},{name:"mix",defaultValue:1},{name:"ramp",defaultValue:0}]}
- constructor(){super();this.N=1<<16;this.b=new Float32Array(this.N);this.w=0;this.p=0;this.cur=0;this.env=0;this.slow=0;this.rp=0;this.r=1;this.k=0}
- rd(d){const N=this.N,M=N-1;let pos=this.w-d;const i=Math.floor(pos),f=pos-i,a=this.b[i&M],c=this.b[(i+1)&M];return a+(c-a)*f}
+ constructor(){super();this.N=1<<16;this.M=this.N-1;this.b=new Float32Array(this.N);this.w=0;this.cur=0;this.env=0;this.slow=0;this.rp=0;this.r=1;this.k=0;
+  this.hd=[{d:64,age:0,life:0},{d:64,age:0,life:0}];this.started=0;this.ph=0;
+  this.z=[0,0,0,0,0,0,0,0];this.c=[1,0,0,0,0];this.cr=0;this.sm=1-Math.exp(-1/(sampleRate*0.012))}
+ /* 4th-order low-pass before writing when shifting up, so high notes don't fold back as aliasing. */
+ coef(r){const fc=Math.min(0.45,0.47/Math.max(1,r));if(Math.abs(fc-this.cr)<0.002)return;this.cr=fc;
+  if(fc>=0.449){this.c=[1,0,0,0,0];return}const w0=2*Math.PI*fc,cs=Math.cos(w0),al=Math.sin(w0)/(2*0.7071),a0=1+al;
+  this.c=[(1-cs)/2/a0,(1-cs)/a0,(1-cs)/2/a0,-2*cs/a0,(1-al)/a0]}
+ aa(x){const c=this.c;if(c[1]===0)return x;const z=this.z;
+  let y=c[0]*x+c[1]*z[0]+c[2]*z[1]-c[3]*z[2]-c[4]*z[3];z[1]=z[0];z[0]=x;z[3]=z[2];z[2]=y;
+  const y2=c[0]*y+c[1]*z[4]+c[2]*z[5]-c[3]*z[6]-c[4]*z[7];z[5]=z[4];z[4]=y;z[7]=z[6];z[6]=y2;return y2}
+ rd(d){const pos=this.w-d,i=Math.floor(pos),f=pos-i,M=this.M,b=this.b;
+  /* 4-point cubic interpolation: much cleaner than straight-line reads for big pitch jumps */
+  const y0=b[(i-1)&M],y1=b[i&M],y2=b[(i+1)&M],y3=b[(i+2)&M],c1=0.5*(y2-y0),c2=y0-2.5*y1+2*y2-0.5*y3,c3=0.5*(y3-y0)+1.5*(y1-y2);
+  return((c3*f+c2)*f+c1)*f+y1}
+ /* SOLA splice: start the new grain where its waveform lines up with the grain that is playing, so there is no warble or flanging. */
+ align(base,other,r,S,W){const b=this.b,M=this.M,w=this.w;let best=0,bv=-2;
+  const corr=(dl,st)=>{let s=0,ea=0,eb=0;for(let k=0;k<W;k+=st){const o=Math.round(k*r),a=b[(w-dl+o)&M],c=b[(w-other+o)&M];s+=a*c;ea+=a*a;eb+=c*c}return s/Math.sqrt(ea*eb+1e-12)};
+  for(let dd=0;dd<=S;dd+=3){const v=corr(base+dd,3);if(v>bv){bv=v;best=dd}}
+  const lo=Math.max(0,best-3),hi=Math.min(S,best+3);for(let dd=lo;dd<=hi;dd++){const v=corr(base+dd,1);if(v>bv){bv=v;best=dd}}
+  return base+best}
  process(ins,outs,P){const o=outs[0];if(!o||!o[0])return true;const y=o[0],i=ins[0],x=i&&i[0];if(!x){y.fill(0);return true}
-  const M=this.N-1,b=this.b,mix=P.mix[0],ramp=P.ramp[0],sr=sampleRate;
+  const M=this.M,b=this.b,mix=P.mix[0],ramp=P.ramp[0],sr=sampleRate,H=this.hd;
   const rel=ramp>0?1-1/(sr*(0.04+ramp*1.6)):0;
-  for(let n=0;n<x.length;n++){const s=x[n];b[this.w]=s;
+  for(let n=0;n<x.length;n++){const s=x[n];
    const a=s<0?-s:s;this.env=a>this.env?a:this.env*0.9993;this.slow+=(this.env-this.slow)*0.0004;
    const tgt=P.shift.length>1?P.shift[n]:P.shift[0];let eff=tgt;
    if(ramp>0){if(this.env>this.slow*2.2+0.004&&this.rp<0.3)this.rp=1;this.rp*=rel;eff=tgt*this.rp}
-   this.cur+=(eff-this.cur)*0.0025;
-   if((this.k++&15)===0)this.r=Math.pow(2,this.cur/12);
-   const r=this.r,Wn=(r<1?0.06:0.035)*sr;
-   this.p+=(1-r)/Wn;if(this.p>=1)this.p-=1;else if(this.p<0)this.p+=1;
-   const p1=this.p,p2=p1<.5?p1+.5:p1-.5,w1=Math.sin(Math.PI*p1),w2=Math.sin(Math.PI*p2);
-   const wet=this.rd(p1*Wn+2)*w1*w1+this.rd(p2*Wn+2)*w2*w2;
+   this.cur+=(eff-this.cur)*this.sm;
+   if((this.k++&15)===0){this.r=Math.pow(2,this.cur/12);this.coef(this.r)}
+   b[this.w]=this.aa(s);this.w=(this.w+1)&M;
+   const r=this.r,L=Math.round(sr*(r>2.1?0.024:r>1?0.032:r>0.45?0.046:0.06)),W=Math.round(sr*0.007),S=Math.round(sr*0.0125),dmin=Math.max(48,Math.ceil(W*r)+8);
+   let wet=0;const ph0=this.ph;this.ph+=1/L;if(this.ph>=1)this.ph-=1;
+   for(let h=0;h<2;h++){const g=H[h],t=h?(this.ph+0.5)%1:this.ph,tp=h?(ph0+0.5)%1:ph0;
+    if(t<tp||!this.started||g.d<dmin*0.5||g.d>this.N-4){const base=dmin+(r>1?(r-1)*L*(1-t):0);
+     g.d=this.started?this.align(base,H[1-h].d,r,S,W):base;if(h===1)this.started=1}
+    const wv=Math.sin(Math.PI*t);wet+=this.rd(g.d)*wv*wv;g.d+=1-r}
    const amt=Math.min(1,Math.abs(this.cur)*2)*mix;
-   y[n]=s*(1-amt)+wet*amt;
-   this.w=(this.w+1)&M}
+   y[n]=s*(1-amt)+wet*amt}
+  for(let c=1;c<o.length;c++)o[c].set(y);
   return true}}
 registerProcessor("hx-warp",HxWarp);
+/* Tube stages with memory: grid-current bias shift in the preamp (the bloom and sputter of a pushed valve) and supply sag in the power amp.
+   Antiderivative anti-aliasing keeps the distortion smooth instead of fizzy. */
+const LN2=Math.log(2);
+const lc=z=>{const a=z<0?-z:z;return a+Math.log1p(Math.exp(-2*a))-LN2};
+class HxTube extends AudioWorkletProcessor{
+ static get parameterDescriptors(){return[{name:"k",defaultValue:2},{name:"mode",defaultValue:0},{name:"sag",defaultValue:0.4},{name:"bias",defaultValue:0.04},{name:"blk",defaultValue:0.5}]}
+ constructor(){super();this.xp=0;this.Fp=0;this.cb=0;this.env=0;this.gs=1;this.first=1}
+ process(ins,outs,P){const o=outs[0];if(!o||!o[0])return true;const y=o[0],i=ins[0],x=i&&i[0];if(!x){y.fill(0);return true}
+  const k=Math.max(0.05,P.k[0]),mode=P.mode[0],sag=P.sag[0],bi=P.bias[0],blk=P.blk[0],sr=sampleRate;
+  const leak=Math.exp(-1/(sr*0.035)),chg=(1-Math.exp(-1/(sr*0.003)))*blk,eA=1-Math.exp(-1/(sr*0.006)),eR=1-Math.exp(-1/(sr*0.09)),gR=1-Math.exp(-1/(sr*0.14)),gA=1-Math.exp(-1/(sr*0.012));
+  const tb=Math.tanh(k*bi);
+  const f0=v=>v>=0?Math.tanh(k*v):-(1-Math.exp(1.5*k*v))/1.5;
+  const F0=v=>v>=0?lc(k*v)/k:-v/1.5+(Math.exp(1.5*k*v)-1)/(2.25*k);
+  const f1=v=>Math.tanh(k*(v+bi))-tb;
+  const F1=v=>lc(k*(v+bi))/k-tb*v;
+  for(let n=0;n<x.length;n++){let v=x[n],out;
+   if(mode<0.5){v-=this.cb;
+    const F=F0(v),d=v-this.xp;out=this.first?f0(v):(d>1e-5||d<-1e-5)?(F-this.Fp)/d:f0(0.5*(v+this.xp));
+    if(v>0)this.cb+=v*chg;this.cb*=leak}
+   else{const g=this.gs;v=v/g;
+    const F=F1(v),d=v-this.xp;out=(this.first?f1(v):(d>1e-5||d<-1e-5)?(F-this.Fp)/d:f1(0.5*(v+this.xp)))*g;
+    const a=out<0?-out:out;this.env+=(a-this.env)*(a>this.env?eA:eR);
+    const tg=1/(1+sag*0.9*this.env);this.gs+=(tg-this.gs)*(tg<this.gs?gA:gR);
+    this.Fp=F;this.xp=v;this.first=0;y[n]=out;continue}
+   this.Fp=F0(v);this.xp=v;this.first=0;y[n]=out}
+  for(let c=1;c<o.length;c++)o[c].set(y);
+  return true}}
+registerProcessor("hx-tube",HxTube);
 `;
 /* The Claude app (and any sandboxed iframe) refuses microphone/USB capture for every page. Detect it so the user is told plainly. */
 const FRAMED=(()=>{try{return window.self!==window.top}catch(e){return true}})();
@@ -789,7 +846,7 @@ function tsSet(name,t,m,l,amp){if(!C||!amp||!amp.iir)return;let n;try{const d=ts
  const g=G(0),now=C.currentTime;amp.tsIn.connect(n);n.connect(g);g.connect(amp.tsOut);g.gain.setTargetAtTime(1,now,.008);
  const old=amp.tsCur,A0=amp;if(old){old.g.gain.setTargetAtTime(0,now,.008);setTimeout(()=>{try{A0.tsIn.disconnect(old.n);old.g.disconnect()}catch(e){}},150)}amp.tsCur={n,g}}
 function ampApplyTo(amp,ai,tubes){if(!C||!amp)return;const a=AMPS[ai],v=st.av,S=st.sw,dv=!!a.dumble,[g0,g1]=a.g,PT=PRET[tubes.pre]||PRET["12AX7"],PW=PWRT[tubes.pw]||PWRT["6L6"],cabOn=!!(st.cab&&st.cab.on),key=a.name+tubes.pre+tubes.pw,mid=a.nomid?.99:v.Mid;
- if(amp.cur!==key){amp.sh.curve=triode(a.k*PT.k*.8);amp.sh1b.curve=triode(a.k*PT.k);amp.sh2.curve=tube(a.k2*PW.k*(1+PW.sag*.35),.04);T(amp.vx.frequency,a.vf||650);T(amp.cpl.frequency,a.cpl||40);amp.cur=key;amp.tsKey=""}
+ if(amp.cur!==key){amp.sh.curve=triode(a.k*PT.k*.8);if(amp.tp){amp.sh1b.curve=null;amp.sh2.curve=null}else{amp.sh1b.curve=triode(a.k*PT.k);amp.sh2.curve=tube(a.k2*PW.k*(1+PW.sag*.35),.04)}T(amp.vx.frequency,a.vf||650);T(amp.cpl.frequency,a.cpl||40);amp.cur=key;amp.tsKey=""}
  const tot=g0*Math.pow(g1/g0,v.Gain)*PT.g*(dv&&!S.rock?.6:1),sq=Math.sqrt(tot);
  T(amp.pre.gain,sq);T(amp.pre2.gain,sq);T(amp.hp.frequency,a.hp);T(amp.bri.gain,(a.bc||0)*(1-v.Gain));T(amp.kb.gain,-(a.kb||2)*v.Gain);
  T(amp.cab.frequency,cabOn?20000:a.cab);T(amp.cab2.frequency,cabOn?22000:a.cab*1.5);
@@ -798,7 +855,8 @@ function ampApplyTo(amp,ai,tubes){if(!C||!amp)return;const a=AMPS[ai],v=st.av,S=
  if(tk!==amp.tsKey){amp.tsKey=tk;clearTimeout(amp.tsT);const go=()=>tsSet(tn,v.Treble,mid,v.Bass,amp);if(amp.tsCur)amp.tsT=setTimeout(go,25);else go()}
  const c=a.vc||[0,0,0,0];
  T(amp.vb.gain,c[0]+PW.lo+(dv?(S.deep?5:-4):0));T(amp.vx.gain,c[1]+PW.mid+(dv?(S.deep?-4:4):0));T(amp.br.gain,c[2]+PT.br+PW.hf*.5+(dv&&S.bright?5:0));T(amp.rj.gain,c[3]+PW.hf*.5+(dv?(S.rock?2:-5):0));
- const pd=.55+.9*st.m;T(amp.st2.gain,a.g2*pd);T(amp.o.gain,1.5*a.trim*st.m/pd)}
+ const pd=.55+.9*st.m;T(amp.st2.gain,a.g2*pd);if(amp.tp){const P=(n,k,x)=>n.parameters.get(k).setTargetAtTime(x,C.currentTime,.03);P(amp.tp[0],"k",a.k*PT.k);P(amp.tp[0],"blk",.25+.6*v.Gain);P(amp.tp[1],"k",a.k2*PW.k*(1+PW.sag*.15));P(amp.tp[1],"sag",PW.sag*(.35+.9*st.m));P(amp.tp[1],"bias",.04)}
+ T(amp.o.gain,1.5*a.trim*st.m/pd)}
 function ampApply(){if(!C)return;ampApplyTo(amp,st.amp,st.tubes);if(ampB){const b=AMPS[st.dual.amp];ampApplyTo(ampB,st.dual.amp,{pre:b.tb[0],pw:b.tb[1]})}dualApply()}
 function wire(){const on=g=>PEDALS.filter(p=>p.group===g&&st.pd[p.id].on).map(p=>NP[p.id]);
  input.disconnect();input.connect(mixD);input.connect(CU.gA);input.connect(tunA);if(keyA)input.connect(keyA);if(TM.sp)input.connect(TM.sp);CU.gate.disconnect();CU.out.disconnect();amp.out.disconnect();if(ampB)ampB.out.disconnect();if(CAPT)CAPT.out.disconnect();if(DUAL)DUAL.out.disconnect();PEDALS.forEach(p=>NP[p.id].out.disconnect());EQ.out.disconnect();LM.out.disconnect();CAB.out.disconnect();
@@ -830,14 +888,14 @@ function knob(label,v0,cb){const w=document.createElement("div");w.className="kn
 function buildCab(){const i=G(),o=G(),hp=F("highpass",70,.7),cl=F("lowshelf",150),cr=F("peaking",100,1.2),cb=F("peaking",250,1),sr=F("peaking",100,1.3),s1=F("peaking",400,1),s2=F("peaking",2000,1.2),s3=F("peaking",4000,1.2),l1=F("lowpass",5000,.7),l2=F("lowpass",6500,.7);
  chain(i,hp,cl,cr,cb,sr,s1,s2,s3,l1,l2);
  const ir=C.createConvolver(),irWet=G(0),cabDry=G(1),cabSum=G();
- const irB=C.createConvolver(),irBWet=G(0);ir.normalize=false;irB.normalize=false;hp.connect(ir);ir.connect(irWet);irWet.connect(o);hp.connect(irB);irB.connect(irBWet);irBWet.connect(o);l2.connect(cabDry);cabDry.connect(cabSum);
+ const irB=C.createConvolver(),irBWet=G(0);ir.normalize=false;irB.normalize=false;hp.connect(ir);ir.connect(irWet);irWet.connect(o);hp.connect(irB);irB.connect(irBWet);irBWet.connect(o);const cv0=C.createConvolver(),cv1=C.createConvolver(),cg0=G(0),cg1=G(0),synIn=G();cv0.normalize=false;cv1.normalize=false;hp.connect(cabDry);cabDry.connect(synIn);synIn.connect(cv0);synIn.connect(cv1);cv0.connect(cg0);cv1.connect(cg1);cg0.connect(o);cg1.connect(o);
  const mk=()=>{const mi=G(),dl=C.createDelay(.01),plp=F("lowpass",8000,.7),ppk=F("peaking",3500,1),plo=F("lowshelf",150),pmid=F("peaking",1200,1),m=[F("peaking",100,1),F("peaking",500,1),F("peaking",3000,1),F("peaking",8000,1)],mhp=F("highpass",80,.7),mlp=F("lowpass",12000,.7),prox=F("lowshelf",200),ang=F("highshelf",4000),mo=G();
   chain(mi,dl,plp,ppk,plo,pmid,...m,mhp,mlp,prox,ang,mo);return{in:mi,out:mo,dl,plp,ppk,plo,pmid,m,mhp,mlp,prox,ang}};
  const A=mk(),B=mk(),ga=G(1),gb=G(0),sum=G(),rs=G(.4),conv=C.createConvolver(),rg=G(.15);
  cabSum.connect(A.in);cabSum.connect(B.in);A.out.connect(ga);B.out.connect(gb);ga.connect(sum);gb.connect(sum);sum.connect(o);
  const n=C.sampleRate*.45|0,b=C.createBuffer(2,n,C.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);let y=0;for(let k=0;k<n;k++){const t=k/n;y+=((Math.random()*2-1)-y)*(.5-.35*t);d[k]=y*Math.pow(1-t,3)*2}}
- conv.buffer=b;sum.connect(rs);rs.connect(conv);conv.connect(rg);rg.connect(o);
- return{in:i,out:o,o,hp,cl,cr,cb,sr,s1,s2,s3,l1,l2,A,B,ga,gb,rg,ir,irWet,cabDry,irB,irBWet}}
+ conv.buffer=b;cg0.connect(rs);cg1.connect(rs);rs.connect(conv);conv.connect(rg);rg.connect(o);
+ return{in:i,out:o,o,hp,cl,cr,cb,sr,s1,s2,s3,l1,l2,A,B,ga,gb,rg,ir,irWet,cabDry,irB,irBWet,cv:[cv0,cv1],cg:[cg0,cg1],ca:0}}
 function cabApply(){if(!C||!CAB)return;const c=st.cab,ct=CABT[c.type]||CABT["2x12 Open"],sp=SPK[c.spk]||SPK["Celestion Greenback"],lerp=(a,b,t)=>a+(b-a)*t;
  T(CAB.hp.frequency,ct.hp);T(CAB.cl.gain,ct.lo);CAB.cr.frequency.value=ct.res[0];T(CAB.cr.gain,ct.res[1]);CAB.cb.frequency.value=ct.box[0];T(CAB.cb.gain,ct.box[1]);
  CAB.sr.frequency.value=sp.r[0];T(CAB.sr.gain,sp.r[1]);CAB.sr.Q.value=sp.r[2];
@@ -846,7 +904,7 @@ function cabApply(){if(!C||!CAB)return;const c=st.cab,ct=CABT[c.type]||CABT["2x1
   M.plp.frequency.value=lerp(10000,3200,u)*(r>1?.8:1);T(M.ppk.gain,lerp(4.5,-2.5,u));T(M.plo.gain,lerp(-1.5,3,u)+(r>1?2:0));T(M.pmid.gain,lerp(0,1.5,u));
   mm.eq.forEach((e,k)=>{const f=M.m[k];f.frequency.value=e[0];T(f.gain,e[1]);f.Q.value=e[2]});
   M.mhp.frequency.value=mm.hp;M.mlp.frequency.value=Math.min(mm.lp,15000-d*140);T(M.prox.gain,mm.prox*dn*7);T(M.ang.gain,-c.angle*.14);M.dl.delayTime.value=d*.0000292};
- mic(CAB.A,c.A);mic(CAB.B,c.B);const bl=c.B.on?c.blend:0;T(CAB.ga.gain,Math.cos(bl*Math.PI/2));T(CAB.gb.gain,c.B.on?Math.sin(bl*Math.PI/2):0);T(CAB.rg.gain,c.room*.9);T(CAB.o.gain,sp.g)}
+ mic(CAB.A,c.A);mic(CAB.B,c.B);const bl=c.B.on?c.blend:0;T(CAB.ga.gain,Math.cos(bl*Math.PI/2));T(CAB.gb.gain,c.B.on?Math.sin(bl*Math.PI/2):0);T(CAB.rg.gain,c.room*.9);T(CAB.o.gain,sp.g);cabQ()}
 function ampDefaults(i){const a=AMPS[i];st.tubes={pre:a.tb[0],pw:a.tb[1]};const d=a.dc,c=st.cab;c.type=d[0];c.spk=d[1];c.A.mic=d[2];c.B.mic=d[3];c.B.on=false;c.A.x=.4;c.A.y=.1;c.B.x=.6;c.B.y=.4;c.A.d=5;c.B.d=14;c.angle=0;c.blend=.5;c.room=.15}
 function tubeUI(){const a=AMPS[st.amp];if(!$("#tpre"))return;if(!a.tl.pre.includes(st.tubes.pre))st.tubes.pre=a.tb[0];if(!a.tl.pw.includes(st.tubes.pw))st.tubes.pw=a.tb[1];
  [["pre","#tpre"],["pw","#tpw"]].forEach(([k,sel])=>{const box=$(sel);box.innerHTML="";a.tl[k].forEach(n=>{const b=document.createElement("button");b.className="btn";b.textContent=n;b.setAttribute("aria-pressed",st.tubes[k]===n);b.onclick=()=>{init();st.tubes[k]=n;tubeUI();ampApply()};box.appendChild(b)})});
@@ -1349,7 +1407,7 @@ document.querySelectorAll("#v-lab [data-s]").forEach(b=>b.onclick=()=>tmCatch(+b
 $("#tmstop").onclick=()=>{stopPlay();$("#tmmsg").textContent="Loop stopped."};
 function tmTick(){const b=$("#tmb");if(b)b.style.width=Math.max(0,Math.min(100,(mi+60)/60*100))+"%"}
 function micPos(M,P){const lerp=(a,b,t)=>a+(b-a)*t,r=Math.min(1.3,Math.hypot(P.x,P.y)),u=Math.min(1,r/.95);M.plp.frequency.value=lerp(10000,3200,u)*(r>1?.8:1);M.ppk.gain.value=lerp(4.5,-2.5,u);M.plo.gain.value=lerp(-1.5,3,u)+(r>1?2:0);M.pmid.gain.value=lerp(0,1.5,u)}
-function orbitTick(){if(!ORB.on||!C||!CAB)return;ORB.a+=ORB.sp*.035;const R=.5+.38*Math.sin(ORB.a*.37);st.cab.A.x=Math.cos(ORB.a)*R;st.cab.A.y=Math.sin(ORB.a)*R;pinsPlace();micPos(CAB.A,st.cab.A)}
+function orbitTick(){if(!ORB.on||!C||!CAB)return;ORB.a+=ORB.sp*.035;const R=.5+.38*Math.sin(ORB.a*.37);st.cab.A.x=Math.cos(ORB.a)*R;st.cab.A.y=Math.sin(ORB.a)*R;pinsPlace();cabQ()}
 $("#orbit").onclick=()=>{init();ORB.on=!ORB.on;pr("#orbit",ORB.on);if(!ORB.on)cabApply()};
 $("#orsp").oninput=e=>{ORB.sp=.05+e.target.value/100*1.5};
 var KF={chroma:new Float32Array(12),key:-1,mode:0,man:-1,cand:-1,candT:0,last:0,est:0,ui:0,fd:null},SY={k:-1,m:-1},MET={on:false,bpm:100,next:0,beat:0,id:0},muted=false,BPS=null,AB={a:null,b:null,cur:null},WL=null;
@@ -1444,6 +1502,7 @@ async function applyLinks(i){if(!C)return;const L=LINKS[i]||{};
 async function afterInit(){const c=C;STG&&stageApply();dualApply();
  try{await hxLoad()}catch(e){capMsg("This browser can't run captures or the Warp pedal (no AudioWorklet).");applyIR();return}
  if(c!==C)return;
+ tubeUp(amp);tubeUp(ampB);ampApply();cabQ();
  if(!CAPT.node){CAPT.node=new AudioWorkletNode(C,"hx-nam",{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});CAPT.node.port.onmessage=e=>capReply(CAPT,e.data);CAPT.in.disconnect();CAPT.in.connect(CAPT.node);CAPT.node.connect(CAPT.out);slotGains(CAPT)}
  PEDALS.forEach(p=>{if(NP[p.id]&&NP[p.id].attach)NP[p.id].attach()});
  if(PEDCAP&&NP.nm&&NP.nm.slot.node)loadCapture(NP.nm.slot,PEDCAP).then(()=>{PUI.nm.lab.textContent=NP.nm.slot.name}).catch(()=>{PUI.nm.lab.textContent="NO CAPTURE"});
@@ -1544,6 +1603,104 @@ function faceUpd(){const n=$("#facename");if(!n)return;const L=LINKS[st.amp]||{}
  if(AK.Mid)AK.Mid.classList.toggle("dis",!!AMPS[st.amp].nomid)}
 setInterval(()=>{const h=$("#hstat");if(!h)return;const live=!!liveG;h.classList.toggle("live",live);h.textContent=live?"Live input":C&&C.state==="running"?"Engine ready":"Tap to start"},700);
 $("#hstat").onclick=()=>{init();if(!liveG)goTab("meters")};
+
+/* ---------- Cabinet engine: builds a real impulse response for the chosen cab, speaker, mic, position and distance ---------- */
+function fftc(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+ for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a),h=len>>1;
+  for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let k=0;k<h;k++){const p=i+k,q=p+h,tr=re[q]*cr-im[q]*ci,ti=re[q]*ci+im[q]*cr;re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti;const nr=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=nr}}}
+ if(inv){for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}}}
+const hsh=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const rnd=seed=>()=>{seed=(Math.imul(seed^(seed>>>15),2246822507)+0x9e3779b9)>>>0;return seed/4294967296};
+const pk=(f,f0,g,Q)=>g/(1+Q*Q*Math.pow(f/f0-f0/f,2));
+const lp2=(f,fc)=>-10*Math.log10(1+Math.pow(f/fc,4)),hp2=(f,fc)=>-10*Math.log10(1+Math.pow(fc/f,4));
+/* Magnitude response in dB of one miked speaker: cabinet box + speaker cone (resonance, presence, breakup) + mic capsule + placement */
+function cabDB(f,c,M,R){const ct=CABT[c.type]||CABT["2x12 Open"],sp=SPK[c.spk]||SPK["Celestion Greenback"],mm=MICS[M.mic]||MICS["Shure SM57"],lerp=(a,b,t)=>a+(b-a)*t;
+ const r=Math.min(1.3,Math.hypot(M.x,M.y)),u=Math.min(1,r/.95),d=Math.max(1,Math.min(30,M.d)),dn=(30-d)/29;
+ let g=hp2(f,ct.hp)+pk(f,ct.res[0],ct.res[1],1.6)+pk(f,ct.box[0],ct.box[1],1)+ct.lo/(1+Math.pow(f/150,2));
+ if(/Open/.test(c.type))g+=-2.2*Math.exp(-Math.pow(Math.log2(f/160),2)*3);
+ g+=pk(f,sp.r[0],sp.r[1],sp.r[2]*1.4);sp.m.forEach(m=>{g+=pk(f,m[0],m[1],m[2])});g+=lp2(f,sp.lp[0])+lp2(f,sp.lp[1]);
+ /* cone breakup: the jagged peaks and notches above ~1.5 kHz that make a real speaker sound like a speaker */
+ const lf=Math.log2(f),A=f<1200?0:Math.min(1,(f-1200)/2500)*(f>8000?Math.max(0,1-(f-8000)/6000):1);
+ if(A>0){let s=0;for(let j=0;j<R.length;j++)s+=Math.sin(lf*R[j][0]+R[j][1])*R[j][2];g+=s*A*(3.2-1.4*u)}
+ g+=pk(f,3600,lerp(4.5,-2.5,u),.9)+lp2(f,lerp(11500,3300,u)*(r>1?.8:1))+lerp(-1.5,3,u)/(1+Math.pow(f/220,2))+pk(f,1200,lerp(0,1.5,u),1);
+ if(r>1)g+=-4/(1+Math.pow(2500/f,2));
+ mm.eq.forEach(e=>{g+=pk(f,e[0],e[1],e[2])});g+=hp2(f,mm.hp)+lp2(f,mm.lp);
+ g+=mm.prox*dn*7/(1+Math.pow(f/200,2));g+=-(c.angle||0)*.14/(1+Math.pow(4000/f,2));return g}
+const CABIRC=new Map();
+function micIR(c,M,sr){const key=[c.type,c.spk,M.mic,M.x.toFixed(3),M.y.toFixed(3),M.d.toFixed(1),(c.angle||0).toFixed(1),sr].join("|");if(CABIRC.has(key))return CABIRC.get(key);
+ const N=8192,re=new Float64Array(N),im=new Float64Array(N),rg=rnd(hsh(c.spk+"|"+c.type));const RP=[];for(let j=0;j<7;j++)RP.push([4+rg()*18,rg()*6.283,.35+rg()*.65]);
+ let ref=0,cnt=0;const db=new Float64Array(N/2+1);for(let k=1;k<=N/2;k++){const f=k*sr/N;db[k]=cabDB(Math.max(20,f),c,M,RP);if(f>=200&&f<=3000){ref+=db[k];cnt++}}db[0]=db[1];ref/=cnt;
+ for(let k=0;k<=N/2;k++){re[k]=(Math.max(-90,db[k]-ref))*Math.LN10/20;if(k&&k<N/2)re[N-k]=re[k]}
+ fftc(re,im,true);for(let n=1;n<N/2;n++){re[n]*=2;im[n]=0}for(let n=N/2+1;n<N;n++){re[n]=0;im[n]=0}im[0]=0;im[N/2]=0;
+ fftc(re,im,false);for(let k=0;k<N;k++){const e=Math.exp(re[k]),a=im[k];re[k]=e*Math.cos(a);im[k]=e*Math.sin(a)}fftc(re,im,true);
+ const L=Math.round(sr*.05),h=new Float32Array(L),fade=L*.3;for(let n=0;n<L;n++)h[n]=re[n]*(n>L-fade?.5+.5*Math.cos(Math.PI*(n-(L-fade))/fade):1);
+ if(CABIRC.size>40)CABIRC.clear();CABIRC.set(key,h);return h}
+function cabIR(){const c=st.cab,sr=C.sampleRate,L=Math.round(sr*.06),out=new Float32Array(L);
+ const add=(M,gain)=>{if(gain<1e-3)return;const h=micIR(c,M,sr),d=Math.max(1,Math.min(30,M.d)),dl=Math.round(d*.0000292*sr);
+  /* floor and cabinet-edge reflection that a close mic also hears: gives the subtle comb of a real room */
+  const ref=Math.round((Math.sqrt(d*d+3600)-d)/34300*sr),rg=.12+.22*(d/30);
+  for(let n=0;n<h.length;n++){const a=n+dl,b=a+ref;if(a<L)out[a]+=h[n]*gain;if(b<L)out[b]+=h[n]*gain*rg}};
+ const bl=c.B.on?c.blend:0;add(c.A,Math.cos(bl*Math.PI/2));if(c.B.on)add(c.B,Math.sin(bl*Math.PI/2));
+ for(let n=0;n<L;n++)out[n]*=1.8;const b=C.createBuffer(1,L,sr);b.copyToChannel(out,0);return b}
+let cabT=0,cabLast=0;
+function cabGen(){cabT=0;if(!C||!CAB||!CAB.cv)return;cabLast=performance.now();let b;try{b=cabIR()}catch(e){return}
+ const nx=1-CAB.ca,t=C.currentTime;CAB.cv[nx].buffer=b;CAB.cg[nx].gain.cancelScheduledValues(t);CAB.cg[nx].gain.setTargetAtTime(1,t,.012);CAB.cg[CAB.ca].gain.cancelScheduledValues(t);CAB.cg[CAB.ca].gain.setTargetAtTime(0,t,.012);CAB.ca=nx}
+function cabQ(){if(cabT)return;const w=Math.max(0,70-(performance.now()-cabLast));cabT=setTimeout(cabGen,w)}
+/* ---------- Living tube stages: swap the static curves for valves with bias shift and power-supply sag once the audio worklet is ready ---------- */
+function tubeUp(A){if(!A||A.tp||!C)return;try{const mk=m=>{const n=new AudioWorkletNode(C,"hx-tube",{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});n.parameters.get("mode").value=m;return n};
+ const t1=mk(0),t2=mk(1);A.pre2.disconnect();A.pre2.connect(t1);t1.connect(A.sh1b);A.st2.disconnect();A.st2.connect(t2);t2.connect(A.sh2);A.tp=[t1,t2];A.cur=null}catch(e){}}
+/* ---------- TONE3000: browse and load captures and IRs straight into HEXTONE (OAuth with PKCE, publishable key only) ---------- */
+const T3="https://www.tone3000.com",T3K="hextone.t3.v1";
+const t3cfg=()=>{try{return JSON.parse(localStorage.getItem(T3K)||"{}")}catch(e){return{}}};
+const t3save=o=>{try{localStorage.setItem(T3K,JSON.stringify({...t3cfg(),...o}))}catch(e){}};
+const b64u=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/[+]/g,"-").replace(/[/]/g,"_").replace(/=+$/,"");
+const t3redirect=()=>location.origin+location.pathname;
+function t3msg(t){capMsg(t);const e=$("#irstatus");if(e)e.textContent=t;const s=$("#t3msg");if(s)s.textContent=t}
+function t3Browse(kind){init();const key=(t3cfg().key||"").trim();
+ if(FRAMED){t3msg("TONE3000 can’t open inside the Claude app. Open HEXTONE in Safari (your GitHub link) and tap this again.");return}
+ if(!key){window.open(T3+(kind==="ir"?"/search?format=ir":"/search?format=nam"),"_blank");
+  t3msg("TONE3000 opened in a new tab. Download a capture there, come back and tap “From Files”. To load straight into HEXTONE with no downloading, add your free TONE3000 key once in Settings › TONE3000.");goTab("settings");setTimeout(()=>{const e=$("#c-t3");if(e)e.scrollIntoView({behavior:"smooth"})},150);return}
+ const sp=$("#t3splash");sp.dataset.kind=kind;sp.hidden=false;sp.scrollIntoView({behavior:"smooth",block:"center"})}
+async function t3Go(kind){const key=(t3cfg().key||"").trim();
+ const v=b64u(crypto.getRandomValues(new Uint8Array(48))),state=b64u(crypto.getRandomValues(new Uint8Array(18)));
+ const ch=b64u(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)));
+ t3save({pend:{v,state,kind,amp:st.amp,t:Date.now()}});
+ const q=new URLSearchParams({client_id:key,redirect_uri:t3redirect(),response_type:"code",code_challenge:ch,code_challenge_method:"S256",state,prompt:"select_tone",menubar:"true"});
+ if(kind==="ir")q.set("format","ir");else{q.set("format","nam");q.set("architecture","1");q.set("gears","amp_amp-cab_pedal")}
+ location.href=T3+"/api/v1/oauth/authorize?"+q.toString()}
+async function t3Return(){const u=new URLSearchParams(location.search);if(!u.has("state")||!(u.has("code")||u.has("canceled")||u.has("error")))return;
+ history.replaceState(null,"",t3redirect());const cfg=t3cfg(),p=cfg.pend;t3save({pend:null});goTab("board");setTimeout(()=>{const e=$("#c-cap");if(e)e.scrollIntoView({behavior:"smooth"})},300);
+ if(u.has("canceled")||u.has("error")){t3msg("TONE3000 closed without picking a tone.");return}
+ if(!p||p.state!==u.get("state")){t3msg("That TONE3000 return didn’t match this session, so nothing was loaded. Tap Browse TONE3000 again.");return}
+ const tone=u.get("tone_id");t3msg("Loading your tone from TONE3000…");
+ try{const tr=await fetch(T3+"/api/v1/oauth/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({grant_type:"authorization_code",code:u.get("code"),code_verifier:p.v,redirect_uri:t3redirect(),client_id:cfg.key})});
+  const tk=await tr.json();if(!tr.ok||!tk.access_token)throw new Error(tk.error_description||tk.error||"sign-in failed ("+tr.status+")");
+  const H={Authorization:"Bearer "+tk.access_token};
+  const tj=await (await fetch(T3+"/api/v1/tones/"+encodeURIComponent(tone),{headers:H})).json().catch(()=>({}));
+  const title=String(tj.title||"TONE3000 tone").slice(0,44),by=tj.user&&(tj.user.display_name||tj.user.username)||"";
+  const mr=await fetch(T3+"/api/v1/models?"+new URLSearchParams({tone_id:tone,page_size:"50"}),{headers:H});const mj=await mr.json();if(!mr.ok)throw new Error(mj.error||"couldn’t list the files ("+mr.status+")");
+  let ms=(mj.data||[]).filter(m=>m.model_url);if(!ms.length)throw new Error("this tone has no files HEXTONE can load");
+  const pref={feather:0,lite:1,nano:2,standard:3,custom:4};ms.sort((a,b)=>(pref[a.size]??5)-(pref[b.size]??5));ms=ms.slice(0,p.kind==="ir"?6:4);
+  init();let firstN=null,firstI=null,n=0,skip="";
+  for(const m of ms){try{const r=await fetch(m.model_url,{headers:H});if(!r.ok)throw new Error("download failed ("+r.status+")");const ab=await r.arrayBuffer(),u8=new Uint8Array(ab,0,4);
+   const nm=(title+(m.size&&m.size!=="custom"?" · "+m.size:m.name&&ms.length>1?" · "+m.name:"")).slice(0,60);
+   if(u8[0]===82&&u8[1]===73&&u8[2]===70&&u8[3]===70){const b=await C.decodeAudioData(ab.slice(0));if(b.duration>3)throw new Error("IR longer than 3 s");
+    const it={id:"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:"ir",name:nm,dur:b.duration,data:ab,src:"TONE3000"+(by?" · "+by:"")};await libPut(it);if(!firstI)firstI=it;n++}
+   else{const txt=new TextDecoder().decode(ab),j=JSON.parse(txt);if(j.architecture!=="WaveNet"&&j.architecture!=="LSTM"){skip=j.architecture;continue}
+    const md=j.metadata||{},it={id:"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:"nam",name:nm,arch:j.architecture,n:j.weights.length,sr:j.sample_rate||48000,type:md.gear_type||"",data:txt,src:"TONE3000"+(by?" · "+by:"")};
+    await libPut(it);if(!firstN)firstN=it;n++}}catch(e){skip=skip||(e.message||"")}}
+  if(!n)throw new Error(skip?"its files use a format HEXTONE can’t play yet ("+skip+")":"no files downloaded");
+  const L=LINKS[st.amp]=LINKS[st.amp]||{};if(firstN)L.nam=firstN.id;if(firstI)L.irA=firstI.id;saveLinks();await libRender();
+  if(firstN)applyLinks(st.amp);if(firstI)applyIR();capUI();faceUpd();
+  t3msg("Loaded “"+title+"”"+(by?" by "+by:"")+" from TONE3000 ("+n+" file"+(n>1?"s":"")+"). It’s now on the "+AMPS[st.amp].name+(firstN&&firstN.name.includes("·")?", using the "+firstN.name.split("· ").pop()+" size, which runs best on a phone":"")+". Tap anywhere to hear it.")}
+ catch(e){t3msg("Couldn’t load from TONE3000: "+((e&&e.message)||"network error")+". You can still download the file on TONE3000 and add it with “From Files”.")}}
+(function t3UI(){const k=$("#t3key");if(k)k.value=t3cfg().key||"";const ru=$("#t3ru");if(ru)ru.textContent=t3redirect();
+ const sv=$("#t3save");if(sv)sv.onclick=()=>{t3save({key:$("#t3key").value.trim()});$("#t3msg").textContent=$("#t3key").value.trim()?"Saved. Browse TONE3000 now loads tones straight into HEXTONE.":"Key removed."};
+ ["#t3nam","#t3nam2"].forEach(id=>{const b=$(id);if(b)b.onclick=()=>t3Browse("nam")});["#t3ir","#irload"].forEach(id=>{const b=$(id);if(b)b.onclick=()=>t3Browse("ir")});
+ const ff=$("#irfile2");if(ff)ff.onclick=()=>{init();$("#irfiles").click()};
+ const go=$("#t3go");if(go)go.onclick=()=>{const sp=$("#t3splash");t3Go(sp.dataset.kind||"nam").catch(e=>t3msg("Couldn’t start TONE3000 sign-in: "+(e.message||e)))};
+ const no=$("#t3no");if(no)no.onclick=()=>{$("#t3splash").hidden=true};
+ t3Return()})();
 
 const SAVEK="hextone.session.v1";let lastSaved="";
 setInterval(()=>{try{const j=JSON.stringify(snap());if(j!==lastSaved){localStorage.setItem(SAVEK,j);lastSaved=j}}catch(e){}},3000);
