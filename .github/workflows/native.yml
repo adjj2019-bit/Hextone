@@ -45,7 +45,7 @@ jobs:
           path: HEXTONE-Windows.zip
 
   iphone:
-    runs-on: macos-15
+    runs-on: macos-15-intel   # GitHub's Apple-silicon Macs are often full; the Intel ones build iPhone apps just as well
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4

@@ -543,7 +543,13 @@ public:
        #else
         setResizable (true, true);
         setResizeLimits (360, 560, 4000, 4000);
-        centreWithSize (getWidth(), getHeight());
+
+        int w = getWidth(), h = getHeight();   // phone-shaped, but never taller than the screen
+
+        if (auto* d = Desktop::getInstance().getDisplays().getPrimaryDisplay())
+            h = jmin (h, d->userArea.getHeight() - 60);
+
+        centreWithSize (w, jmax (560, h));
        #endif
 
         setVisible (true);
