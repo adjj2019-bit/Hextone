@@ -14,7 +14,7 @@ include(FetchContent)
 FetchContent_Declare(juce URL https://github.com/juce-framework/JUCE/archive/refs/tags/8.0.15.tar.gz)
 FetchContent_Declare(namcore URL https://github.com/sdatkinson/NeuralAmpModelerCore/archive/98e6836298529c130241c3a54fc990a2c841f3ec.tar.gz
                      SOURCE_SUBDIR no-cmake-here)
-FetchContent_Declare(eigen URL https://github.com/PX4/eigen/archive/7cf1c0179eb0f5499dfc1bffbd229783a7865fe1.tar.gz
+FetchContent_Declare(eigen URL https://github.com/PX4/eigen/archive/e7248b26a1ed53fa030c5c459f7ea095dfd276ac.tar.gz
                      SOURCE_SUBDIR no-cmake-here)
 FetchContent_MakeAvailable(juce namcore eigen)
 
