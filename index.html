@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>HEXTONE · Six-String Atelier</title>
-<meta name="claude:search" content="HEXTONE Six-String Atelier, a luxury graphite-and-gold guitar rig app with eleven circuit-modelled amps, a capture lab that plays NAM amp captures and cabinet IRs, twenty-three pedals including a pitch-warp whammy-style pedal and a 60s British fuzz, dual amps, scenes and a tone writer that builds a sound from a description. Similar to a guitar amp modeler or multi-effects app.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="HEXTONE Six-String Atelier, a neon-lit guitar rig app with eleven circuit-modelled amps voiced for clear, tight distortion, a capture lab that plays NAM captures and cabinet IRs as amp heads, dual amps, the Trinity pedal (Tesla resonance echoes, Newton prism, God mode endless ascension), a 12-string pedal, a whammy-style pitch pedal, Ghost Duet, and a track player that cleans background noise from uploaded recordings. Similar to a guitar amp modeler or multi-effects app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Orbitron:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#121314;--ink:#e8eaee;--mut:#8d929c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
@@ -312,6 +312,74 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:51;opa
 .upl{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;-webkit-user-select:none;user-select:none}
 .upl input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:100px;margin:0;padding:0}
 #rimp2{flex:1 1 150px}#rplay2{flex:0 0 auto}
+
+/* ===================== NEON THEME ===================== */
+:root{--nc:#19f6ff;--np:#ff2bd6;--nl:#a8ff2e;--nv:#9d5cff;--no:#ff8a1e;--ny:#ffe81f;--ink:#f2f6ff;--mut:#9aa3c7}
+body{background-color:#05030b;background-image:radial-gradient(70% 45% at 0% 0%,rgba(255,43,214,.20),transparent 60%),radial-gradient(70% 45% at 100% 8%,rgba(25,246,255,.18),transparent 60%),radial-gradient(80% 50% at 50% 105%,rgba(157,92,255,.22),transparent 65%),linear-gradient(#07040f,#05030b 70%);color:var(--ink)}
+body::before{background:radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(0,0,0,.5) 100%)}
+body::after{opacity:.03}
+.hero::after{background:linear-gradient(90deg,transparent,var(--np),var(--nc),transparent);height:2px;box-shadow:0 0 12px rgba(25,246,255,.6)}
+.mark{font-family:Orbitron,Outfit,system-ui,sans-serif!important;font-weight:800!important;letter-spacing:.16em!important;background:linear-gradient(90deg,#19f6ff,#ff2bd6 55%,#ffe81f)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:neonflick 7s infinite!important;filter:drop-shadow(0 0 8px rgba(255,43,214,.75)) drop-shadow(0 0 18px rgba(25,246,255,.45))!important}
+@keyframes neonflick{0%,19%,21%,63%,65%,100%{opacity:1}20%,64%{opacity:.55}}
+.sub2{color:var(--nc)!important;letter-spacing:.32em!important;text-shadow:0 0 8px rgba(25,246,255,.7)}
+.hstat{border:1px solid var(--nl)!important;color:var(--nl)!important;background:rgba(168,255,46,.06)!important;box-shadow:0 0 14px rgba(168,255,46,.35),inset 0 0 10px rgba(168,255,46,.12)!important;font-family:Orbitron,Outfit,sans-serif!important;letter-spacing:.12em!important}
+.card{background:linear-gradient(180deg,rgba(18,11,34,.92),rgba(9,6,20,.94))!important;box-shadow:inset 0 0 0 1px rgba(25,246,255,.28),0 0 22px -6px rgba(25,246,255,.35),0 0 30px -12px rgba(255,43,214,.5),0 14px 30px -16px rgba(0,0,0,.9)!important;border-radius:18px!important}
+.card:nth-of-type(3n+2){box-shadow:inset 0 0 0 1px rgba(255,43,214,.32),0 0 22px -6px rgba(255,43,214,.38),0 14px 30px -16px rgba(0,0,0,.9)!important}
+.card:nth-of-type(3n){box-shadow:inset 0 0 0 1px rgba(168,255,46,.26),0 0 22px -6px rgba(168,255,46,.3),0 14px 30px -16px rgba(0,0,0,.9)!important}
+.cardh b{font-family:Orbitron,Outfit,system-ui,sans-serif!important;font-weight:700!important;letter-spacing:.2em!important;font-size:11.5px!important;background:linear-gradient(90deg,#19f6ff,#ff2bd6)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;filter:drop-shadow(0 0 6px rgba(25,246,255,.55))}
+.cardh svg{color:var(--nc)!important}
+.desc,.msg,.steps{color:#c9cff0!important}.lab,.zone,.mscale{color:#8f98c4!important}
+.btn,.chord{background:rgba(10,7,22,.9)!important;border:1px solid rgba(25,246,255,.55)!important;color:#e9fbff!important;box-shadow:0 0 10px -2px rgba(25,246,255,.35),inset 0 0 12px -6px rgba(25,246,255,.5)!important;border-radius:12px!important}
+.btn[aria-pressed="true"],.chord:active{border-color:var(--nl)!important;color:#0b1400!important;background:linear-gradient(#c8ff5e,#7cdc12)!important;box-shadow:0 0 16px rgba(168,255,46,.65)!important}
+.btn.gold,.btn.upl{background:linear-gradient(90deg,#ff2bd6,#ff8a1e)!important;border:0!important;color:#16020f!important;font-weight:700!important;box-shadow:0 0 18px rgba(255,43,214,.55)!important}
+.chip{background:rgba(12,8,26,.9)!important;border:1px solid rgba(255,43,214,.6)!important;color:#ffd3f5!important;text-shadow:none!important;box-shadow:0 0 10px -3px rgba(255,43,214,.6)!important}
+.chip.sel{border-color:var(--nc)!important;color:#03181c!important;background:linear-gradient(#7ffbff,#19c8e0)!important;box-shadow:0 0 18px rgba(25,246,255,.75)!important}
+.tabbar{background:linear-gradient(rgba(12,7,26,.97),rgba(4,2,10,.99))!important;border-top:1px solid rgba(255,43,214,.45)!important;box-shadow:0 -6px 24px rgba(255,43,214,.18)!important}
+.tab{color:#8a90b8!important}.tab.on{color:#fff!important}.tab.on svg{background:linear-gradient(135deg,#19f6ff,#ff2bd6)!important;color:#08020f!important;box-shadow:0 0 16px rgba(255,43,214,.6)!important}
+.stat{color:#7f88b5!important}
+.vmode{background:#07040f!important;box-shadow:inset 0 0 0 1px rgba(25,246,255,.35)!important}
+.vm{color:#8f98c4!important;font-family:Orbitron,Outfit,sans-serif!important;font-size:9.5px!important}
+.vm[aria-pressed="true"]{background:linear-gradient(90deg,#19f6ff,#9d5cff)!important;color:#05030b!important;box-shadow:0 0 16px rgba(25,246,255,.55)!important}
+.at.sel{box-shadow:0 0 0 2px var(--nc),0 0 20px rgba(25,246,255,.75)!important}
+.at .badge{background:linear-gradient(90deg,#ff2bd6,#ff8a1e)!important;color:#16020f!important}
+.ampface .tolex{background:radial-gradient(130% 120% at 50% 0,#2a0f4a,#0c0618 70%)!important;border-bottom:1px solid rgba(255,43,214,.5)!important}
+.fname{font-family:Orbitron,Outfit,sans-serif!important;font-weight:800!important;color:#ffe9fb!important;letter-spacing:.14em!important;text-shadow:0 0 8px #ff2bd6,0 0 20px rgba(255,43,214,.6)!important}
+.finfo{color:#bfc6ee!important}
+.ftubes i{background:linear-gradient(#e9ffff,#19f6ff 60%,#0a8fb0)!important;box-shadow:0 0 calc(6px + var(--lvl,0)*14px) 2px rgba(25,246,255,.8)!important}
+.plate{background:linear-gradient(180deg,#0e0820,#07040f)!important;box-shadow:inset 0 1px 0 rgba(25,246,255,.4),inset 0 0 0 1px rgba(157,92,255,.35)!important}
+.plate .kn b,.faceknobs .kn b{color:var(--nc)!important;text-shadow:0 0 6px rgba(25,246,255,.6)}
+.fsw2 span{color:var(--np)!important;text-shadow:0 0 6px rgba(255,43,214,.6)}
+.dsw[aria-pressed="true"] i{background:var(--nl)!important;box-shadow:0 0 12px 3px rgba(168,255,46,.85)!important}
+.namface .tolex{background:radial-gradient(130% 120% at 50% 0,#063a44,#030d12 70%)!important}
+.big .kn b,.lk .kn b{color:#cfd6ff!important}
+.dial{box-shadow:0 3px 6px rgba(0,0,0,.7),0 0 0 1px rgba(25,246,255,.25)!important}
+.dial i::before{background:var(--nc)!important;box-shadow:0 0 6px var(--nc)}
+.ped .dial i::before{background:var(--ptr,#fff)!important;box-shadow:none}
+.tgbig{background:rgba(10,7,22,.9)!important;border:1px solid rgba(157,92,255,.55)!important;box-shadow:0 0 10px -3px rgba(157,92,255,.6)!important}
+.tgbig span{color:#f2f0ff!important}.tgbig em{color:#a7a0d6!important}
+.tgbig[aria-pressed="true"] i{background:#173a00!important}.tgbig[aria-pressed="true"] i::after{background:var(--nl)!important;box-shadow:0 0 10px var(--nl)}
+.scn button{background:rgba(10,7,22,.9)!important;border:1px solid rgba(255,43,214,.5)!important;color:#ffc8f2!important;font-family:Orbitron,Outfit,sans-serif!important;box-shadow:0 0 12px -4px rgba(255,43,214,.7)!important}
+.lon{color:var(--nl)!important;text-shadow:0 0 8px rgba(168,255,46,.6)}.lon[aria-pressed="false"]{color:#5b5f7a!important;text-shadow:none}
+.clar{background:linear-gradient(#ffe81f,#ff8a1e)!important;color:#1a0a00!important;border:0!important}
+.clar[aria-pressed="true"]{box-shadow:0 0 0 2px var(--nc),0 0 16px rgba(25,246,255,.75)!important}
+.tuner,.metr{background:rgba(9,6,20,.92)!important;border:1px solid rgba(25,246,255,.4)!important;box-shadow:0 0 16px -6px rgba(25,246,255,.6)!important}
+.tnote{color:#fff!important;text-shadow:0 0 10px var(--np)}.tbar{background:#05030b!important;border-color:rgba(255,43,214,.35)!important}
+.tuner.lock .tneedle{background:var(--nl)!important;box-shadow:0 0 12px var(--nl)!important}
+.flow span{font-family:Orbitron,Outfit,sans-serif!important;letter-spacing:.06em!important}
+.inmeter{background:#05030b!important;border-color:rgba(25,246,255,.35)!important}.inmeter i{background:linear-gradient(90deg,#19f6ff,#a8ff2e,#ff2bd6)!important}
+.card select,.card input[type=text],textarea,.ghrow select,.duorow select{background:#07040f!important;border:1px solid rgba(25,246,255,.4)!important;color:#eefcff!important}
+input[type=range]{accent-color:#ff2bd6}
+.li,.lib .li{background:rgba(10,7,22,.9)!important;border:1px solid rgba(157,92,255,.4)!important}
+.tag{background:rgba(25,246,255,.12)!important;color:var(--nc)!important}
+.t3sp{border-color:rgba(255,43,214,.6)!important;background:linear-gradient(160deg,rgba(255,43,214,.12),rgba(25,246,255,.06))!important}
+.fnote{background:#1a0820!important;border-color:var(--np)!important;color:#ffd3f5!important}
+.at.anam,.at.aadd{box-shadow:inset 0 0 0 1px rgba(25,246,255,.45),0 0 14px -4px rgba(25,246,255,.6)!important}
+.pill{border-color:var(--np)!important;color:#ffd3f5!important;background:rgba(255,43,214,.08)!important}
+/* every pedal glows in its own colour while it is on */
+.ped.on{box-shadow:0 6px 10px rgba(0,0,0,.65),0 0 18px -2px var(--c),inset 0 1px 0 rgba(255,255,255,.2)!important}
+.pdv.on{box-shadow:0 0 0 2px #d6b36a,0 0 0 4px #121010,0 0 0 5px #c7cbd1,0 8px 16px rgba(0,0,0,.8),0 0 calc(10px + var(--chg,0)*26px) rgba(25,246,255,calc(.35 + var(--chg,0)*.6))!important}
+.pdv.on.hell{box-shadow:0 0 0 2px #e0442a,0 0 0 4px #121010,0 0 0 5px #c7cbd1,0 8px 16px rgba(0,0,0,.8),0 0 calc(12px + var(--chg,0)*26px) rgba(255,60,20,.7)!important}
+@media (prefers-reduced-motion:reduce){.mark{animation:none!important}}
 </style>
 </head>
 <body>
@@ -328,7 +396,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:51;opa
 <div class="fnote" id="fnote" hidden><b>Live guitar input is blocked in this viewer.</b> The Claude app shows pages inside a protected frame that never allows the microphone or USB audio inputs. Everything else works here. To play your guitar through HEXTONE, open this file in <b>Safari</b> from an https:// web address. Settings has the steps.</div>
 
 <section class="view on" id="v-board">
-<div class="card" id="c-live"><div class="lbr"><button class="tgbig" id="dryoff" aria-pressed="true"><i></i><span>Effects only<em>Dry guitar off</em></span></button><button class="tgbig" id="gateon" aria-pressed="true"><i></i><span>Noise gate<em id="gatelab">−62 dB</em></span></button><button class="tgbig" id="usbonly" aria-pressed="true"><i></i><span>USB input only<em>iPhone mic off</em></span></button><button class="btn" id="learn">Learn noise</button></div><div class="lbr" style="margin-top:8px"><span class="btn upl" id="rimp2">⬆ Play a recording<input type="file" id="fimp2" accept="audio/*,.m4a,.mp3,.wav,.aac,.caf,.aif,.aiff,.flac,.ogg,.opus,.amr,.m4b" aria-label="Play a recording from your Files through the rig"></span><button class="btn" id="rplay2">▶ Play</button></div><div class="msg" id="livemsg" hidden></div></div>
+<div class="card" id="c-live"><div class="lbr"><button class="tgbig" id="dryoff" aria-pressed="true"><i></i><span>Effects only<em>Dry guitar off</em></span></button><button class="tgbig" id="gateon" aria-pressed="true"><i></i><span>Noise gate<em id="gatelab">−62 dB</em></span></button><button class="tgbig" id="usbonly" aria-pressed="true"><i></i><span>USB input only<em>iPhone mic off</em></span></button><button class="btn" id="learn">Learn noise</button></div><div class="lbr" style="margin-top:8px"><span class="btn upl" id="rimp2">⬆ Play a recording<input type="file" id="fimp2" accept="audio/*,.m4a,.mp3,.wav,.aac,.caf,.aif,.aiff,.flac,.ogg,.opus,.amr,.m4b" aria-label="Play a recording from your Files through the rig"></span><button class="btn" id="rplay2">▶ Play</button><button class="btn" id="rclean2" aria-pressed="true">✨ Clean</button></div><div class="msg" id="livemsg" hidden></div></div>
 <div class="card" id="c-scn"><div class="cardh"><b>SCENES</b></div><div class="scn" id="scn"><button aria-label="Scene A">A</button><button aria-label="Scene B">B</button><button aria-label="Scene C">C</button><button aria-label="Scene D">D</button></div><div class="msg" id="scnmsg">Press and hold a letter to store your whole rig. Tap it to recall instantly.</div></div>
 <div class="card" id="c-ghost"><div class="cardh"><b>GHOST DUET</b></div><div class="desc">Play a phrase and pause. A ghost guitarist answers it back through your rig: in harmony with your key, an octave up, a fifth, an echo, or reversed. Jam with yourself.</div><div class="ghrow"><button class="btn" id="ghon" aria-pressed="false">Ghost Duet</button><select id="ghmode" aria-label="How the ghost answers"><option value="harmony">Harmony (3rd in key)</option><option value="fifth">A fifth up</option><option value="octave">An octave up</option><option value="echo">Echo</option><option value="reverse">Reversed</option></select></div><div class="msg" id="ghmsg"></div></div>
 <div class="card" id="c-art"><div class="cardh" data-go="presets"><b>SIGNATURE TONES</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></div><div class="artrow" id="artrow"></div></div>
@@ -449,7 +517,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:51;opa
 <div class="row"><button class="btn" id="dir" aria-pressed="false">Strum: down</button><label class="fret">Fret <input type="range" id="fret" min="0" max="12" value="0"><span id="fv">0</span></label></div>
 <div class="msg">Number keys 1–9 and 0 strum the chords.</div></div>
 <div class="card"><div class="cardh"><b>TRACK PLAYER</b></div>
-<div class="row" style="margin-top:0"><span class="btn upl" id="rimp">⬆ Upload from voice recorder<input type="file" id="fimp" accept="audio/*,.m4a,.mp3,.wav,.aac,.caf,.aif,.aiff,.flac,.ogg,.opus,.amr,.m4b" aria-label="Upload a recording from your Files"></span><button class="btn" id="rrec" aria-pressed="false">● Record</button><button class="btn" id="rplay">▶ Play</button><button class="btn" id="rloop" aria-pressed="false">Loop</button><button class="btn" id="rrev" aria-pressed="false">Reverse</button><button class="btn" id="rclr">Clear</button><button class="btn" id="rcap">Record with phone app</button>
+<div class="row" style="margin-top:0"><span class="btn upl" id="rimp">⬆ Upload from voice recorder<input type="file" id="fimp" accept="audio/*,.m4a,.mp3,.wav,.aac,.caf,.aif,.aiff,.flac,.ogg,.opus,.amr,.m4b" aria-label="Upload a recording from your Files"></span><button class="btn" id="rrec" aria-pressed="false">● Record</button><button class="btn" id="rplay">▶ Play</button><button class="btn" id="rloop" aria-pressed="false">Loop</button><button class="btn" id="rrev" aria-pressed="false">Reverse</button><button class="btn" id="rclr">Clear</button><button class="btn" id="rclean" aria-pressed="true">✨ Clean up noise</button><button class="btn" id="rcap">Record with phone app</button>
 <input type="file" id="fcap" accept="audio/*" capture hidden></div>
 <canvas id="wave" aria-label="Recording waveform"></canvas>
 <div class="row"><input type="range" id="seek" min="0" max="1000" value="0" style="flex:1;min-width:140px" aria-label="Playback position"><span class="fret" id="tm">0:00 / 0:00</span></div>
@@ -682,91 +750,138 @@ class HxTube extends AudioWorkletProcessor{
   for(let c=1;c<o.length;c++)o[c].set(y);
   return true}}
 registerProcessor("hx-tube",HxTube);
-/* TRINITY: three effects in one pedal.
-   TESLA: playing charges a coil; when it is full it discharges as a branching arc of the guitar's own harmonics, rung out of resonators tuned to the note you play.
-   NEWTON: notes carry momentum; the moment you stop, the last sound keeps spinning like a flywheel and falls under gravity.
-   GOD MODE: everything you play leaves a trace; only the partials that belong to your key survive, building a living halo chord. */
+/* TRINITY v2
+   TESLA · RESONANCE: listens to your picking, locks its echoes to your tempo like Tesla's oscillator locking onto a building's resonance; play in time and the echoes build and ring.
+   NEWTON · PRISM: splits your sound into five colour bands like light through a prism. Heaven: every band echoes at its own moment, so chords unfold into rainbow arpeggios. Hell: every band is driven separately, a huge distortion with no mud.
+   GOD MODE · ASCENSION: an endless Shepard glide made from your own playing. Heaven rises forever; Hell falls forever. */
+class TriBQ{constructor(){this.b0=1;this.b1=0;this.b2=0;this.a1=0;this.a2=0;this.x1=0;this.x2=0;this.y1=0;this.y2=0}
+ set(type,f,q,gdb,sr){const w=2*Math.PI*Math.min(f,sr*0.45)/sr,c=Math.cos(w),s=Math.sin(w),al=s/(2*q),A=Math.pow(10,(gdb||0)/40);let b0,b1,b2,a0,a1,a2;
+  if(type===0){b0=(1-c)/2;b1=1-c;b2=(1-c)/2;a0=1+al;a1=-2*c;a2=1-al}
+  else if(type===1){b0=(1+c)/2;b1=-(1+c);b2=(1+c)/2;a0=1+al;a1=-2*c;a2=1-al}
+  else{b0=1+al*A;b1=-2*c;b2=1-al*A;a0=1+al/A;a1=-2*c;a2=1-al/A}
+  this.b0=b0/a0;this.b1=b1/a0;this.b2=b2/a0;this.a1=a1/a0;this.a2=a2/a0}
+ run(x){const y=this.b0*x+this.b1*this.x1+this.b2*this.x2-this.a1*this.y1-this.a2*this.y2;this.x2=this.x1;this.x1=x;this.y2=this.y1;this.y1=y;return y}}
+/* one pitch-shifting voice reading a shared input buffer (two Hann grains, SOLA-aligned splices) */
+class TriShift{constructor(){this.h=[{d:64},{d:64}];this.ph=0;this.st=0}}
 class HxDeity extends AudioWorkletProcessor{
- static get parameterDescriptors(){return[{name:"mode",defaultValue:0},{name:"amt",defaultValue:0.6},{name:"time",defaultValue:0.5},{name:"hell",defaultValue:0}]}
- constructor(){super();const sr=sampleRate;this.sr=sr;
-  this.N=1<<17;this.M=this.N-1;this.b=new Float32Array(this.N);this.w=0;this.fast=0;this.slow=0;this.f0=110;this.tk=0;this.mode=-1;this.cnt=0;this.rs=12345;
-  this.charge=0;this.vox=[];this.q=[];this.cor=[{z1:0,z2:0},{z1:0,z2:0}];
-  this.play=false;this.peak=0;this.nl=0;this.fly=[];
-  const F=4096;this.F=F;this.H=1024;this.win=new Float32Array(F);for(let i=0;i<F;i++)this.win[i]=0.5-0.5*Math.cos(2*Math.PI*i/F);
-  this.re=new Float64Array(F);this.im=new Float64Array(F);this.A=new Float64Array(F/2+1);this.S=new Float64Array(F/2+1);this.ph=new Float64Array(F/2+1);
-  this.ola=new Float32Array(F*2);this.op=0;this.hc=0;this.wt=new Float32Array(F/2+1).fill(1);this.pc=new Int8Array(F/2+1);
-  for(let k=1;k<=F/2;k++){const f=k*sr/F;this.pc[k]=((Math.round(12*Math.log2(f/440)+69)%12)+12)%12}
-  this.cs=new Float64Array(F/2);this.sn=new Float64Array(F/2);for(let i=0;i<F/2;i++){this.cs[i]=Math.cos(2*Math.PI*i/F);this.sn[i]=Math.sin(2*Math.PI*i/F)}
-  this.key=-1;this.minor=0;this.port.onmessage=e=>{const d=e.data;if(d&&d.key!=null&&(d.key!==this.key||d.m!==this.minor)){this.key=d.key;this.minor=d.m;this.keyW()}}}
+ static get parameterDescriptors(){return[{name:"mode",defaultValue:0},{name:"amt",defaultValue:0.6},{name:"time",defaultValue:0.5},{name:"mix",defaultValue:0.6},{name:"hell",defaultValue:0}]}
+ constructor(){super();const sr=sampleRate;this.sr=sr;this.mode=-1;this.n=0;this.rs=987654321;
+  this.N=1<<18;this.M=this.N-1;this.b=new Float32Array(this.N);this.bl=new Float32Array(this.N);this.w=0;this.aa1=new TriBQ();this.aa2=new TriBQ();this.aa1.set(0,sr/8,0.707,0,sr);this.aa2.set(0,sr/8,0.707,0,sr);
+  /* Tesla */
+  this.oh=new TriBQ();this.oh.set(1,1800,0.7,0,sr);this.ef=0;this.es=0;this.ep=0;this.last=-1e9;this.ons=[];this.P=0.5;this.lock=0;this.lockT=0;this.dcur=sr*0.375;
+  this.fbH=new TriBQ();this.fbL=new TriBQ();this.fbS=new TriBQ();this.ap=[{b:new Float32Array(2048),i:0,n:Math.round(sr*0.0071)},{b:new Float32Array(4096),i:0,n:Math.round(sr*0.0233)}];this.lfo=0;this.fbv=0;
+  this.D=new Float32Array(1<<18);this.Dm=this.D.length-1;this.dw=0;
+  /* Newton */
+  this.xo=[new TriBQ(),new TriBQ(),new TriBQ(),new TriBQ()];[180,450,1100,2700].forEach((f,i)=>this.xo[i].set(0,f,0.707,0,sr));
+  this.bd=[];for(let k=0;k<5;k++)this.bd.push({buf:new Float32Array(1<<17),w:0,lp:0,ph:k*1.3,fb:0});this.bdM=(1<<17)-1;this.pst=new TriBQ();this.pst.set(0,7500,0.6,0,sr);this.phi=new TriBQ();this.phi.set(1,60,0.7,0,sr);
+  /* God */
+  this.V=4;this.sv=[];for(let v=0;v<this.V;v++)this.sv.push(new TriShift());this.gph=0;
+  this.rv=[{b:new Float32Array(8192),i:0,n:Math.round(sr*0.0297),f:0},{b:new Float32Array(8192),i:0,n:Math.round(sr*0.0371),f:0},{b:new Float32Array(8192),i:0,n:Math.round(sr*0.0411),f:0},{b:new Float32Array(8192),i:0,n:Math.round(sr*0.0437),f:0}];
+  this.gap=[{b:new Float32Array(2048),i:0,n:Math.round(sr*0.005)},{b:new Float32Array(2048),i:0,n:Math.round(sr*0.0017)}];
+  this.gL=new TriBQ();this.gS=new TriBQ();this.gH=new TriBQ();
+  this.port.onmessage=()=>{}}
  rnd(){let x=this.rs;x^=x<<13;x^=x>>>17;x^=x<<5;this.rs=x>>>0;return this.rs/4294967296}
- keyW(){const sc=this.minor?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11],F2=this.F/2;for(let k=1;k<=F2;k++){const r=(this.pc[k]-this.key+12)%12;this.wt[k]=this.key<0?1:(sc.indexOf(r)>=0?1:0.1)}}
- /* pitch of what you are playing (YIN on a 2x decimated window) */
- track(){const b=this.b,M=this.M,w=this.w,n=600,mx=Math.min(330,Math.floor(this.sr/2/70)),mn=Math.floor(this.sr/2/1000),x=new Float32Array(n+mx+2);
-  for(let i=0;i<n+mx+2;i++){const p=w-2*(n+mx+2-i);x[i]=0.5*(b[p&M]+b[(p+1)&M])}
-  let run=0,tau=-1,prev=1;const d=new Float32Array(mx+2);
-  for(let t=1;t<=mx;t++){let s=0;for(let i=0;i<n;i++){const v=x[i]-x[i+t];s+=v*v}run+=s;d[t]=run>0?s*t/run:1}
-  for(let t=mn;t<mx;t++){if(d[t]<0.2&&d[t]<=d[t+1]){tau=t;break}}
-  if(tau>0){const a=d[tau-1],c=d[tau+1],den=a-2*d[tau]+c,sh=den?(a-c)/(2*den):0;this.f0=this.sr/2/(tau+sh)}}
- spawn(f,a,dl,depth,hell){if(f>9000||this.q.length>40)return;this.q.push({t:dl,f,a,depth,hell})}
- discharge(hell,amt){const f0=this.f0,set=hell?[2,2.5,3,3.5,4.5,5.5]:[2,3,4,5,6,8],n=3+Math.round(amt*4);
-  for(let i=0;i<n;i++){const h=set[Math.floor(this.rnd()*set.length)];this.spawn(f0*h,0.55+0.45*this.rnd(),Math.floor(this.rnd()*0.03*this.sr),0,hell)}}
- voiceOn(e,time){const sr=this.sr,Q=e.hell?25+this.rnd()*20:90+this.rnd()*80,w0=2*Math.PI*e.f/sr,al=Math.sin(w0)/(2*Q),a0=1+al;
-  const tau=e.hell?(0.07+time*0.35)*(1-e.depth*0.2):(0.5+time*2.6)*(1-e.depth*0.15),att=e.hell?0.002:0.012;
-  this.vox.push({b0:al/a0,a1:-2*Math.cos(w0)/a0,a2:(1-al)/a0,x1:0,x2:0,y1:0,y2:0,g:0,a:e.a,att:1/(att*sr),dec:Math.exp(-1/(tau*sr)),up:1,gate:1,gt:0,hell:e.hell});
-  if(e.depth<3&&this.rnd()<0.75){const kids=1+(this.rnd()<0.4?1:0);for(let k=0;k<kids;k++){const m=e.hell?[1.33,1.5,1.8][Math.floor(this.rnd()*3)]:[1.5,2][Math.floor(this.rnd()*2)];
-   this.spawn(e.f*m,e.a*0.62,Math.floor((0.012+this.rnd()*0.035)*sr),e.depth+1,e.hell)}}
-  if(this.vox.length>28)this.vox.shift()}
- fft(re,im,inv){const n=this.F;for(let i=1,j=0;i<n;i++){let bt=n>>1;for(;j&bt;bt>>=1)j^=bt;j^=bt;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
-  for(let len=2;len<=n;len<<=1){const h=len>>1,st=n/len;for(let i=0;i<n;i+=len)for(let k=0;k<h;k++){const c=this.cs[k*st],s=inv?this.sn[k*st]:-this.sn[k*st],p=i+k,q=p+h,tr=re[q]*c-im[q]*s,ti=re[q]*s+im[q]*c;re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti}}}
- halo(hell,amt,time){const F=this.F,F2=F/2,b=this.b,M=this.M,w=this.w,re=this.re,im=this.im,A=this.A,S=this.S,sr=this.sr;
-  for(let i=0;i<F;i++){re[i]=b[(w-F+i)&M]*this.win[i];im[i]=0}this.fft(re,im,false);
-  const tau=hell?0.35+time*3:2+time*14,dec=Math.exp(-this.H/sr/tau),gate=this.fast>0.004?1:0,gi=(0.5+amt)*gate;
-  for(let k=1;k<F2;k++){const m=Math.hypot(re[k],im[k])*this.wt[k]*gi;A[k]=Math.max(A[k]*dec,m)}
-  for(let k=1;k<F2;k++){let v=0.25*A[k-1]+0.5*A[k]+0.25*A[k+1];if(hell){if(2*k<F2)v+=0.75*A[2*k];if(k*sr/F<200)v*=1.6}else{if(k>=2)v+=0.32*A[k>>1]}S[k]=v}
-  const jit=hell?0.04:0.35;
-  for(let k=0;k<F;k++){re[k]=0;im[k]=0}
-  for(let k=1;k<F2;k++){this.ph[k]+=2*Math.PI*k*this.H/F+(this.rnd()-0.5)*jit;const a=S[k];re[k]=a*Math.cos(this.ph[k]);im[k]=a*Math.sin(this.ph[k]);re[F-k]=re[k];im[F-k]=-im[k]}
-  this.fft(re,im,true);const g=(hell?0.45:0.1)/F*0.9;for(let i=0;i<F;i++){this.ola[(this.op+i)%(2*F)]+=re[i]*this.win[i]*g}}
+ rd(buf,M,pos){const i=Math.floor(pos),f=pos-i,y0=buf[(i-1)&M],y1=buf[i&M],y2=buf[(i+1)&M],y3=buf[(i+2)&M];
+  return y1+0.5*f*(y2-y0+f*(2*y0-5*y1+4*y2-y3+f*(3*(y1-y2)+y3-y0)))}
+ ap1(A,x,g){const o=A.b[A.i];const y=-g*x+o;A.b[A.i]=x+g*y;A.i=(A.i+1)%A.n;return y}
+ /* ---------- TESLA ---------- */
+ tesla(s,amt,time,mix,hell){const sr=this.sr,t=this.n/sr;
+  const hp=this.oh.run(s),a=hp<0?-hp:hp;this.ef+=(a-this.ef)*(a>this.ef?0.5:0.004);this.es+=(this.ef-this.es)*0.00035;const rise=this.ef-this.ep;this.ep=this.ef;
+  if(this.ef>this.es*1.35&&this.ef>0.002&&rise>0&&t-this.last>0.09){
+   if(this.last>0){const ioi=t-this.last;if(ioi<2.2){this.ons.push(ioi);if(this.ons.length>8)this.ons.shift()}}
+   this.last=t;
+   if(this.ons.length>=3){const c=this.ons.map(v=>{let p=v;while(p<0.33)p*=2;while(p>=0.8)p/=2;return p}).sort((x,y)=>x-y),P=c[c.length>>1];
+    let ok=0;for(const v of c)if(Math.abs(v-P)<P*0.07)ok++;const L=ok/c.length;this.P+=(P-this.P)*0.5;this.lock+=(L-this.lock)*0.35}}
+  if(t-this.last>2.5*this.P)this.lock*=Math.exp(-1/(sr*2.5));
+  const subs=hell?[0.25,0.5,0.75,1]:[0.5,0.75,1,1.5],sub=subs[Math.min(3,Math.floor(time*4))],tgt=Math.min(3.8,this.P*sub)*sr;
+  this.dcur+=(tgt-this.dcur)*0.0001;
+  this.lfo+=2*Math.PI*0.23/sr;const md=hell?0:Math.sin(this.lfo)*sr*0.0016;
+  const echo=this.rd(this.D,this.Dm,this.dw-this.dcur-md);
+  const lk=this.lock,fb=Math.min(hell?0.82:0.94,0.22+(0.25+0.5*amt)*lk+0.15*amt);
+  let f=echo;
+  if((this.n&127)===0){if(hell){this.fbH.set(1,90,0.7,0,sr);this.fbL.set(0,6000,0.7,0,sr);this.fbS.set(2,90,0.8,6*lk,sr)}else{this.fbH.set(1,180,0.7,0,sr);this.fbL.set(0,4200-1700*lk,0.6,0,sr)}}
+  f=this.fbL.run(this.fbH.run(f));
+  if(hell){f=this.fbS.run(f);const g=1.6+2.4*lk;f=Math.tanh(f*g)/g*1.05}else{f=this.ap1(this.ap[0],f,0.5);f=this.ap1(this.ap[1],f,0.45)}
+  this.D[this.dw]=s+f*fb;this.dw=(this.dw+1)&this.Dm;
+  const wet=echo*(hell?1.1:0.95)*Math.pow((1-fb)/0.78,0.75);let out=s+wet*mix*(0.8+0.5*lk);
+  if(hell){const g=1.3;out=Math.tanh(out*g)/Math.tanh(g)}
+  if((this.n&2047)===0)this.port.postMessage({c:lk,bpm:Math.round(60/this.P)});return out}
+ /* ---------- NEWTON ---------- */
+ newton(s,amt,time,mix,hell){const sr=this.sr,xo=this.xo,bd=this.bd,M=this.bdM;
+  const b1=xo[0].run(s),r1=s-b1,b2=xo[1].run(r1),r2=r1-b2,b3=xo[2].run(r2),r3=r2-b3,b4=xo[3].run(r3),b5=r3-b4,B=[b1,b2,b3,b4,b5];
+  let out;
+  if(!hell){const step=(0.03+time*0.15)*sr,fb=0.2+amt*0.62;let wet=0;
+   for(let k=0;k<5;k++){const D=bd[k];D.ph+=2*Math.PI*(0.11+0.07*k)/sr;const dl=0.02*sr+step*k+Math.sin(D.ph)*sr*0.0012;
+    const e=this.rd(D.buf,M,D.w-dl);D.lp+=(e-D.lp)*(k<2?0.5:0.35);D.buf[D.w]=B[k]+D.lp*fb;D.w=(D.w+1)&M;wet+=e*(k===0?0.8:1)}
+   out=s+wet*mix*0.95*Math.pow((1-fb)/0.8,0.6)*0.8}
+  else{const g=1+amt*28,dg=[0.45,0.9,1,0.85,0.6],lv=[1.25,1,1,0.85,0.55],st=time*0.006*sr;let wet=0;
+   for(let k=0;k<5;k++){const D=bd[k],gk=g*dg[k],y=Math.tanh(B[k]*gk)/Math.tanh(Math.min(gk,3));let o=y;
+    if(st>1){D.buf[D.w]=y;o=this.rd(D.buf,M,D.w-1-st*k/4);D.w=(D.w+1)&M}wet+=o*lv[k]}
+   wet=this.pst.run(this.phi.run(wet))*0.24;out=s*(1-mix)+wet*mix}
+  return out}
+ /* ---------- GOD MODE ---------- */
+ vshift(S,semi,ri){const sr=this.sr,r=Math.pow(2,semi/12),L=Math.round(sr*(r>2?0.028:r>1?0.036:r>0.5?0.05:0.065)),W=Math.round(sr*0.006),dmin=Math.max(48,Math.ceil(W*r)+8),Sx=Math.round(sr*0.012);
+  const ph0=S.ph;S.ph+=1/L;if(S.ph>=1)S.ph-=1;let out=0;const buf=r>2?this.bl:this.b,M=this.M,w=this.w;
+  for(let hh=0;hh<2;hh++){const g=S.h[hh],t=hh?(S.ph+0.5)%1:S.ph,tp=hh?(ph0+0.5)%1:ph0;
+   if(t<tp||!S.st||g.d<dmin*0.5||g.d>this.N-8){const base=dmin+(r>1?(r-1)*L*(1-t):0);
+    if(S.st){const o=S.h[1-hh].d;let best=0,bv=-2;for(let dd=0;dd<=Sx;dd+=4){let sm=0,ea=0,eb=0;for(let k=0;k<W;k+=4){const q=Math.round(k*r),aa=buf[(w-base-dd+q)&M],cc=buf[(w-o+q)&M];sm+=aa*cc;ea+=aa*aa;eb+=cc*cc}const v=sm/Math.sqrt(ea*eb+1e-12);if(v>bv){bv=v;best=dd}}g.d=base+best}else g.d=base;
+    if(hh===1)S.st=1}
+   const wv=Math.sin(Math.PI*t);out+=this.rd(buf,M,w-g.d)*wv*wv;g.d+=1-r}
+  return out}
+ god(s,amt,time,mix,hell){const sr=this.sr,V=this.V,cyc=3+time*12,dir=hell?-1:1;this.gph+=dir/(cyc*sr);if(this.gph>=1)this.gph-=1;if(this.gph<0)this.gph+=1;
+  const c=hell?-9:7,sg=7;let cloud=0;
+  for(let v=0;v<V;v++){const u=(this.gph+v/V)%1,semi=12*V*u-12*V/2,wgt=Math.exp(-Math.pow((semi-c)/sg,2));if(wgt<0.004)continue;cloud+=this.vshift(this.sv[v],semi,v)*wgt}
+  if((this.n&127)===0){if(hell){this.gL.set(0,3200,0.7,0,sr);this.gS.set(2,80,0.8,6,sr);this.gH.set(1,45,0.7,0,sr)}else{this.gL.set(0,9000,0.6,0,sr);this.gS.set(2,5000,0.7,2.5,sr);this.gH.set(1,180,0.7,0,sr)}}
+  let x=this.gH.run(this.gL.run(cloud));x=this.gS.run(x);
+  /* the light: a diffuse, slowly decaying space around the cloud (shorter and denser in Hell) */
+  const R=this.rv,fbk=hell?0.55+0.2*amt:0.78+0.17*amt;let rs=0;const inp=this.ap1(this.gap[1],this.ap1(this.gap[0],x,0.6),0.6);
+  for(const C of R){const o=C.b[C.i];C.f+=(o-C.f)*(hell?0.5:0.3);C.b[C.i]=inp+C.f*fbk;C.i=(C.i+1)%C.n;rs+=o}
+  let wet=hell?x*0.9+rs*0.12:x*0.55+rs*0.22;
+  if(hell){const g=2.2+2*amt;wet=Math.tanh(wet*g)/Math.tanh(g)*0.58}
+  return s+wet*mix*(0.8+0.5*amt)}
  process(ins,outs,P){const o=outs[0];if(!o||!o[0])return true;const y=o[0],i0=ins[0],x=i0&&i0[0];if(!x){y.fill(0);return true}
-  const sr=this.sr,M=this.M,b=this.b,mode=Math.min(2,Math.max(0,Math.round(P.mode[0]))),amt=P.amt[0],time=P.time[0],hell=P.hell[0]>0.5;
-  if(mode!==this.mode){this.mode=mode;this.vox=[];this.q=[];this.fly=[];this.A.fill(0);this.ola.fill(0);this.charge=0}
-  const fa=1-Math.exp(-1/(sr*0.003)),fr=1-Math.exp(-1/(sr*0.06)),sl=1-Math.exp(-1/(sr*0.4));
-  for(let n=0;n<x.length;n++){const s=x[n],a=s<0?-s:s;this.fast+=(a-this.fast)*(a>this.fast?fa:fr);this.slow+=(this.fast-this.slow)*sl;
-   b[this.w]=s;this.w=(this.w+1)&M;let out=0;
-   if(mode===0){
-    if((++this.tk&1023)===0&&this.fast>0.01)this.track();
-    if(this.fast>0.008)this.charge+=this.fast*(0.4+amt*2.2)*(hell?1.7:1)/sr*6;else this.charge*=1-0.3/sr;
-    if(this.charge>=1){this.charge=0;this.discharge(hell,amt)}
-    const cg=this.charge*this.charge*(hell?0.35:0.22)*amt;
-    if(cg>1e-4){for(let c=0;c<2;c++){const f=this.f0*(hell?[2.5,3.5][c]:[3,5][c]),w0=2*Math.PI*Math.min(f,9000)/sr,Q=hell?30:140,al=Math.sin(w0)/(2*Q),a0=1+al,C2=this.cor[c];
-     const ex=hell?Math.tanh(s*12)*0.25:s,yv=(al/a0)*ex-(al/a0)*(C2.x2||0)-(-2*Math.cos(w0)/a0)*C2.z1-((1-al)/a0)*C2.z2;C2.x2=C2.x1||0;C2.x1=ex;C2.z2=C2.z1;C2.z1=yv;out+=yv*cg*4}}
-    for(let k=this.q.length-1;k>=0;k--){const e=this.q[k];if(--e.t<=0){this.q.splice(k,1);this.voiceOn(e,time)}}
-    for(let v=this.vox.length-1;v>=0;v--){const V=this.vox[v];
-     const ex=V.hell?Math.tanh(s*20)*0.3:s,yv=V.b0*ex-V.b0*V.x2-V.a1*V.y1-V.a2*V.y2;V.x2=V.x1;V.x1=ex;V.y2=V.y1;V.y1=yv;
-     if(V.up){V.g+=V.att;if(V.g>=1){V.g=1;V.up=0}}else V.g*=V.dec;
-     if(V.hell&&--V.gt<=0){V.gt=Math.floor((0.002+this.rnd()*0.013)*sr);V.gate=this.rnd()<0.55?1:0.15}
-     out+=yv*V.g*V.a*V.gate*(V.hell?3:3.5);if(!V.up&&V.g<1e-4)this.vox.splice(v,1)}
-    if((this.tk&2047)===0)this.port.postMessage({c:this.charge})}
-   else if(mode===1){
-    const on=0.02,len=this.nl;
-    if(!this.play){if(this.fast>on&&this.fast>this.slow*1.4){this.play=true;this.peak=this.fast;this.nl=0;if(hell)for(const f of this.fly)f.choke=1}}
-    else{this.nl++;if(this.fast>this.peak)this.peak=this.fast;
-     if(len>sr*0.12&&this.fast<this.peak*0.16){this.play=false;
-      const L=Math.round(sr*0.25),end=this.w-Math.round(sr*0.05),E=Math.min(1.6,this.peak*3*(0.4+amt)+0.3);
-      this.fly.push({p0:end-L,L,v:1,a:Math.min(1,0.4+this.peak*2),t:0,E,g:[0,1,2].map(j=>({pos:0,age:Math.floor(j*sr*0.03),len:Math.round(sr*0.09)})),choke:0});if(this.fly.length>3)this.fly.shift()}}
-    for(let fi=this.fly.length-1;fi>=0;fi--){const f=this.fly[fi];f.t++;const ts=f.t/sr;
-     if(hell){const gv=0.6+amt*1.6;f.v=Math.max(0.12,1-0.5*gv*ts*ts);const ta=(0.5+time*2.5)*f.E;f.a*=Math.exp(-1/(ta*sr))*(f.v<0.3?Math.exp(-1/(0.3*sr)):1)}
-     else{const vmin=Math.pow(2,-(0.5+amt*4)/12),tv=1.5+time*6;f.v+=(vmin-f.v)/(tv*sr);f.a*=Math.exp(-1/((2+time*10)*f.E*sr))}
-     if(f.choke)f.a*=Math.exp(-1/(0.03*sr));
-     let s2=0;for(const g of f.g){if(g.age>=g.len){g.age=0;const span=Math.max(1,f.L-g.len*f.v-4);g.pos=f.p0+this.rnd()*span}
-      const t=g.age/g.len,wv=0.5-0.5*Math.cos(2*Math.PI*t),rp=g.pos+g.age*f.v,ip=Math.floor(rp),fr2=rp-ip;s2+=(b[ip&M]*(1-fr2)+b[(ip+1)&M]*fr2)*wv;g.age++}
-     out+=s2*0.667*f.a;if(f.a<0.0008)this.fly.splice(fi,1)}}
-   else{
-    if(++this.hc>=this.H){this.hc=0;this.halo(hell,amt,time)}
-    const F2x=2*this.F;out=this.ola[this.op];this.ola[this.op]=0;this.op=(this.op+1)%F2x}
-   y[n]=out}
+  const mode=Math.min(2,Math.max(0,Math.round(P.mode[0]))),amt=P.amt[0],time=P.time[0],mix=P.mix[0],hell=P.hell[0]>0.5,M=this.M;
+  if(mode!==this.mode){this.mode=mode;this.D.fill(0);for(const d of this.bd){d.buf.fill(0);d.lp=0}for(const C of this.rv){C.b.fill(0);C.f=0}for(const S of this.sv){S.st=0;S.ph=0}}
+  for(let k=0;k<x.length;k++){const s=x[k];this.b[this.w]=s;this.bl[this.w]=this.aa2.run(this.aa1.run(s));this.w=(this.w+1)&M;
+   y[k]=mode===0?this.tesla(s,amt,time,mix,hell):mode===1?this.newton(s,amt,time,mix,hell):this.god(s,amt,time,mix,hell);this.n++}
   for(let c=1;c<o.length;c++)o[c].set(y);return true}}
 registerProcessor("hx-deity",HxDeity);
+/* Recording clean-up: spectral noise reduction (decision-directed Wiener filter) with a noise profile that is measured from the recording,
+   then kept up to date by tracking the quietest moments. Removes hiss, hum and room noise while keeping the guitar. */
+class HxClean extends AudioWorkletProcessor{
+ static get parameterDescriptors(){return[{name:"on",defaultValue:1},{name:"amt",defaultValue:0.75}]}
+ constructor(){super();const N=1024,H=256,K=N/2+1;this.N=N;this.H=H;this.K=K;
+  this.win=new Float32Array(N);for(let i=0;i<N;i++)this.win[i]=Math.sqrt(0.5-0.5*Math.cos(2*Math.PI*i/N));
+  this.inb=new Float32Array(N);this.iw=0;this.ola=new Float32Array(N*2);this.op=0;this.hc=0;this.dl=new Float32Array(N*2);this.dw=0;
+  this.re=new Float64Array(N);this.im=new Float64Array(N);this.cs=new Float64Array(N/2);this.sn=new Float64Array(N/2);for(let i=0;i<N/2;i++){this.cs[i]=Math.cos(2*Math.PI*i/N);this.sn[i]=Math.sin(2*Math.PI*i/N)}
+  this.Pn=new Float64Array(K).fill(1e-7);this.Ps=new Float64Array(K);this.mins=[];this.cur=new Float64Array(K).fill(1e9);this.fc=0;
+  this.Gp=new Float64Array(K).fill(1);this.gp=new Float64Array(K).fill(0);this.G=new Float64Array(K);this.seeded=0;this.frames=0;
+  this.hx1=0;this.hy1=0;this.hx2=0;this.hy2=0;const w=2*Math.PI*60/sampleRate,c=Math.cos(w),al=Math.sin(w)/(2*0.707),a0=1+al;this.hb=[(1+c)/2/a0,-(1+c)/a0,(1+c)/2/a0,-2*c/a0,(1-al)/a0];
+  this.port.onmessage=e=>{const d=e.data;if(d&&d.profile){const p=d.profile;for(let k=0;k<K&&k<p.length;k++){this.Pn[k]=Math.max(1e-9,p[k]);this.Ps[k]=this.Pn[k]}this.mins=[];this.cur.fill(1e9);this.seeded=1}
+   if(d&&d.reset){this.Pn.fill(1e-7);this.Ps.fill(0);this.mins=[];this.cur.fill(1e9);this.seeded=0;this.frames=0;this.gp.fill(0);this.Gp.fill(1)}}}
+ fft(re,im,inv){const n=this.N;for(let i=1,j=0;i<n;i++){let bt=n>>1;for(;j&bt;bt>>=1)j^=bt;j^=bt;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+  for(let len=2;len<=n;len<<=1){const h=len>>1,st=n/len;for(let i=0;i<n;i+=len)for(let k=0;k<h;k++){const c=this.cs[k*st],s=inv?this.sn[k*st]:-this.sn[k*st],p=i+k,q=p+h,tr=re[q]*c-im[q]*s,ti=re[q]*s+im[q]*c;re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti}}}
+ frame(amt){const N=this.N,K=this.K,re=this.re,im=this.im,Pn=this.Pn,G=this.G;
+  for(let i=0;i<N;i++){re[i]=this.inb[(this.iw+i)%N]*this.win[i];im[i]=0}this.fft(re,im,false);this.frames++;
+  /* noise tracking: minimum of the smoothed power over the last ~1.4 s, with bias correction */
+  for(let k=0;k<K;k++){const p=re[k]*re[k]+im[k]*im[k];this.Ps[k]=this.frames<3?p:0.85*this.Ps[k]+0.15*p;if(this.Ps[k]<this.cur[k])this.cur[k]=this.Ps[k]}
+  if(++this.fc>=48){this.fc=0;this.mins.push(this.cur.slice());if(this.mins.length>4)this.mins.shift();this.cur.fill(1e9);
+   for(let k=0;k<K;k++){let m=1e9;for(const a of this.mins)if(a[k]<m)m=a[k];const est=m*1.8;Pn[k]=this.seeded?Math.min(Math.max(est,Pn[k]*0.7),Pn[k]*1.6):est}}
+  const os=1+1.5*amt,floor=Math.pow(10,-(8+22*amt)/20);
+  for(let k=0;k<K;k++){const p=re[k]*re[k]+im[k]*im[k],nn=Pn[k]*os,g=p/(nn+1e-20),xi=0.97*this.Gp[k]*this.Gp[k]*this.gp[k]+0.03*Math.max(g-1,0);let gg=xi/(1+xi);if(gg<floor)gg=floor;G[k]=gg;this.gp[k]=g}
+  for(let k=0;k<K;k++){const a=G[k>0?k-1:k],c=G[k<K-1?k+1:k];let s=0.5*G[k]+0.25*(a+c);const pv=this.Gp[k];if(s<pv)s=pv*0.65+s*0.35;this.Gp[k]=s}
+  for(let k=0;k<K;k++){const g=this.Gp[k];re[k]*=g;im[k]*=g;if(k>0&&k<N/2){re[N-k]=re[k];im[N-k]=-im[k]}}
+  this.fft(re,im,true);const sc=0.5/N;for(let i=0;i<N;i++)this.ola[(this.op+i)%(2*N)]+=re[i]*this.win[i]*sc}
+ process(ins,outs,P){const o=outs[0];if(!o||!o[0])return true;const y=o[0],i0=ins[0],x=i0&&i0[0];if(!x){y.fill(0);return true}
+  const on=P.on[0]>0.5,amt=P.amt[0],N=this.N,H=this.H,hb=this.hb;
+  for(let n=0;n<x.length;n++){let s=x[n];const hy=hb[0]*s+hb[1]*this.hx1+hb[2]*this.hx2-hb[3]*this.hy1-hb[4]*this.hy2;this.hx2=this.hx1;this.hx1=s;this.hy2=this.hy1;this.hy1=hy;
+   this.inb[this.iw]=on?hy:s;this.iw=(this.iw+1)%N;
+   this.dl[this.dw]=s;this.dw=(this.dw+1)%(2*N);
+   if(++this.hc>=H){this.hc=0;this.frame(amt)}
+   const v=this.ola[this.op];this.ola[this.op]=0;this.op=(this.op+1)%(2*N);
+   y[n]=on?v:this.dl[(this.dw-N+2*N)%(2*N)]}
+  for(let c=1;c<o.length;c++)o[c].set(y);return true}}
+registerProcessor("hx-clean",HxClean);
 `;
 /* The Claude app (and any sandboxed iframe) refuses microphone/USB capture for every page. Detect it so the user is told plainly. */
 const FRAMED=(()=>{try{return window.self!==window.top}catch(e){return true}})();
@@ -823,19 +938,19 @@ const PEDALS=[
   return{in:i,out:o,Boost:v=>T(pre.gain,1+v*v*14),Level:v=>T(o.gain,v*1.3),setSw:on=>{T(hp.frequency,on?140:1100);T(body.gain,on?0:-2)}}}},
 {id:"tbd",group:"pre",name:"Bender MkII",color:"#c8a25a",sw:"MkI",k:{Attack:.7,Level:.5,Bias:.5,Wet:1,Dry:0},
  make(){/* Three-transistor germanium fuzz of the mid-60s British kind: two biased clipping stages, thick and raspy; Bias starves it into sputter. */
-  const i=G(),hp=F("highpass",90,.6),pre=G(),s1=SW(tube(6,.2)),c1=F("highpass",60),g2=G(3),s2=SW(curve(5,true)),lp=F("lowpass",5200,.6),mid=F("peaking",900,.9),lv=G(),o=G();mid.gain.value=2;
-  chain(i,hp,pre,s1,c1,g2,s2,lp,mid,lv,o);let bias=.5;const sb=()=>{s1.curve=tube(6+bias*4,.32-bias*.3)};sb();
-  return{in:i,out:o,Attack:v=>T(pre.gain,3+v*v*60),Level:v=>T(lv.gain,v*1.1),Bias:v=>{bias=v;sb()},setSw:on=>{T(hp.frequency,on?380:90);T(lp.frequency,on?6800:5200);T(mid.gain,on?5:2)}}}},
+  const i=G(),hp=F("highpass",90,.6),pre=G(),s1=SW(tube(6,.2)),c1=F("highpass",60),g2=G(3),s2=SW(curve(5,true)),lp=F("lowpass",5200,.6),dm=F("peaking",260,.8),mid=F("peaking",900,.9),lv=G(),o=G(),lo=F("lowpass",130,.6),lo2=F("lowpass",130,.6),loG=G(0);mid.gain.value=2;
+  chain(i,hp,pre,s1,c1,g2,s2,lp,dm,mid,lv,o);chain(i,lo,lo2,loG,lv);let bias=.5;const sb=()=>{s1.curve=tube(6+bias*4,.32-bias*.3)};sb();
+  return{in:i,out:o,Attack:v=>{T(pre.gain,3+v*v*60);T(hp.frequency,100+140*v);T(c1.frequency,80+140*v);T(dm.gain,-3*v);T(loG.gain,.4+.6*v)},Level:v=>T(lv.gain,v*1.1),Bias:v=>{bias=v;sb()},setSw:on=>{T(hp.frequency,on?380:90);T(lp.frequency,on?6800:5200);T(mid.gain,on?5:2)}}}},
 {id:"fz",group:"pre",name:"Fuzz",color:"#c77dff",sw:"Silicon",k:{Fuzz:.7,Tone:.5,Level:.4,Wet:1,Dry:0},
- make(){const i=G(),pre=G(),s1=SW(curve(8,true)),hp=F("highpass",90),g2=G(2.5),s2=SW(tube(5)),lpf=F("lowpass",700),hpf=F("highpass",1600),lg=G(.6),hg=G(.5),mix=G(),lv=G(),o=G();
-  chain(i,pre,s1,hp,g2,s2);s2.connect(lpf);s2.connect(hpf);lpf.connect(lg);hpf.connect(hg);lg.connect(mix);hg.connect(mix);chain(mix,lv,o);
-  return{in:i,out:o,Fuzz:v=>T(pre.gain,6+v*70),Tone:v=>{T(lg.gain,1.2-v*1.1);T(hg.gain,.1+v*1.1)},Level:v=>T(lv.gain,v*.9),
+ make(){const i=G(),ih=F("highpass",60,.6),pre=G(),s1=SW(curve(8,true)),hp=F("highpass",90),g2=G(2.5),s2=SW(tube(5)),lpf=F("lowpass",700),hpf=F("highpass",1600),lg=G(.6),hg=G(.5),mix=G(),dm=F("peaking",250,.8),lv=G(),o=G(),lo=F("lowpass",130,.6),lo2=F("lowpass",130,.6),loG=G(0);
+  chain(i,ih,pre,s1,hp,g2,s2);s2.connect(lpf);s2.connect(hpf);lpf.connect(lg);hpf.connect(hg);lg.connect(mix);hg.connect(mix);chain(mix,dm,lv,o);chain(i,lo,lo2,loG,lv);
+  return{in:i,out:o,Fuzz:v=>{T(pre.gain,6+v*70);T(ih.frequency,70+110*v);T(dm.gain,-(1+2*v));T(loG.gain,.3+.4*v)},Tone:v=>{T(lg.gain,1.2-v*1.1);T(hg.gain,.1+v*1.1)},Level:v=>T(lv.gain,v*.9),
    setSw:on=>{s1.curve=on?tube(8,0):curve(8,true);T(lpf.frequency,on?900:700)}}}},
 {id:"bm",group:"pre",name:"Sustainer",color:"#e0474b",sw:"Flat mids",k:{Sustain:.6,Tone:.5,Volume:.45,Wet:1,Dry:0},
  make(){/* Two cascaded clipping stages, then a passive low-pass/high-pass blend tone control that scoops the mids, like the classic sustain fuzz. */
-  const i=G(),hp=F("highpass",90),g1=G(),c1=SW(diode(4)),hp2=F("highpass",110),g2=G(7),c2=SW(diode(4)),lp=F("lowpass",480,.6),hpt=F("highpass",1150,.6),lg=G(),hg=G(),sum=G(),mid=F("peaking",850,.7),lp2=F("lowpass",6500,.6),lv=G(),o=G();
-  chain(i,hp,g1,c1,hp2,g2,c2);c2.connect(lp);c2.connect(hpt);lp.connect(lg);hpt.connect(hg);lg.connect(sum);hg.connect(sum);chain(sum,mid,lp2,lv,o);
-  return{in:i,out:o,Sustain:v=>T(g1.gain,3+v*v*50),Tone:v=>{T(lg.gain,1.1-v*.95);T(hg.gain,.15+v*1.15)},Volume:v=>T(lv.gain,v*1.2),setSw:on=>T(mid.gain,on?7:0)}}},
+  const i=G(),hp=F("highpass",90),g1=G(),c1=SW(diode(4)),hp2=F("highpass",110),g2=G(7),c2=SW(diode(4)),lp=F("lowpass",480,.6),hpt=F("highpass",1150,.6),lg=G(),hg=G(),sum=G(),dm=F("peaking",260,.8),mid=F("peaking",850,.7),lp2=F("lowpass",6500,.6),lv=G(),o=G(),lo=F("lowpass",130,.6),lo2=F("lowpass",130,.6),loG=G(0);
+  chain(i,hp,g1,c1,hp2,g2,c2);c2.connect(lp);c2.connect(hpt);lp.connect(lg);hpt.connect(hg);lg.connect(sum);hg.connect(sum);chain(sum,dm,mid,lp2,lv,o);chain(i,lo,lo2,loG,lv);
+  return{in:i,out:o,Sustain:v=>{T(g1.gain,3+v*v*50);T(hp.frequency,90+60*v);T(hp2.frequency,110+40*v);T(dm.gain,-2*v);T(loG.gain,.6+1.0*v)},Tone:v=>{T(lg.gain,1.1-v*.95);T(hg.gain,.15+v*1.15)},Volume:v=>T(lv.gain,v*1.2),setSw:on=>T(mid.gain,on?7:0)}}},
 {id:"nm",group:"pre",name:"Capture Pedal",color:"#3fd0c9",k:{Input:.5,Level:.5,Wet:1,Dry:0},
  make(){/* Plays a NAM pedal capture from your library (drive, fuzz, boost). Empty until you load one in the Capture Lab. */
   const i=G(),o=G();i.connect(o);const slot={node:null,inG:0,outG:0,norm:1,name:"",cpu:0};
@@ -856,9 +971,10 @@ const PEDALS=[
   i.connect(un);un.connect(sum);chain(i,hp,pre,sh);sh.connect(sum);chain(sum,lp,o);
   return{in:i,out:o,Drive:v=>T(pre.gain,1+v*16),Tone:v=>T(lp.frequency,1500+v*5500),Level:v=>T(o.gain,v*1.5)}}},
 {id:"ds",group:"pre",name:"Distortion",color:"#ff9f43",k:{Gain:.5,Tone:.5,Level:.5,Wet:1,Dry:0},
- make(){const i=G(),hp=F("highpass",100),pre=G(),s1=SW(tube(3,.06)),dc=F("highpass",30),mid=F("peaking",1400,.8),sh=SW(diode(7)),lp=F("lowpass",3500),o=G();
-  mid.gain.value=3;chain(i,hp,pre,s1,dc,mid,sh,lp,o);
-  return{in:i,out:o,Gain:v=>T(pre.gain,2+v*40),Tone:v=>T(lp.frequency,900+v*7000),Level:v=>T(o.gain,v*.8)}}},
+ make(){/* clarity: the more gain, the tighter the lows going in; the bass under 140 Hz bypasses the clipping and is blended back clean */
+  const i=G(),hp=F("highpass",100,.6),pre=G(),s1=SW(tube(3,.06)),dc=F("highpass",30),mil=F("lowpass",9000,.5),mid=F("peaking",1400,.8),sh=SW(diode(7)),post=F("highpass",80,.6),dm=F("peaking",300,.8),lp=F("lowpass",3500),lvl=G(),o=G(),lo=F("lowpass",140,.6),lo2=F("lowpass",140,.6),loG=G(0);
+  mid.gain.value=3;chain(i,hp,pre,s1,dc,mil,mid,sh,post,dm,lp,lvl,o);chain(i,lo,lo2,loG,lvl);
+  return{in:i,out:o,Gain:v=>{T(pre.gain,2+v*40);T(hp.frequency,100+v*150);T(dm.gain,-(1+3*v));T(loG.gain,.6+v*1.0);T(mil.frequency,10000-v*3000)},Tone:v=>T(lp.frequency,900+v*7000),Level:v=>T(lvl.gain,v*.8)}}},
 {id:"hm",group:"pre",name:"Harmony",color:"#5ef0c3",sw:"Minor",k:{"3rd":.6,"5th":.5,"6th":0,Wet:1,Dry:1},
  make(){const i=G(),o=G(),W=.1,r=x=>Math.pow(2,x/12),N=2048,osc=C.createOscillator(),ph=[0,1/3,2/3];
   const ws=f=>{const w=C.createWaveShaper(),c=new Float32Array(N);for(let k=0;k<N;k++)c[k]=f(k/(N-1));w.curve=c;return w};
@@ -939,17 +1055,14 @@ const PEDALS=[
      for(let n=0;n<len;n++){const t2=n/len,cf=Math.max(.01,CF.c0*(.4+tn*1.2)*(1-CF.cd*t2));y+=((Math.random()*2-1)-y)*cf;d[n]+=y*Math.pow(1-t2,CF.ex)*Math.min(1,n/(.012*sr))*2.2}}}
    cv.buffer=b},q=()=>{clearTimeout(tm);tm=setTimeout(gen,60)};
   return{in:i,out:o,Decay:v=>{dc=v;q()},Tone:v=>{tn=v;q()},Type:v=>{ty=v;q()}}}},
-{id:"dv",group:"post",name:"Trinity",color:"#d6b36a",sw:"Hell",k:{Mode:.1,Power:.6,Time:.5,Wet:.8,Dry:1},
- make(){/* Tesla, Newton and God mode, with a Heaven/Hell footswitch: Heaven is wide and ambient, Hell is direct, dirty and huge. */
-  const i=G(),o=G(),wet=G(1),hv=G(1),hl=G(0),dH=G(.85),pre=C.createDelay(.2),cv=C.createConvolver(),rg=G(.5),hp=F("highpass",55),drv=SW(tube(6,.08)),mid=F("peaking",850,.8),sub=F("lowshelf",110),lp=F("lowpass",6500,.6),hg=G(.55);
-  mid.gain.value=4;sub.gain.value=5;pre.delayTime.value=.035;
-  {const sr=C.sampleRate,n=Math.round(sr*4.2),b=C.createBuffer(2,n,sr);for(let c=0;c<2;c++){const d=b.getChannelData(c);let y=0;for(let k=0;k<n;k++){const t=k/n;y+=((Math.random()*2-1)-y)*(.35-.28*t);d[k]=y*Math.pow(1-t,2.2)*Math.min(1,k/(.02*sr))}}cv.buffer=b}
-  chain(wet,dH,hv);chain(wet,pre,cv,rg,hv);chain(wet,hp,drv,mid,sub,lp,hg,hl);hv.connect(o);hl.connect(o);
-  let node=null,mode=0,pw=.6,tm=.5,hell=false;const send=()=>{if(!node)return;const t=C.currentTime;node.parameters.get("mode").setValueAtTime(mode,t);node.parameters.get("amt").setTargetAtTime(pw,t,.03);node.parameters.get("time").setTargetAtTime(tm,t,.03);node.parameters.get("hell").setValueAtTime(hell?1:0,t)};
-  return{in:i,out:o,attach(){if(node)return;node=new AudioWorkletNode(C,"hx-deity",{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});i.connect(node);node.connect(wet);
-    node.port.onmessage=e=>{const u=PUI.dv;if(u&&e.data&&e.data.c!=null)u.el.style.setProperty("--chg",Math.min(1,e.data.c).toFixed(2))};
-    setInterval(()=>{if(!node)return;const k=kfEff();node.port.postMessage({key:k?k.k:-1,m:k?k.m:0})},1000);send()},
-   Mode:v=>{mode=Math.min(2,Math.floor(v*3));send()},Power:v=>{pw=v;send()},Time:v=>{tm=v;send()},setSw:on=>{hell=on;T(hv.gain,on?0:1);T(hl.gain,on?1:0);send();const u=PUI.dv;if(u)u.el.classList.toggle("hell",on)}}}}
+{id:"dv",group:"post",name:"Trinity",color:"#d6b36a",sw:"Hell",k:{Mode:.1,Power:.6,Time:.4,Mix:.6},
+ make(){/* Tesla Resonance, Newton Prism and God Mode Ascension, all inside the hx-deity worklet. The Heaven/Hell footswitch turns each one lush and wide, or direct, dirty and huge. */
+  const i=G(),o=G();i.connect(o);let node=null,mode=0,pw=.6,tm=.4,mx=.6,hell=false;
+  const send=()=>{if(!node)return;const t=C.currentTime,p=k=>node.parameters.get(k);p("mode").setValueAtTime(mode,t);p("amt").setTargetAtTime(pw,t,.03);p("time").setTargetAtTime(tm,t,.05);p("mix").setTargetAtTime(mx,t,.03);p("hell").setValueAtTime(hell?1:0,t)};
+  return{in:i,out:o,attach(){if(node)return;node=new AudioWorkletNode(C,"hx-deity",{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});i.disconnect();i.connect(node);node.connect(o);
+    node.port.onmessage=e=>{const u=PUI.dv,d=e.data;if(u&&d&&d.c!=null)u.el.style.setProperty("--chg",Math.min(1,d.c).toFixed(2))};send()},
+   Mode:v=>{mode=Math.min(2,Math.floor(v*3));send()},Power:v=>{pw=v;send()},Time:v=>{tm=v;send()},Mix:v=>{mx=v;send()},
+   setSw:on=>{hell=on;send();const u=PUI.dv;if(u)u.el.classList.toggle("hell",on)}}}}
 ];
 /* Tone-stack component values (ohms, farads) from each amp family's published schematics. R1 treble pot, R2 bass pot, R3 mid pot, R4 slope resistor. */
 const TSV={
@@ -975,6 +1088,8 @@ const AMPS=[
 {name:"Blackface Super",ts:"blackfaceMid",bc:4,kb:2,cpl:35,d:"A 45-watt blackface combo with 6L6s into four 10-inch speakers: huge, glassy headroom and a deep, bouncy low end. A Texas blues favourite.",g:[.7,9],k:1.2,k2:1.15,g2:1.6,hp:70,cab:6200,trim:1,vc:[1,-1,1.5,1],vf:700,def:{Gain:.38,Bass:.45,Mid:.45,Treble:.6,Presence:.5},tl:{pre:["12AX7","12AT7","5751"],pw:["6L6","6V6","KT66"]},tb:["12AX7","6L6"],dc:["4x10 Open","Jensen C12N","Shure SM57","Royer R-121"]},
 {name:"Brit Lead 800",ts:"lead800",bc:5,kb:6,cpl:90,d:"The 80s British master-volume head: a cascaded preamp with tight lows and a cutting upper-mid roar for hard rock and metal.",g:[3,40],k:2.8,k2:2.1,g2:2.6,hp:120,cab:4800,trim:.6,vc:[-1,3,2,1],vf:750,def:{Gain:.6,Bass:.45,Mid:.7,Treble:.6,Presence:.55},tl:{pre:["12AX7","12AT7","5751"],pw:["EL34","6550","KT88"]},tb:["12AX7","EL34"],dc:["4x12 Closed","Celestion Vintage 30","Shure SM57","Sennheiser MD421"]}
 ];
+const CLV0={mk:.4,hf:140,ph:160,ap:.7,as:1.1,lm:7,sf:90,tf:280,fo:4,df:2,d0:2.5,d1:4,t0:.5,t1:1,bt:4};
+const TGT=[.35,.7,.3,.5,.55,.7,.3,.3,.35,.3,1];AMPS.forEach((a,i)=>{a.tg=TGT[i]==null?.5:TGT[i];a.trim*=[1,1,1,1,1,1,1.35,1.35,1,1,1][i]||1});
 const PRET={"12AX7":{g:1,k:1,br:0,d:"Highest gain, thick and full saturation."},"12AT7":{g:.55,k:.85,br:1.5,d:"Lower gain and brighter, with more headroom."},"12AU7":{g:.32,k:.75,br:-1,d:"Low gain and clean, very smooth."},"5751":{g:.75,k:.95,br:-.5,d:"Gentler 12AX7 with a rounder breakup."}};
 const PWRT={"EL34":{sag:.5,k:1,lo:0,mid:2.5,hf:1,d:"British mid-forward crunch and bark."},"6L6":{sag:.2,k:.85,lo:1.5,mid:-1.5,hf:0,d:"Tight, clean and scooped with firm lows."},"EL84":{sag:.75,k:1.1,lo:-1.5,mid:1.5,hf:2,d:"Chimey and compressed, early breakup."},"6V6":{sag:.85,k:1.05,lo:.5,mid:.5,hf:-1.5,d:"Warm, saggy and soft, breaks up early."},"KT66":{sag:.45,k:.95,lo:1,mid:1,hf:-.5,d:"Round and full, between EL34 and 6L6."},"KT88":{sag:.15,k:.8,lo:1.5,mid:0,hf:.5,d:"Big, loud and clean with tight lows."},"6550":{sag:.15,k:.8,lo:2,mid:-.5,hf:0,d:"Huge, stiff and powerful, lots of bass."}};
 const CABT={"1x12 Open":{hp:85,lo:-3,res:[120,1.5],box:[230,1.5]},"2x12 Open":{hp:75,lo:-1,res:[110,2],box:[210,1]},"2x12 Closed":{hp:70,lo:1,res:[100,3.5],box:[300,-.5]},"4x10 Open":{hp:80,lo:0,res:[115,2.5],box:[250,1.5]},"4x12 Closed":{hp:60,lo:2,res:[95,4],box:[400,-1.5]},"8x10 SVT":{hp:38,lo:4,res:[70,4.5],box:[180,1]}};
@@ -1009,11 +1124,11 @@ const tsMkCache={};
 function tsMakeup(name){if(tsMkCache[name])return tsMkCache[name];const c=tsAnalog(TSV[name],.5,.5,taper(.5));let mx=-99;
  for(let f=80;f<=6000;f*=1.12){const w=2*Math.PI*f,nr=c.b[0]-c.b[2]*w*w,ni=c.b[1]*w-c.b[3]*w*w*w,dr=c.a[0]-c.a[2]*w*w,di=c.a[1]*w-c.a[3]*w*w*w;mx=Math.max(mx,20*Math.log10(Math.hypot(nr,ni)/Math.hypot(dr,di)))}
  return tsMkCache[name]=Math.pow(10,-mx/20)}
-function buildAmp(){const i=G(),hp=F("highpass",70),bri=F("highshelf",2500,.7),pre=G(),sh=C.createWaveShaper(),cpl=F("highpass",40,.6),kb=F("lowshelf",250,.7),pre2=G(),sh1b=C.createWaveShaper(),dc=F("highpass",30),tsIn=G(),tsOut=G(),tsMk=G(1),
+function buildAmp(){const i=G(),hp=F("highpass",70),bri=F("highshelf",2500,.7),pre=G(),sh=C.createWaveShaper(),cpl=F("highpass",40,.6),kb=F("lowshelf",250,.7),pre2=G(),sh1b=C.createWaveShaper(),dc=F("highpass",30),m1=F("lowpass",12000,.5),tgt=F("highpass",60,.6),foc=F("peaking",800,.7),m2=F("lowpass",11000,.5),dmud=F("peaking",280,.8),defoc=F("peaking",800,.7),bite=F("peaking",1900,.8),thump=F("lowshelf",100,.7),spl=F("lowpass",140,.707),spl2=F("lowpass",140,.707),lowMix=G(0),tsIn=G(),tsOut=G(),tsMk=G(1),
  vb=F("lowshelf",120),vx=F("peaking",650,.9),br=F("highshelf",2500),rj=F("highshelf",4000),st2=G(1),sh2=C.createWaveShaper(),sag=G(1),res=F("peaking",110,1),dip=F("peaking",420,1),pres=F("peaking",2800,1),cab=F("lowpass",5000,.9),cab2=F("lowpass",7500,.7),o=G();
  sh.oversample=sh1b.oversample=sh2.oversample="4x";res.gain.value=3;dip.gain.value=-3;
- chain(i,hp,bri,pre,sh,cpl,kb,pre2,sh1b,dc,tsIn);chain(tsOut,tsMk,vb,vx,br,rj,st2,sh2,sag,res,dip,pres,cab,cab2,o);
- const A={in:i,out:o,hp,bri,pre,sh,cpl,kb,pre2,sh1b,tsIn,tsOut,tsMk,sh2,st2,vb,vx,br,rj,pres,cab,cab2,o,res,dip,sag,cur:null,tsKey:"",tsCur:null,tsT:0,iir:typeof C.createIIRFilter==="function"};
+ chain(i,hp,bri,pre,sh,m1,cpl,kb,tgt,foc,pre2,sh1b,m2,dc,dmud,defoc,bite,thump,tsIn);chain(i,spl,spl2,lowMix,res);chain(tsOut,tsMk,vb,vx,br,rj,st2,sh2,sag,res,dip,pres,cab,cab2,o);
+ const A={in:i,out:o,dc,hp,bri,pre,sh,cpl,kb,pre2,sh1b,m1,tgt,foc,m2,dmud,defoc,bite,thump,spl,spl2,lowMix,tsIn,tsOut,tsMk,sh2,st2,vb,vx,br,rj,pres,cab,cab2,o,res,dip,sag,cur:null,tsKey:"",tsCur:null,tsT:0,iir:typeof C.createIIRFilter==="function"};
  if(!A.iir)tsIn.connect(tsOut);return A}
 function tsSet(name,t,m,l,amp){if(!C||!amp||!amp.iir)return;let n;try{const d=tsDigital(TSV[name],t,m,l,C.sampleRate);n=C.createIIRFilter(d.B,d.A)}catch(e){if(!amp.tsCur){amp.tsIn.connect(amp.tsOut);amp.iir=false}return}
  const g=G(0),now=C.currentTime;amp.tsIn.connect(n);n.connect(g);g.connect(amp.tsOut);g.gain.setTargetAtTime(1,now,.008);
@@ -1021,7 +1136,13 @@ function tsSet(name,t,m,l,amp){if(!C||!amp||!amp.iir)return;let n;try{const d=ts
 function ampApplyTo(amp,ai,tubes){if(!C||!amp)return;const a=AMPS[ai],v=st.av,S=st.sw,dv=!!a.dumble,[g0,g1]=a.g,PT=PRET[tubes.pre]||PRET["12AX7"],PW=PWRT[tubes.pw]||PWRT["6L6"],cabOn=!!(st.cab&&st.cab.on),key=a.name+tubes.pre+tubes.pw,mid=a.nomid?.99:v.Mid;
  if(amp.cur!==key){amp.sh.curve=triode(a.k*PT.k*.8);if(amp.tp){amp.sh1b.curve=null;amp.sh2.curve=null}else{amp.sh1b.curve=triode(a.k*PT.k);amp.sh2.curve=tube(a.k2*PW.k*(1+PW.sag*.35),.04)}T(amp.vx.frequency,a.vf||650);T(amp.cpl.frequency,a.cpl||40);amp.cur=key;amp.tsKey=""}
  const tot=g0*Math.pow(g1/g0,v.Gain)*PT.g*(dv&&!S.rock?.6:1),sq=Math.sqrt(tot);
- T(amp.pre.gain,sq);T(amp.pre2.gain,sq);T(amp.hp.frequency,a.hp);T(amp.bri.gain,(a.bc||0)*(1-v.Gain));T(amp.kb.gain,-(a.kb||2)*v.Gain);
+ T(amp.pre.gain,sq);T(amp.pre2.gain,sq);
+ /* clarity voicing: the more gain, the tighter the lows going into each stage, the more the clipping focuses on the mids, and the less fizz between stages; then lows come back after the clipping as clean thump */
+ {const K=window.CLV||CLV0,tg=a.tg||.5,Gn=v.Gain,gt=Gn*tg,al=Math.min(.95,tg*Math.pow(Gn,K.ap)*K.as);
+  /* clean low split: below ~160 Hz the bass skips the distortion and rejoins after it, so chords stay clear and the low end stays tight but full */
+  T(amp.lowMix.gain,al*K.lm*(.35+1.3*v.Bass));T(amp.dc.frequency,30+al*K.ph);T(amp.spl.frequency,K.sf+30*tg);T(amp.spl2.frequency,K.sf+30*tg);T(amp.pre.gain,sq*(1+K.mk*al));
+  T(amp.hp.frequency,a.hp+K.hf*gt);T(amp.tgt.frequency,Math.max(a.cpl||40,Math.min(230,45+K.tf*Math.pow(Gn,1.3)*tg)));
+  T(amp.foc.gain,K.fo*gt);T(amp.defoc.gain,-K.df*gt);T(amp.m1.frequency,12500-4500*gt);T(amp.m2.frequency,11500-5500*gt);T(amp.dmud.gain,-(K.d0+K.d1*tg)*Gn);T(amp.thump.gain,(K.t0+K.t1*tg)*Gn);T(amp.bite.gain,K.bt*gt)}T(amp.bri.gain,(a.bc||0)*(1-v.Gain));T(amp.kb.gain,-(a.kb||2)*v.Gain);
  T(amp.cab.frequency,cabOn?20000:a.cab);T(amp.cab2.frequency,cabOn?22000:a.cab*1.5);
  T(amp.res.gain,cabOn?0:3);T(amp.dip.gain,cabOn?0:-3);T(amp.pres.gain,v.Presence*8);
  const tn=a.ts||"fender",tk=tn+"|"+v.Treble.toFixed(3)+"|"+mid.toFixed(3)+"|"+v.Bass.toFixed(3);T(amp.tsMk.gain,amp.iir?tsMakeup(tn):1);
@@ -1111,7 +1232,7 @@ const FACE={
  fz:{cls:"pfz",top:[["Level","VOLUME"],["Fuzz","FUZZ"]],mid:[{sw:1,t:"TONE",l:["Germanium","Silicon"]}],name:"FUZZ"},
  uv:{cls:"puv",top:[["Speed","SPEED"],["Depth","INTENSITY"]],mid:[{sw:1,l:["CHORUS","VIBRATO"]}],name:"VIBE MACHINE"},
  tw:{cls:"ptw",top:[["Octave","OCTAVE"],["Unison","UNISON"]],mid:[["Jangle","JANGLE"],{sw:1,l:["12-STR","RICK"]}],name:"TWELVE"},
- dv:{cls:"pdv",top:[["Mode","MODE"],["Power","POWER"]],mid:[["Time","TIME"],["Wet","MIX"]],frz:"HEAVEN | HELL",name:"TRINITY"},
+ dv:{cls:"pdv",top:[["Mode","MODE"],["Power","POWER"]],mid:[["Time","TIME"],["Mix","MIX"]],frz:"HEAVEN | HELL",name:"TRINITY"},
  wh:{cls:"pwh",top:[["Treadle","TREADLE"],["Mode","MODE"]],mid:[["Mix","MIX"],["Ramp","AUTO DIVE"]],name:"WARP"},
  tbd:{cls:"ptbd",top:[["Level","LEVEL"],["Attack","ATTACK"]],mid:[["Bias","BIAS"],{sw:1,l:["MKII","MKI"]}],name:"BENDER MKII"},
  nm:{cls:"pnm2",top:[["Input","INPUT"],["Level","LEVEL"]],mid:[{lab:1}],name:"CAPTURE"},
@@ -1244,7 +1365,7 @@ async function toggleRec(){init();
  try{const s=await getMic();stopPlay();chunks=[];mr=new MediaRecorder(s);
   mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   mr.onstop=async()=>{$("#rrec").textContent="● Record";pr("#rrec",false);
-   try{const b=await C.decodeAudioData(await new Blob(chunks,{type:mr.mimeType}).arrayBuffer());dropEl();rec.buf=norm(toMono(b));rec.rb=null;rec.off=0;draw();upd();
+   try{const b=await C.decodeAudioData(await new Blob(chunks,{type:mr.mimeType}).arrayBuffer());dropEl();rec.buf=norm(toMono(b));rec.rb=null;cleanProfile(rec.buf);rec.off=0;draw();upd();
     setRec("Recorded "+b.duration.toFixed(1)+" s. Press Play, switch modules on and tweak the knobs.")}
    catch(e){setRec("Couldn’t read that recording. Try again.")}};
   mr.start();$("#rrec").textContent="■ Stop";pr("#rrec",true);setRec("Recording… tap Stop when you’re done.")}
@@ -1271,14 +1392,27 @@ async function playEl(off){stopPlay();if(!rec.elNode||rec.elNode.context!==C){co
 async function loadFile(f,auto,fromBoard){if(!f)return;init();const nm=f.name||"recording",say=t=>{setRec(t);if(fromBoard)lm(t)};say("Loading “"+nm+"”…");
  const pcm=/[.](wav|aif|aiff|caf)$/i.test(nm);let est=pcm?f.size*2.2:f.size*12;
  if(!pcm&&f.size>4e6){try{const d=await probeDur(f);if(isFinite(d)&&d>0)est=d*C.sampleRate*8}catch(e){}}
- if(est<170e6){try{const b=await C.decodeAudioData(await f.arrayBuffer());stopPlay();dropEl();rec.buf=norm(toMono(b));rec.rb=null;rec.off=0;rev=false;pr("#rrev",false);draw();upd();
-   say("Loaded “"+nm+"” ("+fmt(rec.buf.duration)+")."+(auto?" Playing it through your rig now: tap Pause to stop.":" Press Play, switch modules on and tweak the knobs."));if(auto)playRec(0);return}catch(e){}}
- try{stopPlay();dropEl();rec.buf=rec.rb=null;rec.url=URL.createObjectURL(f);const el=elAttach(rec.url);el.onerror=()=>say("Couldn’t read “"+nm+"”. Save it as .m4a, .mp3 or .wav and upload it again.");rev=false;pr("#rrev",false);rec.off=0;draw();upd();
+ if(est<170e6){try{const b=await C.decodeAudioData(await f.arrayBuffer());stopPlay();dropEl();rec.buf=norm(toMono(b));rec.rb=null;rec.off=0;rev=false;pr("#rrev",false);draw();upd();cleanProfile(rec.buf);
+   say("Loaded “"+nm+"” ("+fmt(rec.buf.duration)+")."+(CLN.on?" Background noise cleaned up.":"")+(auto?" Playing it through your rig now: tap Pause to stop.":" Press Play, switch modules on and tweak the knobs."));if(auto)playRec(0);return}catch(e){}}
+ try{stopPlay();dropEl();rec.buf=rec.rb=null;if(CLN.node)CLN.node.port.postMessage({reset:1});rec.url=URL.createObjectURL(f);const el=elAttach(rec.url);el.onerror=()=>say("Couldn’t read “"+nm+"”. Save it as .m4a, .mp3 or .wav and upload it again.");rev=false;pr("#rrev",false);rec.off=0;draw();upd();
   say("Loaded “"+nm+"”"+(est>=170e6?" (a long recording, so it plays straight from the file)":"")+"."+(auto?" Playing it through your rig now.":""));if(auto)playEl(0)}
  catch(e){say("Couldn’t read “"+nm+"”. Save it as .m4a, .mp3 or .wav and upload it again.")}}
 $("#rcap").onclick=()=>{init();$("#fcap").click()};$("#fimp").onclick=$("#fimp2").onclick=()=>{init()};
 $("#fcap").onchange=$("#fimp").onchange=$("#fimp2").onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value="";loadFile(f,true,e.target.id==="fimp2")};
 $("#rplay2").onclick=()=>$("#rplay").click();new MutationObserver(()=>{$("#rplay2").textContent=$("#rplay").textContent}).observe($("#rplay"),{childList:true,characterData:true,subtree:true});
+/* recording clean-up: spectral noise reduction on everything the track player plays */
+var CLN={on:true,amt:.75,node:null};try{const c=JSON.parse(localStorage.getItem("hextone.clean.v1")||"{}");if(c.on!=null)CLN.on=!!c.on;if(c.amt!=null)CLN.amt=+c.amt}catch(e){}
+function cleanSave(){try{localStorage.setItem("hextone.clean.v1",JSON.stringify({on:CLN.on,amt:CLN.amt}))}catch(e){}}
+function cleanApply(){if(CLN.node&&C){const t=C.currentTime;CLN.node.parameters.get("on").setValueAtTime(CLN.on?1:0,t);CLN.node.parameters.get("amt").setTargetAtTime(CLN.amt,t,.05)}pr("#rclean",CLN.on);pr("#rclean2",CLN.on)}
+function cleanNode(){if(!C||!C._hxGate||(CLN.node&&CLN.node.context===C))return;try{const n=new AudioWorkletNode(C,"hx-clean",{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});recG.disconnect();recG.connect(n);n.connect(input);CLN.node=n;cleanApply();if(rec.buf)cleanProfile(rec.buf)}catch(e){}}
+/* noise profile of a recording: for every frequency, how loud the quietest moments are */
+function cleanProfile(b){if(!CLN.node||!b)return;try{const d=b.getChannelData(0),N=1024,K=513,len=d.length;if(len<N*4){CLN.node.port.postMessage({reset:1});return}
+ const step=Math.max(512,Math.floor((len-N)/2500)),F=Math.floor((len-N)/step)+1,cols=new Array(K);for(let k=0;k<K;k++)cols[k]=new Float32Array(F);
+ const w=new Float32Array(N);for(let i=0;i<N;i++)w[i]=Math.sqrt(.5-.5*Math.cos(2*Math.PI*i/N));const re=new Float64Array(N),im=new Float64Array(N);
+ for(let f=0;f<F;f++){const s0=f*step;for(let i=0;i<N;i++){re[i]=d[s0+i]*w[i];im[i]=0}fftc(re,im,false);for(let k=0;k<K;k++)cols[k][f]=re[k]*re[k]+im[k]*im[k]}
+ const prof=new Float32Array(K);for(let k=0;k<K;k++){const a=cols[k].sort();prof[k]=a[Math.floor(F*.15)]*6.15}CLN.node.port.postMessage({profile:prof})}catch(e){}}
+$("#rclean").onclick=$("#rclean2").onclick=()=>{init();CLN.on=!CLN.on;cleanApply();cleanSave();const t=CLN.on?"Noise clean-up on: hiss, hum and room noise are removed from your recordings.":"Noise clean-up off: you hear the recording as it was made.";setRec(t);if(document.querySelector("#v-board.on"))lm(t)};
+$("#rknobs").appendChild(knob("Clean",CLN.amt,v=>{CLN.amt=v;cleanApply();cleanSave()}));cleanApply();
 $("#rknobs").appendChild(knob("Level",rLevel,v=>{rLevel=v;if(C)T(recG.gain,v*3)}));
 $("#rknobs").appendChild(knob("Speed",.5,v=>{if(rec.src){rec.off=pos();rec.t0=C.currentTime}rRate=.5*Math.pow(4,v);if(rec.src)rec.src.playbackRate.value=rRate}));
 var vuv=-60,tbuf=null,tb1=null,tb2=null,mi=-60,mo=-60,tnBuf=null,tnN=0,tnHold=0;
@@ -1822,16 +1956,16 @@ const lp2=(f,fc)=>-10*Math.log10(1+Math.pow(f/fc,4)),hp2=(f,fc)=>-10*Math.log10(
 /* Magnitude response in dB of one miked speaker: cabinet box + speaker cone (resonance, presence, breakup) + mic capsule + placement */
 function cabDB(f,c,M,R){const ct=CABT[c.type]||CABT["2x12 Open"],sp=SPK[c.spk]||SPK["Celestion Greenback"],mm=MICS[M.mic]||MICS["Shure SM57"],lerp=(a,b,t)=>a+(b-a)*t;
  const r=Math.min(1.3,Math.hypot(M.x,M.y)),u=Math.min(1,r/.95),d=Math.max(1,Math.min(30,M.d)),dn=(30-d)/29;
- let g=hp2(f,ct.hp)+pk(f,ct.res[0],ct.res[1],1.6)+pk(f,ct.box[0],ct.box[1],1)+ct.lo/(1+Math.pow(f/150,2));
+ let g=hp2(f,ct.hp)+pk(f,ct.res[0],ct.res[1]*.55,1.6)+pk(f,ct.box[0],ct.box[1],1)+ct.lo*.5/(1+Math.pow(f/150,2));
  if(/Open/.test(c.type))g+=-2.2*Math.exp(-Math.pow(Math.log2(f/160),2)*3);
- g+=pk(f,sp.r[0],sp.r[1],sp.r[2]*1.4);sp.m.forEach(m=>{g+=pk(f,m[0],m[1],m[2])});g+=lp2(f,sp.lp[0])+lp2(f,sp.lp[1]);
+ g+=pk(f,sp.r[0],sp.r[1]*.6,sp.r[2]*1.4);sp.m.forEach(m=>{g+=pk(f,m[0],m[1],m[2])});g+=lp2(f,sp.lp[0])+lp2(f,sp.lp[1]);
  /* cone breakup: the jagged peaks and notches above ~1.5 kHz that make a real speaker sound like a speaker */
  const lf=Math.log2(f),A=f<1200?0:Math.min(1,(f-1200)/2500)*(f>8000?Math.max(0,1-(f-8000)/6000):1);
  if(A>0){let s=0;for(let j=0;j<R.length;j++)s+=Math.sin(lf*R[j][0]+R[j][1])*R[j][2];g+=s*A*(3.2-1.4*u)}
- g+=pk(f,3600,lerp(4.5,-2.5,u),.9)+lp2(f,lerp(11500,3300,u)*(r>1?.8:1))+lerp(-1.5,3,u)/(1+Math.pow(f/220,2))+pk(f,1200,lerp(0,1.5,u),1);
+ g+=pk(f,3600,lerp(4.5,-2.5,u),.9)+lp2(f,lerp(11500,3300,u)*(r>1?.8:1))+lerp(-1.5,2,u)/(1+Math.pow(f/220,2))+pk(f,1200,lerp(0,1.5,u),1);
  if(r>1)g+=-4/(1+Math.pow(2500/f,2));
  mm.eq.forEach(e=>{g+=pk(f,e[0],e[1],e[2])});g+=hp2(f,mm.hp)+lp2(f,mm.lp);
- g+=mm.prox*dn*7/(1+Math.pow(f/200,2));g+=-(c.angle||0)*.14/(1+Math.pow(4000/f,2));return g}
+ g+=mm.prox*dn*3.2/(1+Math.pow(f/200,2));g+=-(c.angle||0)*.14/(1+Math.pow(4000/f,2));return g}
 const CABIRC=new Map();
 function micIR(c,M,sr){const key=[c.type,c.spk,M.mic,M.x.toFixed(3),M.y.toFixed(3),M.d.toFixed(1),(c.angle||0).toFixed(1),sr].join("|");if(CABIRC.has(key))return CABIRC.get(key);
  const N=8192,re=new Float64Array(N),im=new Float64Array(N),rg=rnd(hsh(c.spk+"|"+c.type));const RP=[];for(let j=0;j<7;j++)RP.push([4+rg()*18,rg()*6.283,.35+rg()*.65]);
@@ -1929,7 +2063,7 @@ function capNode(s){if(s.node||!C._hxGate)return;s.node=new AudioWorkletNode(C,"
 async function afterInit(){const c=C;STG&&stageApply();dualApply();
  try{await hxLoad()}catch(e){capMsg("This browser can't run captures or the Warp pedal (no AudioWorklet).");applyIR();return}
  if(c!==C)return;tubeUp(amp);tubeUp(ampB);ampApply();cabQ();
- CAPT2=CAPT2&&CAPT2.ctx===C?CAPT2:Object.assign(buildCapt(),{ctx:C});capNode(CAPT);capNode(CAPT2);
+ CAPT2=CAPT2&&CAPT2.ctx===C?CAPT2:Object.assign(buildCapt(),{ctx:C});capNode(CAPT);capNode(CAPT2);cleanNode();
  PEDALS.forEach(p=>{if(NP[p.id]&&NP[p.id].attach)NP[p.id].attach()});
  if(PEDCAP&&NP.nm&&NP.nm.slot.node)loadCapture(NP.nm.slot,PEDCAP).then(()=>{PUI.nm.lab.textContent=NP.nm.slot.name}).catch(()=>{PUI.nm.lab.textContent="NO CAPTURE"});
  libRender();applyLinks(st.amp)}
