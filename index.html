@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>HEXTONE · Six-String Atelier</title>
-<meta name="claude:search" content="HEXTONE Six-String Atelier, a neon-lit guitar rig app with eleven circuit-modelled amps voiced for clear, tight distortion, a capture lab that plays NAM captures and cabinet IRs as amp heads, dual amps, the Trinity pedal (Tesla resonance echoes, Newton prism, God mode endless ascension), a 12-string pedal, a whammy-style pitch pedal, Ghost Duet, and a track player that cleans background noise from uploaded recordings. Similar to a guitar amp modeler or multi-effects app.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Orbitron:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="HEXTONE Six-String Atelier, a neon-lit guitar rig app: a pedalboard of matching anodized pedals with glowing light pipes and hex-nut footswitches, thirteen circuit-modelled amps, a capture lab that plays NAM captures and cabinet IRs, dual amps, the Trinity and Aurora XIX pedals, Ghost Duet, and a track player that cleans noise from uploaded recordings. Similar to a guitar amp modeler or multi-effects app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Cinzel:wght@500;600&family=Orbitron:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#121314;--ink:#e8eaee;--mut:#8d929c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
@@ -473,6 +473,185 @@ input[type=range]{accent-color:#ff2bd6}
 .pax.hold .axlcd{box-shadow:inset 0 0 0 1px #ff8fe0,inset 0 0 26px rgba(255,100,215,.25),0 0 22px -4px rgba(255,100,215,.9)}
 @media (prefers-reduced-motion:reduce){.pax .axsky i,.axlogo{animation:none!important}}
 #facename,#facenameB{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+
+/* =====================================================================
+   HEXTONE Neon Foundry: every pedal one matched series, calmer surfaces
+   so the gear is what glows. Layered last; wins over the older themes.
+   ===================================================================== */
+:root{--fd:"Big Shoulders Display","Outfit",sans-serif;--fu:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+ --bg0:#07050f;--hair:rgba(196,178,255,.13);--hair2:rgba(196,178,255,.24);--txt:#f4f2ff;--txt2:#b8b2db;
+ --screw:#f4f6ff 0 1px,#9aa0b4 1.7px,#3a3e50 2.9px,rgba(0,0,0,.55) 3.5px,transparent 4.1px;
+ --hexe:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23fff'%3E%3Cpath stroke-opacity='.11' stroke-width='1.1' d='M50 3l41 23.5v47L50 97 9 73.5v-47z'/%3E%3Cpath stroke-opacity='.06' stroke-width='.8' d='M50 16l29.5 17v34L50 84 20.5 67V33z'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* ---------- page ---------- */
+body{background-color:var(--bg0)!important;background-image:radial-gradient(62% 36% at 0% 0%,rgba(255,43,214,.22),transparent 70%),radial-gradient(62% 36% at 100% 4%,rgba(25,246,255,.17),transparent 70%),radial-gradient(90% 46% at 50% 108%,rgba(157,92,255,.26),transparent 70%),linear-gradient(#0c0819,#06040d 72%)!important}
+#app{padding-left:10px!important;padding-right:10px!important}
+
+/* brand */
+.hero{padding:18px 4px 16px!important}
+.mark{font-family:var(--fd)!important;font-weight:900!important;font-size:42px!important;line-height:.86!important;letter-spacing:.07em!important;background:linear-gradient(95deg,#ff2bd6 0%,#ff8ae8 34%,#9ffcff 64%,#19f6ff 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;filter:drop-shadow(0 0 12px rgba(255,43,214,.5)) drop-shadow(0 0 26px rgba(25,246,255,.22))!important}
+.sub2{font-family:var(--fu)!important;font-weight:500!important;font-size:13px!important;letter-spacing:.05em!important;text-transform:none!important;color:#bff8ff!important;margin-top:8px!important;text-shadow:0 0 10px rgba(25,246,255,.55)!important}
+.hstat{font-family:var(--fu)!important;font-weight:600!important;font-size:10px!important;letter-spacing:.14em!important;padding:9px 14px!important}
+
+/* surfaces: quiet glass, neon only where something is live */
+#app .card,#app .card:nth-of-type(n){border-radius:22px!important;padding:16px 14px!important;margin-bottom:14px!important;background:linear-gradient(180deg,rgba(32,24,62,.74),rgba(13,10,28,.9))!important;box-shadow:inset 0 0 0 1px var(--hair),inset 0 1px 0 rgba(255,255,255,.07),0 24px 44px -26px rgba(0,0,0,.95)!important}
+#app .duo .card{padding:12px 10px!important;margin:0!important}
+#app .cardh{margin:-2px 0 14px!important;padding-bottom:0!important;border-bottom:0!important;align-items:center!important}
+#app .cardh b{font-family:var(--fd)!important;font-weight:800!important;font-size:22px!important;letter-spacing:.012em!important;line-height:1!important;text-transform:none!important;color:var(--txt)!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;filter:none!important;text-shadow:0 0 18px rgba(157,92,255,.35)}
+#app .cardh svg{color:var(--txt2)!important}
+#app .msg,#app .desc,#app .fnote{color:#cdc8ea!important}
+#app .desc,#app .msg{font-size:13px!important;line-height:1.5!important}
+.fname{font-family:var(--fd)!important;font-weight:900!important;font-size:32px!important;letter-spacing:.05em!important;line-height:.95!important}
+.tuner,.metr{background:linear-gradient(180deg,rgba(32,24,62,.74),rgba(13,10,28,.9))!important;border:0!important;box-shadow:inset 0 0 0 1px var(--hair2),0 14px 30px -20px rgba(0,0,0,.9)!important;border-radius:18px!important}
+.tuner.lock{box-shadow:inset 0 0 0 1px rgba(168,255,46,.6),0 0 22px -6px rgba(168,255,46,.7)!important}
+.tuner.muted{box-shadow:inset 0 0 0 1px #ff453a,0 0 18px -4px rgba(255,69,58,.7)!important}
+
+/* controls */
+#app .btn,#app .chord{min-height:42px;border-radius:14px!important;font-family:var(--fu)!important;font-weight:600!important;letter-spacing:.01em!important;background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.025))!important;border:1px solid var(--hair2)!important;color:var(--txt)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 8px 16px -12px rgba(0,0,0,.9)!important}
+#app .btn[aria-pressed="true"],#app .chord:active{background:linear-gradient(#d8ff70,#86e014)!important;border-color:transparent!important;color:#0b1400!important;box-shadow:0 0 20px -2px rgba(168,255,46,.6),inset 0 1px 0 rgba(255,255,255,.5)!important}
+#app .btn.gold,#app .btn.upl{background:linear-gradient(95deg,#ff2bd6,#ff5fa2 52%,#ff9a1f)!important;border:0!important;color:#1d0216!important;font-weight:700!important;box-shadow:0 12px 26px -12px rgba(255,43,214,.95),inset 0 1px 0 rgba(255,255,255,.4)!important}
+#app .tgbig{border-radius:16px!important;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02))!important;border:1px solid var(--hair2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important}
+#app .tgbig[aria-pressed="true"]{border-color:rgba(168,255,46,.55)!important;box-shadow:0 0 20px -8px rgba(168,255,46,.8),inset 0 1px 0 rgba(255,255,255,.08)!important}
+#app .tgbig span{font-family:var(--fu)!important;font-weight:600!important;font-size:12px!important}
+#app .chip{border-radius:14px!important;font-family:var(--fu)!important;font-weight:600!important;letter-spacing:.05em!important;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02))!important;border:1px solid var(--hair2)!important;color:var(--txt)!important;box-shadow:none!important}
+#app .chip.sel{background:linear-gradient(135deg,#19f6ff,#a77bff)!important;color:#05020c!important;border-color:transparent!important;box-shadow:0 0 22px -4px rgba(25,246,255,.85)!important}
+#app .pill{border-radius:999px!important;border:1px solid var(--hair2)!important;background:rgba(255,255,255,.05)!important;color:var(--txt)!important;font-family:var(--fu)!important;letter-spacing:.08em!important}
+.card select,.card input[type=text],textarea,.ghrow select,.duorow select{background:rgba(4,2,12,.78)!important;border:1px solid var(--hair2)!important;color:var(--txt)!important;border-radius:12px!important}
+
+/* tab bar */
+.tabbar{background:linear-gradient(180deg,rgba(20,14,42,.9),rgba(6,4,14,.97))!important;border-top:1px solid var(--hair2)!important;box-shadow:0 -12px 30px rgba(0,0,0,.6)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tab{font-family:var(--fu)!important;font-weight:600!important;font-size:8.5px!important;letter-spacing:.02em!important;text-transform:none!important;color:#8f8ab3!important}
+.tab.on{color:#fff!important}
+.tab.on svg{background:linear-gradient(135deg,#ff2bd6,#19f6ff)!important;color:#07020f!important;box-shadow:0 0 18px -2px rgba(255,43,214,.7)!important}
+
+/* ---------- one knob family, everywhere ---------- */
+.dial{background:repeating-conic-gradient(from 3deg,#3b4052 0 5deg,#1b1e29 5deg 10deg)!important;box-shadow:0 5px 8px -1px rgba(0,0,0,.75),0 0 0 1px rgba(0,0,0,.75),inset 0 0 0 1px rgba(255,255,255,.1)!important}
+.dial::after{inset:4px!important;background:radial-gradient(circle at 38% 28%,#6c7286 0%,#2f3341 46%,#151720 100%)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.3),inset 0 -2px 3px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.6)!important}
+.dial::before{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;background:conic-gradient(from 225deg,var(--kc,#19f6ff) 0 calc(var(--p,0)*270deg),rgba(255,255,255,.13) 0 270deg,transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.6px),#000 calc(100% - 2.1px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.6px),#000 calc(100% - 2.1px))}
+.dial i::before{background:var(--kc,#19f6ff)!important;box-shadow:0 0 6px var(--kc,#19f6ff)!important;top:4px!important;height:31%!important;width:2.5px!important;margin-left:-1.25px!important;border-radius:2px!important}
+.kn{gap:8px!important}
+.kn b,.plate .kn b,.faceknobs .kn b,.big .kn b,.lk .kn b,.cabk .kn b,.axk .kn b{font-family:var(--fu)!important;font-weight:600!important;letter-spacing:.1em!important;text-shadow:none!important}
+.plate .kn b,.faceknobs .kn b{color:#d7fbff!important}
+
+/* ---------- the pedalboard ---------- */
+#chain{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px 10px!important;padding:18px 10px 16px;margin:0 -6px;border-radius:18px;background:repeating-linear-gradient(180deg,transparent 0 52px,rgba(0,0,0,.6) 52px 58px),repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,transparent 1px 4px),linear-gradient(180deg,#1c1735,#100c22)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 12px 26px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.05)}
+@media (min-width:620px){#chain{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}}
+
+#chain .ped.pdl:not(.pax){--hx:var(--c);--f1:color-mix(in oklch,var(--hx) 66%,black);--f2:color-mix(in oklch,var(--hx) 30%,black);--tint:linear-gradient(transparent,transparent);--ink:#f6f4ff;--kc:var(--hx);
+ isolation:isolate;min-width:0;min-height:226px;padding:26px 6px 13px!important;gap:7px!important;border:0!important;border-radius:16px!important;color:var(--ink);
+ background:radial-gradient(circle at 10px 10px,var(--screw)),radial-gradient(circle at calc(100% - 10px) 10px,var(--screw)),radial-gradient(circle at 10px calc(100% - 10px),var(--screw)),radial-gradient(circle at calc(100% - 10px) calc(100% - 10px),var(--screw)),
+  var(--hexe) 50% 31%/122% auto no-repeat,
+  linear-gradient(116deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.04) 24%,rgba(255,255,255,0) 50%,rgba(255,255,255,.06) 100%),
+  var(--tint),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.032) 0 1px,rgba(0,0,0,.035) 1px 3px),
+  linear-gradient(180deg,var(--f1),var(--f2))!important;
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),inset 0 -3px 0 rgba(0,0,0,.45),inset 0 0 0 1px color-mix(in oklab,var(--hx) 45%,transparent),0 16px 18px -8px rgba(0,0,0,.8),0 3px 4px rgba(0,0,0,.6)!important;
+ transition:box-shadow .25s ease}
+#chain .ped.pdl:not(.pax).on{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.36),inset 0 -3px 0 rgba(0,0,0,.45),inset 0 0 0 1px color-mix(in oklab,var(--hx) 85%,#fff),0 0 0 1px color-mix(in oklab,var(--hx) 45%,transparent),0 0 28px -4px var(--hx),0 16px 18px -8px rgba(0,0,0,.8)!important}
+#chain .ped.pdl:not(.pax):not(.on){filter:saturate(.88) brightness(.88)}
+
+/* jacks, light pipe */
+#chain .ped.pdl .jk{top:-6px!important;width:14px!important;height:8px!important;border-radius:3px 3px 1px 1px!important;background:linear-gradient(180deg,#e2e5ee,#7f8597 46%,#2a2d38)!important;box-shadow:0 1px 0 rgba(0,0,0,.6)}
+#chain .ped.pdl .jk.l{left:18px!important}
+#chain .ped.pdl .jk.r{right:18px!important}
+#chain .ped.pdl:not(.pax) .pled{top:10px!important;left:50%!important;margin-left:-16px!important;width:32px!important;height:5px!important;border-radius:3px!important;background:linear-gradient(180deg,#07050d,#1b1729)!important;box-shadow:inset 0 1px 1px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.07)!important}
+#chain .ped.pdl:not(.pax).on .pled{background:linear-gradient(180deg,#fff,color-mix(in oklab,var(--hx) 70%,#fff) 40%,var(--hx))!important;box-shadow:0 0 calc(6px + var(--lvl,0)*16px) calc(1px + var(--lvl,0)*3px) var(--hx),0 0 2px #fff!important}
+
+/* knobs on pedals */
+#chain .ped .krow,#chain .ped .mrow2{justify-content:space-evenly!important;align-items:flex-start!important;gap:0!important}
+#chain .ped .dial{width:40px!important;height:40px!important}
+#chain .ped .dial i::before{background:var(--hx)!important;box-shadow:0 0 6px var(--hx)!important}
+#chain .ped .kn b{font-size:7.5px!important;line-height:1.1!important;letter-spacing:.09em!important;color:color-mix(in oklab,var(--ink) 80%,transparent)!important}
+
+/* name plate and maker's mark */
+#chain .ped.pdl:not(.pax) .pnm{font-family:var(--fd)!important;font-weight:800!important;font-size:17.5px!important;line-height:.95!important;letter-spacing:.035em!important;margin-top:auto!important;color:var(--ink)!important;text-shadow:0 1px 0 rgba(0,0,0,.55)!important;background:none!important}
+#chain .ped.pdl:not(.pax).on .pnm{color:color-mix(in oklab,var(--hx) 45%,#fff)!important;text-shadow:0 0 12px color-mix(in oklab,var(--hx) 80%,transparent),0 1px 0 rgba(0,0,0,.55)!important}
+#chain .ped.pdl:not(.pax) .pnm::after{content:"HEXTONE";display:block;margin-top:4px;font:600 6px/1 var(--fu);letter-spacing:.44em;padding-left:.44em;color:color-mix(in oklab,var(--ink) 45%,transparent);text-shadow:none;-webkit-text-fill-color:currentColor}
+
+/* footswitch: chrome dome in a hex nut */
+#chain .ped .fsr,.pax .axfs{filter:drop-shadow(0 4px 3px rgba(0,0,0,.65))}
+#chain .ped .fsw,.pax .fsw{width:52px!important;height:46px!important;border:0!important;border-radius:0!important;padding:0!important;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+ background:radial-gradient(circle at 50% 50%,transparent 0 13.8px,rgba(0,0,0,.6) 14.3px 15.8px,transparent 16.4px),radial-gradient(circle at 44% 37%,#fff 0 2.5px,#e9ecf3 5px,#a9afbc 9.5px,#5a5f6c 13px,#2c2f38 14px,transparent 14.4px),linear-gradient(150deg,#f0f2f7 0%,#9da3b1 30%,#5a5f6c 58%,#b7bcc8 100%)!important;box-shadow:none!important}
+#chain .ped .fsw:active,.pax .fsw:active{background:radial-gradient(circle at 50% 50%,transparent 0 13.8px,rgba(0,0,0,.65) 14.3px 15.8px,transparent 16.4px),radial-gradient(circle at 50% 48%,#e4e7ee 0 2.5px,#c6cad5 5px,#8a909e 9.5px,#474b57 13px,#24262e 14px,transparent 14.4px),linear-gradient(150deg,#e6e9f0 0%,#9298a6 30%,#535864 58%,#adb2be 100%)!important}
+#chain .ped .fsw:focus-visible,.pax .fsw:focus-visible{outline:none;background:radial-gradient(circle at 44% 37%,#fff 0 2.5px,#e9ecf3 5px,#a9afbc 9.5px,#5a5f6c 13px,#2c2f38 14px,transparent 14.4px),linear-gradient(150deg,var(--hx,#19f6ff),#5a5f6c 60%,var(--hx,#19f6ff))!important}
+
+/* tap / hold buttons, mini toggles, little screens */
+#chain .ped .tapb{width:22px!important;height:22px!important;border:0!important;border-radius:50%!important;background:radial-gradient(circle at 40% 34%,#fff 0 2px,#d3d7e0 4px,#80869a 8.5px,#3a3e4a 11px)!important;box-shadow:0 0 0 2px #120f1c,0 0 0 3px color-mix(in oklab,var(--hx) 45%,transparent),0 3px 4px rgba(0,0,0,.6)!important}
+#chain .ped .tapb[aria-pressed="true"]{box-shadow:0 0 0 2px #120f1c,0 0 0 3px var(--hx),0 0 14px var(--hx)!important}
+#chain .ped .tapw{gap:4px!important}
+#chain .ped .tapw span{font:600 6px/1.15 var(--fu)!important;letter-spacing:.1em!important;color:color-mix(in oklab,var(--ink) 75%,transparent)!important;text-align:center;max-width:58px}
+#chain .ped .tg{width:24px!important;height:12px!important;border:0!important;border-radius:7px!important;background:linear-gradient(180deg,#05040a,#1b1828)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.13)!important}
+#chain .ped .tg i{top:1px!important;left:1px!important;width:10px!important;height:10px!important;background:radial-gradient(circle at 38% 32%,#fff,#a0a6b4 58%,#4b505c)!important;box-shadow:0 1px 2px rgba(0,0,0,.7)}
+#chain .ped .tg[aria-pressed="true"] i{left:13px!important}
+#chain .ped .tg[aria-pressed="true"]{background:linear-gradient(180deg,color-mix(in oklab,var(--hx) 60%,#000),color-mix(in oklab,var(--hx) 32%,#000))!important}
+#chain .ped .tgw{gap:4px!important}
+#chain .ped .tl{font:600 6px/1 var(--fu)!important;letter-spacing:.06em!important;color:color-mix(in oklab,var(--ink) 75%,transparent)!important;text-transform:uppercase}
+#chain .ped .tgt{font:600 6px/1 var(--fu)!important;letter-spacing:.12em!important;margin-bottom:3px;color:color-mix(in oklab,var(--ink) 62%,transparent)!important}
+#chain .ped .keyl,#chain .ped .atr,#chain .ped .caplab{background:linear-gradient(180deg,#020106,#0c0918)!important;border:0!important;border-radius:6px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 12px color-mix(in oklab,var(--hx) 28%,transparent),0 1px 0 rgba(255,255,255,.08)!important;color:color-mix(in oklab,var(--hx) 55%,#fff)!important;text-shadow:0 0 8px var(--hx)!important}
+#chain .ped .keyl{padding:5px 7px;font-family:var(--fd)!important;font-size:16px!important;line-height:1!important}
+#chain .ped .atr{width:46px!important;height:34px!important}
+#chain .ped .caplab{font-family:var(--fu)!important;font-size:7px!important;padding:5px 7px!important}
+
+/* ---------- finishes: one colour per pedal, a few special editions ---------- */
+#chain .ped.pdl.pcp{--hx:#3ca8ff}
+#chain .ped.pdl.ptb{--hx:#19c9ff;--f1:#dde1e9;--f2:#7d8391;--ink:#14161d}
+#chain .ped.pdl.ptb .pnm,#chain .ped.pdl.ptb.on .pnm{color:#14161d!important;text-shadow:0 1px 0 rgba(255,255,255,.45)!important}
+#chain .ped.pdl.ptb:not(.on),#chain .ped.pdl.ptd:not(.on){filter:brightness(.92)}
+#chain .ped.pdl.ptd{--hx:#ffcf4a;--f1:#e2bf5a;--f2:#8a6618;--ink:#1e1505;--kc:#2a1c03}
+#chain .ped.pdl.ptd .pnm,#chain .ped.pdl.ptd.on .pnm{color:#1e1505!important;text-shadow:0 1px 0 rgba(255,244,210,.55)!important}
+#chain .ped.pdl.ptd .dial i::before{background:#ffe08a!important}
+#chain .ped.pdl.poc{--hx:#ff6a2a}
+#chain .ped.pdl.ptr{--hx:#ff2bd6}
+#chain .ped.pdl.ptbd{--hx:#ff8a1e}
+#chain .ped.pdl.puv{--hx:#7b6bff}
+#chain .ped.pdl.pro{--hx:#2ee6c4}
+#chain .ped.pdl.paw{--hx:#b6ff3a}
+#chain .ped.pdl.pvn{--hx:#ffae42}
+#chain .ped.pdl.pvn::before,#chain .ped.pdl.pvn::after{opacity:.38;border-color:rgba(255,230,190,.55);border-top-color:transparent;border-bottom-color:transparent;top:34%}
+/* Twelve: pearl edition */
+#chain .ped.pdl.ptw{--hx:#16b6d8;--f1:#f6f3ec;--f2:#cbc5ba;--ink:#1c1a24}
+#chain .ped.pdl.ptw::after{display:none}
+#chain .ped.pdl.ptw .dial::after{background:radial-gradient(circle at 38% 28%,#ffffff 0%,#d9dce3 46%,#9a9fab 100%)!important}
+#chain .ped.pdl.ptw .dial{background:repeating-conic-gradient(from 3deg,#f4f5f8 0 5deg,#a7acb8 5deg 10deg)!important}
+#chain .ped.pdl.ptw .dial i::before{background:#0d6f86!important;box-shadow:none!important}
+#chain .ped.pdl.ptw.on .pnm{color:#0b5c70!important;text-shadow:none!important}
+#chain .ped.pdl.ptw .pnm{text-shadow:none!important}
+#chain .ped.pdl.ptw:not(.on){filter:brightness(.9)}
+/* Trinity: black lacquer, gold and silver */
+#chain .ped.pdl.pdv{--hx:#ffd36b;--f1:#231c12;--f2:#060504;--ink:#f6e3b0;--kc:#ffd36b;box-shadow:inset 0 1.5px 0 rgba(255,240,200,.22),inset 0 0 0 1px #d6b36a,inset 0 0 0 3px #0b0a08,inset 0 0 0 4px #c7cbd1,0 16px 18px -8px rgba(0,0,0,.85),0 3px 4px rgba(0,0,0,.6)!important}
+#chain .ped.pdl.pdv.on{box-shadow:inset 0 1.5px 0 rgba(255,240,200,.25),inset 0 0 0 1px #f0cf7d,inset 0 0 0 3px #0b0a08,inset 0 0 0 4px #e2e5ea,0 0 calc(16px + var(--chg,0)*26px) rgba(25,246,255,calc(.38 + var(--chg,0)*.55)),0 16px 18px -8px rgba(0,0,0,.85)!important}
+#chain .ped.pdl.pdv.on.hell{box-shadow:inset 0 1.5px 0 rgba(255,220,200,.25),inset 0 0 0 1px #ff6a4a,inset 0 0 0 3px #0b0a08,inset 0 0 0 4px #e2e5ea,0 0 calc(16px + var(--chg,0)*26px) rgba(255,60,20,.75),0 16px 18px -8px rgba(0,0,0,.85)!important}
+#chain .ped.pdl.pdv .pnm,#chain .ped.pdl.pdv.on .pnm{background:linear-gradient(90deg,#fff4d2,#d6aa4e 50%,#fff4d2)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;text-shadow:none!important;letter-spacing:.12em!important}
+#chain .ped.pdl.pdv .pnm::after{color:rgba(246,227,176,.5)}
+#chain .ped.pdl.pdv .dial{background:repeating-conic-gradient(from 3deg,#f2f4f8 0 5deg,#9aa0ac 5deg 10deg)!important}
+#chain .ped.pdl.pdv .dial::after{background:radial-gradient(circle at 38% 28%,#ffffff 0%,#cfd3dc 45%,#7f8592 100%)!important}
+#chain .ped.pdl.pdv .dial i::before{background:#17120a!important;box-shadow:none!important}
+#chain .ped.pdl.pdv .tapb{width:30px!important;height:30px!important;background:radial-gradient(circle at 38% 32%,#fffbe8 0 2px,#f2d68c 6px,#b88a2e 12px,#5a420f 15px)!important;box-shadow:0 0 0 2px #0b0a08,0 0 0 3.5px #d6b36a,0 3px 5px rgba(0,0,0,.6)!important}
+#chain .ped.pdl.pdv .tapb[aria-pressed="true"]{background:radial-gradient(circle at 38% 32%,#ffe2d8 0 2px,#ff6a4a 6px,#c41e12 12px,#4a0804 15px)!important;box-shadow:0 0 0 2px #0b0a08,0 0 0 3.5px #ff5a3a,0 0 18px rgba(255,60,30,.85)!important}
+#chain .ped.pdl.pdv .tapw span{color:#f0d79a!important}
+#chain .ped.pdl.pdv:not(.on){filter:brightness(.88)}
+/* Prism Chamber: iridescent edition */
+#chain .ped.pdl.ppz{--hx:#8fe8ff;--f1:#1b1a44;--f2:#07061a;--tint:linear-gradient(128deg,rgba(255,90,210,.24) 0%,rgba(90,200,255,.2) 32%,rgba(140,255,180,.17) 58%,rgba(255,226,100,.17) 82%,rgba(255,90,210,.2) 100%)}
+#chain .ped.pdl.ppz::before{opacity:.5;top:37%}
+#chain .ped.pdl.ppz::after{opacity:.35;top:calc(37% + 15px)}
+
+/* scenes */
+#app .scn button{border-radius:16px!important;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02))!important;border:1px solid var(--hair2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important;font-family:var(--fd)!important;font-weight:800!important;font-size:26px!important;color:#8e88b2!important}
+#app .scn button.full{color:#fff!important;border-color:rgba(255,43,214,.6)!important;box-shadow:0 0 20px -6px rgba(255,43,214,.8),inset 0 1px 0 rgba(255,255,255,.1)!important;text-shadow:0 0 12px rgba(255,43,214,.8)}
+
+/* ---------- Aurora XIX joins the set ---------- */
+.pax{--kc:#5effc4;--hx:#5effc4;border-radius:20px!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(94,255,196,.35),0 18px 26px -12px rgba(0,0,0,.85)!important}
+.pax.on{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.26),inset 0 0 0 1px rgba(94,255,196,.75),0 0 30px -6px rgba(94,255,196,.75),0 18px 26px -12px rgba(0,0,0,.85)!important}
+.axlogo{font-family:var(--fd)!important;font-weight:900!important;font-size:38px!important;letter-spacing:.12em!important;line-height:.9!important}
+.axsub{font-family:var(--fu)!important;font-size:8px!important;letter-spacing:.32em!important}
+.axname{font-family:var(--fd)!important;font-weight:800!important;font-size:24px!important;letter-spacing:.03em!important}
+.axnum{font-family:var(--fu)!important;letter-spacing:.2em!important}
+.axjw button{font-family:var(--fu)!important;font-weight:700!important}
+.pax .axk .dial{width:46px!important;height:46px!important}
+.axk .kn b{font-size:8px!important;color:#d8fff3!important}
+
+@media (prefers-reduced-motion:reduce){#chain .ped.pdl{transition:none}}
+
 </style>
 </head>
 <body>
@@ -490,13 +669,13 @@ input[type=range]{accent-color:#ff2bd6}
 
 <section class="view on" id="v-board">
 <div class="card" id="c-live"><div class="lbr"><button class="tgbig" id="dryoff" aria-pressed="true"><i></i><span>Effects only<em>Dry guitar off</em></span></button><button class="tgbig" id="gateon" aria-pressed="true"><i></i><span>Noise gate<em id="gatelab">−62 dB</em></span></button><button class="tgbig" id="usbonly" aria-pressed="true"><i></i><span>USB input only<em>iPhone mic off</em></span></button><button class="btn" id="learn">Learn noise</button></div><div class="lbr" style="margin-top:8px"><span class="btn upl" id="rimp2">⬆ Play a recording<input type="file" id="fimp2" accept="audio/*,.m4a,.mp3,.wav,.aac,.caf,.aif,.aiff,.flac,.ogg,.opus,.amr,.m4b" aria-label="Play a recording from your Files through the rig"></span><button class="btn" id="rplay2">▶ Play</button><button class="btn" id="rclean2" aria-pressed="true">✨ Clean</button></div><div class="msg" id="livemsg" hidden></div></div>
-<div class="card" id="c-scn"><div class="cardh"><b>SCENES</b></div><div class="scn" id="scn"><button aria-label="Scene A">A</button><button aria-label="Scene B">B</button><button aria-label="Scene C">C</button><button aria-label="Scene D">D</button></div><div class="msg" id="scnmsg">Press and hold a letter to store your whole rig. Tap it to recall instantly.</div></div>
-<div class="card" id="c-ghost"><div class="cardh"><b>GHOST DUET</b></div><div class="desc">Play a phrase and pause. A ghost guitarist answers it back through your rig: in harmony with your key, an octave up, a fifth, an echo, or reversed. Jam with yourself.</div><div class="ghrow"><button class="btn" id="ghon" aria-pressed="false">Ghost Duet</button><select id="ghmode" aria-label="How the ghost answers"><option value="harmony">Harmony (3rd in key)</option><option value="fifth">A fifth up</option><option value="octave">An octave up</option><option value="echo">Echo</option><option value="reverse">Reversed</option></select></div><div class="msg" id="ghmsg"></div></div>
-<div class="card" id="c-art"><div class="cardh" data-go="presets"><b>SIGNATURE TONES</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></div><div class="artrow" id="artrow"></div></div>
-<div class="card" id="c-amp"><div class="cardh"><b>AMP VAULT</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div><div class="vmode" role="group" aria-label="Amp type"><button class="vm" id="vm0" aria-pressed="true">BUILT-IN AMPS</button><button class="vm" id="vm1" aria-pressed="false">NAM CAPTURES</button></div><div class="vault" id="vault"></div></div>
+<div class="card" id="c-scn"><div class="cardh"><b>Scenes</b></div><div class="scn" id="scn"><button aria-label="Scene A">A</button><button aria-label="Scene B">B</button><button aria-label="Scene C">C</button><button aria-label="Scene D">D</button></div><div class="msg" id="scnmsg">Press and hold a letter to store your whole rig. Tap it to recall instantly.</div></div>
+<div class="card" id="c-ghost"><div class="cardh"><b>Ghost duet</b></div><div class="desc">Play a phrase and pause. A ghost guitarist answers it back through your rig: in harmony with your key, an octave up, a fifth, an echo, or reversed. Jam with yourself.</div><div class="ghrow"><button class="btn" id="ghon" aria-pressed="false">Ghost Duet</button><select id="ghmode" aria-label="How the ghost answers"><option value="harmony">Harmony (3rd in key)</option><option value="fifth">A fifth up</option><option value="octave">An octave up</option><option value="echo">Echo</option><option value="reverse">Reversed</option></select></div><div class="msg" id="ghmsg"></div></div>
+<div class="card" id="c-art"><div class="cardh" data-go="presets"><b>Signature tones</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></div><div class="artrow" id="artrow"></div></div>
+<div class="card" id="c-amp"><div class="cardh"><b>Amp vault</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div><div class="vmode" role="group" aria-label="Amp type"><button class="vm" id="vm0" aria-pressed="true">BUILT-IN AMPS</button><button class="vm" id="vm1" aria-pressed="false">NAM CAPTURES</button></div><div class="vault" id="vault"></div></div>
 <div class="card ampface" id="c-face"><div class="tolex"><div class="ftop"><div><div class="fname" id="facename">CREAM OD 100</div><div class="finfo" id="faceinfo"></div></div><div class="ftubes" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div></div><div class="plate"><div class="faceknobs" id="faceknobs"></div><div class="jcrow" id="jcrow" hidden></div><div class="fsw2"><button class="dsw" id="facedual" aria-pressed="false" aria-label="Dual amp on or off"><i></i></button><span>DUAL AMP</span></div></div></div>
 <div class="card ampface bface" id="c-faceB" hidden><div class="tolex"><div class="ftop"><div><div class="fname" id="facenameB">B</div><div class="finfo" id="faceinfoB"></div></div><div class="ftubes" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div><span class="bvlab">CHOOSE AMP B · SWIPE</span><div class="bvault" id="bvault" aria-label="Amp B models"></div></div><div class="plate"><div class="faceknobs" id="faceknobsB"></div><div class="jcrow" id="jcrowB" hidden></div><div class="fsw2"><button class="dsw" id="facedualB" aria-pressed="false" aria-label="Dual amp on or off"><i></i></button><span>DUAL AMP</span></div></div></div>
-<div class="card" id="c-cap"><div class="cardh"><b>CAPTURE LAB · NAM &amp; IR</b></div>
+<div class="card" id="c-cap"><div class="cardh"><b>NAM &amp; IR captures</b></div>
 <div class="desc">Play real amp, pedal and cabinet captures. Download free .nam captures and .wav IRs from tone3000.com, import them here, then make any amp in the vault play them.</div>
 <div class="row"><button class="btn gold" id="t3nam">Browse TONE3000 captures</button><button class="btn" id="t3ir">TONE3000 IRs</button></div><div class="row"><button class="btn" id="namimp">Captures from Files</button><button class="btn" id="irimp">IRs from Files</button></div>
 <div class="t3sp" id="t3splash" hidden><div class="t3logo">TONE<b>3000</b></div><p>HEXTONE partners with TONE3000 for NAM captures and IRs: thousands of real amps, pedals and cabinets, captured by players and free to use. Sign in or make a free account, pick a tone, and it loads straight into HEXTONE.</p><div class="row"><button class="btn gold" id="t3go">Continue to TONE3000</button><button class="btn" id="t3no">Not now</button></div></div>
@@ -506,20 +685,20 @@ input[type=range]{accent-color:#ff2bd6}
 <div class="lk cabk" id="capknobs"></div>
 <div class="lib" id="lib"></div>
 <div class="msg" id="capmsg" role="status"></div></div>
-<div class="card" id="c-dual"><div class="cardh"><b>DUAL AMP · STEREO STAGE</b></div>
+<div class="card" id="c-dual"><div class="cardh"><b>Dual amp</b></div>
 <div class="duorow"><button class="tgbig" id="dualon" aria-pressed="false"><i></i><span>Dual amp<em>Run a second amp beside this one</em></span></button><select id="dualsel" aria-label="Second amp"></select></div>
 <div class="lk cabk" id="dualk"></div><div class="msg">Blend two amps like a studio double-mic. Spread pans them apart and Stage Width adds room ambience for headphones.</div></div>
-<div class="card" id="c-cab"><div class="cardh"><b>CAB &amp; MIC</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div>
+<div class="card" id="c-cab"><div class="cardh"><b>Cab &amp; mic</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div>
 <div class="cabwrap"><div class="spkw"><div class="spk" id="spk"><i class="cone"></i><i class="dcap"></i><b class="pin a" id="pinA" tabindex="0">A</b><b class="pin b" id="pinB" tabindex="0">B</b></div><div class="zone">CENTER = BRIGHT · EDGE = WARM</div></div>
 <div class="cabsel"><label>Cabinet<select id="cabsel"></select></label><label>Speaker<select id="spksel"></select></label><label>Mic A<select id="micA"></select></label><label>Mic B<select id="micB"></select></label></div></div>
 <div class="row"><button class="btn gold" id="irload">Load IR from TONE3000</button><button class="btn" id="irfile2">IR from Files</button><button class="btn" id="irclear">Use built-in cab</button><span class="msg" id="irstatus">Built-in cabinet simulation active.</span></div>
 <div class="lk cabk" id="cabknobs"></div>
 <div class="row"><button class="btn" id="orbit" aria-pressed="false">⟳ Mic Orbit</button><span class="lab">Speed</span><input type="range" id="orsp" min="0" max="100" value="30" aria-label="Orbit speed" style="flex:1;min-width:80px"></div><button class="lon" id="cabon" aria-pressed="true">CAB SIM ON</button></div>
 <div class="duo">
-<div class="card" id="c-eq"><div class="cardh"><b>GRAPHIC EQ</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div><div class="eqwrap"><div class="faders" id="faders"></div><div class="eqside"><canvas id="eqv"></canvas><button class="clar" id="clarity" aria-pressed="true">CLARITY</button><div class="ccap">AUTO ANTI-MUD<br>EQ TUNING</div></div></div></div>
-<div class="card" id="c-lim"><div class="cardh"><b>LIMITER</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div><canvas id="vu"></canvas><div class="lk" id="lknobs"></div><button class="lon" id="lmon" aria-pressed="false">LIMITER OFF</button></div>
+<div class="card" id="c-eq"><div class="cardh"><b>Graphic EQ</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div><div class="eqwrap"><div class="faders" id="faders"></div><div class="eqside"><canvas id="eqv"></canvas><button class="clar" id="clarity" aria-pressed="true">CLARITY</button><div class="ccap">AUTO ANTI-MUD<br>EQ TUNING</div></div></div></div>
+<div class="card" id="c-lim"><div class="cardh"><b>Limiter</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div><canvas id="vu"></canvas><div class="lk" id="lknobs"></div><button class="lon" id="lmon" aria-pressed="false">LIMITER OFF</button></div>
 </div>
-<div class="card" id="c-fx"><div class="cardh"><b>EFFECTS CHAIN</b><button class="pill" id="bpall">ALL OFF</button><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div><div class="chainw" id="chain"></div></div>
+<div class="card" id="c-fx"><div class="cardh"><b>Effects chain</b><button class="pill" id="bpall">ALL OFF</button><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div><div class="chainw" id="chain"></div></div>
 </section>
 
 <section class="view" id="v-amps">
@@ -527,54 +706,54 @@ input[type=range]{accent-color:#ff2bd6}
 <div class="row" id="asw" hidden><button class="btn" id="swb" aria-pressed="false">Bright</button><button class="btn" id="swd" aria-pressed="false">Deep</button><button class="btn" id="swr" aria-pressed="true">Rock</button></div>
 <div class="big" id="aknobs" style="margin-top:14px"></div><div class="msg">The Gain, EQ and Master knobs live on the gold control panel on the Pedalboard.</div>
 <div class="msg">Bass, Middle and Treble drive a circuit model of a passive tone stack, with component values typical of this amp's family, so the knobs interact the way they do on a real amp. Master also pushes the power amp harder.</div></div>
-<div class="card"><div class="cardh"><b>TUBES</b></div><div class="lab">Preamp tube</div><div class="tubes" id="tpre"></div><div class="lab" style="margin-top:10px">Power tube</div><div class="tubes" id="tpw"></div><div class="msg" id="tmsg"></div></div>
+<div class="card"><div class="cardh"><b>Tubes</b></div><div class="lab">Preamp tube</div><div class="tubes" id="tpre"></div><div class="lab" style="margin-top:10px">Power tube</div><div class="tubes" id="tpw"></div><div class="msg" id="tmsg"></div></div>
 </section>
 
 <section class="view" id="v-presets">
-<div class="card" id="c-writer"><div class="cardh"><b>TONE WRITER</b></div><div class="writer"><textarea id="dtxt" rows="2" placeholder="Describe a sound, e.g. warm bluesy crunch with a touch of echo"></textarea><button class="btn gold" id="dgo">Create this tone</button>
+<div class="card" id="c-writer"><div class="cardh"><b>Tone writer</b></div><div class="writer"><textarea id="dtxt" rows="2" placeholder="Describe a sound, e.g. warm bluesy crunch with a touch of echo"></textarea><button class="btn gold" id="dgo">Create this tone</button>
 <div class="wtags" id="dtags"><button>glassy clean with chorus and lush reverb</button><button>70s fuzz with a throbbing vibe</button><button>tight high-gain metal</button><button>surf twang with spring and tremolo</button><button>ambient swells with long delay</button><button>creamy singing lead</button><button>jazz chorus clean with vibrato</button><button>massive warm clean</button><button>violin lead in a cathedral</button><button>aurora northern lights</button></div>
 <div class="msg" id="dmsg">Type how you want it to sound. HEXTONE picks the amp, gain, EQ and pedals for you.</div></div></div>
-<div class="card"><div class="cardh"><b>SIGNATURE TONES</b></div><div class="chipgrid" id="artgrid"></div><div class="msg" id="artinfo">Signature tones built from famous rigs and eras: the amp family, the pedals and how they were set. Tap one to load it, then fine-tune Gain and Treble for your guitar.</div></div>
-<div class="card"><div class="cardh"><b>MY PRESETS</b></div>
+<div class="card"><div class="cardh"><b>Signature tones</b></div><div class="chipgrid" id="artgrid"></div><div class="msg" id="artinfo">Signature tones built from famous rigs and eras: the amp family, the pedals and how they were set. Tap one to load it, then fine-tune Gain and Treble for your guitar.</div></div>
+<div class="card"><div class="cardh"><b>My presets</b></div>
 <div class="row" style="margin-top:0"><select id="plist" aria-label="Presets"></select><button class="btn" id="pload">Load</button><button class="btn" id="pdel">Delete</button></div>
 <div class="row"><input type="text" id="pname" placeholder="Name your sound" maxlength="32" aria-label="Preset name"><button class="btn" id="psave">Save</button></div>
 <div class="msg" id="pmsg" role="status">Save the whole rack, amp, EQ and limiter as your own preset.</div></div>
-<div class="card"><div class="cardh"><b>MORPH &amp; RANDOM</b></div>
+<div class="card"><div class="cardh"><b>Morph &amp; random</b></div>
 <div class="row" style="margin-top:0"><select id="ma" aria-label="Morph from"></select><select id="mb" aria-label="Morph to"></select></div>
 <label class="mrow"><span>A</span><input type="range" id="mx" min="0" max="1000" value="0" aria-label="Morph between sound A and sound B"><span>B</span></label>
 <div class="row"><button class="btn" id="rnd">✦ Surprise me</button></div>
 <div class="msg" id="xmsg">Morph slides every knob smoothly from sound A to sound B. Surprise me rolls a fresh sound. Tap tempo is on the Delay pedal.</div></div>
 
-<div class="card"><div class="cardh"><b>SHARE A TONE</b></div>
+<div class="card"><div class="cardh"><b>Share a tone</b></div>
 <div class="row" style="margin-top:0"><button class="btn" id="codeget">Make tone code</button><button class="btn" id="codeload">Load tone code</button></div>
 <textarea id="codebox" rows="3" placeholder="Your tone code appears here. Paste a friend’s code here and tap Load."></textarea>
 <div class="msg" id="codemsg">A tone code holds your whole rack. Send it to another guitarist and they can load it in one tap.</div></div>
-<div class="card"><div class="cardh"><b>A / B COMPARE</b></div>
+<div class="card"><div class="cardh"><b>A/B compare</b></div>
 <div class="row" style="margin-top:0"><button class="btn" id="abA">Store A</button><button class="btn" id="abB">Store B</button><button class="btn" id="abT">A ↔ B</button></div>
 <div class="msg" id="abmsg">Store your rack as A, tweak it, store B, then flip between them to hear if you made it better.</div></div>
 </section>
 
 <section class="view" id="v-lab">
-<div class="card"><div class="cardh"><b>TONE PAD</b></div>
+<div class="card"><div class="cardh"><b>Tone pad</b></div>
 <div class="padw"><div class="pad" id="pad"><i class="puck" id="puck"></i><span class="pc tl">A</span><span class="pc tr">B</span><span class="pc bl">C</span><span class="pc br">D</span></div></div>
 <div class="grid2"><label>A · top left<select id="ptl"></select></label><label>B · top right<select id="ptr"></select></label><label>C · bottom left<select id="pbl"></select></label><label>D · bottom right<select id="pbr"></select></label></div>
 <div class="msg">Drag the puck. Your whole rack, amp, pedals and EQ, blends smoothly between the four sounds.</div></div>
-<div class="card"><div class="cardh"><b>TOUCH-SENSE</b></div>
+<div class="card"><div class="cardh"><b>Touch-sense</b></div>
 <div class="row" style="margin-top:0"><select id="tsA" aria-label="Soft sound"></select><select id="tsB" aria-label="Hard sound"></select></div>
 <div class="row"><button class="btn" id="tson" aria-pressed="false">Touch-Sense off</button></div>
 <div class="big" id="tsk" style="justify-content:flex-start;margin-top:10px"></div>
 <div class="row"><span class="lab">Touch</span><div class="inmeter"><i id="tsb"></i></div></div>
 <div class="msg">Play softly for the left sound and dig in for the right one. The rack morphs with how hard you pick.</div></div>
-<div class="card"><div class="cardh"><b>TIME MACHINE</b></div>
+<div class="card"><div class="cardh"><b>Time machine</b></div>
 <div class="row" style="margin-top:0"><span class="lab">Always listening</span><div class="inmeter"><i id="tmb"></i></div></div>
 <div class="row"><button class="btn" data-s="4">Catch 4s</button><button class="btn" data-s="8">8s</button><button class="btn" data-s="16">16s</button><button class="btn" data-s="30">30s</button><button class="btn" id="tmstop">Stop</button></div>
 <div class="msg" id="tmmsg">Play something great, then tap Catch. The last few seconds of your dry playing loop back through the live rack, so you can change the amp and pedals while it plays.</div></div>
 </section>
 
 <section class="view" id="v-meters">
-<div class="card"><div class="cardh"><b>KEY &amp; SCALE</b></div><div class="kwrap"><canvas id="kwheel"></canvas><div class="kside"><div class="keyname" id="keyname">Listening…</div><select id="keysel" aria-label="Key"></select><div class="msg">HEXTONE listens to what you play and works out the key. The Sympathy pedal tunes itself to it.</div></div></div></div>
-<div class="card"><div class="cardh"><b>SIGNAL PATH</b></div><div class="flow" id="flow" aria-label="Signal path"></div></div>
-<div class="card"><div class="cardh"><b>LIVE INPUT</b></div>
+<div class="card"><div class="cardh"><b>Key &amp; scale</b></div><div class="kwrap"><canvas id="kwheel"></canvas><div class="kside"><div class="keyname" id="keyname">Listening…</div><select id="keysel" aria-label="Key"></select><div class="msg">HEXTONE listens to what you play and works out the key. The Sympathy pedal tunes itself to it.</div></div></div></div>
+<div class="card"><div class="cardh"><b>Signal path</b></div><div class="flow" id="flow" aria-label="Signal path"></div></div>
+<div class="card"><div class="cardh"><b>Live input</b></div>
 <div class="fnote" id="fnote2" hidden><b>This viewer blocks audio inputs.</b> Inside the Claude app, no page can use the microphone or a USB amp, whatever the code does. Open HEXTONE in Safari from an https:// address (see Settings), then tap Use live input there.</div>
 <div class="row" style="margin-top:0"><button class="btn" id="live">Use live input</button><button class="btn" id="scan">Scan inputs</button></div>
 <div class="row"><select id="indev" aria-label="Input device"><option value="">Default input</option></select></div>
@@ -586,7 +765,7 @@ input[type=range]{accent-color:#ff2bd6}
 <div class="msg">Less hiss: turn the gain up on the recorder itself and keep HEXTONE’s Input knob lower. Then stay silent and tap Learn noise, so the gate closes just above your noise.</div>
 <div class="msg" id="msg" role="status">Plug the NUX into the iPhone by USB-C, then tap Use live input and allow audio access. On iPhone the USB amp becomes the input automatically.</div>
 <div class="diag" id="diag" hidden></div></div>
-<div class="card"><div class="cardh"><b>AUTO CLARITY</b></div><div class="big" id="cknobs" style="justify-content:flex-start"></div><div class="msg" id="cmsg">Listening…</div></div>
+<div class="card"><div class="cardh"><b>Auto clarity</b></div><div class="big" id="cknobs" style="justify-content:flex-start"></div><div class="msg" id="cmsg">Listening…</div></div>
 </section>
 
 <section class="view" id="v-settings">
@@ -595,7 +774,7 @@ input[type=range]{accent-color:#ff2bd6}
 <ol class="steps"><li>Sign in at <b>tone3000.com</b>, open <b>Settings › API</b> and create a <b>publishable key</b> (it starts with t3k_pub or similar; never use the secret key).</li><li>Add this redirect URL there: <b id="t3ru"></b></li><li>Paste the publishable key here and tap Save.</li></ol>
 <div class="row"><input type="text" id="t3key" placeholder="TONE3000 publishable key" autocomplete="off" aria-label="TONE3000 publishable key"><button class="btn gold" id="t3save">Save</button></div>
 <div class="row"><button class="btn" id="t3nam2">Browse TONE3000 now</button></div><div class="msg" id="t3msg"></div></div>
-<div class="card"><div class="cardh"><b>NUX AMP + IPHONE SETUP</b></div>
+<div class="card"><div class="cardh"><b>NUX amp + iPhone setup</b></div>
 <ol class="steps">
 <li><b>Open HEXTONE in Safari, not in the Claude app.</b> The Claude app’s viewer blocks every page from the microphone and USB inputs. Put this HTML file on any https:// host (for example drag it onto Netlify Drop, or a GitHub Pages site), then open that address in Safari. A file opened from the Files app won’t work either, because it isn’t https.</li>
 <li><b>Connect.</b> Guitar into the amp’s input, then a USB-C data cable from the amp to the iPhone. Some USB-C cables only charge and carry no audio.</li>
@@ -604,24 +783,24 @@ input[type=range]{accent-color:#ff2bd6}
 <li><b>Listen.</b> With headphones in the amp, you hear HEXTONE there; otherwise through the amp’s speaker. Use the cable, not Bluetooth, which adds a long delay. Turn the amp down first.</li>
 <li><b>Optional:</b> in Safari tap Share › Add to Home Screen to launch HEXTONE like an app.</li>
 </ol><div class="msg">I couldn’t test with your exact amp, so the diagnostics box is there to show precisely what the phone reports if something still doesn’t work.</div></div>
-<div class="card"><div class="cardh"><b>GARAGEBAND</b></div>
+<div class="card"><div class="cardh"><b>GarageBand</b></div>
 <div class="desc">GarageBand’s external plug-in list only accepts native iPhone audio plug-ins (Audio Units). A web page like HEXTONE can’t appear there. This round trip works today:</div>
 <ol class="steps"><li>Record your guitar in GarageBand, then share the track out to Files.</li><li>In HEXTONE’s Track Player, tap <b>Upload from voice recorder</b> and pick the file.</li><li>Play it and shape it with the rack. Tap <b>Record rack</b> in Record Output, then <b>Save audio</b>.</li><li>Import the saved file back into GarageBand from Files.</li></ol></div>
-<div class="card"><div class="cardh"><b>VIRTUAL GUITAR</b></div><div class="chords" id="chords"></div><div class="row strings" id="strings"></div>
+<div class="card"><div class="cardh"><b>Virtual guitar</b></div><div class="chords" id="chords"></div><div class="row strings" id="strings"></div>
 <div class="row"><button class="btn" id="dir" aria-pressed="false">Strum: down</button><label class="fret">Fret <input type="range" id="fret" min="0" max="12" value="0"><span id="fv">0</span></label></div>
 <div class="msg">Number keys 1–9 and 0 strum the chords.</div></div>
-<div class="card"><div class="cardh"><b>TRACK PLAYER</b></div>
+<div class="card"><div class="cardh"><b>Track player</b></div>
 <div class="row" style="margin-top:0"><span class="btn upl" id="rimp">⬆ Upload from voice recorder<input type="file" id="fimp" accept="audio/*,.m4a,.mp3,.wav,.aac,.caf,.aif,.aiff,.flac,.ogg,.opus,.amr,.m4b" aria-label="Upload a recording from your Files"></span><button class="btn" id="rrec" aria-pressed="false">● Record</button><button class="btn" id="rplay">▶ Play</button><button class="btn" id="rloop" aria-pressed="false">Loop</button><button class="btn" id="rrev" aria-pressed="false">Reverse</button><button class="btn" id="rclr">Clear</button><button class="btn" id="rclean" aria-pressed="true">✨ Clean up noise</button><button class="btn" id="rcap">Record with phone app</button>
 <input type="file" id="fcap" accept="audio/*" capture hidden></div>
 <canvas id="wave" aria-label="Recording waveform"></canvas>
 <div class="row"><input type="range" id="seek" min="0" max="1000" value="0" style="flex:1;min-width:140px" aria-label="Playback position"><span class="fret" id="tm">0:00 / 0:00</span></div>
 <div class="big" id="rknobs" style="margin-top:12px;justify-content:flex-start"></div>
 <div class="msg" id="rmsg">Upload a recording from your voice recorder app, or record with the mic, then play it through the whole rack. Wear headphones.</div></div>
-<div class="card"><div class="cardh"><b>RECORD OUTPUT</b></div><div class="row" style="margin-top:0"><button class="btn" id="orec" aria-pressed="false">● Record rack</button><button class="btn" id="osave" disabled>Save audio</button></div>
+<div class="card"><div class="cardh"><b>Record output</b></div><div class="row" style="margin-top:0"><button class="btn" id="orec" aria-pressed="false">● Record rack</button><button class="btn" id="osave" disabled>Save audio</button></div>
 <div class="msg" id="omsg" role="status">Record what the rack plays, then save it so you can import it into GarageBand.</div></div>
-<div class="card"><div class="cardh"><b>MASTER MIX</b></div><div class="big" id="mknobs" style="justify-content:flex-start"></div></div>
-<div class="card"><div class="cardh"><b>METRONOME</b></div><div class="row" style="margin-top:0"><button class="btn" id="met" aria-pressed="false">▶ Start</button><span class="lab" id="metv">100 BPM</span></div><div class="row"><input type="range" id="metbpm" min="40" max="220" value="100" style="flex:1" aria-label="Tempo"></div><div class="msg">Tap tempo on the Delay pedal also sets this.</div></div>
-<div class="card"><div class="cardh"><b>ABOUT</b></div><div class="desc">HEXTONE · Six-String Atelier. Amps, pedals and artist tones are inspired by classic gear and players. They are not affiliated with or endorsed by them.</div></div>
+<div class="card"><div class="cardh"><b>Master mix</b></div><div class="big" id="mknobs" style="justify-content:flex-start"></div></div>
+<div class="card"><div class="cardh"><b>Metronome</b></div><div class="row" style="margin-top:0"><button class="btn" id="met" aria-pressed="false">▶ Start</button><span class="lab" id="metv">100 BPM</span></div><div class="row"><input type="range" id="metbpm" min="40" max="220" value="100" style="flex:1" aria-label="Tempo"></div><div class="msg">Tap tempo on the Delay pedal also sets this.</div></div>
+<div class="card"><div class="cardh"><b>About</b></div><div class="desc">HEXTONE · Six-String Atelier. Amps, pedals and artist tones are inspired by classic gear and players. They are not affiliated with or endorsed by them.</div></div>
 </section>
 </div>
 <nav class="tabbar" aria-label="Main">
