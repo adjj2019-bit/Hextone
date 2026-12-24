@@ -2,7 +2,11 @@
 #import <AVFoundation/AVFoundation.h>
 #include <string>
 
-static std::string toStd (NSString* s)   { return s != nil ? std::string ([s UTF8String]) : std::string(); }
+static std::string toStd (NSString* s)
+{
+    const char* c = (s != nil) ? [s UTF8String] : nullptr;
+    return c != nullptr ? std::string (c) : std::string();
+}
 
 std::string hxPreferUsbInput()
 {

@@ -81,7 +81,7 @@ jobs:
   # GitHub's Macs are sometimes all busy and the build never starts. Then try again in 10 minutes on the other kind of Mac.
   retry:
     needs: iphone
-    if: ${{ !cancelled() && needs.iphone.result == 'cancelled' }}
+    if: ${{ always() && needs.iphone.result == 'cancelled' }}
     runs-on: ubuntu-latest
     steps:
       - name: Queue another attempt
@@ -91,7 +91,10 @@ jobs:
         run: |
           n="${{ inputs.attempt || '1' }}"
           cur="${{ inputs.runner || 'macos-15' }}"
-          if [ "$n" -ge 24 ]; then echo "No Mac after $n attempts; stopping."; exit 0; fi
+          if [ "$n" -ge 48 ]; then echo "No Mac after $n attempts; stopping."; exit 0; fi
           if [ "$cur" = "macos-15" ]; then next=macos-15-intel; else next=macos-15; fi
           sleep 600
+          # a newer build (a new push, or another attempt) already waiting means this one has nothing left to do
+          newer=$(gh api "repos/$GH_REPO/actions/workflows/native-ios.yml/runs?per_page=20" --jq "[.workflow_runs[] | select(.id > ${GITHUB_RUN_ID} and (.status == \"queued\" or .status == \"in_progress\" or .status == \"waiting\"))] | length")
+          if [ "${newer:-0}" -gt 0 ]; then echo "A newer build is already queued."; exit 0; fi
           gh workflow run native-ios.yml --ref "${GITHUB_REF_NAME}" -f attempt=$((n+1)) -f runner=$next
