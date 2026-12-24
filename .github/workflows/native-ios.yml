@@ -1,0 +1,97 @@
+name: Native app (iPhone)
+
+on:
+  push:
+    branches: [native]
+    paths: ["native/**", ".github/workflows/native-ios.yml"]
+  workflow_dispatch:
+    inputs:
+      attempt:
+        description: "Attempt number"
+        default: "1"
+        required: false
+      runner:
+        description: "Which kind of Mac to build on"
+        default: "macos-15"
+        required: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: native-ios
+  cancel-in-progress: true
+
+jobs:
+  iphone:
+    runs-on: ${{ inputs.runner || 'macos-15' }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: >
+          cmake -S native -B build-ios -G Xcode
+          -DCMAKE_SYSTEM_NAME=iOS
+          -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0
+          -DCMAKE_OSX_ARCHITECTURES=arm64
+          -DCMAKE_XCODE_ATTRIBUTE_CODE_SIGNING_ALLOWED=NO
+          -DCMAKE_XCODE_ATTRIBUTE_CODE_SIGNING_REQUIRED=NO
+          "-DCMAKE_XCODE_ATTRIBUTE_CODE_SIGN_IDENTITY="
+      - name: Build (unsigned; AltStore signs it with your Apple ID)
+        run: >
+          cmake --build build-ios --config Release --target HEXTONE --
+          -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" -quiet
+      - name: Package .ipa
+        run: |
+          APP=$(find build-ios -type d -name HEXTONE.app | grep -i release | head -1)
+          [ -n "$APP" ] || APP=$(find build-ios -type d -name HEXTONE.app | head -1)
+          [ -n "$APP" ] || { echo "HEXTONE.app not found"; exit 1; }
+          echo "App: $APP"
+          rm -rf Payload && mkdir Payload && cp -R "$APP" Payload/
+          zip -qry HEXTONE-iPhone.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HEXTONE-iPhone
+          path: HEXTONE-iPhone.ipa
+
+  publish:
+    needs: iphone
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: HEXTONE-iPhone
+      - name: Put it on the downloads page
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cat > notes.md <<'NOTES'
+          Test builds of the HEXTONE native apps, made automatically from the `native` branch.
+
+          **Windows:** download `HEXTONE-Windows.zip`, unzip it and run `HEXTONE.exe`. Windows may say it "protected your PC" because the app isn't signed: choose *More info* → *Run anyway*. Tap the ⚙ button at the bottom of the rig to pick your audio interface.
+
+          **iPhone:** download `HEXTONE-iPhone.ipa` and install it with AltStore (free Apple ID). AltStore refreshes it every 7 days.
+          NOTES
+          gh release view native-latest >/dev/null 2>&1 || gh release create native-latest --target "$GITHUB_SHA" --prerelease --latest=false --title "HEXTONE native apps (test builds)" --notes-file notes.md || true
+          gh release edit native-latest --notes-file notes.md || true
+          gh release upload native-latest HEXTONE-iPhone.ipa --clobber
+
+  # GitHub's Macs are sometimes all busy and the build never starts. Then try again in 10 minutes on the other kind of Mac.
+  retry:
+    needs: iphone
+    if: ${{ !cancelled() && needs.iphone.result == 'cancelled' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Queue another attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          n="${{ inputs.attempt || '1' }}"
+          cur="${{ inputs.runner || 'macos-15' }}"
+          if [ "$n" -ge 24 ]; then echo "No Mac after $n attempts; stopping."; exit 0; fi
+          if [ "$cur" = "macos-15" ]; then next=macos-15-intel; else next=macos-15; fi
+          sleep 600
+          gh workflow run native-ios.yml --ref "${GITHUB_REF_NAME}" -f attempt=$((n+1)) -f runner=$next

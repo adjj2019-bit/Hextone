@@ -1,4 +1,4 @@
-name: Native apps (Windows + iPhone)
+name: Native app (Windows)
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: native-apps
+  group: native-windows
   cancel-in-progress: true
 
 jobs:
@@ -44,60 +44,25 @@ jobs:
           name: HEXTONE-Windows
           path: HEXTONE-Windows.zip
 
-  iphone:
-    runs-on: macos-15-intel   # GitHub's Apple-silicon Macs are often full; the Intel ones build iPhone apps just as well
-    timeout-minutes: 75
-    steps:
-      - uses: actions/checkout@v4
-      - name: Configure
-        run: >
-          cmake -S native -B build-ios -G Xcode
-          -DCMAKE_SYSTEM_NAME=iOS
-          -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0
-          -DCMAKE_OSX_ARCHITECTURES=arm64
-          -DCMAKE_XCODE_ATTRIBUTE_CODE_SIGNING_ALLOWED=NO
-          -DCMAKE_XCODE_ATTRIBUTE_CODE_SIGNING_REQUIRED=NO
-          "-DCMAKE_XCODE_ATTRIBUTE_CODE_SIGN_IDENTITY="
-      - name: Build (unsigned; AltStore signs it on your PC)
-        run: >
-          cmake --build build-ios --config Release --target HEXTONE --
-          -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" -quiet
-      - name: Package .ipa
-        run: |
-          APP=$(find build-ios -type d -name HEXTONE.app | grep -i release | head -1)
-          [ -n "$APP" ] || APP=$(find build-ios -type d -name HEXTONE.app | head -1)
-          [ -n "$APP" ] || { echo "HEXTONE.app not found"; exit 1; }
-          echo "App: $APP"
-          rm -rf Payload && mkdir Payload && cp -R "$APP" Payload/
-          zip -qry HEXTONE-iPhone.ipa Payload
-      - uses: actions/upload-artifact@v4
-        with:
-          name: HEXTONE-iPhone
-          path: HEXTONE-iPhone.ipa
-
-  downloads:
-    needs: [windows, iphone]
-    if: always()
+  publish:
+    needs: windows
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
-          path: out
-          merge-multiple: true
-      - name: Publish the downloads page
+          name: HEXTONE-Windows
+      - name: Put it on the downloads page
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          shopt -s nullglob
-          files=(out/*)
-          if [ ${#files[@]} -eq 0 ]; then echo "Nothing built"; exit 1; fi
           cat > notes.md <<'NOTES'
           Test builds of the HEXTONE native apps, made automatically from the `native` branch.
 
           **Windows:** download `HEXTONE-Windows.zip`, unzip it and run `HEXTONE.exe`. Windows may say it "protected your PC" because the app isn't signed: choose *More info* → *Run anyway*. Tap the ⚙ button at the bottom of the rig to pick your audio interface.
 
-          **iPhone:** download `HEXTONE-iPhone.ipa` on your PC and install it on your iPhone with AltStore (free Apple ID). AltStore refreshes it every 7 days.
+          **iPhone:** download `HEXTONE-iPhone.ipa` and install it with AltStore (free Apple ID). AltStore refreshes it every 7 days.
           NOTES
-          gh release delete native-latest --cleanup-tag --yes || true
-          gh release create native-latest "${files[@]}" --target "$GITHUB_SHA" --prerelease --latest=false --title "HEXTONE native apps (test build)" --notes-file notes.md
+          gh release view native-latest >/dev/null 2>&1 || gh release create native-latest --target "$GITHUB_SHA" --prerelease --latest=false --title "HEXTONE native apps (test builds)" --notes-file notes.md || true
+          gh release edit native-latest --notes-file notes.md || true
+          gh release upload native-latest HEXTONE-Windows.zip --clobber
