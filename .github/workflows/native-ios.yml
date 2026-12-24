@@ -81,7 +81,7 @@ jobs:
   # GitHub's Macs are sometimes all busy and the build never starts. Then try again in 10 minutes on the other kind of Mac.
   retry:
     needs: iphone
-    if: ${{ always() && needs.iphone.result == 'cancelled' }}
+    if: ${{ always() && needs.iphone.result != 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Queue another attempt
@@ -91,6 +91,9 @@ jobs:
         run: |
           n="${{ inputs.attempt || '1' }}"
           cur="${{ inputs.runner || 'macos-15' }}"
+          # only when the build never got a Mac (a real build error is left for a person to fix)
+          steps=$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs" --jq '[.jobs[] | select(.name == "iphone") | .steps | length] | first')
+          if [ "${steps:-0}" -gt 0 ]; then echo "The build ran (and did not succeed), so no automatic retry."; exit 0; fi
           if [ "$n" -ge 48 ]; then echo "No Mac after $n attempts; stopping."; exit 0; fi
           if [ "$cur" = "macos-15" ]; then next=macos-15-intel; else next=macos-15; fi
           sleep 600
