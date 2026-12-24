@@ -1,0 +1,10 @@
+import {chromium} from '/opt/npm-tools/node_modules/playwright/index.mjs';import fs from 'fs';import {execFileSync} from 'child_process';
+const sr=48000,N=sr*2;const inp=new Float32Array(N);inp[4800]=1;fs.writeFileSync('/tmp/imp.f32',Buffer.from(inp.buffer));
+const S={sr,dur:2,steps:[{t:0,cmds:[["new",1,"MediaStreamSource",{}],["new",2,"Delay",{maxDelayTime:1}],["pv",2,"delayTime",.25],["new",3,"Gain",{}],["pv",3,"gain",.5],["con",1,2],["con",2,3],["con",3,2],["con",2,0]]}]};
+fs.writeFileSync('/tmp/fb.json',JSON.stringify(S));execFileSync('/tmp/hxrender',['/tmp/fb.json','/tmp/fb_out.f32','/tmp/imp.f32']);
+const nb=fs.readFileSync('/tmp/fb_out.f32'),nat=new Float32Array(nb.buffer,nb.byteOffset,nb.length/4);
+const peaks=a=>{const r=[];for(let i=1;i<N-1;i++){const v=Math.abs(a[2*i]);if(v>0.01&&v>=Math.abs(a[2*i-2])&&v>Math.abs(a[2*i+2]))r.push(i+':'+v.toFixed(3))}return r.slice(0,6).join(' ')};
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const p=await b.newPage();await p.goto('http://localhost:8765/');
+const ref=await p.evaluate(async(inp)=>{const sr=48000,ctx=new OfflineAudioContext(2,sr*2,sr);const s=ctx.createBufferSource(),bf=ctx.createBuffer(1,inp.length,sr);bf.copyToChannel(Float32Array.from(inp),0);s.buffer=bf;
+ const d=ctx.createDelay(1);d.delayTime.value=.25;const g=ctx.createGain();g.gain.value=.5;s.connect(d);d.connect(g);g.connect(d);d.connect(ctx.destination);s.start(0);const r=await ctx.startRendering(),L=r.getChannelData(0),o=new Float32Array(L.length*2);for(let i=0;i<L.length;i++)o[2*i]=L[i];return Array.from(o)},Array.from(inp));
+console.log('chrome',peaks(Float32Array.from(ref)));console.log('native',peaks(nat));await b.close();
