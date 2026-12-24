@@ -209,7 +209,7 @@ body{font-family:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-
 .btn[aria-pressed="true"],.chord:active{border-color:var(--gold);background:linear-gradient(#3a301d,#241d10);color:#fff3d4}
 .chip{border:1px solid rgba(214,179,106,.32);background:linear-gradient(#24211a,#14120e);color:var(--gold2);font-weight:600;letter-spacing:.12em;border-radius:12px;font-size:9.5px;padding:10px 9px}
 .chip.sel{background:linear-gradient(#f6e4b8,#c99a45);color:#1a1307;border-color:transparent;box-shadow:0 0 0 1px rgba(255,240,200,.4),0 0 24px rgba(214,179,106,.45)}
-.tabbar{background:rgba(13,13,15,.74);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-top:1px solid var(--line);max-width:460px}
+.tabbar{background:rgba(13,13,15,.74);border-top:1px solid var(--line);max-width:460px}
 .tab{color:#8a867e}.tab.on{color:var(--gold2)}.tab.on svg{background:linear-gradient(#f6e4b8,#c99a45);color:#16120a}
 .stat{color:#6f6b63}
 .card select,.card input[type=text],textarea{border-radius:12px;border:1px solid rgba(214,179,106,.2);background:#0c0c0e;color:var(--ink);font-family:inherit}
@@ -262,16 +262,16 @@ body{font-family:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-
 /* ===== Cinematic grade: deep black stage, warm key light, teal fill, film grain ===== */
 body{background-color:#060608;background-image:radial-gradient(90% 55% at 50% -8%,rgba(255,186,96,.22),transparent 60%),radial-gradient(70% 50% at 100% 105%,rgba(40,140,150,.16),transparent 60%),radial-gradient(60% 40% at 0% 70%,rgba(120,60,20,.12),transparent 70%),linear-gradient(#0b0a0d,#060608 70%)}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%)}
-body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:51;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");animation:grain 1.2s steps(6) infinite}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:51;opacity:.045;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");background-size:180px 180px}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,1%)}100%{transform:translate(0,0)}}
 #app{padding-top:12px}
-.card{border-radius:20px;border:0;background:linear-gradient(180deg,rgba(28,26,30,.78),rgba(12,11,14,.86));box-shadow:inset 0 0 0 1px rgba(214,179,106,.16),inset 0 1px 0 rgba(255,236,200,.08),0 18px 40px -18px rgba(0,0,0,.9),0 2px 0 rgba(0,0,0,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);margin-bottom:12px;padding:14px}
+.card{border-radius:20px;border:0;background:linear-gradient(180deg,rgba(28,26,30,.78),rgba(12,11,14,.86));box-shadow:inset 0 0 0 1px rgba(214,179,106,.16),inset 0 1px 0 rgba(255,236,200,.08),0 18px 40px -18px rgba(0,0,0,.9),0 2px 0 rgba(0,0,0,.6);margin-bottom:12px;padding:14px}
 .cardh b{font-family:Cinzel,Georgia,serif;font-weight:600;letter-spacing:.22em;font-size:12px;background:linear-gradient(90deg,#f6e7c1,#cfa75a 55%,#f6e7c1);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero{position:relative;padding:22px 6px 18px;margin-bottom:6px}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:linear-gradient(90deg,transparent,rgba(214,179,106,.7),transparent)}
 .mark{background:linear-gradient(100deg,#8a6a2c 0%,#f8e7b9 30%,#fffaf0 38%,#d6b36a 46%,#8a6a2c 70%,#e9cf93 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:sheen 7s ease-in-out infinite;filter:drop-shadow(0 6px 18px rgba(214,150,60,.35))}
 @keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
-.tabbar{background:linear-gradient(rgba(16,15,18,.92),rgba(6,6,8,.98));border-top:1px solid rgba(214,179,106,.22);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.tabbar{background:linear-gradient(rgba(16,15,18,.92),rgba(6,6,8,.98));border-top:1px solid rgba(214,179,106,.22);}
 .tab.on{color:#f3dfae}.tab.on svg{background:linear-gradient(#f3dfae,#b8924a);color:#120e06;box-shadow:0 0 16px rgba(214,179,106,.45)}
 .btn{border-radius:12px}
 /* ===== Vault mode switch and NAM heads ===== */
@@ -309,6 +309,9 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:51;
 .pdv .tapw span{font-size:6px;letter-spacing:.12em;color:#e8d49c}
 .pdv.hell{box-shadow:0 0 0 2px #e0442a,0 0 0 4px #121010,0 0 0 5px #c7cbd1,0 8px 16px rgba(0,0,0,.8),0 0 24px rgba(255,60,20,.45)}
 @media (prefers-reduced-motion:reduce){body::after,.mark{animation:none}}
+.upl{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;-webkit-user-select:none;user-select:none}
+.upl input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:100px;margin:0;padding:0}
+#rimp2{flex:1 1 150px}#rplay2{flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -325,7 +328,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:51;
 <div class="fnote" id="fnote" hidden><b>Live guitar input is blocked in this viewer.</b> The Claude app shows pages inside a protected frame that never allows the microphone or USB audio inputs. Everything else works here. To play your guitar through HEXTONE, open this file in <b>Safari</b> from an https:// web address. Settings has the steps.</div>
 
 <section class="view on" id="v-board">
-<div class="card" id="c-live"><div class="lbr"><button class="tgbig" id="dryoff" aria-pressed="true"><i></i><span>Effects only<em>Dry guitar off</em></span></button><button class="tgbig" id="gateon" aria-pressed="true"><i></i><span>Noise gate<em id="gatelab">−62 dB</em></span></button><button class="tgbig" id="usbonly" aria-pressed="true"><i></i><span>USB input only<em>iPhone mic off</em></span></button><button class="btn" id="learn">Learn noise</button></div><div class="msg" id="livemsg" hidden></div></div>
+<div class="card" id="c-live"><div class="lbr"><button class="tgbig" id="dryoff" aria-pressed="true"><i></i><span>Effects only<em>Dry guitar off</em></span></button><button class="tgbig" id="gateon" aria-pressed="true"><i></i><span>Noise gate<em id="gatelab">−62 dB</em></span></button><button class="tgbig" id="usbonly" aria-pressed="true"><i></i><span>USB input only<em>iPhone mic off</em></span></button><button class="btn" id="learn">Learn noise</button></div><div class="lbr" style="margin-top:8px"><span class="btn upl" id="rimp2">⬆ Play a recording<input type="file" id="fimp2" accept="audio/*,.m4a,.mp3,.wav,.aac,.caf,.aif,.aiff,.flac,.ogg,.opus,.amr,.m4b" aria-label="Play a recording from your Files through the rig"></span><button class="btn" id="rplay2">▶ Play</button></div><div class="msg" id="livemsg" hidden></div></div>
 <div class="card" id="c-scn"><div class="cardh"><b>SCENES</b></div><div class="scn" id="scn"><button aria-label="Scene A">A</button><button aria-label="Scene B">B</button><button aria-label="Scene C">C</button><button aria-label="Scene D">D</button></div><div class="msg" id="scnmsg">Press and hold a letter to store your whole rig. Tap it to recall instantly.</div></div>
 <div class="card" id="c-ghost"><div class="cardh"><b>GHOST DUET</b></div><div class="desc">Play a phrase and pause. A ghost guitarist answers it back through your rig: in harmony with your key, an octave up, a fifth, an echo, or reversed. Jam with yourself.</div><div class="ghrow"><button class="btn" id="ghon" aria-pressed="false">Ghost Duet</button><select id="ghmode" aria-label="How the ghost answers"><option value="harmony">Harmony (3rd in key)</option><option value="fifth">A fifth up</option><option value="octave">An octave up</option><option value="echo">Echo</option><option value="reverse">Reversed</option></select></div><div class="msg" id="ghmsg"></div></div>
 <div class="card" id="c-art"><div class="cardh" data-go="presets"><b>SIGNATURE TONES</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></div><div class="artrow" id="artrow"></div></div>
@@ -446,8 +449,8 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:51;
 <div class="row"><button class="btn" id="dir" aria-pressed="false">Strum: down</button><label class="fret">Fret <input type="range" id="fret" min="0" max="12" value="0"><span id="fv">0</span></label></div>
 <div class="msg">Number keys 1–9 and 0 strum the chords.</div></div>
 <div class="card"><div class="cardh"><b>TRACK PLAYER</b></div>
-<div class="row" style="margin-top:0"><button class="btn" id="rimp">⬆ Upload from voice recorder</button><button class="btn" id="rrec" aria-pressed="false">● Record</button><button class="btn" id="rplay">▶ Play</button><button class="btn" id="rloop" aria-pressed="false">Loop</button><button class="btn" id="rrev" aria-pressed="false">Reverse</button><button class="btn" id="rclr">Clear</button><button class="btn" id="rcap">Record with phone app</button>
-<input type="file" id="fcap" accept="audio/*" capture hidden><input type="file" id="fimp" accept="audio/*,.m4a,.mp3,.wav,.aac,.caf,.ogg,.opus,.amr,.3gp,.mp4" hidden></div>
+<div class="row" style="margin-top:0"><span class="btn upl" id="rimp">⬆ Upload from voice recorder<input type="file" id="fimp" accept="audio/*,.m4a,.mp3,.wav,.aac,.caf,.aif,.aiff,.flac,.ogg,.opus,.amr,.m4b" aria-label="Upload a recording from your Files"></span><button class="btn" id="rrec" aria-pressed="false">● Record</button><button class="btn" id="rplay">▶ Play</button><button class="btn" id="rloop" aria-pressed="false">Loop</button><button class="btn" id="rrev" aria-pressed="false">Reverse</button><button class="btn" id="rclr">Clear</button><button class="btn" id="rcap">Record with phone app</button>
+<input type="file" id="fcap" accept="audio/*" capture hidden></div>
 <canvas id="wave" aria-label="Recording waveform"></canvas>
 <div class="row"><input type="range" id="seek" min="0" max="1000" value="0" style="flex:1;min-width:140px" aria-label="Playback position"><span class="fret" id="tm">0:00 / 0:00</span></div>
 <div class="big" id="rknobs" style="margin-top:12px;justify-content:flex-start"></div>
@@ -1227,12 +1230,12 @@ function draw(){const c=$("#wave"),g=c.getContext("2d"),r=devicePixelRatio||1,w=
  for(let x=0;x<w;x++){let m=0;for(let k=0;k<step;k++)m=Math.max(m,Math.abs(d[x*step+k]||0));const a=Math.min(1,m*1.5)*h/2;g.fillRect(x,h/2-a,1,Math.max(1,a*2))}}
 function stopPlay(){if(rec.src){const s=rec.src;rec.src=null;try{s.stop()}catch(e){}}$("#rplay").textContent="▶ Play"}
 rec.off=0;rec.t0=0;
-const dur=()=>rec.buf?rec.buf.duration:0,fmt=t=>(t/60|0)+":"+String(t%60|0).padStart(2,"0");
-function pos(){if(!rec.src)return rec.off;const p=rec.off+(C.currentTime-rec.t0)*rRate,d=dur();return loop&&d?p%d:Math.min(p,d)}
+const dur=()=>rec.el?(isFinite(rec.el.duration)?rec.el.duration:0):rec.buf?rec.buf.duration:0,fmt=t=>(t/60|0)+":"+String(t%60|0).padStart(2,"0");
+function pos(){if(rec.el)return rec.el.currentTime||0;if(!rec.src)return rec.off;const p=rec.off+(C.currentTime-rec.t0)*rRate,d=dur();return loop&&d?p%d:Math.min(p,d)}
 function upd(){const d=dur(),p=pos();$("#seek").value=d?p/d*1000:0;$("#tm").textContent=fmt(p)+" / "+fmt(d)}
 setInterval(()=>{if(rec.src)upd()},200);
-async function playRec(off=rec.off){init();if(C.state!=="running"){try{await C.resume()}catch(e){}}if(!rec.buf){setRec("Nothing loaded yet. Upload a track or record first.");return}stopPlay();
- const s=C.createBufferSource(),d=dur();if(off>=d-.05)off=0;s.buffer=rev?rec.rb:rec.buf;s.loop=loop;s.playbackRate.value=rRate;s.connect(recG);
+async function playRec(off=rec.off){init();if(C.state!=="running"){try{await C.resume()}catch(e){}}if(rec.el)return playEl(off);if(!rec.buf){setRec("Nothing loaded yet. Upload a track or record first.");return}stopPlay();
+ const s=C.createBufferSource(),d=dur();if(off>=d-.05)off=0;s.buffer=rev?(rec.rb||(rec.rb=reverse(rec.buf))):rec.buf;s.loop=loop;s.playbackRate.value=rRate;s.connect(recG);
  s.onended=()=>{if(rec.src===s){rec.src=null;rec.off=0;$("#rplay").textContent="▶ Play";upd()}};
  s.start(0,off);rec.off=off;rec.t0=C.currentTime;rec.src=s;$("#rplay").textContent="⏸ Pause";if(C.state!=="running")setRec("The browser is holding the audio back. Tap Play once more.")}
 async function toggleRec(){init();
@@ -1241,7 +1244,7 @@ async function toggleRec(){init();
  try{const s=await getMic();stopPlay();chunks=[];mr=new MediaRecorder(s);
   mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   mr.onstop=async()=>{$("#rrec").textContent="● Record";pr("#rrec",false);
-   try{const b=await C.decodeAudioData(await new Blob(chunks,{type:mr.mimeType}).arrayBuffer());rec.buf=norm(b);rec.rb=reverse(b);rec.off=0;draw();upd();
+   try{const b=await C.decodeAudioData(await new Blob(chunks,{type:mr.mimeType}).arrayBuffer());dropEl();rec.buf=norm(toMono(b));rec.rb=null;rec.off=0;draw();upd();
     setRec("Recorded "+b.duration.toFixed(1)+" s. Press Play, switch modules on and tweak the knobs.")}
    catch(e){setRec("Couldn’t read that recording. Try again.")}};
   mr.start();$("#rrec").textContent="■ Stop";pr("#rrec",true);setRec("Recording… tap Stop when you’re done.")}
@@ -1249,13 +1252,33 @@ async function toggleRec(){init();
 $("#rrec").onclick=toggleRec;
 $("#rplay").onclick=()=>{if(rec.src){rec.off=pos();stopPlay();upd()}else playRec()};
 $("#seek").oninput=e=>{const d=dur();if(d&&!rec.src){rec.off=e.target.value/1000*d;upd()}};
-$("#seek").onchange=e=>{const d=dur();if(!d)return;rec.off=e.target.value/1000*d;if(rec.src)playRec(rec.off);else upd()};
+$("#seek").onchange=e=>{const d=dur();if(!d)return;rec.off=e.target.value/1000*d;if(rec.el)try{rec.el.currentTime=rec.off}catch(_){}if(rec.src)playRec(rec.off);else upd()};
 $("#rloop").onclick=e=>{loop=!loop;pr("#rloop",loop);if(rec.src)rec.src.loop=loop};
-$("#rrev").onclick=()=>{const d=dur(),p=pos();rev=!rev;pr("#rrev",rev);rec.off=d?d-p:0;if(rec.src)playRec(rec.off);upd()};
-$("#rclr").onclick=()=>{stopPlay();rec.buf=rec.rb=null;rec.off=0;draw();upd();setRec("Cleared. Press Record to make a new take.")};
-async function loadFile(f){if(!f)return;init();try{const b=await C.decodeAudioData(await f.arrayBuffer());stopPlay();rec.buf=norm(b);rec.rb=reverse(b);rec.off=0;draw();upd();setRec("Loaded “"+f.name+"” ("+b.duration.toFixed(1)+" s). Press Play, switch modules on and tweak the knobs.")}catch(e){setRec("Couldn’t read that audio file.")}}
-$("#rcap").onclick=()=>{init();$("#fcap").click()};$("#rimp").onclick=()=>{init();$("#fimp").click()};
-$("#fcap").onchange=$("#fimp").onchange=e=>{loadFile(e.target.files[0]);e.target.value=""};
+$("#rrev").onclick=()=>{if(rec.el){setRec("Reverse works on recordings up to about 7 minutes long. This one plays straight from the file.");return}const d=dur(),p=pos();rev=!rev;pr("#rrev",rev);rec.off=d?d-p:0;if(rec.src)playRec(rec.off);upd()};
+$("#rclr").onclick=()=>{stopPlay();dropEl();rec.buf=rec.rb=null;rec.off=0;draw();upd();setRec("Cleared. Press Record to make a new take.")};
+/* Recordings: decoded into memory when they fit (mono, so a long take uses half the memory); very long or unusual files play straight from the file instead. */
+function toMono(b){if(b.numberOfChannels===1)return b;const n=b.length,ch=b.numberOfChannels,o=C.createBuffer(1,n,b.sampleRate),d=o.getChannelData(0);for(let c=0;c<ch;c++){const s=b.getChannelData(c);for(let i=0;i<n;i++)d[i]+=s[i]/ch}return o}
+function probeDur(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),a=document.createElement("audio");let done=0;const fin=v=>{if(done)return;done=1;URL.revokeObjectURL(u);try{a.removeAttribute("src");a.load()}catch(e){}v==null?rej():res(v)};
+ a.preload="metadata";a.onloadedmetadata=()=>fin(a.duration);a.onerror=()=>fin(null);setTimeout(()=>fin(null),1500);a.src=u})}
+function dropEl(){if(rec.el){try{rec.el.pause()}catch(e){}try{rec.elNode&&rec.elNode.disconnect()}catch(e){}try{rec.el.removeAttribute("src");rec.el.load()}catch(e){}}if(rec.url)URL.revokeObjectURL(rec.url);rec.el=null;rec.elNode=null;rec.url=null}
+function elAttach(url){const el=new Audio();el.preload="auto";el.playsInline=true;el.src=url;try{if(rec.elNode)rec.elNode.disconnect()}catch(e){}if(rec.el&&rec.el!==el){try{rec.el.pause()}catch(e){}}
+ rec.el=el;rec.elNode=C.createMediaElementSource(el);rec.elNode.connect(recG);el.onloadedmetadata=()=>upd();try{el.load()}catch(e){}return el}
+function elSrc(el){return{el,stop(){el.pause()},get loop(){return el.loop},set loop(v){el.loop=v},playbackRate:{get value(){return el.playbackRate},set value(v){el.playbackRate=v}}}}
+async function playEl(off){stopPlay();if(!rec.elNode||rec.elNode.context!==C){const t=rec.el?rec.el.currentTime:0;elAttach(rec.url);off=off||t}
+ const el=rec.el,d=dur();if(!(off<d-.05))off=0;try{el.currentTime=off}catch(e){}el.loop=loop;el.playbackRate=rRate;
+ try{await el.play()}catch(e){setRec(el.error||(e&&e.name==="NotSupportedError")?"Couldn’t read that file. Save it as .m4a, .mp3 or .wav and upload it again.":"Loaded. Tap ▶ Play to hear it through your rig.");return}
+ rec.off=off;rec.src=elSrc(el);el.onended=()=>{if(rec.src&&rec.src.el===el){rec.src=null;$("#rplay").textContent="▶ Play";upd()}};$("#rplay").textContent="⏸ Pause"}
+async function loadFile(f,auto,fromBoard){if(!f)return;init();const nm=f.name||"recording",say=t=>{setRec(t);if(fromBoard)lm(t)};say("Loading “"+nm+"”…");
+ const pcm=/[.](wav|aif|aiff|caf)$/i.test(nm);let est=pcm?f.size*2.2:f.size*12;
+ if(!pcm&&f.size>4e6){try{const d=await probeDur(f);if(isFinite(d)&&d>0)est=d*C.sampleRate*8}catch(e){}}
+ if(est<170e6){try{const b=await C.decodeAudioData(await f.arrayBuffer());stopPlay();dropEl();rec.buf=norm(toMono(b));rec.rb=null;rec.off=0;rev=false;pr("#rrev",false);draw();upd();
+   say("Loaded “"+nm+"” ("+fmt(rec.buf.duration)+")."+(auto?" Playing it through your rig now: tap Pause to stop.":" Press Play, switch modules on and tweak the knobs."));if(auto)playRec(0);return}catch(e){}}
+ try{stopPlay();dropEl();rec.buf=rec.rb=null;rec.url=URL.createObjectURL(f);const el=elAttach(rec.url);el.onerror=()=>say("Couldn’t read “"+nm+"”. Save it as .m4a, .mp3 or .wav and upload it again.");rev=false;pr("#rrev",false);rec.off=0;draw();upd();
+  say("Loaded “"+nm+"”"+(est>=170e6?" (a long recording, so it plays straight from the file)":"")+"."+(auto?" Playing it through your rig now.":""));if(auto)playEl(0)}
+ catch(e){say("Couldn’t read “"+nm+"”. Save it as .m4a, .mp3 or .wav and upload it again.")}}
+$("#rcap").onclick=()=>{init();$("#fcap").click()};$("#fimp").onclick=$("#fimp2").onclick=()=>{init()};
+$("#fcap").onchange=$("#fimp").onchange=$("#fimp2").onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value="";loadFile(f,true,e.target.id==="fimp2")};
+$("#rplay2").onclick=()=>$("#rplay").click();new MutationObserver(()=>{$("#rplay2").textContent=$("#rplay").textContent}).observe($("#rplay"),{childList:true,characterData:true,subtree:true});
 $("#rknobs").appendChild(knob("Level",rLevel,v=>{rLevel=v;if(C)T(recG.gain,v*3)}));
 $("#rknobs").appendChild(knob("Speed",.5,v=>{if(rec.src){rec.off=pos();rec.t0=C.currentTime}rRate=.5*Math.pow(4,v);if(rec.src)rec.src.playbackRate.value=rRate}));
 var vuv=-60,tbuf=null,tb1=null,tb2=null,mi=-60,mo=-60,tnBuf=null,tnN=0,tnHold=0;
@@ -1574,7 +1597,7 @@ function tmInit(){if(TM.buf||!C)return;TM.buf=new Float32Array(C.sampleRate*30|0
 function tmCatch(sec){init();tmInit();const N=TM.buf.length,n=Math.min(TM.n,(sec*C.sampleRate)|0);
  if(n<C.sampleRate){$("#tmmsg").textContent="Not enough yet. Play for a few seconds first, then try again.";return}
  const b=C.createBuffer(1,n,C.sampleRate),d=b.getChannelData(0);const st0=(TM.w-n+N)%N;for(let k=0;k<n;k++)d[k]=TM.buf[(st0+k)%N];
- stopPlay();rec.buf=norm(b);rec.rb=reverse(b);rec.off=0;loop=true;pr("#rloop",true);draw();upd();playRec(0);
+ stopPlay();dropEl();rec.buf=norm(b);rec.rb=null;rec.off=0;loop=true;pr("#rloop",true);draw();upd();playRec(0);
  $("#tmmsg").textContent="Looping the last "+(n/C.sampleRate).toFixed(1)+" s of your dry playing through the whole rack. Change amps, pedals and mics while it plays."}
 document.querySelectorAll("#v-lab [data-s]").forEach(b=>b.onclick=()=>tmCatch(+b.dataset.s));
 $("#tmstop").onclick=()=>{stopPlay();$("#tmmsg").textContent="Loop stopped."};
