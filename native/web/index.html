@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script src="hxinit.js"></script><script src="hxbridge.js"></script>
 <title>HEXTONE · Six-String Atelier</title>
-<meta name="claude:search" content="HEXTONE Six-String Atelier, a premium guitar rig app in deep-space black and moonlight silver. Its pedals come in rich painted finishes, each engraved with a constellation, and every pedal has a powers button: it can switch itself on when you dig in, follow where you pick between neck and bridge, work on only the lows or highs, and evolve new settings. Also: Rewind for the board, thirteen circuit-modelled amps, NAM captures, Aurora XIX and Tone match. Similar to a guitar amp modeler or multi-effects app.">
+<meta name="claude:search" content="HEXTONE Six-String Atelier, a premium guitar rig app with painted, constellation-engraved pedals and pedal powers. New pedals: Time Machine, an echo whose Year dial travels from 1950s slapback to reverse echoes from the future, with a hold-to-rewind Jump button; Rocket, where every note lifts off and climbs; Liquid Metal, flowing metallic resonance; Golden Ratio, echoes spaced by phi; and 33rd Degree Mason, up to 33 voices in a stone temple. Similar to a guitar amp modeler or multi-effects app.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Michroma&family=Big+Shoulders+Display:wght@600;700;800;900&family=Cinzel:wght@500;600&family=Orbitron:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#05070d">
@@ -1005,6 +1005,46 @@ input[type=range]{accent-color:#d5e0ff}
 #pxs .pxpick button:focus-visible{outline:2px solid #dbe6ff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){#app .pxb.pxhint{animation:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 0 3px rgba(223,230,247,.35)}}
 
+/* ===== five new pedals: Time Machine, Rocket, Liquid Metal, Golden Ratio, 33rd Degree Mason ===== */
+#app #chain .ped.pdl.pti{--f1:#3c414b;--f2:#1a1d23;--ink:#e6c98f;--cst:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Ccircle cx='100' cy='50' r='34' fill='none' stroke='%23e6c98f' stroke-opacity='.45' stroke-width='.7'/%3E%3Ccircle cx='100' cy='50' r='31' fill='none' stroke='%23e6c98f' stroke-opacity='.25' stroke-width='.4'/%3E%3Cpath d='M100.0 19.0L100.0 23.0' stroke='%23e6c98f' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M115.5 23.2L114.5 24.9' stroke='%23e6c98f' stroke-opacity='.5' stroke-width='.5'/%3E%3Cpath d='M126.8 34.5L125.1 35.5' stroke='%23e6c98f' stroke-opacity='.5' stroke-width='.5'/%3E%3Cpath d='M131.0 50.0L127.0 50.0' stroke='%23e6c98f' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M126.8 65.5L125.1 64.5' stroke='%23e6c98f' stroke-opacity='.5' stroke-width='.5'/%3E%3Cpath d='M115.5 76.8L114.5 75.1' stroke='%23e6c98f' stroke-opacity='.5' stroke-width='.5'/%3E%3Cpath d='M100.0 81.0L100.0 77.0' stroke='%23e6c98f' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M84.5 76.8L85.5 75.1' stroke='%23e6c98f' stroke-opacity='.5' stroke-width='.5'/%3E%3Cpath d='M73.2 65.5L74.9 64.5' stroke='%23e6c98f' stroke-opacity='.5' stroke-width='.5'/%3E%3Cpath d='M69.0 50.0L73.0 50.0' stroke='%23e6c98f' stroke-opacity='.5' stroke-width='1'/%3E%3Cpath d='M73.2 34.5L74.9 35.5' stroke='%23e6c98f' stroke-opacity='.5' stroke-width='.5'/%3E%3Cpath d='M84.5 23.2L85.5 24.9' stroke='%23e6c98f' stroke-opacity='.5' stroke-width='.5'/%3E%3Cpath d='M100 50L88 41M100 50L114 37' stroke='%23e6c98f' stroke-opacity='.55' stroke-width='1' stroke-linecap='round'/%3E%3Ccircle cx='100' cy='50' r='1.6' fill='%23e6c98f'/%3E%3Cdefs%3E%3CradialGradient id='h'%3E%3Cstop offset='0' stop-color='%23e6c98f' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23e6c98f' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M22 24L34 30L46 33L58 41M146 58L158 64L170 76L178 86M170 76L162 88' stroke='%23e6c98f' stroke-opacity='.62' stroke-width='.55' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='24' r='6' fill='url(%23h)'/%3E%3Ccircle cx='22' cy='24' r='2.7' fill='%23e6c98f'/%3E%3Ccircle cx='34' cy='30' r='2' fill='%23e6c98f'/%3E%3Ccircle cx='46' cy='33' r='2' fill='%23e6c98f'/%3E%3Ccircle cx='58' cy='41' r='2' fill='%23e6c98f'/%3E%3Ccircle cx='146' cy='58' r='2' fill='%23e6c98f'/%3E%3Ccircle cx='158' cy='64' r='2' fill='%23e6c98f'/%3E%3Ccircle cx='170' cy='76' r='6' fill='url(%23h)'/%3E%3Ccircle cx='170' cy='76' r='2.7' fill='%23e6c98f'/%3E%3Ccircle cx='178' cy='86' r='2' fill='%23e6c98f'/%3E%3Ccircle cx='162' cy='88' r='2' fill='%23e6c98f'/%3E%3C/svg%3E")}
+#app #chain .ped.pdl.pti .pnm::after{content:"Horologium"}
+#app #chain .ped.pdl.prk{--f1:#f6f7f9;--f2:#cfd4dc;--ink:#a3121b;--cst:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='h'%3E%3Cstop offset='0' stop-color='%23a3121b' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23a3121b' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M22 64L48 56M28 78L48 56M48 56L72 40L86 30' stroke='%23a3121b' stroke-opacity='.62' stroke-width='.55' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='64' r='2' fill='%23a3121b'/%3E%3Ccircle cx='28' cy='78' r='2' fill='%23a3121b'/%3E%3Ccircle cx='48' cy='56' r='2' fill='%23a3121b'/%3E%3Ccircle cx='72' cy='40' r='6' fill='url(%23h)'/%3E%3Ccircle cx='72' cy='40' r='2.7' fill='%23a3121b'/%3E%3Ccircle cx='86' cy='30' r='2' fill='%23a3121b'/%3E%3Cpath d='M80 24l10 2-4 9' stroke='%23a3121b' stroke-opacity='.5' stroke-width='.6' fill='none'/%3E%3C/svg%3E")}
+#app #chain .ped.pdl.prk .pnm::after{content:"Sagitta"}
+#app #chain .ped.pdl.plq{--f1:#e6eaf0;--f2:#9ea7b4;--ink:#0f1216;--cst:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10 70C24 62 30 78 44 70S64 60 78 68S92 74 96 70M14 82C28 76 36 88 50 82S72 74 86 80' stroke='%230f1216' stroke-opacity='.28' stroke-width='.6' fill='none'/%3E%3Cdefs%3E%3CradialGradient id='h'%3E%3Cstop offset='0' stop-color='%230f1216' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%230f1216' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M28 50L50 36L74 26' stroke='%230f1216' stroke-opacity='.62' stroke-width='.55' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='28' cy='50' r='6' fill='url(%23h)'/%3E%3Ccircle cx='28' cy='50' r='2.7' fill='%230f1216'/%3E%3Ccircle cx='50' cy='36' r='2' fill='%230f1216'/%3E%3Ccircle cx='74' cy='26' r='2' fill='%230f1216'/%3E%3C/svg%3E")}
+#app #chain .ped.pdl.plq .pnm::after{content:"Fornax"}
+#app #chain .ped.pdl.pgd{--f1:#efce72;--f2:#b98d2c;--ink:#231704;--cst:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='5.5' y='22.5' width='55' height='55' fill='none' stroke='%23231704' stroke-opacity='.22' stroke-width='.45'/%3E%3Crect x='60.5' y='22.5' width='34' height='34' fill='none' stroke='%23231704' stroke-opacity='.22' stroke-width='.45'/%3E%3Crect x='73.5' y='56.5' width='21' height='21' fill='none' stroke='%23231704' stroke-opacity='.22' stroke-width='.45'/%3E%3Crect x='60.5' y='64.5' width='13' height='13' fill='none' stroke='%23231704' stroke-opacity='.22' stroke-width='.45'/%3E%3Crect x='60.5' y='56.5' width='8' height='8' fill='none' stroke='%23231704' stroke-opacity='.22' stroke-width='.45'/%3E%3Crect x='68.5' y='56.5' width='5' height='5' fill='none' stroke='%23231704' stroke-opacity='.22' stroke-width='.45'/%3E%3Crect x='70.5' y='61.5' width='3' height='3' fill='none' stroke='%23231704' stroke-opacity='.22' stroke-width='.45'/%3E%3Crect x='68.5' y='62.5' width='2' height='2' fill='none' stroke='%23231704' stroke-opacity='.22' stroke-width='.45'/%3E%3Cpath d='M5.5 77.5 A55 55 0 0 1 60.5 22.5 A34 34 0 0 1 94.5 56.5 A21 21 0 0 1 73.5 77.5 A13 13 0 0 1 60.5 64.5 A8 8 0 0 1 68.5 56.5 A5 5 0 0 1 73.5 61.5 A3 3 0 0 1 70.5 64.5 A2 2 0 0 1 68.5 62.5' fill='none' stroke='%23231704' stroke-opacity='.62' stroke-width='.8'/%3E%3Cdefs%3E%3CradialGradient id='h'%3E%3Cstop offset='0' stop-color='%23231704' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23231704' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M14 88L30 80M30 80L36 86' stroke='%23231704' stroke-opacity='.62' stroke-width='.55' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='88' r='2' fill='%23231704'/%3E%3Ccircle cx='30' cy='80' r='6' fill='url(%23h)'/%3E%3Ccircle cx='30' cy='80' r='2.7' fill='%23231704'/%3E%3Ccircle cx='36' cy='86' r='2' fill='%23231704'/%3E%3C/svg%3E")}
+#app #chain .ped.pdl.pgd .pnm::after{content:"Circinus"}
+#app #chain .ped.pdl.pms{--f1:#22378a;--f2:#0b1546;--ink:#ebcb74;--cst:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 12L84 70H16Z' fill='none' stroke='%23ebcb74' stroke-opacity='.6' stroke-width='.9' stroke-linejoin='round'/%3E%3Cpath d='M50 19L78 66H22Z' fill='none' stroke='%23ebcb74' stroke-opacity='.25' stroke-width='.4'/%3E%3Ctext x='50' y='57' text-anchor='middle' font-family='Georgia,Times New Roman,serif' font-size='21' font-weight='700' fill='%23ebcb74' fill-opacity='.75'%3E33%3C/text%3E%3Cdefs%3E%3CradialGradient id='h'%3E%3Cstop offset='0' stop-color='%23ebcb74' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23ebcb74' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M30 80L30 92L52 92M52 92L66 88' stroke='%23ebcb74' stroke-opacity='.62' stroke-width='.55' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='80' r='2' fill='%23ebcb74'/%3E%3Ccircle cx='30' cy='92' r='6' fill='url(%23h)'/%3E%3Ccircle cx='30' cy='92' r='2.7' fill='%23ebcb74'/%3E%3Ccircle cx='52' cy='92' r='2' fill='%23ebcb74'/%3E%3Ccircle cx='66' cy='88' r='2' fill='%23ebcb74'/%3E%3C/svg%3E")}
+#app #chain .ped.pdl.pms .pnm::after{content:"Norma"}
+#app #chain .ped.pdl.plq{--tint:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 160'%3E%3Cpath d='M0 18C22 8 38 30 62 20S94 6 100 12V30C82 40 64 24 42 36S12 44 0 40Z' fill='%23ffffff' fill-opacity='.55'/%3E%3Cpath d='M0 52C26 40 44 66 70 54S96 44 100 48V70C78 80 58 62 36 74S10 78 0 74Z' fill='%230b0e13' fill-opacity='.42'/%3E%3Cpath d='M0 92C20 84 40 100 64 92S92 82 100 88V100C80 108 60 96 40 104S14 104 0 100Z' fill='%23ffffff' fill-opacity='.4'/%3E%3Cpath d='M0 118C30 110 50 128 74 120S96 112 100 116V128C78 134 58 124 36 132S12 132 0 128Z' fill='%230b0e13' fill-opacity='.22'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+#app #chain .ped.pdl.pgd{--tint:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 160'%3E%3Cpath d='M0 0H100V160H0Z' fill='url(%23g)'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff6cf' stop-opacity='.55'/%3E%3Cstop offset='.35' stop-color='%23ffffff' stop-opacity='0'/%3E%3Cstop offset='.6' stop-color='%23fff2c4' stop-opacity='.3'/%3E%3Cstop offset='1' stop-color='%23000000' stop-opacity='.12'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+/* Time Machine is a double-width pedal with a chronometer window */
+#app #chain .ped.pdl.pti{grid-column:span 2}
+#app #chain .ped.pdl.pti::before{left:18px!important;right:18px!important}
+#app #chain .ped.pdl.pti .krow{justify-content:space-evenly}
+#app #chain .ped.pdl.pti .tiyr{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:148px;padding:7px 14px 6px;border-radius:9px;
+ background:linear-gradient(180deg,#120d05,#060402);box-shadow:inset 0 0 0 1px rgba(230,201,143,.35),inset 0 2px 8px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.08)}
+#app #chain .ped.pdl.pti .tiy{font:400 22px/1 var(--fd,Michroma),sans-serif;letter-spacing:.16em;padding-left:.16em;color:#ffcf7a;text-shadow:0 0 10px rgba(255,170,60,.55),0 0 2px rgba(255,210,140,.9);font-variant-numeric:tabular-nums}
+#app #chain .ped.pdl.pti .tie{font:600 7.5px/1 var(--fu,Manrope),sans-serif;letter-spacing:.2em;padding-left:.2em;color:rgba(255,214,150,.8)}
+#app #chain .ped.pdl.pti.jumping .tiy{color:#9ff3ff;text-shadow:0 0 12px rgba(80,220,255,.8),0 0 2px #e0fcff}
+#app #chain .ped.pdl.pti.jumping .tie{color:rgba(170,240,255,.85)}
+#app #chain .ped.pdl.pti .tapb{touch-action:none}
+/* ===== every control sits inside its pedal ===== */
+#app #chain .ped.pdl:not(.pax) .krow,#app #chain .ped.pdl:not(.pax) .mrow2{max-width:100%;min-width:0;gap:2px!important}
+#app #chain .ped.pdl:not(.pax):not(.pti) :is(.krow,.mrow2):has(> :nth-child(3)) .kn{width:31px!important;min-width:0!important}
+#app #chain .ped.pdl:not(.pax):not(.pti) :is(.krow,.mrow2):has(> :nth-child(3)) .dial{width:31px!important;height:31px!important}
+#app #chain .ped.pdl:not(.pax):not(.pti) :is(.krow,.mrow2):has(> :nth-child(3)) .kn b{font-size:6.6px!important;letter-spacing:.03em!important}
+#app #chain .ped.pdl:not(.pax) :is(.krow,.mrow2):has(> .kn) .tgw{flex-direction:column!important;gap:3px!important}
+#app #chain .ped.pdl:not(.pax) :is(.krow,.mrow2):has(> .kn) .tg{width:12px!important;height:24px!important}
+#app #chain .ped.pdl:not(.pax) :is(.krow,.mrow2):has(> .kn) .tg i{transition:top .12s!important}
+#app #chain .ped.pdl:not(.pax) :is(.krow,.mrow2):has(> .kn) .tg[aria-pressed="true"] i{left:1px!important;top:13px!important}
+#app #chain .ped.pdl:not(.pax) .tl{white-space:nowrap}
+#app #chain .ped.pdl:not(.pax) .pnm{max-width:100%;overflow-wrap:normal}
+@media (max-width:400px){#app #chain .ped.pdl:not(.pax) .fsr:has(.tapw){gap:3px!important}#app #chain .ped.pdl:not(.pax) .tapw span{letter-spacing:.03em!important;max-width:46px}}
+#app #chain .ped.pdl.pti .krow .kn{width:min(40px,calc((100% - 8px)/5))!important;min-width:0!important}
+#app #chain .ped.pdl.pti .krow .kn .dial{width:100%!important;height:auto!important;aspect-ratio:1}
+@media (max-width:400px){#app #chain .ped.pdl:not(.pax) .tgw{flex-direction:column!important;gap:3px!important}#app #chain .ped.pdl:not(.pax) .tg{width:12px!important;height:24px!important}
+ #app #chain .ped.pdl:not(.pax) .tg[aria-pressed="true"] i{left:1px!important;top:13px!important}#app #chain .ped.pdl:not(.pax) .kn b{font-size:6.6px!important;letter-spacing:.02em!important}}
 </style>
 </head>
 <body>
@@ -1739,6 +1779,166 @@ class HxAurora extends AudioWorkletProcessor{
   return true}
  sat(x){const A=x<0?-x:x;if(A<=0.85)return x;const e=0.85+0.15*Math.tanh((A-0.85)/0.15);return x<0?-e:e}}
 registerProcessor("hx-aurora",HxAurora);
+
+/* ===== shared by the five new pedals: a light granular pitch voice and a soft output ceiling ===== */
+class YG{constructor(len){this.L=len;this.p=0}
+ run(R,r){const L=this.L;this.p+=(1-r)/L;this.p-=Math.floor(this.p);const p1=this.p,p2=p1<0.5?p1+0.5:p1-0.5,s1=Math.sin(Math.PI*p1),s2=Math.sin(Math.PI*p2);return R.rd(3+p1*L)*s1*s1+R.rd(3+p2*L)*s2*s2}}
+function ysoft(v){return v>0.9?0.9+0.1*Math.tanh((v-0.9)*10):v<-0.9?-0.9+0.1*Math.tanh((v+0.9)*10):v}
+/* ===== TIME MACHINE: an echo that travels through time. YEAR morphs it from 1950s slapback through tape echo, analogue and
+   digital rack eras into a future of reverse and shimmer echoes. FLUX is tape wow, flutter and drift. Hold JUMP and the
+   tape runs backwards, speeding up, for as long as you hold it. ===== */
+class HxTime extends AudioWorkletProcessor{
+ static get parameterDescriptors(){return[{name:"year",defaultValue:0.15},{name:"travel",defaultValue:0.45},{name:"rep",defaultValue:0.4},{name:"flux",defaultValue:0.35},{name:"mix",defaultValue:0.4},{name:"jump",defaultValue:0}]}
+ constructor(){super();const sr=sampleRate;this.sr=sr;this.R=new XRing(1<<18);this.S=new XRing(1<<13);this.sh=new YG(Math.round(0.05*sr));this.rv=new XFDN(sr);
+  this.d=0.3*sr;this.l1=0;this.h1=0;this.l2=0;this.wp=0;this.fp=1.3;this.cp=2.1;this.rw=0;this.rs=24680;this.q=0;this.ly=-1;this.E=null;this.lpc=0.3;this.hpc=0.01;
+  this.idle=0;this.fade=1;this.j=0;this.jx=0;this.J=[{pos:0,s:1,g:0,on:0},{pos:0,s:1,g:0,on:0}];this.jr=1-Math.exp(-1/(0.32*sr))}
+ rnd(){let x=this.rs;x^=x<<13;x^=x>>>17;x^=x<<5;this.rs=x>>>0;return this.rs/4294967296}
+ era(y){const A=[0.05,0.15,0.25,0.35,0.6,0.95],T={lp:[2700,3600,2500,11000,8500,7500],hp:[150,110,90,55,80,120],sat:[1.5,1.9,1.1,0,0,0],wow:[0.5,0.9,0.15,0,0.05,0.12],flt:[0.1,0.18,0.03,0,0,0],
+   cho:[0,0,1.2,0.7,0.35,0.25],sp:[0,0.15,0.3,0.85,1,1],rv:[0.3,0.18,0.06,0.12,0.5,0.7],rsz:[0.35,0.4,0.6,0.8,1.2,1.5],rt:[1.1,1.3,1.6,1.8,3.2,5],rd:[3000,3500,4000,7500,6500,8000],rev:[0,0,0,0,0,1],shm:[0,0,0,0,0.08,0.4]};
+  let i=0;while(i<A.length-2&&y>A[i+1])i++;let t=(y-A[i])/(A[i+1]-A[i]);t=t<0?0:t>1?1:t;const o={};for(const k in T)o[k]=T[k][i]+(T[k][i+1]-T[k][i])*t;return o}
+ jstart(g){g.pos=this.R.w-this.d;g.s=1;g.on=1}
+ process(ins,outs,P){const o=outs[0];if(!o||!o[0])return true;const L=o[0],Rr=o[1]||o[0],i0=ins[0];
+  if(!i0||!i0[0]){L.fill(0);if(Rr!==L)Rr.fill(0);this.idle++;return true}
+  if(this.idle>8){this.R.clear();this.S.clear();this.rv.clear();this.l1=this.h1=this.l2=0;this.fade=0}this.idle=0;
+  const a=i0[0],b=i0[1]||i0[0],sr=this.sr,y=P.year[0],tr=P.travel[0],rep=P.rep[0],fx=P.flux[0],mix=P.mix[0],jump=P.jump[0]>0.5,N=this.R.N,TW=2*Math.PI;
+  if(!this.E||Math.abs(y-this.ly)>0.002){this.ly=y;const E=this.E=this.era(y);this.rv.set(E.rsz,E.rt,E.rd,6);this.lpc=1-Math.exp(-2*Math.PI*E.lp/sr);this.hpc=1-Math.exp(-2*Math.PI*E.hp/sr)}
+  const E=this.E,dT=0.06*Math.pow(1.6/0.06,tr)*sr,fb=Math.min(0.95,rep*0.95),sat=E.sat,wowD=E.wow*(0.4+fx*1.6)*0.001*sr,fltD=E.flt*(0.3+fx*1.7)*0.001*sr,driftD=fx*fx*0.004*sr,
+   choD=E.cho*(0.6+fx*0.8)*0.001*sr,sp=E.sp,rvA=E.rv,rev=E.rev,shm=E.shm,wet=mix*1.1,lr=Math.min(this.d,1.4*sr);
+  if(jump&&!this.j){this.j=1;this.jstart(this.J[0]);this.J[1].on=0}else if(!jump&&this.j)this.j=0;
+  for(let k=0;k<a.length;k++){const x=(a[k]+b[k])*0.5;if(this.fade<1)this.fade=Math.min(1,this.fade+0.0005);
+   this.d+=(dT-this.d)*0.00012;
+   this.wp+=TW*(0.5+fx*0.7)/sr;if(this.wp>TW)this.wp-=TW;this.fp+=TW*(6.5+fx*4)/sr;if(this.fp>TW)this.fp-=TW;this.cp+=TW*0.63/sr;if(this.cp>TW)this.cp-=TW;
+   this.rw+=((this.rnd()*2-1)-this.rw)*0.00003;
+   const md=Math.sin(this.wp)*wowD+Math.sin(this.fp)*fltD+this.rw*driftD,cd=Math.sin(this.cp)*choD;
+   let e1=this.R.rd(Math.max(8,this.d+md+cd));this.l1+=(e1-this.l1)*this.lpc;e1=this.l1;this.h1+=(e1-this.h1)*this.hpc;e1-=this.h1;
+   let e2=e1;if(sp>0.01){this.l2+=(this.R.rd(Math.max(8,this.d*(1+sp*0.5)+md-cd))-this.l2)*this.lpc;e2=this.l2}
+   let f=sat>0.01?Math.tanh(e1*sat)/sat:e1;
+   if(shm>0.001){this.S.push(f);f=f*(1-shm*0.5)+this.sh.run(this.S,2)*shm}
+   this.R.push(x*this.fade+f*fb);
+   let wl=e1,wr=e2*sp+e1*(1-sp);
+   if(rvA>0.001){this.rv.run((e1+e2)*0.5);wl+=this.rv.L*rvA*1.25;wr+=this.rv.R*rvA*1.25}
+   if(rev>0.001){this.q+=1/(2*lr);if(this.q>=1)this.q-=1;const q1=this.q,q2=q1<0.5?q1+0.5:q1-0.5,s1=Math.sin(Math.PI*q1),s2=Math.sin(Math.PI*q2),rr=this.R.rd(8+2*lr*q1)*s1*s1+this.R.rd(8+2*lr*q2)*s2*s2;wl+=rr*rev*0.6;wr+=rr*rev*0.6}
+   this.jx+=((this.j?1:0)-this.jx)*0.003;let dg=1;
+   if(this.jx>0.0005){let jo=0;for(let m=0;m<2;m++){const g=this.J[m];g.g+=((g.on&&this.j?1:0)-g.g)*0.0025;if(g.g<0.0002&&!g.on)continue;g.s+=(3.4-g.s)*this.jr;g.pos-=g.s;let dd=this.R.w-g.pos;
+     if(dd>N-2048){dd=N-2048;if(g.on){g.on=0;this.jstart(this.J[1-m])}}jo+=this.R.rd(dd)*g.g}
+    wl=wl*(1-this.jx)+jo*this.jx*1.25;wr=wr*(1-this.jx)+jo*this.jx*1.25;dg=1-0.55*this.jx}
+   L[k]=ysoft(a[k]*dg+wl*wet);Rr[k]=ysoft(b[k]*dg+wr*wet)}
+  return true}}
+registerProcessor("hx-time",HxTime);
+/* ===== ROCKET: every note lifts off. A second voice climbs from the note you play, burning brighter as it rises, then escapes
+   upward and fades, drifting left or right, leaving a vapour trail of echoes. THRUST adds an octave-up fuzz to the burn. ===== */
+class HxRocket extends AudioWorkletProcessor{
+ static get parameterDescriptors(){return[{name:"asc",defaultValue:0.5},{name:"burn",defaultValue:0.4},{name:"trail",defaultValue:0.35},{name:"mix",defaultValue:0.5},{name:"thrust",defaultValue:0}]}
+ constructor(){super();const sr=sampleRate;this.sr=sr;this.R=new XRing(1<<14);this.DL=new XRing(1<<16);this.DR=new XRing(1<<16);
+  const mk=s=>({sh:new YG(Math.round(0.042*sr)),g:0,t:1e9,live:0,side:s,lp:0,dc:0});this.V=[mk(1),mk(-1)];this.cur=0;
+  this.ef=0;this.es=0;this.ep=0;this.last=-1e9;this.n=0;this.idle=0;this.fade=1;this.fl=0;this.fr=0;this.dt=0.2*sr}
+ process(ins,outs,P){const o=outs[0];if(!o||!o[0])return true;const L=o[0],Rr=o[1]||o[0],i0=ins[0];
+  if(!i0||!i0[0]){L.fill(0);if(Rr!==L)Rr.fill(0);this.idle++;return true}
+  if(this.idle>8){this.R.clear();this.DL.clear();this.DR.clear();this.V[0].g=this.V[1].g=0;this.V[0].live=this.V[1].live=0;this.fl=this.fr=0;this.fade=0}this.idle=0;
+  const a=i0[0],b=i0[1]||i0[0],sr=this.sr,asc=P.asc[0]*24,B=0.08+P.burn[0]*2.4,tr=P.trail[0],mix=P.mix[0],thr=P.thrust[0]>0.5,fb=tr*0.78,tl=tr*1.1,dT=(0.12+P.burn[0]*0.25)*sr,K=0.0577623;
+  for(let k=0;k<a.length;k++){const x=(a[k]+b[k])*0.5;if(this.fade<1)this.fade=Math.min(1,this.fade+0.0005);this.R.push(x*this.fade);
+   const A=x<0?-x:x,t=this.n/sr;this.ef+=(A-this.ef)*(A>this.ef?0.25:0.0007);this.es+=(this.ef-this.es)*0.00025;const rise=this.ef-this.ep;this.ep=this.ef;
+   if(this.ef>this.es*1.6&&this.ef>0.008&&rise>0&&t-this.last>0.07){this.last=t;const old=this.V[this.cur];old.live=0;this.cur^=1;const v=this.V[this.cur];v.t=0;v.live=1;v.side=-old.side}
+   let sl=0,sR=0;
+   for(let m=0;m<2;m++){const v=this.V[m];if(!v.live&&v.g<0.0001)continue;const tt=v.t/sr;let s,amp;
+    if(tt<B){const u=tt/B;s=asc*u*u*(3-2*u);amp=1}else{const u=Math.min(1,(tt-B)/(B*0.9+0.05));s=asc+(5+asc*0.5)*u*u;amp=1-u*u*(3-2*u)}
+    const tg=v.live?amp:0;v.g+=(tg-v.g)*(tg>v.g?0.005:0.0018);
+    let y=v.sh.run(this.R,Math.exp(s*K));
+    v.lp+=(y-v.lp)*Math.min(0.9,2*Math.PI*1800*Math.exp(s*K*0.85)/sr);y=v.lp;
+    if(thr){const q=y<0?-y:y;v.dc+=(q-v.dc)*0.003;y=y*0.55+Math.tanh((q-v.dc)*7)*0.32}
+    const pan=v.side*Math.min(1,tt/B)*0.7,w=y*v.g;sl+=w*Math.sqrt(0.5*(1-pan));sR+=w*Math.sqrt(0.5*(1+pan));v.t++}
+   this.dt+=(dT-this.dt)*0.0002;const ol=this.DL.rd(this.dt),orr=this.DR.rd(this.dt);this.fl+=(ol-this.fl)*0.35;this.fr+=(orr-this.fr)*0.35;
+   this.DL.push((sl+sR)*0.5+this.fr*fb);this.DR.push(this.fl*fb);
+   L[k]=ysoft(a[k]+(sl+ol*tl)*mix*1.2);Rr[k]=ysoft(b[k]+(sR+orr*tl)*mix*1.2);this.n++}
+  return true}}
+registerProcessor("hx-rocket",HxRocket);
+/* ===== LIQUID METAL: four resonant combs tuned to the inharmonic modes of a ringing metal bar, their tuning flowing like
+   mercury. ALLOY sets the metal, soft gold to hard chrome; MELT the resonance and smear; MERCURY makes every note splash. ===== */
+class HxLiquid extends AudioWorkletProcessor{
+ static get parameterDescriptors(){return[{name:"flow",defaultValue:0.35},{name:"alloy",defaultValue:0.5},{name:"melt",defaultValue:0.55},{name:"mix",defaultValue:0.5},{name:"merc",defaultValue:0}]}
+ constructor(){super();const sr=sampleRate;this.sr=sr;this.C=[0,1,2,3].map(()=>new XRing(1<<12));this.lp=new Float64Array(4);this.m=new Float64Array(4);this.mt=new Float64Array(4);this.tm=new Float64Array(4);this.sp=new Float64Array(4);
+  this.A1=new XRing(1<<10);this.A2=new XRing(1<<10);this.rs=13579;this.ef=0;this.es=0;this.ep=0;this.last=-1e9;this.n=0;this.idle=0;this.fade=1;this.spd=Math.exp(-1/(0.32*sr))}
+ rnd(){let x=this.rs;x^=x<<13;x^=x>>>17;x^=x<<5;this.rs=x>>>0;return this.rs/4294967296}
+ process(ins,outs,P){const o=outs[0];if(!o||!o[0])return true;const L=o[0],Rr=o[1]||o[0],i0=ins[0];
+  if(!i0||!i0[0]){L.fill(0);if(Rr!==L)Rr.fill(0);this.idle++;return true}
+  if(this.idle>8){for(const c of this.C)c.clear();this.A1.clear();this.A2.clear();this.lp.fill(0);this.sp.fill(0);this.fade=0}this.idle=0;
+  const a=i0[0],b=i0[1]||i0[0],sr=this.sr,flow=P.flow[0],al=P.alloy[0],melt=P.melt[0],mix=P.mix[0],merc=P.merc[0]>0.5,
+   base=150*Math.pow(6.5,al),g=0.5+melt*0.45,dc=1-Math.exp(-2*Math.PI*(2200+al*9000)/sr),rate=0.04*Math.pow(100,flow),km=1-Math.exp(-2*Math.PI*rate*0.6/sr),dep=0.03+flow*0.07,
+   nrm=Math.sqrt(1-g*g)*1.15,sm=melt>0.55?(melt-0.55)/0.45*0.55:0,RAT=[1,2.756,5.404,8.933],SG=[1,-1,1,-1],GW=[1,0.8,0.62,0.48];
+  for(let k=0;k<a.length;k++){const x=(a[k]+b[k])*0.5*this.fade;if(this.fade<1)this.fade=Math.min(1,this.fade+0.0005);
+   const A=x<0?-x:x,t=this.n/sr;this.ef+=(A-this.ef)*(A>this.ef?0.25:0.0007);this.es+=(this.ef-this.es)*0.00025;const rise=this.ef-this.ep;this.ep=this.ef;
+   if(merc&&this.ef>this.es*1.6&&this.ef>0.008&&rise>0&&t-this.last>0.07){this.last=t;for(let i=0;i<4;i++)this.sp[i]=0.22+0.2*this.rnd()}
+   let wl=0,wr=0;
+   for(let i=0;i<4;i++){if((this.tm[i]-=1)<=0){this.mt[i]=this.rnd()*2-1;this.tm[i]=sr/(rate*(0.6+0.8*this.rnd()))}
+    this.m[i]+=(this.mt[i]-this.m[i])*km;this.sp[i]*=this.spd;
+    const D=Math.max(2,Math.min(4000,sr/(base*RAT[i]*(1+dep*this.m[i]+this.sp[i]))));
+    this.lp[i]+=(this.C[i].rd(D)-this.lp[i])*dc;const fbv=SG[i]*g*this.lp[i];this.C[i].push(Math.tanh(x+fbv));
+    const w=fbv*GW[i];if(i&1){wr+=w;wl+=w*0.35}else{wl+=w;wr+=w*0.35}}
+   wl*=nrm;wr*=nrm;
+   if(sm>0){let d=this.A1.rd(173),v=wl+sm*d;this.A1.push(v);wl=d-sm*v;d=this.A2.rd(241);v=wr+sm*d;this.A2.push(v);wr=d-sm*v}
+   L[k]=ysoft(a[k]*(1-mix*0.35)+wl*mix*1.7);Rr[k]=ysoft(b[k]*(1-mix*0.35)+wr*mix*1.7);this.n++}
+  return true}}
+registerProcessor("hx-liquid",HxLiquid);
+/* ===== GOLDEN RATIO: thirteen echoes, each gap phi times the last (or one over phi), spiralling round the stereo field at the
+   golden angle. SPIRAL runs from inward (echoes rush together) through even to outward (echoes spread apart). PHI pitches
+   every other echo up by the golden interval. ===== */
+class HxGolden extends AudioWorkletProcessor{
+ static get parameterDescriptors(){return[{name:"spiral",defaultValue:0.75},{name:"size",defaultValue:0.4},{name:"bloom",defaultValue:0.5},{name:"mix",defaultValue:0.4},{name:"phi",defaultValue:0}]}
+ constructor(){super();const sr=sampleRate;this.sr=sr;this.R=new XRing(1<<18);this.Q=new XRing(1<<18);this.sh=new YG(Math.round(0.05*sr));
+  this.td=new Float64Array(13);this.tg=new Float64Array(13);this.gn=new Float64Array(13);this.gt=new Float64Array(13);this.lp=new Float64Array(13);this.lc=new Float64Array(13);this.gl=new Float64Array(13);this.gr=new Float64Array(13);
+  for(let k=0;k<13;k++){const p=Math.sin((k+1)*2.39996)*0.9;this.gl[k]=Math.sqrt(0.5*(1-p));this.gr[k]=Math.sqrt(0.5*(1+p));this.lc[k]=1-Math.exp(-2*Math.PI*9500*Math.pow(0.84,k)/sr);this.td[k]=(k+1)*0.1*sr}
+  this.ls=-1;this.lz=-1;this.lb=-1;this.idle=0;this.fade=1;this.fbv=0;this.last=12;this.pg=0}
+ plan(sp,sz,bl){const sr=this.sr,PHI=1.6180339887,G=0.06*Math.pow(0.75/0.06,sz)*sr,e=(sp-0.5)*2,n=3+bl*10,dec=0.58+bl*0.3,lim=this.R.N-8192;let t=0,e2=0;this.last=0;
+  for(let k=0;k<13;k++){t+=G*Math.pow(PHI,e*k);const on=k<n?Math.min(1,n-k):0;this.tg[k]=Math.min(t,lim);this.gt[k]=t<lim?on*Math.pow(dec,k):0;e2+=this.gt[k]*this.gt[k];if(this.gt[k]>0)this.last=k}
+  this.nm=1.3/Math.sqrt(Math.max(0.5,e2))}
+ process(ins,outs,P){const o=outs[0];if(!o||!o[0])return true;const L=o[0],Rr=o[1]||o[0],i0=ins[0];
+  if(!i0||!i0[0]){L.fill(0);if(Rr!==L)Rr.fill(0);this.idle++;return true}
+  if(this.idle>8){this.R.clear();this.Q.clear();this.lp.fill(0);this.fbv=0;this.fade=0}this.idle=0;
+  const a=i0[0],b=i0[1]||i0[0],sp=P.spiral[0],sz=P.size[0],bl=P.bloom[0],mix=P.mix[0],phi=P.phi[0]>0.5,PHI=1.6180339887,fbg=bl*0.3;
+  if(Math.abs(sp-this.ls)+Math.abs(sz-this.lz)+Math.abs(bl-this.lb)>0.002){this.ls=sp;this.lz=sz;this.lb=bl;this.plan(sp,sz,bl)}
+  for(let k=0;k<a.length;k++){const x=(a[k]+b[k])*0.5;if(this.fade<1)this.fade=Math.min(1,this.fade+0.0005);this.R.push(x*this.fade+this.fbv*fbg);
+   this.pg+=((phi?1:0)-this.pg)*0.002;this.Q.push(this.pg>0.001?this.sh.run(this.R,PHI):0);
+   let wl=0,wr=0,lo=0;
+   for(let j=0;j<13;j++){this.gn[j]+=(this.gt[j]-this.gn[j])*0.002;if(this.gn[j]<0.0001)continue;this.td[j]+=(this.tg[j]-this.td[j])*0.00025;
+    let s=this.R.rd(this.td[j]);if((j&1)&&this.pg>0.001)s=s*(1-this.pg)+this.Q.rd(this.td[j])*this.pg*1.1;
+    this.lp[j]+=(s-this.lp[j])*this.lc[j];const v=this.lp[j]*this.gn[j];wl+=v*this.gl[j];wr+=v*this.gr[j];if(j===this.last)lo=this.lp[j]}
+   this.fbv=lo;const nm=this.nm||1;L[k]=ysoft(a[k]+wl*mix*nm);Rr[k]=ysoft(b[k]+wr*mix*nm)}
+  return true}}
+registerProcessor("hx-golden",HxGolden);
+/* ===== 33RD DEGREE MASON: rise through the degrees. At 1 a single brother answers each note; by 33 a full lodge of thirty-three
+   voices (unison, octave, fifth and octave below) fills a stone temple. RITUAL makes them swell in like a slow procession;
+   SECRET reveals a hidden low voice beneath them. ===== */
+class HxMason extends AudioWorkletProcessor{
+ static get parameterDescriptors(){return[{name:"deg",defaultValue:0.5},{name:"temple",defaultValue:0.5},{name:"ritual",defaultValue:0.35},{name:"mix",defaultValue:0.45},{name:"secret",defaultValue:0}]}
+ constructor(){super();const sr=sampleRate;this.sr=sr;this.U=new XRing(1<<13);this.O=new XRing(1<<13);this.F=new XRing(1<<13);this.D=new XRing(1<<13);this.S=new XRing(1<<13);
+  this.so=new YG(Math.round(0.04*sr));this.sf=new YG(Math.round(0.045*sr));this.sd=new YG(Math.round(0.06*sr));this.ss=new YG(Math.round(0.065*sr));this.rv=new XFDN(sr);const n=33;
+  this.bd=new Float64Array(n);this.dm=new Float64Array(n);this.c=new Float64Array(n);this.s=new Float64Array(n);this.ca=new Float64Array(n);this.sa=new Float64Array(n);this.gl=new Float64Array(n);this.gr=new Float64Array(n);this.ly=new Int8Array(n);this.vg=new Float64Array(n);
+  for(let i=0;i<n;i++){this.bd[i]=(7+((i*7.37)%26))*0.001*sr;this.dm[i]=(0.35+((i*0.53)%0.8))*0.001*sr;const w=2*Math.PI*(0.07+((i*0.0137)%0.22))/sr;this.ca[i]=Math.cos(w);this.sa[i]=Math.sin(w);this.c[i]=Math.cos(i*0.61);this.s[i]=Math.sin(i*0.61);
+   const p=Math.sin(i*2.39996)*0.85;this.gl[i]=Math.sqrt(0.5*(1-p));this.gr[i]=Math.sqrt(0.5*(1+p));this.ly[i]=i<11?0:i<17?1:i<22?2:3}
+  this.ef=0;this.es=0;this.sw=0;this.se=0;this.lt=-1;this.idle=0;this.fade=1;this.slp=0;this.cnt=0}
+ process(ins,outs,P){const o=outs[0];if(!o||!o[0])return true;const L=o[0],Rr=o[1]||o[0],i0=ins[0];
+  if(!i0||!i0[0]){L.fill(0);if(Rr!==L)Rr.fill(0);this.idle++;return true}
+  if(this.idle>8){for(const r of [this.U,this.O,this.F,this.D,this.S])r.clear();this.rv.clear();this.sw=0;this.se=0;this.slp=0;this.fade=0}this.idle=0;
+  const a=i0[0],b=i0[1]||i0[0],sr=this.sr,deg=P.deg[0],tp=P.temple[0],rit=P.ritual[0],mix=P.mix[0],sec=P.secret[0]>0.5,nv=1+deg*32,nrm=1.5/Math.sqrt(nv),rm=0.25+tp*0.6;
+  if(Math.abs(tp-this.lt)>0.002){this.lt=tp;this.rv.set(0.6+tp,1.4+tp*7.5,3000+tp*3200,10)}
+  const att=1-Math.exp(-1/((0.008+rit*1.4)*sr)),rel=1-Math.exp(-1/((0.25+rit*0.8)*sr)),mot=0.6+rit*0.9,act=Math.min(33,Math.ceil(nv)),RG=[this.U,this.O,this.F,this.D];
+  for(let i=0;i<33;i++)this.vg[i]=Math.max(0,Math.min(1,nv-i));
+  const nO=act>11,nF=act>17,nD=act>22||sec;
+  for(let k=0;k<a.length;k++){const x=(a[k]+b[k])*0.5;if(this.fade<1)this.fade=Math.min(1,this.fade+0.0005);this.U.push(x*this.fade);
+   this.O.push(nO?this.so.run(this.U,2):0);this.F.push(nF?this.sf.run(this.U,1.5):0);this.D.push(nD?this.sd.run(this.U,0.5):0);this.S.push(sec?this.ss.run(this.U,0.6667):0);
+   const A=x<0?-x:x;this.ef+=(A-this.ef)*(A>this.ef?0.02:0.0004);this.es+=(this.ef-this.es)*0.0003;
+   if(this.ef>this.es*1.5&&this.ef>0.006)this.sw*=1-rit*0.002;
+   const tgt=this.ef>0.003?1:0;this.sw+=(tgt-this.sw)*(tgt>this.sw?att:rel);
+   let wl=0,wr=0;
+   for(let i=0;i<act;i++){const c=this.c[i],s=this.s[i];this.c[i]=c*this.ca[i]-s*this.sa[i];this.s[i]=s*this.ca[i]+c*this.sa[i];
+    const ring=RG[this.ly[i]],v=ring.at(ring.w-(this.bd[i]+this.s[i]*this.dm[i]*mot))*this.vg[i];wl+=v*this.gl[i];wr+=v*this.gr[i]}
+   if((++this.cnt&1023)===0)for(let i=0;i<33;i++){const r=1/Math.sqrt(this.c[i]*this.c[i]+this.s[i]*this.s[i]);this.c[i]*=r;this.s[i]*=r}
+   wl*=nrm*this.sw;wr*=nrm*this.sw;
+   if(sec||this.se>0.0005){const on=sec&&this.ef>0.003?1:0;this.se+=(on-this.se)*(on?0.00004:0.000012);const lo=this.D.at(this.D.w-300)*0.6+this.S.at(this.S.w-400)*0.8;this.slp+=(lo-this.slp)*0.06;wl+=this.slp*this.se*0.5;wr+=this.slp*this.se*0.5}
+   this.rv.run((wl+wr)*0.5);const ol=wl*(1-rm*0.5)+this.rv.L*rm*1.3,or=wr*(1-rm*0.5)+this.rv.R*rm*1.3;
+   L[k]=ysoft(a[k]*(1-mix*0.35)+ol*mix*1.2);Rr[k]=ysoft(b[k]*(1-mix*0.35)+or*mix*1.2)}
+  return true}}
+registerProcessor("hx-mason",HxMason);
 `;
 /* The Claude app (and any sandboxed iframe) refuses microphone/USB capture for every page. Detect it so the user is told plainly. */
 const FRAMED=(()=>{try{return window.self!==window.top}catch(e){return true}})();
@@ -1760,6 +1960,11 @@ const chain=(...n)=>{for(let i=0;i<n.length-1;i++)n[i].connect(n[i+1])};
 const T=(p,v)=>p.setTargetAtTime(v,C.currentTime,.02);
 function withMix(m){const i=G(),o=G(),dry=G(0),wet=G(1);i.connect(dry);dry.connect(o);i.connect(m.in);m.out.connect(wet);wet.connect(o);return{...m,in:i,out:o,Wet:v=>T(wet.gain,v),Dry:v=>T(dry.gain,v)}}
 /* Pedal order in this list is the order on the board's signal chain: compressor, wah, boost, fuzz, then drives, then modulation. */
+/* builds a pedal around one of the worklet engines: knobs map to engine parameters, the switch to an on/off parameter */
+function hxNode(proc,def,map,swp){const i=G(),o=G();i.connect(o);let node=null;const v={...def};
+ const send=k=>{if(!node)return;const t=C.currentTime;for(const n of (k?[k]:Object.keys(v))){const p=node.parameters.get(n);if(!p)continue;if(n===swp)p.setValueAtTime(v[n],t);else p.setTargetAtTime(v[n],t,.04)}};
+ const r={in:i,out:o,attach(){if(node)return;node=new AudioWorkletNode(C,proc,{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[2]});i.disconnect();i.connect(node);node.connect(o);send()}};
+ for(const K in map)r[K]=x=>{v[map[K]]=x;send(map[K])};if(swp)r.setSw=on=>{v[swp]=on?1:0;send(swp)};return r}
 const PEDALS=[
 {id:"cp",group:"pre",name:"Compressor",color:"#ff5a5a",k:{Sustain:.45,Attack:.35,Level:.55,Wet:1,Dry:0},
  make(){const i=G(),c=C.createDynamicsCompressor(),mk=G(),lp=F("lowpass",9000,.6),o=G();c.knee.value=8;c.ratio.value=8;c.release.value=.28;chain(i,c,mk,lp,o);
@@ -1886,6 +2091,8 @@ const PEDALS=[
   chain(i,dr,sh);sh.connect(xh);sh.connect(xl);chain(xh,hD,hg,hb,oo);chain(xl,dD,dg,db,oo);oo.connect(o);
   return{in:i,out:o,Drive:v=>T(dr.gain,1+v*8),Balance:v=>{T(hb.gain,.3+v*1.2);T(db.gain,1.5-v*1.2)},
    setSw:on=>{hl.frequency.setTargetAtTime(on?6.7:.8,C.currentTime,on?.6:1.2);dl2.frequency.setTargetAtTime(on?5.6:.65,C.currentTime,on?1.4:2.6)}}}},
+{id:"lq",group:"post",name:"Liquid Metal",color:"#cfd6e0",sw:"Mercury",k:{Flow:.35,Alloy:.5,Melt:.55,Mix:.5},
+ make(){/* LIQUID METAL: metallic resonances that flow like mercury around every note (hx-liquid) */return hxNode("hx-liquid",{flow:.35,alloy:.5,melt:.55,mix:.5,merc:0},{Flow:"flow",Alloy:"alloy",Melt:"melt",Mix:"mix"},"merc")}},
 {id:"sy",group:"post",name:"Sympathy",color:"#ffcf7a",sw:"Hold",k:{Strings:.55,Drone:.35,Bloom:.6,Wet:1,Dry:.85},
  make(){const i=G(),o=G(),hp=F("highpass",160,.7),lpi=F("lowpass",4500,.7),inG=G(.6),sum=G(.35),sg=G(.7),dg=G(.17),bank=[];
   chain(i,hp,lpi,inG);
@@ -1911,11 +2118,19 @@ const PEDALS=[
     y[k]=s*gain}};
   i.connect(sp);sp.connect(o);
   return{in:i,out:o,Size:v=>{size=v},Dens:v=>{dens=v},Pitch:v=>{pit=v},Spread:v=>{spr=v},setSw:on=>{fr=on}}}},
+{id:"rk",group:"post",name:"Rocket",color:"#ff5b3a",sw:"Thrust",k:{Ascent:.5,Burn:.4,Trail:.35,Mix:.5},
+ make(){/* ROCKET: every note lifts off, climbs, then escapes upward leaving a vapour trail (hx-rocket) */return hxNode("hx-rocket",{asc:.5,burn:.4,trail:.35,mix:.5,thrust:0},{Ascent:"asc",Burn:"burn",Trail:"trail",Mix:"mix"},"thrust")}},
 {id:"dl",group:"post",name:"Delay",color:"#a78bfa",sw:"Freeze",k:{Time:.4,Feedback:.4,Wet:.35,Dry:1},
  make(){const i=G(),ig=G(1),o=G(),dl=C.createDelay(2),d2=C.createDelay(2),fb=G(.34),g2=G(.45),hp=F("highpass",140),sat=SW(tube(1.6,.03)),lp=F("lowpass",2800,-3),m=C.createOscillator(),md=G(.0012),w=C.createOscillator(),wd=G(.0003);let fr=false,fv=.34;
   m.frequency.value=.6;w.frequency.value=7.3;m.connect(md);w.connect(wd);md.connect(dl.delayTime);wd.connect(dl.delayTime);m.start();w.start();
   i.connect(ig);ig.connect(dl);chain(dl,hp,sat,lp);lp.connect(fb);fb.connect(dl);lp.connect(o);i.connect(d2);d2.connect(g2);g2.connect(o);
   return{in:i,out:o,Time:v=>{const t=.06+v*.94;T(dl.delayTime,t);T(d2.delayTime,t*.75)},Feedback:v=>{fv=v*.85;if(!fr)T(fb.gain,fv)},setSw:on=>{fr=on;T(ig.gain,on?0:1);T(fb.gain,on?.997:fv);T(g2.gain,on?0:.45)}}}},
+{id:"ti",group:"post",name:"Time Machine",color:"#e6c98f",sw:"Jump",k:{Year:.15,Travel:.45,Repeats:.4,Flux:.35,Mix:.4},
+ make(){/* TIME MACHINE: an echo that travels from 1950s slapback to reverse and shimmer echoes from the future; hold JUMP to rewind (hx-time) */return hxNode("hx-time",{year:.15,travel:.45,rep:.4,flux:.35,mix:.4,jump:0},{Year:"year",Travel:"travel",Repeats:"rep",Flux:"flux",Mix:"mix"},"jump")}},
+{id:"gd",group:"post",name:"Golden Ratio",color:"#efce72",sw:"Phi",k:{Spiral:.75,Size:.4,Bloom:.5,Mix:.4},
+ make(){/* GOLDEN RATIO: echoes spaced by the golden ratio, spiralling round the stereo field at the golden angle (hx-golden) */return hxNode("hx-golden",{spiral:.75,size:.4,bloom:.5,mix:.4,phi:0},{Spiral:"spiral",Size:"size",Bloom:"bloom",Mix:"mix"},"phi")}},
+{id:"ms",group:"post",name:"33rd Degree Mason",color:"#ebcb74",sw:"Secret",k:{Degree:.5,Temple:.5,Ritual:.35,Mix:.45},
+ make(){/* 33RD DEGREE MASON: from one answering voice to a lodge of thirty-three in a stone temple; SECRET adds a hidden low voice (hx-mason) */return hxNode("hx-mason",{deg:.5,temple:.5,ritual:.35,mix:.45,secret:0},{Degree:"deg",Temple:"temple",Ritual:"ritual",Mix:"mix"},"secret")}},
 {id:"rv",group:"post",name:"Reverb",color:"#f78fff",k:{Decay:.5,Tone:.5,Type:.3,Wet:.4,Dry:1},
  make(){const i=G(),o=G(),cv=C.createConvolver(),pre=C.createDelay(.1),hp=F("highpass",150);let dc=.5,tn=.5,ty=.3,tm;pre.delayTime.value=.02;chain(i,pre,hp,cv,o);
   const gen=()=>{const sr=C.sampleRate,t=Math.min(4,Math.floor(ty*5)),CF=[{l:1.8+dc*1.4,p:.004,hp:400},{l:1.6+dc*3.2,p:.03,er:12,sp:.09,c0:.5,cd:.85,ex:2,hp:150},{l:.8+dc*1.6,p:.012,er:8,sp:.05,c0:.18,cd:.9,ex:2.4,hp:120},{l:.35+dc*.9,p:.004,er:10,sp:.04,c0:.45,cd:.6,ex:2.6,hp:150},{l:.6+dc*1,p:.002,er:16,sp:.02,c0:.8,cd:.2,ex:1.6,hp:200,metal:1}][t];
@@ -2151,14 +2366,21 @@ const FACE={
  at:{cls:"pat",top:[["Speed","SPEED"],["Chaos","CHAOS"]],mid:[["Depth","DEPTH"],{cv:1}],name:"ATTRACTOR"},
  gr:{cls:"pgr",top:[["Size","SIZE"],["Dens","DENSITY"]],mid:[["Pitch","PITCH"],["Spread","SPREAD"]],frz:1,name:"GRANULAR"},
  vn:{cls:"pvn",top:[["Bow","BOW"],["Vibrato","VIBRATO"]],mid:[["Tone","TONE"],["Level","LEVEL"]],frz:"CELLO",name:"VIOLINIST"},
- pz:{cls:"ppz",top:[["Decay","DECAY"],["Echo","ECHO"]],mid:[["Prism","PRISM"],["Mix","MIX"]],frz:"CATHEDRAL",name:"PRISM CHAMBER"}};
-const DISP=["cp","vn","tw","wh","tb","tbd","fz","bm","nm","aw","uv","ph","oc","ch","dl","tr","ro","td","od","ds","hm","gr","at","sy","rv","dv","pz"];
+ pz:{cls:"ppz",top:[["Decay","DECAY"],["Echo","ECHO"]],mid:[["Prism","PRISM"],["Mix","MIX"]],frz:"CATHEDRAL",name:"PRISM CHAMBER"},
+ ti:{cls:"pti",top:[["Year","YEAR"],["Travel","TRAVEL"],["Repeats","REPEATS"],["Flux","FLUX"],["Mix","MIX"]],mid:[{yr:1}],frz:"JUMP",name:"TIME MACHINE"},
+ rk:{cls:"prk",top:[["Ascent","ASCENT"],["Burn","BURN"]],mid:[["Trail","TRAIL"],["Mix","MIX"]],frz:"THRUST",name:"ROCKET"},
+ lq:{cls:"plq",top:[["Flow","FLOW"],["Alloy","ALLOY"]],mid:[["Melt","MELT"],["Mix","MIX"]],frz:"MERCURY",name:"LIQUID METAL"},
+ gd:{cls:"pgd",top:[["Spiral","SPIRAL"],["Size","SIZE"]],mid:[["Bloom","BLOOM"],["Mix","MIX"]],frz:"PHI",name:"GOLDEN RATIO"},
+ ms:{cls:"pms",top:[["Degree","DEGREE"],["Temple","TEMPLE"]],mid:[["Ritual","RITUAL"],["Mix","MIX"]],frz:"SECRET",name:"33RD DEGREE MASON"}};
+const TIERA=[[1950,"SLAPBACK"],[1960,"TAPE ECHO"],[1970,"ANALOGUE"],[1980,"DIGITAL RACK"],[1990,"STUDIO"],[2010,"AMBIENT"],[2030,"THE FUTURE"]];
+function tiShow(v,yr){const u=PUI.ti;if(!u||!u.yr)return;const y=yr!=null?yr:Math.round(1950+v*100);let e=TIERA[0][1];for(const [yy,n] of TIERA)if(y>=yy)e=n;u.yr.querySelector(".tiy").textContent=y;u.yr.querySelector(".tie").textContent=yr!=null?"TIME JUMP":e}
+const DISP=["cp","vn","tw","wh","tb","tbd","fz","bm","nm","aw","uv","ph","oc","ch","dl","tr","ro","td","od","ds","hm","gr","at","sy","rv","dv","pz","ti","rk","lq","gd","ms"];
 DISP.forEach(id=>{const p=PEDALS.find(x=>x.id===id),fc=FACE[id],el=document.createElement("div");
  el.className="ped "+fc.cls+" pdl";el.style.setProperty("--c",p.color);el.classList.toggle("on",st.pd[id].on);
  el.innerHTML='<i class="jk l"></i><i class="jk r"></i><span class="pled"></span><div class="krow"></div><div class="mrow2"></div><div class="pnm">'+fc.name+'</div><div class="fsr"><button class="fsw" aria-label="'+fc.name+' on/off" aria-pressed="'+st.pd[id].on+'"></button></div>';
  PUI[id]={k:{},el};const LAB={};[...fc.top,...fc.mid].forEach(x=>{if(Array.isArray(x))LAB[x[0]]=x[1]});
- for(const k in p.k){const kn=knob(LAB[k]||k,p.k[k],v=>{st.pd[id].v[k]=v;if(NP[id])NP[id][k](v);if(id==="ch"&&k==="Wet")PUI.ch.k.Dry.set(1-v*.4);if(id==="rv"&&k==="Type"){const bb=PUI.rv.k.Type.querySelector("b");if(bb)bb.textContent=RVN[Math.min(4,Math.floor(v*5))]}if(id==="dv"&&k==="Mode"){const bb=PUI.dv.k.Mode.querySelector("b");if(bb)bb.textContent=DVN[Math.min(2,Math.floor(v*3))]}if(id==="wh"&&k==="Mode"){const bb=PUI.wh.k.Mode.querySelector("b");if(bb)bb.textContent=WM[Math.min(WM.length-1,Math.floor(v*WM.length))].n}});PUI[id].k[k]=kn}
- const mk=x=>{if(Array.isArray(x))return PUI[id].k[x[0]];if(x.lab){const sp=document.createElement("span");sp.className="caplab";sp.textContent="NO CAPTURE";PUI[id].lab=sp;return sp}if(x.kl){const sp=document.createElement("span");sp.className="keyl";sp.textContent="—";PUI[id].kl=sp;return sp}if(x.cv){const cv=document.createElement("canvas");cv.className="atr";cv.width=72;cv.height=56;PUI[id].cv=cv;return cv}
+ for(const k in p.k){const kn=knob(LAB[k]||k,p.k[k],v=>{st.pd[id].v[k]=v;if(NP[id])NP[id][k](v);if(id==="ch"&&k==="Wet")PUI.ch.k.Dry.set(1-v*.4);if(id==="rv"&&k==="Type"){const bb=PUI.rv.k.Type.querySelector("b");if(bb)bb.textContent=RVN[Math.min(4,Math.floor(v*5))]}if(id==="dv"&&k==="Mode"){const bb=PUI.dv.k.Mode.querySelector("b");if(bb)bb.textContent=DVN[Math.min(2,Math.floor(v*3))]}if(id==="wh"&&k==="Mode"){const bb=PUI.wh.k.Mode.querySelector("b");if(bb)bb.textContent=WM[Math.min(WM.length-1,Math.floor(v*WM.length))].n}if(id==="ti"&&k==="Year")tiShow(v)});PUI[id].k[k]=kn}
+ const mk=x=>{if(Array.isArray(x))return PUI[id].k[x[0]];if(x.lab){const sp=document.createElement("span");sp.className="caplab";sp.textContent="NO CAPTURE";PUI[id].lab=sp;return sp}if(x.kl){const sp=document.createElement("span");sp.className="keyl";sp.textContent="—";PUI[id].kl=sp;return sp}if(x.cv){const cv=document.createElement("canvas");cv.className="atr";cv.width=72;cv.height=56;PUI[id].cv=cv;return cv}if(x.yr){const sp=document.createElement("div");sp.className="tiyr";sp.setAttribute("aria-live","polite");sp.innerHTML='<b class="tiy">1965</b><span class="tie">TAPE ECHO</span>';PUI[id].yr=sp;return sp}
   const w=document.createElement("div");w.innerHTML=(x.t?'<div class="tgt">'+x.t+'</div>':'')+'<div class="tgw"><span class="tl">'+x.l[0]+'</span><button class="tg" aria-pressed="false" aria-label="'+x.l.join(" / ")+'"><i></i></button><span class="tl">'+x.l[1]+'</span></div>';
   const b=w.querySelector(".tg");b.onclick=()=>{init();const s=st.pd[id];s.sw=!s.sw;b.setAttribute("aria-pressed",s.sw);if(NP[id]&&NP[id].setSw)NP[id].setSw(s.sw)};PUI[id].vs=b;return w};
  fc.top.forEach(x=>el.querySelector(".krow").appendChild(mk(x)));fc.mid.forEach(x=>el.querySelector(".mrow2").appendChild(mk(x)));
@@ -2169,6 +2391,12 @@ DISP.forEach(id=>{const p=PEDALS.find(x=>x.id===id),fc=FACE[id],el=document.crea
  if(id==="dv"){const bb=PUI.dv.k.Mode.querySelector("b");if(bb)bb.textContent=DVN[0]}
  if(fc.tap)el.querySelector(".fsr").insertAdjacentHTML("beforeend",'<div class="tapw"><button class="tapb" id="tap" aria-label="Tap tempo"></button><span id="tapl">TAP TEMPO</span></div>');
  $("#chain").appendChild(el)});
+tiShow(st.pd.ti.v.Year);
+(function(){const u=PUI.ti,b=u&&u.el.querySelector("#frzb-ti");if(!b)return;b.onclick=null;b.setAttribute("aria-label","Hold to jump back in time");let iv=0,yy=0,sp=1;
+ const set=on=>{if(on===!!iv)return;if(on){init();yy=Math.round(1950+st.pd.ti.v.Year*100);sp=1;iv=setInterval(()=>{sp=Math.min(9,sp*1.18);yy=Math.max(1000,yy-Math.round(sp));tiShow(0,yy)},55)}else{clearInterval(iv);iv=0;tiShow(st.pd.ti.v.Year)}
+  st.pd.ti.sw=false;b.setAttribute("aria-pressed",on);u.el.classList.toggle("jumping",on);if(NP.ti&&NP.ti.setSw)NP.ti.setSw(on)};
+ b.addEventListener("pointerdown",e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}set(true)});["pointerup","pointercancel","lostpointercapture"].forEach(n=>b.addEventListener(n,()=>set(false)));
+ b.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();set(true)}});b.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")set(false)});b.addEventListener("click",e=>e.preventDefault())})();
 /* ===================== AURORA XIX: the full-width pedal at the bottom of the board ===================== */
 const AXN=[
 ["NORTHERN LIGHTS","Shimmering curtains of octave light drift above everything you play.","brightness of the shimmer","speed of the curtains and how long they hang",150],
@@ -2665,7 +2893,7 @@ function atrTick(){const u=PUI.at;if(!u||!u.cv||!C||!NP.at||!st.pd.at.on)return;
  const cv=u.cv,g=cv.getContext("2d"),W=cv.width,H=cv.height;g.clearRect(0,0,W,H);g.lineWidth=2;g.lineCap="round";
  for(let k=1;k<LZ.tr.length;k++){const a=LZ.tr[k-1],b=LZ.tr[k];g.strokeStyle="rgba("+(120+k)+","+(255-k)+",255,"+(k/LZ.tr.length)+")";g.beginPath();g.moveTo((a[0]+24)/48*W,H-a[1]/54*H);g.lineTo((b[0]+24)/48*W,H-b[1]/54*H);g.stroke()}}
 function setOn(id,on){const u=PUI[id];st.pd[id].on=on;u.f.setAttribute("aria-pressed",on);u.el.classList.toggle("on",on);wire()}
-function applyLive(q){PEDALS.forEach(p=>{const u=PUI[p.id],z=q.pd[p.id];for(const k in p.k){if(p.id==="rv"&&(k==="Decay"||k==="Tone"||k==="Type"))continue;const v=z.v[k];if(Math.abs(st.pd[p.id].v[k]-v)>.004)u.k[k].set(v)}
+function applyLive(q){PEDALS.forEach(p=>{const u=PUI[p.id],z=q.pd[p.id];if(!z||!z.v)return;for(const k in p.k){if(p.id==="rv"&&(k==="Decay"||k==="Tone"||k==="Type"))continue;const v=z.v[k];if(Math.abs(st.pd[p.id].v[k]-v)>.004)u.k[k].set(v)}
   if(!!z.on!==st.pd[p.id].on)setOn(p.id,!!z.on)});for(const n in q.av){if(Math.abs(st.av[n]-q.av[n])>.004)AK[n].set(q.av[n])}}
 function touchTick(){if(!TS.on||!C||!TS.A||!TS.B)return;const now=performance.now();if(now-TS.last<110)return;TS.last=now;
  const lo=-40+TS.sens*14,t=Math.max(0,Math.min(1,(mi-lo)/26));TS.t+=(t-TS.t)*(t>TS.t?.5:.12);$("#tsb").style.width=(TS.t*100)+"%";
@@ -3400,5 +3628,8 @@ document.addEventListener("visibilitychange",kick);
 window.hxPowers={L,X,RW,EV,open:openSheet,choose:chooser,split:applySplit};
 })();</script>
 
+<script>/* pedal names shrink to fit their pedal instead of spilling past its edge */
+(function(){function fit(){document.querySelectorAll("#chain .ped .pnm").forEach(el=>{el.style.fontSize="";let fs=parseFloat(getComputedStyle(el).fontSize),n=0;while(el.scrollWidth>el.clientWidth+0.5&&fs>6&&n<14){fs-=0.35;el.style.fontSize=fs+"px";n++}})}
+ fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener("resize",()=>{clearTimeout(fit.t);fit.t=setTimeout(fit,150)})})();</script>
 </body>
 </html>
