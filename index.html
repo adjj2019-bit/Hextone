@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>HEXTONE · Six-String Atelier</title>
-<meta name="claude:search" content="HEXTONE Six-String Atelier, a premium guitar rig app with painted, constellation-engraved pedals and pedal powers. New pedals: Time Machine, an echo whose Year dial travels from 1950s slapback to reverse echoes from the future, with a hold-to-rewind Jump button; Rocket, where every note lifts off and climbs; Liquid Metal, flowing metallic resonance; Golden Ratio, echoes spaced by phi; and 33rd Degree Mason, up to 33 voices in a stone temple. Similar to a guitar amp modeler or multi-effects app.">
+<meta name="claude:search" content="HEXTONE Six-String Atelier, a premium guitar rig app with painted, constellation-engraved pedals, pedal powers and new pedals such as Time Machine and Golden Ratio. Its Beyond tab adds Live tab, which writes tab and chord names as you play; Snap a tone, which turns a photo into a tone; String doctor, for intonation and string life; Groove X-ray, a timing coach; and Hologram, 3D headphone sound around your head. Similar to a guitar amp modeler or multi-effects app.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Michroma&family=Big+Shoulders+Display:wght@600;700;800;900&family=Cinzel:wght@500;600&family=Orbitron:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#05070d">
@@ -1044,6 +1044,59 @@ input[type=range]{accent-color:#d5e0ff}
 #app #chain .ped.pdl.pti .krow .kn .dial{width:100%!important;height:auto!important;aspect-ratio:1}
 @media (max-width:400px){#app #chain .ped.pdl:not(.pax) .tgw{flex-direction:column!important;gap:3px!important}#app #chain .ped.pdl:not(.pax) .tg{width:12px!important;height:24px!important}
  #app #chain .ped.pdl:not(.pax) .tg[aria-pressed="true"] i{left:1px!important;top:13px!important}#app #chain .ped.pdl:not(.pax) .kn b{font-size:6.6px!important;letter-spacing:.02em!important}}
+/* ===== Beyond tab ===== */
+.tabbar{grid-template-columns:repeat(7,1fr)!important}
+.tabbar .stat{grid-column:1/-1}
+#app #v-beyond .byhead{padding:6px 4px 14px}
+#app #v-beyond .byhead h2{margin:0;font:400 20px/1.2 var(--fd,Michroma),sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#f1f3f8}
+#app #v-beyond .byhead p{margin:8px 0 0;max-width:56ch;font-size:13.5px;line-height:1.5;color:var(--txt2,#a3a9b9)}
+#app #v-beyond .byrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#app #v-beyond .byrow .btn{flex:1 1 auto;min-width:96px}
+#app #v-beyond canvas{display:block;width:100%;border-radius:14px;background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+/* live tab */
+#app .ltv{display:flex;align-items:flex-start;gap:0;overflow-x:auto;min-height:132px;padding:22px 10px 10px;border-radius:14px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;
+ background:linear-gradient(transparent 22px,transparent 22px),rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);
+ background-image:repeating-linear-gradient(180deg,transparent 0 8px,rgba(207,220,255,.22) 8px 9px,transparent 9px 16px);background-position:0 22px;background-size:100% 96px;background-repeat:no-repeat}
+#app .ltv .ltempty{margin:30px 4px;font-size:13px;color:var(--txt3,#7a8196)}
+#app .ltv .ltn,#app .ltv .ltc{position:relative;display:flex;flex-direction:column;flex:none;min-width:22px}
+#app .ltv .ltn b{position:absolute;top:-18px}
+#app .ltv em{display:block;height:16px;font:700 11.5px/16px var(--fu,Manrope),system-ui,sans-serif;font-style:normal;text-align:center;color:#f4f7ff}
+#app .ltv em:not(:empty){background:radial-gradient(circle,#11141d 0 7px,transparent 7.5px)}
+#app .ltv .ltc{min-width:auto;height:96px;margin:0 8px;justify-content:flex-start}
+#app .ltv .ltc b{position:absolute;top:-19px;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 12px/1 var(--fu,Manrope),sans-serif;color:#ffd99a}
+#app .ltv .ltc::after{content:"";display:block;width:2px;height:96px;margin:0 auto;border-radius:1px;background:rgba(255,217,154,.55)}
+#app .ltv .ltbar{flex:none;width:1px;height:96px;margin:0 9px;background:rgba(255,255,255,.35)}
+/* snap a tone */
+#app .snapw{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start;margin-top:4px}
+#app .snapw img{width:120px;height:120px;object-fit:cover;border-radius:12px;box-shadow:0 8px 22px -12px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.1)}
+#app .snappal{display:flex;gap:5px;margin-bottom:9px}
+#app .snappal i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+#app .snapr b{display:block;font:400 13px/1.3 var(--fd,Michroma),sans-serif;letter-spacing:.08em;color:#f1f3f8}
+#app .snapr p{margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--txt2,#a3a9b9)}
+@media (max-width:380px){#app .snapw{grid-template-columns:96px 1fr}#app .snapw img{width:96px;height:96px}}
+/* string doctor */
+#app .sdtabs,#app .gxsub,#app .hlmode{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#app .sdtabs button,#app .gxsub button,#app .hlmode button{flex:1 1 auto;min-height:38px;padding:8px 10px;border:0;border-radius:11px;cursor:pointer;font:600 12.5px/1.2 var(--fu,Manrope),system-ui,sans-serif;color:var(--txt2,#a3a9b9);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+#app .sdtabs button[aria-pressed="true"],#app .gxsub button[aria-pressed="true"],#app .hlmode button[aria-pressed="true"]{color:#0b0d14;background:linear-gradient(180deg,#f5f7fb,#cfd5e2)}
+#app .sdlist{display:grid;gap:6px;margin:4px 0 8px}
+#app .sdrow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:9px 12px;border:0;border-radius:12px;cursor:pointer;text-align:left;color:#f1f3f8;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font:600 13px/1.3 var(--fu,Manrope),sans-serif}
+#app .sdrow span{font-weight:500;font-size:12.5px;color:var(--txt2,#a3a9b9)}
+#app .sdrow.ok span{color:#9cf0c4}#app .sdrow.warn span{color:#ffd680}#app .sdrow.bad span{color:#ff9c88}
+#app .sdrow.on{box-shadow:inset 0 0 0 1.5px #dfe6f7,0 0 0 3px rgba(223,230,247,.12)}
+#app .sdlrow{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:10px;font-size:12.5px;color:var(--txt2,#a3a9b9)}
+#app .sdlrow b{font-weight:600;color:#f1f3f8}
+#app .sdlrow i{height:6px;border-radius:3px;background:linear-gradient(90deg,#dfe6f7 var(--p),rgba(255,255,255,.08) var(--p))}
+#app .sdbase{margin:4px 0 0;font-size:12px;color:var(--txt3,#7a8196)}
+/* groove x-ray */
+#app .gxrow{display:grid;grid-template-columns:96px 1fr 60px;align-items:center;gap:10px;margin:10px 0;font-size:13px;color:var(--txt2,#a3a9b9)}
+#app .gxrow input{width:100%;margin:0;accent-color:#dfe6f7}
+#app .gxrow output{text-align:right;font-variant-numeric:tabular-nums;color:#f1f3f8}
+#app .gxadj{opacity:.75;font-size:12px}
+#app #gxcv{height:190px;margin-top:4px}
+/* hologram */
+#app #hlcv{height:auto;aspect-ratio:1;max-width:340px;margin:6px auto 4px;touch-action:none;cursor:grab;background:radial-gradient(circle at 50% 50%,rgba(207,220,255,.06),rgba(255,255,255,.015) 70%)}
+#app #c-holo .gxrow output:empty{display:none}
+#app #c-holo .gxrow:has(output:empty){grid-template-columns:96px 1fr}
 </style>
 </head>
 <body>
@@ -1136,6 +1189,42 @@ input[type=range]{accent-color:#d5e0ff}
 <div class="msg" id="abmsg">Store your rack as A, tweak it, store B, then flip between them to hear if you made it better.</div></div>
 </section>
 
+<section class="view" id="v-beyond">
+<div class="byhead"><h2>Beyond</h2><p>Five experiments in what a guitar app can do. Each one listens to you, looks at the world or moves your sound somewhere new.</p></div>
+<div class="card" id="c-lt"><div class="cardh"><b>Live tab</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div>
+<p class="desc">Play, and HEXTONE writes it down as you go: tab for single notes and the names of the chords you strum. Never lose a riff again.</p>
+<div class="byrow"><button class="btn gold" id="ltgo" aria-pressed="false">Start writing</button><button class="btn" id="ltcopy">Copy tab</button><button class="btn" id="ltclr">Clear</button></div>
+<div class="ltv" id="ltv" aria-label="Your tab"></div>
+<div class="msg" id="ltmsg" aria-live="polite"></div></div>
+<div class="card" id="c-snap"><div class="cardh"><b>Snap a tone</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div>
+<p class="desc">Take or choose a photo. HEXTONE reads its colours, light and texture and builds a tone from them: a sunset, a storm, a city at night.</p>
+<div class="byrow"><button class="btn gold" id="snapgo">Choose a photo</button><button class="btn" id="snapundo" disabled>Undo</button></div>
+<input type="file" id="snapf" accept="image/*" hidden>
+<div class="snapw" id="snapw" hidden><img id="snapimg" alt="The photo you chose"><div class="snapr"><div class="snappal" id="snappal"></div><b id="snapname"></b><p id="snaptxt" aria-live="polite"></p></div></div></div>
+<div class="card" id="c-sd"><div class="cardh"><b>String doctor</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div>
+<p class="desc">A check-up for your guitar: whether each string plays in tune up the neck, and how much life your strings have left.</p>
+<div class="sdtabs" role="group" aria-label="Check"><button aria-pressed="true" data-m="int">Intonation</button><button aria-pressed="false" data-m="life">String life</button></div>
+<div id="sdintw"><div class="sdlist" id="sdint"></div></div>
+<div id="sdlifew" hidden><div class="sdlist" id="sdlifel"></div><div class="byrow"><button class="btn gold" id="sdlifego" aria-pressed="false">Check my strings</button><button class="btn" id="sdnew">These are new strings</button></div></div>
+<div class="msg" id="sdmsg" aria-live="polite">Tune up first, then pick a string to check.</div></div>
+<div class="card" id="c-gx"><div class="cardh"><b>Groove X-ray</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div>
+<p class="desc">Play along with the click and see your timing under a microscope: every note, where you rush, where you drag, and how tight you really are.</p>
+<div class="gxrow"><label for="gxbpm">Tempo</label><input type="range" id="gxbpm" min="50" max="200" value="90"><output id="gxbpmv" for="gxbpm">90 bpm</output></div>
+<div class="gxsub" role="group" aria-label="Notes to play"><button aria-pressed="true" data-n="1">Quarter notes</button><button aria-pressed="false" data-n="2">Eighths</button><button aria-pressed="false" data-n="4">Sixteenths</button></div>
+<div class="byrow"><button class="btn gold" id="gxgo" aria-pressed="false">Start</button></div>
+<canvas id="gxcv" role="img" aria-label="Where your notes land against the click, and how each beat of the bar leans"></canvas>
+<div class="msg" id="gxmsg" aria-live="polite"></div>
+<div class="gxrow gxadj"><label for="gxadj">Latency allowance</label><input type="range" id="gxadj" min="-40" max="40" value="0"><output id="gxadjv" for="gxadj">0 ms</output></div></div>
+<div class="card" id="c-holo"><div class="cardh"><b>Hologram</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div>
+<p class="desc">Put on headphones. Your guitar becomes a sound you can place anywhere around your head: behind you, above you, across the room. Drag it, let it fly, or steer it by tilting your phone.</p>
+<div class="byrow"><button class="btn gold" id="hlgo" aria-pressed="false">Hologram off</button></div>
+<canvas id="hlcv" role="img" aria-label="Where your guitar sits around your head, seen from above"></canvas>
+<div class="gxrow"><label for="hlel">Height</label><input type="range" id="hlel" min="-100" max="100" value="0"><output></output></div>
+<div class="hlmode" role="group" aria-label="Movement"><button aria-pressed="true" data-m="still">Still</button><button aria-pressed="false" data-m="orbit">Orbit</button><button aria-pressed="false" data-m="swoop">Swoop</button><button aria-pressed="false" data-m="wander">Wander</button><button aria-pressed="false" data-m="tilt">Tilt</button></div>
+<div class="gxrow"><label for="hlspd">Speed</label><input type="range" id="hlspd" min="0" max="100" value="40"><output></output></div>
+<div class="msg" id="hlmsg" aria-live="polite">Best with headphones: speakers can't place sound behind you.</div></div>
+</section>
+
 <section class="view" id="v-lab">
 <div class="card"><div class="cardh"><b>Tone pad</b></div>
 <div class="padw"><div class="pad" id="pad"><i class="puck" id="puck"></i><span class="pc tl">A</span><span class="pc tr">B</span><span class="pc bl">C</span><span class="pc br">D</span></div></div>
@@ -1208,6 +1297,7 @@ input[type=range]{accent-color:#d5e0ff}
 </div>
 <nav class="tabbar" aria-label="Main">
 <button class="tab on" data-v="board"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h6v6H4V5zm10 0h6v6h-6V5zM4 13h6v6H4v-6zm10 0h6v6h-6v-6z"/></svg>Pedalboard</button>
+<button class="tab" data-v="beyond"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5l1.6 4.4 4.4 1.6-4.4 1.6L12 16.5l-1.6-4.4-4.4-1.6 4.4-1.6z"/><ellipse cx="12" cy="12.5" rx="10" ry="4.2" transform="rotate(-20 12 12.5)"/></svg>Beyond</button>
 <button class="tab" data-v="amps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="8" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="16" cy="12" r="1.6"/></svg>Amps</button>
 <button class="tab" data-v="presets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>Presets</button>
 <button class="tab" data-v="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 001.3 2.2h12.4a1.5 1.5 0 001.3-2.2L14 9V3"/><path d="M7.5 15h9"/></svg>Lab</button>
@@ -1938,6 +2028,41 @@ class HxMason extends AudioWorkletProcessor{
    L[k]=ysoft(a[k]*(1-mix*0.35)+ol*mix*1.2);Rr[k]=ysoft(b[k]*(1-mix*0.35)+or*mix*1.2)}
   return true}}
 registerProcessor("hx-mason",HxMason);
+
+/* ===== LISTEN: analysis for the Beyond tab, no audio out. Sends note onsets with sample-accurate times, pitch from a YIN
+   detector on a 2x-decimated signal, and a 12-note chroma for naming chords. Idle unless a feature asks for it. ===== */
+class HxListen extends AudioWorkletProcessor{
+ constructor(){super();const sr=sampleRate;this.sr=sr;this.on=0;this.port.onmessage=e=>{const d=e.data||{};if(d.on!=null)this.on=d.on?1:0};
+  this.dN=1024;this.db=new Float32Array(this.dN);this.dw=0;this.dl=0;this.ph=0;this.hopD=0;this.tmp=new Float32Array(this.dN);this.d=new Float32Array(420);
+  this.N=4096;this.fb=new Float32Array(this.N);this.fw=0;this.hopF=0;this.re=new Float64Array(this.N);this.im=new Float64Array(this.N);
+  this.win=new Float32Array(this.N);for(let i=0;i<this.N;i++)this.win[i]=0.5-0.5*Math.cos(2*Math.PI*i/this.N);
+  this.rv=new Int32Array(this.N);for(let i=0;i<this.N;i++){let r=0,x=i;for(let b=0;b<12;b++){r=(r<<1)|(x&1);x>>=1}this.rv[i]=r}
+  this.cs=new Float64Array(this.N/2);this.sn=new Float64Array(this.N/2);for(let i=0;i<this.N/2;i++){this.cs[i]=Math.cos(2*Math.PI*i/this.N);this.sn[i]=Math.sin(2*Math.PI*i/this.N)}
+  this.pc=new Int8Array(this.N/2).fill(-1);for(let k=1;k<this.N/2;k++){const f=k*sr/this.N;if(f>=58&&f<=2100)this.pc[k]=((Math.round(12*Math.log2(f/440))+69)%12+12)%12}
+  this.ef=0;this.es=0;this.ep=0;this.lastOn=-1e9;this.n=0}
+ fft(){const N=this.N,re=this.re,im=this.im,rv=this.rv;for(let i=0;i<N;i++){const j=rv[i];if(j>i){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+  for(let size=2;size<=N;size<<=1){const half=size>>1,step=N/size;for(let i=0;i<N;i+=size)for(let k=0;k<half;k++){const wr=this.cs[k*step],wi=-this.sn[k*step],a=i+k,b=a+half,tr=re[b]*wr-im[b]*wi,ti=re[b]*wi+im[b]*wr;re[b]=re[a]-tr;im[b]=im[a]-ti;re[a]+=tr;im[a]+=ti}}}
+ yin(){const N=this.dN,b=this.db,w=this.dw,x=this.tmp;for(let i=0;i<N;i++)x[i]=b[(w+i)%N];
+  let e=0;for(let i=0;i<N;i++)e+=x[i]*x[i];const rms=Math.sqrt(e/N);if(rms<0.0015)return [0,0,rms];
+  const sr=this.sr/2,tmin=Math.max(2,Math.floor(sr/1400)),tmax=Math.min(410,Math.floor(sr/66)),W=N-tmax,d=this.d;let run=0;d[0]=1;
+  for(let t=1;t<=tmax;t++){let s=0;for(let i=0;i<W;i++){const v=x[i]-x[i+t];s+=v*v}run+=s;d[t]=run>0?s*t/run:1}
+  let T=-1;for(let t=tmin;t<=tmax;t++){if(d[t]<0.15){while(t+1<=tmax&&d[t+1]<d[t])t++;T=t;break}}
+  if(T<0){let m=1;for(let t=tmin;t<=tmax;t++)if(d[t]<m){m=d[t];T=t}if(m>0.35)return [0,1-m,rms]}
+  const a=T>1?d[T-1]:d[T],c=d[T],z=T<tmax?d[T+1]:d[T],den=a-2*c+z,sh=den!==0?0.5*(a-z)/den:0;return [sr/(T+sh),1-c,rms]}
+ chroma(t){const N=this.N,re=this.re,im=this.im,b=this.fb,w=this.fw;let e=0;for(let i=0;i<N;i++){const v=b[(w+i)%N];e+=v*v;re[i]=v*this.win[i];im[i]=0}const rms=Math.sqrt(e/N);
+  if(rms<0.002){this.port.postMessage({c:null,r:rms,t});return}this.fft();const c=new Array(12).fill(0);
+  for(let k=1;k<N/2;k++){const p=this.pc[k];if(p<0)continue;c[p]+=Math.sqrt(re[k]*re[k]+im[k]*im[k])}
+  this.port.postMessage({c,r:rms,t})}
+ process(ins,outs){const o=outs[0];if(o)for(const ch of o)ch.fill(0);const i0=ins[0];if(!this.on||!i0||!i0[0])return true;
+  const a=i0[0],sr=this.sr;
+  for(let k=0;k<a.length;k++){const x=a[k],A=x<0?-x:x;
+   this.ef+=(A-this.ef)*(A>this.ef?0.25:0.0009);this.es+=(this.ef-this.es)*0.00022;const rise=this.ef-this.ep;this.ep=this.ef;
+   if(this.ef>this.es*1.8&&this.ef>0.004&&rise>0&&this.n-this.lastOn>sr*0.06){this.lastOn=this.n;this.port.postMessage({o:currentTime+k/sr,s:this.ef})}
+   this.dl+=(x-this.dl)*0.45;this.ph^=1;if(this.ph){this.db[this.dw]=this.dl;this.dw=(this.dw+1)%this.dN;if(++this.hopD>=512){this.hopD=0;const r=this.yin();this.port.postMessage({p:r[0],q:r[1],r:r[2],t:currentTime+k/sr})}}
+   this.fb[this.fw]=x;this.fw=(this.fw+1)%this.N;if(++this.hopF>=2048){this.hopF=0;this.chroma(currentTime+k/sr)}
+   this.n++}
+  return true}}
+registerProcessor("hx-listen",HxListen);
 `;
 /* The Claude app (and any sandboxed iframe) refuses microphone/USB capture for every page. Detect it so the user is told plainly. */
 const FRAMED=(()=>{try{return window.self!==window.top}catch(e){return true}})();
@@ -3630,5 +3755,249 @@ window.hxPowers={L,X,RW,EV,open:openSheet,choose:chooser,split:applySplit};
 <script>/* pedal names shrink to fit their pedal instead of spilling past its edge */
 (function(){function fit(){document.querySelectorAll("#chain .ped .pnm").forEach(el=>{el.style.fontSize="";let fs=parseFloat(getComputedStyle(el).fontSize),n=0;while(el.scrollWidth>el.clientWidth+0.5&&fs>6&&n<14){fs-=0.35;el.style.fontSize=fs+"px";n++}})}
  fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener("resize",()=>{clearTimeout(fit.t);fit.t=setTimeout(fit,150)})})();</script>
+<script>/* BEYOND: Live tab, Snap a tone, String doctor, Groove X-ray and Hologram */
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+if(!$("#v-beyond"))return;
+const live=()=>typeof C!=="undefined"&&!!C&&typeof tunA!=="undefined"&&!!tunA;
+const boot=()=>{try{init()}catch(e){}};
+const clamp=(x,a,b)=>x<a?a:x>b?b:x;
+const NOTE=["C","C♯","D","E♭","E","F","F♯","G","A♭","A","B♭","B"];
+const say=(sel,t)=>{const e=$(sel);if(e)e.textContent=t};
+const press=(sel,on)=>{const e=$(sel);if(e)e.setAttribute("aria-pressed",on)};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}};
+
+/* one quiet listener for the three features that need to hear you (hx-listen worklet: onsets, pitch, chroma) */
+const LS={node:null,ctx:null,subs:new Set()};
+function lsEnsure(){if(!live()||!C._hxGate)return false;if(LS.node&&LS.ctx===C)return true;
+ try{const n=new AudioWorkletNode(C,"hx-listen",{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]}),m=C.createGain();m.gain.value=0;tunA.connect(n);n.connect(m);m.connect(C.destination);
+  n.port.onmessage=e=>{for(const f of LS.subs)try{f(e.data)}catch(err){}};LS.node=n;LS.ctx=C;return true}catch(e){LS.node=null;return false}}
+const lsPower=()=>{if(LS.node)LS.node.port.postMessage({on:LS.subs.size?1:0})};
+function lsSub(f){LS.subs.add(f);boot();const go=()=>{if(!LS.subs.has(f))return;if(lsEnsure())lsPower();else setTimeout(go,300)};go()}
+function lsUnsub(f){LS.subs.delete(f);lsPower()}
+setInterval(()=>{if(LS.subs.size&&live()&&LS.ctx!==C){LS.node=null;if(lsEnsure())lsPower()}},1000);
+
+/* ---------- 1. LIVE TAB: single notes become tab, chords get their names ---------- */
+const OPEN=[64,59,55,50,45,40],SN=["e","B","G","D","A","E"];
+const LT={on:false,ev:load("hextone.tab.v1",[]),cur:null,last:null,unv:0,onT:-1,chq:[],lastChord:"",lastT:0};
+if(!Array.isArray(LT.ev))LT.ev=[];
+function place(m){const pv=LT.last;let best=null;for(let s=0;s<6;s++){const f=m-OPEN[s];if(f<0||f>22)continue;let c=f*0.05;
+  if(pv){c+=Math.abs(f-pv.f)*0.45+Math.abs(s-pv.s)*0.25;if(f&&pv.f&&Math.abs(f-pv.f)<=3)c-=0.3}else if(f>9)c+=0.6;
+  if(!best||c<best.c)best={s,f,c}}return best}
+function ltPush(e){if(LT.ev.length&&e.t-LT.lastT>1.6&&LT.ev[LT.ev.length-1].k!=="|")LT.ev.push({k:"|"});LT.lastT=e.t;LT.ev.push(e);if(LT.ev.length>400)LT.ev.splice(0,LT.ev.length-400);ltRender(true);store("hextone.tab.v1",LT.ev)}
+function ltEnd(){const c=LT.cur;LT.cur=null;if(!c||c.n<3)return;const ms=c.ms.slice().sort((a,b)=>a-b),m=Math.round(ms[ms.length>>1]),p=place(m);if(!p)return;LT.last=p;ltPush({k:"n",s:p.s,f:p.f,m,t:c.t})}
+const CHT=[["",[0,4,7]],["m",[0,3,7]],["7",[0,4,7,10]],["maj7",[0,4,7,11]],["m7",[0,3,7,10]],["sus2",[0,2,7]],["sus4",[0,5,7]],["5",[0,7]],["dim",[0,3,6]],["add9",[0,2,4,7]]];
+function chordOf(c){const mx=Math.max.apply(null,c);if(!(mx>0))return null;const v=c.map(x=>x/mx);if(v.filter(x=>x>0.45).length<2)return null;let best=null;
+ for(let r=0;r<12;r++)for(const [nm,iv] of CHT){let a=0,b=0;for(let p=0;p<12;p++){const x=v[(r+p)%12];if(iv.includes(p))a+=x;else b+=x}
+  const sc=a/iv.length-b/(12-iv.length)*1.1+v[r]*0.25-(iv.length===2?0.12:0);if(!best||sc>best.sc)best={sc,name:NOTE[r]+nm}}
+ return best&&best.sc>0.42?best.name:null}
+function ltMsg(d){
+ if(d.o!=null){LT.onT=d.o;return}
+ if(d.p!==undefined&&d.c===undefined){const voiced=d.p>0&&d.q>0.86&&d.r>0.003;
+  if(voiced){const mf=69+12*Math.log2(d.p/440);LT.unv=0;let c=LT.cur;
+   if(c){if(Math.abs(mf-c.mf)>0.7)c.dev++;else c.dev=0;if(c.dev>=2||(LT.onT>c.f0t+0.12&&c.n>2)){ltEnd();c=null}}
+   if(!c)c=LT.cur={mf,ms:[],n:0,dev:0,f0t:d.t,t:LT.onT>d.t-0.1?LT.onT:d.t-0.03};
+   c.ms.push(mf);c.n++;if(!c.dev)c.mf=c.mf*0.7+mf*0.3}
+  else if(++LT.unv>2)ltEnd();return}
+ if(d.c!==undefined){if(!d.c){LT.chq=[];return}const nm=(LT.unv>1||!LT.cur)?chordOf(d.c):null;LT.chq.push(nm);if(LT.chq.length>3)LT.chq.shift();
+  if(nm&&LT.chq.length===3&&LT.chq.every(x=>x===nm)&&(nm!==LT.lastChord||LT.onT>(LT.chordAt||0)+0.05)){LT.lastChord=nm;LT.chordAt=d.t;ltPush({k:"c",n:nm,t:d.t})}}}
+function ltRender(scroll){const box=$("#ltv");if(!box)return;let h="";
+ for(const e of LT.ev){if(e.k==="|"){h+='<i class="ltbar" aria-hidden="true"></i>';continue}
+  if(e.k==="c"){h+='<span class="ltc"><b>'+e.n+"</b></span>";continue}
+  h+='<span class="ltn"><b></b>'+SN.map((_,s)=>"<em>"+(s===e.s?e.f:"")+"</em>").join("")+"</span>"}
+ box.innerHTML=h||'<p class="ltempty">Tap Start writing, then play. Your tab appears here.</p>';if(scroll)box.scrollLeft=box.scrollWidth;
+ const n=LT.ev.filter(e=>e.k==="n").length,c=LT.ev.filter(e=>e.k==="c").length;say("#ltmsg",LT.on?"Listening. "+n+" notes and "+c+" chords so far.":(n+c?n+" notes and "+c+" chords. Tap Copy tab to keep them.":"Works best on clean single notes. Chords are named, not tabbed."))}
+function ltText(){const cols=[];for(const e of LT.ev){if(e.k==="|")cols.push({bar:1});else if(e.k==="c")cols.push({w:e.n.length+2,top:e.n});else{const f=String(e.f);cols.push({w:f.length+2,s:e.s,f})}}
+ const blocks=[];let top="  ",rows=SN.map(n=>n+"|"),len=0;
+ const flush=()=>{if(len){blocks.push([top.replace(/\s+$/,""),...rows.map(r=>r+"|")].join("\n"));top="  ";rows=SN.map(n=>n+"|");len=0}};
+ for(const c of cols){if(c.bar){if(len){top+=" ";rows=rows.map(r=>r+"|");len++}continue}if(len+c.w>58)flush();
+  top+=(c.top||"").padEnd(c.w," ");rows=rows.map((r,s)=>r+("-"+(c.s===s?c.f:"")).padEnd(c.w,"-"));len+=c.w}
+ flush();return blocks.join("\n\n")}
+$("#ltgo").onclick=()=>{LT.on=!LT.on;press("#ltgo",LT.on);$("#ltgo").textContent=LT.on?"Stop writing":"Start writing";if(LT.on){LT.cur=null;LT.last=null;LT.chq=[];lsSub(ltMsg)}else{ltEnd();lsUnsub(ltMsg)}ltRender()};
+$("#ltclr").onclick=()=>{LT.ev=[];LT.cur=null;LT.last=null;LT.lastChord="";store("hextone.tab.v1",[]);ltRender()};
+$("#ltcopy").onclick=()=>{const t=ltText();if(!t){say("#ltmsg","Nothing to copy yet.");return}
+ const done=()=>say("#ltmsg","Copied. Paste it into Notes or a message.");
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>fallback());else fallback();
+ function fallback(){const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){say("#ltmsg","Couldn't copy here.")}a.remove()}};
+ltRender();
+
+/* ---------- 2. SNAP A TONE: a photo's colour, light and texture become a rig ---------- */
+const AMPN=["Brit Chime 30","Cream OD 100","Tweed Bass 59","Glass C30","Studio 100","Brit Plexi 100","Catalog 100","Hi-Fi 100","Blackface Deluxe 22","Blackface Super","Brit Lead 800","Polar Chorus 120","Colossus 200"];
+const SNAP={prev:null};
+function hsv(r,g,b){const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360}return [h,mx?d/mx:0,mx]}
+function palette(px){let K=[];for(let k=0;k<5;k++)K.push(px[Math.floor((k+0.5)*px.length/5)].slice(0,3));
+ for(let it=0;it<8;it++){const acc=K.map(()=>[0,0,0,0]);for(const p of px){let bi=0,bd=9;for(let k=0;k<5;k++){const c=K[k],dd=(p[0]-c[0])**2+(p[1]-c[1])**2+(p[2]-c[2])**2;if(dd<bd){bd=dd;bi=k}}const a=acc[bi];a[0]+=p[0];a[1]+=p[1];a[2]+=p[2];a[3]++}
+  K=K.map((c,k)=>acc[k][3]?[acc[k][0]/acc[k][3],acc[k][1]/acc[k][3],acc[k][2]/acc[k][3],acc[k][3]]:c.concat([0]).slice(0,4))}
+ return K.sort((a,b)=>(b[3]||0)-(a[3]||0)).map(c=>"rgb("+c.slice(0,3).map(x=>Math.round(x*255)).join(",")+")")}
+function analyse(img){const W=64,H=clamp(Math.round(64*img.naturalHeight/Math.max(1,img.naturalWidth)),16,128),cv=document.createElement("canvas");cv.width=W;cv.height=H;
+ const g=cv.getContext("2d",{willReadFrequently:true});g.drawImage(img,0,0,W,H);const d=g.getImageData(0,0,W,H).data,n=W*H,V=new Float32Array(n),px=[];
+ let sv=0,ss=0,warm=0,cool=0,red=0,grn=0,blu=0,dark=0,spark=0;
+ for(let i=0;i<n;i++){const r=d[i*4]/255,gg=d[i*4+1]/255,b=d[i*4+2]/255,hs=hsv(r,gg,b),h=hs[0],s=hs[1],v=hs[2];V[i]=v;sv+=v;ss+=s;if(v<0.22)dark++;
+  if(s>0.18&&v>0.15){if(h<70||h>320)warm+=s;else if(h>170&&h<280)cool+=s;if(h<25||h>335)red++;else if(h>75&&h<165)grn++;else if(h>185&&h<255)blu++}
+  if(i%3===0)px.push([r,gg,b])}
+ const mv=sv/n;let vv=0,ed=0;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,v=V[i];vv+=(v-mv)*(v-mv);if(x<W-1&&y<H-1)ed+=Math.abs(v-V[i+1])+Math.abs(v-V[i+W]);
+  if(v>0.88&&x>1&&y>1&&x<W-2&&y<H-2&&(V[i-2]+V[i+2]+V[i-2*W]+V[i+2*W])/4<0.45)spark++}
+ /* points of light (stars, city lights) are small and much brighter than what surrounds them: look for them on a finer grid */
+ const W2=128,H2=clamp(Math.round(128*img.naturalHeight/Math.max(1,img.naturalWidth)),32,256),c2=document.createElement("canvas");c2.width=W2;c2.height=H2;const g2=c2.getContext("2d",{willReadFrequently:true});g2.drawImage(img,0,0,W2,H2);
+ const d2=g2.getImageData(0,0,W2,H2).data,L2=new Float32Array(W2*H2);for(let i=0;i<W2*H2;i++)L2[i]=Math.max(d2[i*4],d2[i*4+1],d2[i*4+2])/255;spark=0;
+ for(let y=2;y<H2-2;y++)for(let x=2;x<W2-2;x++){const i=y*W2+x,v=L2[i];if(v<0.35)continue;const nb=(L2[i-2]+L2[i+2]+L2[i-2*W2]+L2[i+2*W2])/4;if(v>nb*2.5&&nb<0.3)spark++}
+ return {v:mv,s:ss/n,contrast:Math.sqrt(vv/n),texture:clamp(ed/n*2.2,0,1),warmth:clamp((warm-cool)/Math.max(1,warm+cool),-1,1),red:red/n,green:grn/n,blue:blu/n,dark:dark/n,spark:spark/(W2*H2),pal:palette(px)}}
+function recipe(F){
+ const fire=F.red>0.18&&F.s>0.4&&F.texture>0.3,energy=clamp(F.contrast*1.1+F.texture*0.9+F.s*0.3+(fire?0.2:0)-F.dark*0.2,0,1),night=F.dark>0.42&&F.v<0.38,spark=F.spark>0.003,water=F.blue>0.22,
+  nature=F.green>0.22,mono=F.s<0.1,sepia=!mono&&F.s<0.32&&F.warmth>0.5,gold=F.warmth>0.45&&F.v>0.55&&F.s>0.35,steel=F.s<0.16&&F.contrast>0.24;
+ const amp=energy>0.8?(fire?12:10):energy>0.58?(F.warmth>0?5:4):energy>0.36?(F.warmth>0.2?0:F.warmth<-0.2?3:6):(F.warmth>0.15?8:water?11:9);
+ const av={Gain:clamp(0.12+energy*0.8,0.1,0.95),Bass:clamp(0.4+F.dark*0.35-F.v*0.1,0.25,0.8),Mid:clamp(0.45+F.warmth*0.18+F.texture*0.1,0.25,0.8),Treble:clamp(0.3+F.v*0.4+(F.warmth<0?0.08:0),0.2,0.8),Presence:clamp(0.3+F.texture*0.45,0.2,0.8)};
+ const pd={},w=[],on=(id,v,word)=>{pd[id]={on:true,v};if(word)w.push(word)};
+ if(F.contrast<0.15&&!night)on("cp",{Sustain:0.4,Attack:0.4,Level:0.55},"gentle compression");
+ if(fire&&energy>0.5)on("fz",{Fuzz:clamp(0.5+F.red*0.9,0.5,0.95),Tone:0.55,Level:0.45},"a burning fuzz");
+ else if(F.texture>0.45&&energy>0.4)on("od",{Drive:clamp(0.35+F.texture*0.4,0.3,0.8),Tone:0.5,Level:0.55},"a gritty overdrive");
+ else if(mono)on("td",{Gain:0.35,Treble:0.5,Output:0.55},"a transparent push");
+ if(water)on("ch",{Rate:clamp(0.2+F.texture*0.3,0.15,0.5),Depth:clamp(0.4+F.blue,0.4,0.85),Wet:0.5,Dry:0.8},"a watery chorus");
+ if(nature&&!water)on("tr",{Rate:0.3,Depth:0.35,Wave:0.2},"a breathing tremolo");
+ if(sepia)on("ti",{Year:0.07,Travel:0.12,Repeats:0.15,Flux:0.45,Mix:0.32},"a 1950s slapback");
+ else if(gold)on("gd",{Spiral:0.75,Size:0.38,Bloom:0.45,Mix:0.3},"golden-ratio echoes");
+ if(steel&&!sepia)on("lq",{Flow:0.3,Alloy:0.65,Melt:0.5,Mix:0.35},"a ripple of liquid metal");
+ if(night)on("dl",{Time:0.55,Feedback:0.45,Wet:0.3},"a long night echo");
+ if(spark)on("ax",{Sound:night?0:3/18,Color:0.5,Motion:0.45,Mix:0.42},night?"northern lights shimmer":"stardust sparkle");
+ on("rv",{Decay:clamp(0.3+F.dark*0.45+(water?0.1:0),0.25,0.85),Tone:clamp(0.35+F.v*0.4,0.3,0.8),Type:nature&&!water?0.1:night||water?0.3:F.contrast>0.25?0.7:0.5,Wet:clamp(0.14+F.dark*0.25+(water?0.08:0)+(night?0.1:0),0.12,0.5)},null);
+ const mood=night&&spark?"A night sky full of lights":night?"Deep darkness":fire?"Fire and hard edges":gold?"Golden light":sepia?"Faded, sun-warmed tones":water?"Cool blues and open water":nature?"Green and growing":steel?"Steel and silver":mono?"Black and white":F.warmth>0.2?"Warm colours":F.warmth<-0.2?"Cool colours":"Soft, mixed light";
+ const list=w.length?" with "+(w.length>1?w.slice(0,-1).join(", ")+" and "+w[w.length-1]:w[0]):"";
+ return {q:{ver:2,amp,av,m:0.5,pd},name:AMPN[amp],text:mood+": "+AMPN[amp]+list+", in a "+["spring","hall","damped room","room","small tiled room"][Math.min(4,Math.floor(pd.rv.v.Type*5))]+" reverb."}}
+$("#snapgo").onclick=()=>{boot();$("#snapf").click()};
+$("#snapf").onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;const url=URL.createObjectURL(f),img=$("#snapimg");say("#snaptxt","Reading the photo…");$("#snapw").hidden=false;
+ img.onload=()=>{try{const F=analyse(img),r=recipe(F);SNAP.prev=typeof snap==="function"?snap():null;applyPreset(r.q,"Snap a tone");
+   $("#snappal").innerHTML=F.pal.map(c=>'<i style="background:'+c+'"></i>').join("");say("#snapname",r.name);say("#snaptxt",r.text+" It's loaded on your board now.");$("#snapundo").disabled=!SNAP.prev}
+  catch(err){say("#snaptxt","Couldn't read that photo. Try another one.")}};
+ img.onerror=()=>say("#snaptxt","Couldn't open that photo. Try a JPEG or PNG.");img.src=url};
+$("#snapundo").onclick=()=>{if(!SNAP.prev)return;applyPreset(SNAP.prev,"Before your photo");SNAP.prev=null;$("#snapundo").disabled=true;say("#snaptxt","Your rig is back to how it was before the photo.")};
+
+/* ---------- 3. STRING DOCTOR: intonation at the 12th fret, and how lively each string still sounds ---------- */
+const SNAME=["low E","A","D","G","B","high E"],OPEN6=[40,45,50,55,59,64],mf=m=>440*Math.pow(2,(m-69)/12);
+const SD=load("hextone.strings.v1",{});SD.int=SD.int||{};SD.life=SD.life||{};
+const SDS={job:null,step:0,s:-1,vals:[],h:0,needOn:false,an:null,cap:null};
+const sdSave=()=>store("hextone.strings.v1",{int:SD.int,life:SD.life,base:SD.base,baseDate:SD.baseDate});
+const ago=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<1?"today":d===1?"yesterday":d+" days ago"};
+function sdIntAdvice(c,hd){let a=Math.abs(c)<=3?"Spot on.":c>0?"The fretted note is "+Math.round(c)+" cents sharp. Move the saddle away from the neck to lengthen the string.":"The fretted note is "+Math.round(-c)+" cents flat. Move the saddle towards the neck to shorten the string.";
+ if(Math.abs(hd)>15)a+=" Tune this string first: it's "+Math.round(Math.abs(hd))+" cents "+(hd>0?"sharp":"flat")+".";return a}
+function sdRender(){const L=$("#sdint");if(!L)return;
+ L.innerHTML=SNAME.map((n,s)=>{const r=SD.int[s],c=r?r.c:null,cls=r?(Math.abs(c)<=3?"ok":Math.abs(c)<=8?"warn":"bad"):"";
+  return '<button class="sdrow '+cls+'" data-s="'+s+'"><b>'+n+"</b><span>"+(r?(Math.abs(c)<=3?"In tune at the 12th":(c>0?"+":"")+Math.round(c)+" cents")+" · "+ago(r.t):"Tap to check")+"</span></button>"}).join("");
+ L.querySelectorAll(".sdrow").forEach(b=>b.onclick=()=>sdIntStart(+b.dataset.s));
+ const F=$("#sdlifel");if(F)F.innerHTML=SNAME.map((n,s)=>{const r=SD.life[s],b=SD.base&&SD.base[s];let txt="Not measured yet",pct=null;
+  if(r){if(b){pct=clamp(Math.round(100-(r.D-b.D)*2.2-(b.B-r.B)*2.5),3,100);txt=pct+"% life · "+ago(r.t)}else txt="Sparkle "+Math.round(clamp((r.B+30)*2.5,0,100))+" · ring "+r.ring.toFixed(1)+" s"}
+  return '<div class="sdlrow"><b>'+n+'</b><i style="--p:'+(pct==null?(r?clamp((r.B+30)*2.5,4,100):0):pct)+'%"></i><span>'+txt+"</span></div>"}).join("")+(SD.baseDate?'<p class="sdbase">Strings fitted '+ago(SD.baseDate)+".</p>":"")}
+function sdStop(){if(SDS.job)lsUnsub(sdMsg);SDS.job=null;SDS.cap=null;$$("#c-sd .sdrow").forEach(b=>b.classList.remove("on"));press("#sdlifego",false);$("#sdlifego").textContent="Check my strings"}
+function sdIntStart(s){sdStop();SDS.job="int";SDS.s=s;SDS.step=1;SDS.vals=[];SDS.needOn=false;lsSub(sdMsg);const b=$('#c-sd .sdrow[data-s="'+s+'"]');if(b)b.classList.add("on");
+ say("#sdmsg","Step 1 of 2: play the 12th-fret harmonic on the "+SNAME[s]+" string. Rest a finger lightly on the string right above the 12th fret, pick it, then lift.")}
+function sdMsg(d){
+ if(d.o!=null){if(SDS.job==="int"&&SDS.needOn){SDS.needOn=false;SDS.vals=[]}if(SDS.job==="life")sdLifeOnset(d.o);return}
+ if(d.p===undefined||d.c!==undefined)return;
+ if(SDS.job==="life"){sdLifePitch(d);return}
+ if(SDS.job!=="int"||SDS.needOn)return;const s=SDS.s,target=mf(OPEN6[s]+12);if(!(d.p>0&&d.q>0.88&&d.r>0.003))return;const c=1200*Math.log2(d.p/target);if(Math.abs(c)>80)return;
+ SDS.vals.push(d.p);if(SDS.vals.length<10)return;const v=SDS.vals.slice(-10).sort((a,b)=>a-b),med=v[5];if(1200*Math.log2(v[9]/v[0])>14)return;
+ if(SDS.step===1){SDS.h=med;SDS.step=2;SDS.vals=[];SDS.needOn=true;say("#sdmsg","Got the harmonic. Step 2 of 2: now press the "+SNAME[s]+" string down at the 12th fret and pick it.")}
+ else{const c2=1200*Math.log2(med/SDS.h),hd=1200*Math.log2(SDS.h/target);SD.int[s]={c:c2,t:Date.now()};sdSave();sdStop();sdRender();say("#sdmsg",SNAME[s][0].toUpperCase()+SNAME[s].slice(1)+" string: "+sdIntAdvice(c2,hd))}}
+/* string life: after each pluck of an open string, follow its fundamental and its high harmonics for 1.8 s */
+function sdLifeOnset(t){SDS.pend=t}
+function sdLifePitch(d){if(SDS.cap||SDS.pend==null||!(d.p>0&&d.q>0.85))return;if(d.t-SDS.pend>0.25){SDS.pend=null;return}
+ const m=69+12*Math.log2(d.p/440);let s=-1;for(let i=0;i<6;i++)if(Math.abs(m-OPEN6[i])<0.6)s=i;if(s<0)return;SDS.pend=null;sdCapture(s,d.p)}
+function sdCapture(s,f0){if(!SDS.an||SDS.an.context!==C){SDS.an=C.createAnalyser();SDS.an.fftSize=8192;SDS.an.smoothingTimeConstant=0;tunA.connect(SDS.an)}
+ const an=SDS.an,fd=new Float32Array(an.frequencyBinCount),bw=C.sampleRate/an.fftSize,t0=performance.now(),lo=[],hi=[],ts=[];SDS.cap={s};
+ say("#sdmsg","Listening to the "+SNAME[s]+" string… let it ring.");
+ const band=(a,b)=>{let e=0;for(let k=Math.max(1,Math.floor(a/bw));k<=Math.min(fd.length-1,Math.ceil(b/bw));k++)e+=Math.pow(10,fd[k]/10);return e};
+ const tick=()=>{if(!SDS.cap)return;const t=(performance.now()-t0)/1000;an.getFloatFrequencyData(fd);lo.push(10*Math.log10(band(f0*0.96,f0*1.04)+1e-12));hi.push(10*Math.log10(band(f0*4.6,f0*12.4)+1e-12));ts.push(t);
+  if(t<1.8){setTimeout(tick,40);return}SDS.cap=null;
+  const fit=(y)=>{let n=0,sx=0,sy=0,sxx=0,sxy=0;for(let i=0;i<ts.length;i++){if(ts[i]<0.15||ts[i]>1.7)continue;n++;sx+=ts[i];sy+=y[i];sxx+=ts[i]*ts[i];sxy+=ts[i]*y[i]}return n>3?(n*sxy-sx*sy)/(n*sxx-sx*sx):0};
+  const sl=fit(lo),sh=fit(hi),B=(hi[1]+hi[2])/2-(lo[1]+lo[2])/2,ring=Math.min(9,sl<-0.5?20/-sl:9),D=sl-sh;
+  SD.life[s]={B,D,ring,t:Date.now()};sdSave();sdRender();say("#sdmsg",SNAME[s][0].toUpperCase()+SNAME[s].slice(1)+" string measured. Pluck the next open string, or tap Stop.")};
+ setTimeout(tick,60)}
+$("#sdlifego").onclick=()=>{if(SDS.job==="life"){sdStop();say("#sdmsg","Stopped.");return}sdStop();SDS.job="life";SDS.pend=null;lsSub(sdMsg);press("#sdlifego",true);$("#sdlifego").textContent="Stop";
+ say("#sdmsg","Pluck each open string, one at a time, and let it ring for two seconds.")};
+$("#sdnew").onclick=()=>{const have=Object.keys(SD.life);if(!have.length){say("#sdmsg","Measure your strings first, then tap this so future checks compare against them.");return}
+ SD.base={};for(const s of have)SD.base[s]={B:SD.life[s].B,D:SD.life[s].D};SD.baseDate=Date.now();sdSave();sdRender();say("#sdmsg","Saved as fresh strings. Later checks show how much life is left.")};
+$$("#c-sd .sdtabs button").forEach(b=>b.onclick=()=>{sdStop();$$("#c-sd .sdtabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#sdintw").hidden=b.dataset.m!=="int";$("#sdlifew").hidden=b.dataset.m!=="life";
+ say("#sdmsg",b.dataset.m==="int"?"Tune up first, then pick a string to check.":"Fit new strings? Measure them, then tap These are new strings.")});
+sdRender();
+
+/* ---------- 4. GROOVE X-RAY: play with the click and see exactly where your notes land ---------- */
+const GX={on:false,bpm:load("hextone.gx.bpm",90),sub:1,t0:0,next:0,beat:0,timer:0,hits:[],adj:load("hextone.gx.adj",0)};
+const gxLat=()=>Math.round(((typeof C!=="undefined"&&C&&(C.outputLatency||0)+(C.baseLatency||0))||0.02)*1000+8)+GX.adj;
+function gxClick(t,acc){const o=C.createOscillator(),g=C.createGain();o.frequency.value=acc?1900:1400;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(acc?0.45:0.28,t+0.002);g.gain.exponentialRampToValueAtTime(0.0001,t+0.04);o.connect(g);g.connect(C.destination);o.start(t);o.stop(t+0.05)}
+function gxSched(){if(!GX.on||!live())return;while(GX.next<C.currentTime+0.12){gxClick(GX.next,GX.beat%4===0);GX.next+=60/GX.bpm;GX.beat++}}
+function gxMsg(d){if(d.o==null||!GX.on||d.o<GX.t0+0.6)return;const T=60/GX.bpm/GX.sub,t=d.o-gxLat()/1000-GX.t0;if(t<-T/2)return;const j=Math.round(t/T),err=(t-j*T)*1000;if(Math.abs(err)>T*1000*0.42)return;
+ GX.hits.push({err,beat:Math.floor(j/GX.sub)%4});if(GX.hits.length>400)GX.hits.shift();gxDraw()}
+function gxStats(h){const n=h.length;if(!n)return null;const m=h.reduce((a,x)=>a+x.err,0)/n,sd=Math.sqrt(h.reduce((a,x)=>a+(x.err-m)*(x.err-m),0)/n),ab=h.reduce((a,x)=>a+Math.abs(x.err),0)/n;return {n,m,sd,score:Math.round(clamp(100-ab*1.5-sd*0.8,0,100))}}
+function gxDraw(){const cv=$("#gxcv");if(!cv)return;const r=devicePixelRatio||1,w=Math.round(cv.clientWidth*r),h=Math.round(cv.clientHeight*r);if(!w)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ const g=cv.getContext("2d"),last=GX.hits.slice(-40),R=60,X=e=>w/2+clamp(e,-R,R)/R*(w/2-14*r),y0=h*0.3;g.clearRect(0,0,w,h);
+ g.fillStyle="rgba(255,255,255,.05)";g.fillRect(X(-10),y0-20*r,X(10)-X(-10),40*r);g.strokeStyle="rgba(255,255,255,.35)";g.lineWidth=1*r;g.beginPath();g.moveTo(w/2,y0-24*r);g.lineTo(w/2,y0+24*r);g.stroke();
+ g.font=(10*r)+"px Manrope,sans-serif";g.fillStyle="rgba(255,255,255,.45)";g.textAlign="left";g.fillText("Early",6*r,y0+38*r);g.textAlign="right";g.fillText("Late",w-6*r,y0+38*r);g.textAlign="center";g.fillText("On the beat",w/2,y0+38*r);
+ last.forEach((x,i)=>{const a=0.25+0.75*(i+1)/last.length,c=Math.abs(x.err)<=10?"rgba(156,240,196,":Math.abs(x.err)<=25?"rgba(255,214,128,":"rgba(255,140,120,";g.fillStyle=c+a+")";g.beginPath();g.arc(X(x.err),y0+((i*37)%30-15)*r*0.8,(i===last.length-1?6:4)*r,0,7);g.fill()});
+ const cy=h*0.78,cx0=w/2-((4*46+3*10)*r)/2;for(let b=0;b<4;b++){const hb=GX.hits.slice(-120).filter(x=>x.beat===b),st=gxStats(hb),cx=cx0+b*(56*r)+23*r;
+  g.fillStyle="rgba(255,255,255,.06)";g.beginPath();g.arc(cx,cy,21*r,0,7);g.fill();if(st){const off=clamp(st.m,-40,40)/40;g.strokeStyle=Math.abs(st.m)<=8?"#9cf0c4":off<0?"#ffd680":"#ff8c78";g.lineWidth=4*r;g.beginPath();g.arc(cx,cy,17*r,-Math.PI/2,-Math.PI/2+off*Math.PI,off<0);g.stroke()}
+  g.fillStyle="rgba(255,255,255,.75)";g.font="600 "+(11*r)+"px Manrope,sans-serif";g.fillText(b+1,cx,cy+4*r)}
+ const s=gxStats(GX.hits.slice(-32));if(!s){say("#gxmsg",GX.on?"Play along with the click.":"Pick a tempo, tap Start and play along.");return}
+ const lean=Math.abs(s.m)<=4?"right on the beat":Math.round(Math.abs(s.m))+" ms "+(s.m<0?"early (you rush)":"late (you drag)");let worst=null;
+ for(let b=0;b<4;b++){const st=gxStats(GX.hits.slice(-120).filter(x=>x.beat===b));if(st&&st.n>3&&(!worst||Math.abs(st.m)>Math.abs(worst.m)))worst={b,m:st.m}}
+ say("#gxmsg","Score "+s.score+". On average you're "+lean+", give or take "+Math.round(s.sd)+" ms."+(worst&&Math.abs(worst.m)>8?" Beat "+(worst.b+1)+" is where you drift most.":""))}
+function gxBpm(){say("#gxbpmv",GX.bpm+" bpm")}
+$("#gxbpm").value=GX.bpm;gxBpm();$("#gxbpm").oninput=e=>{GX.bpm=+e.target.value;gxBpm();store("hextone.gx.bpm",GX.bpm);if(GX.on){GX.t0=GX.next;GX.beat=0;GX.hits=[]}};
+$$("#c-gx .gxsub button").forEach(b=>b.onclick=()=>{GX.sub=+b.dataset.n;$$("#c-gx .gxsub button").forEach(x=>x.setAttribute("aria-pressed",x===b));GX.hits=[];gxDraw()});
+$("#gxadj").value=GX.adj;say("#gxadjv",(GX.adj>0?"+":"")+GX.adj+" ms");$("#gxadj").oninput=e=>{GX.adj=+e.target.value;store("hextone.gx.adj",GX.adj);say("#gxadjv",(GX.adj>0?"+":"")+GX.adj+" ms")};
+$("#gxgo").onclick=()=>{GX.on=!GX.on;press("#gxgo",GX.on);$("#gxgo").textContent=GX.on?"Stop":"Start";
+ if(GX.on){boot();const go=()=>{if(!GX.on)return;if(!live()){setTimeout(go,200);return}GX.hits=[];GX.t0=GX.next=C.currentTime+0.25;GX.beat=0;clearInterval(GX.timer);GX.timer=setInterval(gxSched,25);lsSub(gxMsg);gxDraw()};go()}
+ else{clearInterval(GX.timer);lsUnsub(gxMsg);gxDraw()}};
+addEventListener("resize",gxDraw);setTimeout(gxDraw,400);
+
+/* ---------- 5. HOLOGRAM: binaural 3D placement of your whole rig, for headphones ---------- */
+const HL={on:false,ctx:null,n:null,az:0.6,el:0,dist:1.8,mode:"still",ph:0,raf:0,tilt:null,spd:0.4};
+function roomIR(){const sr=C.sampleRate,len=Math.round(sr*0.7),b=C.createBuffer(2,len,sr);for(let c=0;c<2;c++){const d=b.getChannelData(c);let s=1234+c*777;
+  for(let i=0;i<len;i++){s=(s*16807)%2147483647;const t=i/sr;d[i]=((s/2147483647)*2-1)*Math.exp(-t*8)*(t<0.004?t/0.004:1)*0.5}
+  [0.009,0.014,0.021,0.029].forEach((tt,k)=>{const i=Math.round(tt*sr)+c*29;if(i<len)d[i]+=0.45/(k+1)})}return b}
+function hlBuild(){const n={in:C.createGain(),sp:C.createChannelSplitter(2),pL:C.createPanner(),pR:C.createPanner(),out:C.createGain(),send:C.createGain(),room:C.createConvolver(),rg:C.createGain()};
+ for(const p of [n.pL,n.pR]){p.panningModel="HRTF";p.distanceModel="inverse";p.refDistance=1;p.maxDistance=40;p.rolloffFactor=0.85}
+ n.in.connect(n.sp);n.sp.connect(n.pL,0);n.sp.connect(n.pR,1);n.pL.connect(n.out);n.pR.connect(n.out);n.room.buffer=roomIR();n.in.connect(n.send);n.send.connect(n.room);n.room.connect(n.rg);n.rg.connect(n.out);n.rg.gain.value=0.7;return n}
+function hlRoute(on){if(!live()||typeof STG==="undefined"||!STG)return false;const D=typeof dest!=="undefined"?dest:null;
+ if(on){if(!HL.n||HL.ctx!==C){try{HL.n=hlBuild();HL.ctx=C}catch(e){say("#hlmsg","3D sound isn't available in this browser.");return false}}
+  try{STG.out.disconnect(C.destination)}catch(e){}if(D)try{STG.out.disconnect(D)}catch(e){}STG.out.connect(HL.n.in);HL.n.out.connect(C.destination);if(D)HL.n.out.connect(D)}
+ else if(HL.n&&HL.ctx===C){try{STG.out.disconnect(HL.n.in)}catch(e){}try{HL.n.out.disconnect()}catch(e){}STG.out.connect(C.destination);if(D)STG.out.connect(D)}
+ return true}
+function setP(p,x,y,z){const t=C.currentTime;if(p.positionX){p.positionX.setTargetAtTime(x,t,0.04);p.positionY.setTargetAtTime(y,t,0.04);p.positionZ.setTargetAtTime(z,t,0.04)}else p.setPosition(x,y,z)}
+function hlApply(){if(!HL.n||HL.ctx!==C)return;const sp=0.32/Math.max(0.6,HL.dist),pos=a=>[Math.sin(a)*HL.dist*Math.cos(HL.el*1.2),Math.sin(HL.el*1.2)*HL.dist,-Math.cos(a)*HL.dist*Math.cos(HL.el*1.2)];
+ const L=pos(HL.az-sp),R=pos(HL.az+sp);setP(HL.n.pL,L[0],L[1],L[2]);setP(HL.n.pR,R[0],R[1],R[2]);const t=C.currentTime;
+ HL.n.out.gain.setTargetAtTime(clamp(Math.pow(HL.dist,0.6),1,3),t,0.05);HL.n.send.gain.setTargetAtTime(0.04+HL.dist*0.05,t,0.05)}
+function hlDraw(){const cv=$("#hlcv");if(!cv)return;const r=devicePixelRatio||1,w=Math.round(cv.clientWidth*r),h=Math.round(cv.clientHeight*r);if(!w)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ const g=cv.getContext("2d"),cx=w/2,cy=h/2,R=Math.min(w,h)/2-10*r;g.clearRect(0,0,w,h);
+ for(let i=1;i<=3;i++){g.strokeStyle="rgba(207,220,255,"+(0.06+i*0.03)+")";g.lineWidth=1*r;g.beginPath();g.arc(cx,cy,R*i/3,0,7);g.stroke()}
+ g.fillStyle="rgba(255,255,255,.4)";g.font=(10*r)+"px Manrope,sans-serif";g.textAlign="center";g.fillText("in front",cx,cy-R+12*r);g.fillText("behind",cx,cy+R-5*r);
+ g.fillStyle="#1b2030";g.strokeStyle="rgba(235,240,250,.7)";g.lineWidth=1.5*r;g.beginPath();g.arc(cx,cy,13*r,0,7);g.fill();g.stroke();g.beginPath();g.moveTo(cx-5*r,cy-12*r);g.lineTo(cx,cy-19*r);g.lineTo(cx+5*r,cy-12*r);g.stroke();
+ g.beginPath();g.arc(cx-14*r,cy,3*r,0,7);g.arc(cx+14*r,cy,3*r,0,7);g.fillStyle="rgba(235,240,250,.7)";g.fill();
+ const rr=clamp(HL.dist/6,0.08,1)*R,ox=cx+Math.sin(HL.az)*rr,oy=cy-Math.cos(HL.az)*rr,sz=(9+HL.el*4)*r;
+ const gr=g.createRadialGradient(ox,oy,0,ox,oy,sz*2.4);gr.addColorStop(0,HL.on?"rgba(207,220,255,.9)":"rgba(207,220,255,.45)");gr.addColorStop(1,"rgba(207,220,255,0)");g.fillStyle=gr;g.beginPath();g.arc(ox,oy,sz*2.4,0,7);g.fill();
+ g.fillStyle=HL.on?"#f4f7ff":"#9aa3b8";g.beginPath();g.arc(ox,oy,sz*0.55,0,7);g.fill()}
+let lastT=0;
+function hlLoop(t){HL.raf=0;const dt=Math.min(0.1,(t-(lastT||t))/1000);lastT=t;const sp=0.2+HL.spd*1.6;
+ if(HL.mode==="orbit")HL.az+=dt*sp;else if(HL.mode==="swoop"){HL.ph+=dt*sp*0.8;HL.az=Math.sin(HL.ph)*2.4;HL.el=Math.cos(HL.ph*2)*0.8;HL.dist=2.2+Math.sin(HL.ph*0.5)*1.2}
+ else if(HL.mode==="wander"){HL.ph+=dt;HL.az+=Math.sin(HL.ph*0.37*sp)*dt*sp*1.3;HL.dist=clamp(HL.dist+Math.sin(HL.ph*0.23*sp+1)*dt*0.8,0.8,5.5);HL.el=clamp(Math.sin(HL.ph*0.17*sp)*0.7,-1,1)}
+ if(HL.on&&live()&&HL.ctx!==C)hlRoute(true);hlApply();hlDraw();if(HL.on&&HL.mode!=="still"||HL.drag)HL.raf=requestAnimationFrame(hlLoop)}
+const hlKick=()=>{if(!HL.raf){lastT=0;HL.raf=requestAnimationFrame(hlLoop)}};
+$("#hlgo").onclick=()=>{boot();const go=()=>{if(!live()||typeof STG==="undefined"||!STG){setTimeout(go,200);return}HL.on=!HL.on;if(!hlRoute(HL.on))HL.on=false;press("#hlgo",HL.on);$("#hlgo").textContent=HL.on?"Hologram on":"Hologram off";
+  say("#hlmsg",HL.on?"Drag the light to move your guitar around your head. Headphones on!":"Your sound is back to normal stereo.");hlApply();hlDraw();hlKick()};go()};
+(function(){const cv=$("#hlcv");if(!cv)return;const mv=e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2,R=Math.min(b.width,b.height)/2-10;HL.az=Math.atan2(x,-y);HL.dist=clamp(Math.hypot(x,y)/R*6,0.5,6);if(HL.mode!=="still")setMode("still");hlApply();hlDraw()};
+ cv.addEventListener("pointerdown",e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);HL.drag=true;mv(e);hlKick()});cv.addEventListener("pointermove",e=>{if(HL.drag)mv(e)});["pointerup","pointercancel"].forEach(n=>cv.addEventListener(n,()=>{HL.drag=false}))})();
+$("#hlel").oninput=e=>{HL.el=+e.target.value/100;hlApply();hlDraw()};$("#hlspd").oninput=e=>{HL.spd=+e.target.value/100};
+function onTilt(e){if(HL.mode!=="tilt")return;HL.az=clamp((e.gamma||0)/90,-1,1)*Math.PI;HL.el=clamp(((e.beta||45)-45)/45,-1,1);hlApply();hlDraw()}
+function setMode(m){HL.mode=m;$$("#c-holo .hlmode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));if(m==="tilt"){const req=typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission;
+  const add=()=>{if(!HL.tilt){HL.tilt=onTilt;addEventListener("deviceorientation",onTilt)}say("#hlmsg","Tilt your phone left, right, forwards and back to steer.")};
+  if(req)DeviceOrientationEvent.requestPermission().then(r=>r==="granted"?add():say("#hlmsg","Motion access was turned down, so tilt can't steer.")).catch(()=>say("#hlmsg","Motion access isn't available here."));else add()}hlKick()}
+$$("#c-holo .hlmode button").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+setInterval(()=>{if(HL.on&&live()&&HL.ctx!==C&&typeof STG!=="undefined"&&STG){hlRoute(true);hlApply()}},1000);
+addEventListener("resize",hlDraw);setTimeout(hlDraw,400);
+if(typeof ResizeObserver!=="undefined"){const ro=new ResizeObserver(()=>{gxDraw();hlDraw()});[$("#gxcv"),$("#hlcv")].forEach(c=>c&&ro.observe(c))}
+$$('.tab[data-v="beyond"]').forEach(b=>b.addEventListener("click",()=>setTimeout(()=>{gxDraw();hlDraw()},60)));
+window.hxBeyond={LT,SD,GX,HL,ltText,chordOf,recipe,analyse,LS};
+})();</script>
+
 </body>
 </html>
