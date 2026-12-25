@@ -4,9 +4,16 @@
 <meta charset="utf-8">
 <script src="hxinit.js"></script><script src="hxbridge.js"></script>
 <title>HEXTONE · Six-String Atelier</title>
-<meta name="claude:search" content="HEXTONE Six-String Atelier, a premium guitar rig app in deep-space black and moonlight silver. Its pedals come in rich painted finishes, each engraved with a constellation, and every pedal can switch itself on when you dig in, follow where you pick between neck and bridge, work on only the lows or highs, and evolve new settings. Also: Rewind for the board, thirteen circuit-modelled amps, NAM captures, Aurora XIX and Tone match. Similar to a guitar amp modeler or multi-effects app.">
+<meta name="claude:search" content="HEXTONE Six-String Atelier, a premium guitar rig app in deep-space black and moonlight silver. Its pedals come in rich painted finishes, each engraved with a constellation, and every pedal has a powers button: it can switch itself on when you dig in, follow where you pick between neck and bridge, work on only the lows or highs, and evolve new settings. Also: Rewind for the board, thirteen circuit-modelled amps, NAM captures, Aurora XIX and Tone match. Similar to a guitar amp modeler or multi-effects app.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Michroma&family=Big+Shoulders+Display:wght@600;700;800;900&family=Cinzel:wght@500;600&family=Orbitron:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HEXTONE">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#121314;--ink:#e8eaee;--mut:#8d929c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -914,7 +921,7 @@ input[type=range]{accent-color:#d5e0ff}
 
 /* Pedal powers: the button and icons on each pedal, the pedal sheet, and the Rewind bar */
 #app #chain .ped.pdl{position:relative}
-#app .pxb{position:absolute;top:4px;right:4px;width:24px;height:24px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;z-index:7;cursor:pointer;-webkit-tap-highlight-color:transparent;
+#app .pxb{position:absolute;top:3px;right:3px;width:28px;height:28px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;z-index:7;cursor:pointer;-webkit-tap-highlight-color:transparent;
  color:color-mix(in oklch,var(--ink,#eceef4) 82%,transparent);background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.22),rgba(255,255,255,.05) 58%,rgba(0,0,0,.2));
  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.5)}
 #app .pxb::after{content:"";position:absolute;inset:-8px}
@@ -972,6 +979,31 @@ input[type=range]{accent-color:#d5e0ff}
 #app .rwrow .pill{margin:0!important;flex:none}
 #app .rwc{margin:7px 0 0;font-size:12px;line-height:1.4;color:var(--txt3,#7a8196)}
 @media (prefers-reduced-motion:reduce){#pxs .pxtrack i{transition:none}}
+
+/* v11: power tiles, pedal picker, back button, focus, first-visit hint */
+#app .pxb.pxhint{animation:pxpulse 1.8s ease-out 0s 4}
+@keyframes pxpulse{0%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 0 0 rgba(223,230,247,.75)}70%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 0 12px rgba(223,230,247,0)}100%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 0 0 rgba(223,230,247,0)}}
+#app .pxt i.pxn{width:auto;min-width:18px;padding:0 4px;border-radius:9px;font:700 9px/18px var(--fu,Manrope),system-ui,sans-serif}
+#app .pwr{margin:0 0 10px}
+#app .pwrh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 8px}
+#app .pwrh b{font:400 10.5px/1 var(--fd,Michroma),sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f1f3f8}
+#app .pwrh span{font-size:12px;color:var(--txt3,#7a8196)}
+#app .pwrg{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#app .pwrg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:72px;padding:10px 4px 9px;border:0;border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+ font:600 12px/1.15 var(--fu,Manrope),system-ui,sans-serif;color:#e9edf6;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.08)}
+#app .pwrg button svg{color:#cfdcff}
+#app .pwrg button:active{transform:translateY(1px);background:rgba(255,255,255,.09)}
+#app .pwrg button:focus-visible{outline:2px solid #dbe6ff;outline-offset:2px}
+#pxs .pxtt{flex:1;min-width:0}
+#pxs .pxback{flex:none;width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;cursor:pointer;color:#e9edf6;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+#pxs .pxin{position:relative}
+#pxs section.pxfocus{margin:6px -10px 0;padding:16px 10px;border-radius:14px;border-bottom:0;background:rgba(207,220,255,.055);box-shadow:inset 0 0 0 1px rgba(207,220,255,.14)}
+#pxs .pxpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px 0 4px}
+#pxs .pxpick button{position:relative;min-height:58px;padding:10px 6px;border:0;border-radius:12px;cursor:pointer;color:var(--c);background:linear-gradient(180deg,var(--a),var(--b));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -8px rgba(0,0,0,.8);font:400 9.5px/1.25 var(--fd,Michroma),sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#pxs .pxpick button i{position:absolute;top:5px;right:5px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:color-mix(in oklch,var(--c) 18%,transparent)}
+#pxs .pxpick button:focus-visible{outline:2px solid #dbe6ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#app .pxb.pxhint{animation:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 0 3px rgba(223,230,247,.35)}}
 
 </style>
 </head>
@@ -3282,35 +3314,49 @@ function tags(id){const u=PUI[id];if(!u||!u.tg)return;const m=splitM(id),a=[];
  if(pickK(id))a.push(["pick","Pick-hand control"]);
  if(m!=="full")a.push(["split",m==="lows"?"Lows only":"Highs only"]);
  if(EV[id])a.push(["evo","Evolving"]);
- const key=a.map(x=>x[0]).join()+"|"+m+"|"+(pickK(id)||"");if(u.tgk===key)return;u.tgk=key;u.tg.innerHTML=a.map(x=>'<i title="'+x[1]+'">'+svg(IC[x[0]],11)+"</i>").join("");
+ const key=a.map(x=>x[0]).join()+"|"+m+"|"+(pickK(id)||"");if(u.tgk===key)return;u.tgk=key;u.tg.innerHTML=a.slice(0,2).map(x=>'<i title="'+x[1]+'">'+svg(IC[x[0]],11)+"</i>").join("")+(a.length>2?'<i class="pxn">+'+(a.length-2)+"</i>":"");
  u.el.classList.toggle("pxon",a.length>0);u.pxb.setAttribute("aria-label",pname(id)+" powers"+(a.length?": "+a.map(x=>x[1]).join(", "):""));
  for(const k in u.k)if(u.k[k]&&u.k[k].classList)u.k[k].classList.toggle("pxdrv",k===pickK(id))}
 function decorate(){for(const id in PUI){const u=PUI[id];if(!u||!u.el||!st.pd[id]||(u.pxb&&u.pxb.isConnected))continue;
- const b=document.createElement("button");b.className="pxb";b.type="button";b.innerHTML='<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><circle cx="3.6" cy="8" r="1.35"/><circle cx="8" cy="8" r="1.35"/><circle cx="12.4" cy="8" r="1.35"/></svg>';
+ const b=document.createElement("button");b.className="pxb";b.type="button";b.innerHTML='<svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M7.2 1.6c.5 3.1 1.6 4.2 4.7 4.7-3.1.5-4.2 1.6-4.7 4.7-.5-3.1-1.6-4.2-4.7-4.7 3.1-.5 4.2-1.6 4.7-4.7z"/><path d="M12.3 9.6c.25 1.5.8 2.05 2.3 2.3-1.5.25-2.05.8-2.3 2.3-.25-1.5-.8-2.05-2.3-2.3 1.5-.25 2.05-.8 2.3-2.3z"/></svg>';let fresh=true;try{fresh=!localStorage.getItem(SEEN)}catch(e){}if(fresh)b.classList.add("pxhint");
  b.addEventListener("click",e=>{e.stopPropagation();openSheet(id)});b.addEventListener("pointerdown",e=>e.stopPropagation());
  const t=document.createElement("div");t.className="pxt";u.el.appendChild(t);u.el.appendChild(b);u.pxb=b;u.tg=t;tags(id)}}
 
 /* The sheet */
-let SH=null,sheetId=null,calib=null;
+let SH=null,sheetId=null,calib=null,SHfocus=null;
 function sheet(){if(SH)return SH;SH=document.createElement("dialog");SH.id="pxs";SH.setAttribute("aria-labelledby","pxst");($("#app")||document.body).appendChild(SH);
- SH.addEventListener("click",e=>{if(e.target===SH)SH.close()});SH.addEventListener("close",()=>{sheetId=null;calib=null});return SH}
-function openSheet(id){const d=sheet();sheetId=id;render();if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}kick()}
+ SH.addEventListener("click",e=>{if(e.target===SH)SH.close()});SH.addEventListener("close",()=>{sheetId=null;calib=null;SHfocus=null});return SH}
+function openSheet(id,focus){const d=sheet();sheetId=id;SHfocus=focus||null;render();if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}
+ const box=d.querySelector(".pxin"),f=focus&&d.querySelector('section[data-f="'+focus+'"]');if(box)box.scrollTop=f?Math.max(0,f.offsetTop-6):0;seen();kick()}
+const FN={touch:["Touch switching","Pick a pedal to switch itself on when you dig in, or when you play softly."],pick:["Pick-hand control","Pick a pedal whose knob should follow where you pick, between the neck and the bridge."],
+ split:["Band split","Pick a pedal to work on just the lows or just the highs of your sound."],evo:["Evolve","Pick a pedal to breed new versions of its settings."]};
+const hasPow=(id,f)=>f==="touch"?touchOn(id):f==="pick"?!!pickK(id):f==="split"?splitM(id)!=="full":!!EV[id];
+function chooser(f){const d=sheet();sheetId=null;SHfocus=null;calib=null;
+ const list=Object.keys(PUI).filter(id=>st.pd[id]&&PUI[id].el&&PUI[id].el.isConnected).sort((a,b)=>PUI[a].el.compareDocumentPosition(PUI[b].el)&2?1:-1);
+ let h='<div class="pxh"><div class="pxtt"><h3 id="pxst">'+FN[f][0]+"</h3><p>"+FN[f][1]+'</p></div><button type="button" class="btn" data-a="close">Done</button></div><div class="pxin"><div class="pxpick">';
+ h+=list.map(id=>{const cs=getComputedStyle(PUI[id].el),v=n=>cs.getPropertyValue(n).trim(),a=v("--f1")||"#202638",b=v("--f2")||"#0b0d16",c=v("--ink")||"#eceef4";
+  return '<button type="button" data-id="'+id+'" style="--a:'+a+";--b:"+b+";--c:"+c+'">'+(hasPow(id,f)?"<i>"+svg(IC[f],11)+"</i>":"")+"<span>"+pname(id)+"</span></button>"}).join("");
+ d.innerHTML=h+"</div></div>";d.querySelector('[data-a="close"]').addEventListener("click",()=>d.close());
+ d.querySelectorAll(".pxpick button").forEach(b=>b.addEventListener("click",()=>openSheet(b.dataset.id,f)));
+ if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}seen()}
+const SEEN="hextone.powers.seen";
+function seen(){try{localStorage.setItem(SEEN,"1")}catch(e){}document.querySelectorAll(".pxb.pxhint").forEach(b=>b.classList.remove("pxhint"))}
 const seg=(name,opts,val)=>'<div class="pxseg" role="group" aria-label="'+name+'">'+opts.map(o=>'<button type="button" data-v="'+o[0]+'" aria-pressed="'+(o[0]===val)+'">'+o[1]+"</button>").join("")+"</div>";
 const pct=(x,d)=>Math.round((x!=null?x:d)*100);
 function render(){const id=sheetId,c=cfg(id),t=c.touch||{},p=c.pick||{},s=c.split||{},e=EV[id],u=PUI[id],ks=knobs(id).filter(o=>!NOAUTO(id,o.k)&&o.k!=="Type");
  let cst="";try{cst=getComputedStyle(u.el.querySelector(".pnm"),"::after").content||""}catch(err){}cst=/^".+"$/.test(cst)?cst.slice(1,-1):"";
  const tm=t.mode||"off",sm=s.mode||"full",pk=pickK(id)||"";
- let h='<div class="pxh"><div><h3 id="pxst">'+pname(id)+"</h3>"+(cst?"<p>"+cst+"</p>":"")+'</div><button type="button" class="btn" data-a="close">Done</button></div><div class="pxin">';
- h+="<section><h4>"+svg(IC.touch,16)+"Touch switching</h4><p>The pedal switches itself on and off with how hard you play, so your hands never leave the guitar.</p>"+seg("Touch switching",[["off","Off"],["hard","When I dig in"],["soft","When I play soft"]],tm);
+ let h='<div class="pxh">'+(SHfocus?'<button type="button" class="pxback" data-a="back" aria-label="Back to the list of pedals">'+svg('<path d="M10 3 5 8l5 5"/>',18)+"</button>":"")+'<div class="pxtt"><h3 id="pxst">'+pname(id)+'</h3><p>Pedal powers'+(cst?" for "+cst:"")+'</p></div><button type="button" class="btn" data-a="close">Done</button></div><div class="pxin">';
+ h+='<section data-f="touch"><h4>'+svg(IC.touch,16)+"Touch switching</h4><p>The pedal switches itself on and off with how hard you play, so your hands never leave the guitar.</p>"+seg("Touch switching",[["off","Off"],["hard","When I dig in"],["soft","When I play soft"]],tm);
  if(tm!=="off")h+='<div class="pxmeter"><div class="pxfill" id="pxfill"></div><input type="range" id="pxthr" min="-60" max="0" step="1" value="'+(t.thr!=null?t.thr:-28)+'" aria-label="Switch point"></div><p class="pxsm">Play and watch the bar. '+(tm==="hard"?"When it passes the line, the pedal comes on.":"While it stays under the line, the pedal comes on.")+" Drag the line to move the switch point.</p>";
- h+="</section><section><h4>"+svg(IC.pick,16)+"Pick-hand control</h4><p>Pick nearer the bridge or nearer the neck to turn one of this pedal's knobs. It works like an expression pedal you play with your picking hand.</p>"+seg("Knob to control",[["","Off"]].concat(ks.map(o=>[o.k,o.label])),pk);
+ h+='</section><section data-f="pick"><h4>'+svg(IC.pick,16)+"Pick-hand control</h4><p>Pick nearer the bridge or nearer the neck to turn one of this pedal's knobs. It works like an expression pedal you play with your picking hand.</p>"+seg("Knob to control",[["","Off"]].concat(ks.map(o=>[o.k,o.label])),pk);
  if(pk)h+='<div class="pxpos"><span>Neck</span><div class="pxtrack"><i id="pxdot"></i></div><span>Bridge</span></div><div class="pxrow"><button type="button" class="btn" data-a="calib">'+(p.cn?"Teach it again":"Teach it my guitar")+'</button><span class="pxsm" id="pxcal">'+(p.cn?"Taught.":"Takes about six seconds. Until then it learns from how you play.")+"</span></div>"+
   '<label class="pxsl"><span>At the neck</span><input type="range" id="pxlo" min="0" max="100" value="'+pct(p.lo,.1)+'"><output>'+pct(p.lo,.1)+'%</output></label><label class="pxsl"><span>At the bridge</span><input type="range" id="pxhi" min="0" max="100" value="'+pct(p.hi,.9)+'"><output>'+pct(p.hi,.9)+"%</output></label>";
- h+="</section><section><h4>"+svg(IC.split,16)+"Band split</h4><p>Put this pedal on just the low end or just the top end of your sound. The rest goes through untouched, so a fuzz can thicken the bass while your chords stay clear.</p>"+seg("Band split",[["full","Whole sound"],["lows","Lows only"],["highs","Highs only"]],sm);
+ h+='</section><section data-f="split"><h4>'+svg(IC.split,16)+"Band split</h4><p>Put this pedal on just the low end or just the top end of your sound. The rest goes through untouched, so a fuzz can thicken the bass while your chords stay clear.</p>"+seg("Band split",[["full","Whole sound"],["lows","Lows only"],["highs","Highs only"]],sm);
  if(sm!=="full"){const f=s.f||300;h+='<label class="pxsl"><span>Split point</span><input type="range" id="pxf" min="0" max="100" value="'+Math.round(Math.log10(f/120)*100)+'"><output id="pxfv">'+f+" Hz</output></label>"}
- h+="</section><section><h4>"+svg(IC.evo,16)+"Evolve</h4><p>Breeds three new versions of this pedal's settings. Tap one to hear it while you play, keep the one you like, and it breeds three more from that one. It never moves the volume knob.</p>";
+ h+='</section><section data-f="evo"><h4>'+svg(IC.evo,16)+"Evolve</h4><p>Breeds three new versions of this pedal's settings. Tap one to hear it while you play, keep the one you like, and it breeds three more from that one. It never moves the volume knob.</p>";
  h+=!e?'<button type="button" class="btn gold" data-a="evo">Start evolving</button>':'<p class="pxsm">Generation '+e.gen+"</p>"+seg("Versions",[["-1",e.gen===1?"Yours":"Kept"],["0","New 1"],["1","New 2"],["2","New 3"]],String(e.cur))+'<div class="pxrow"><button type="button" class="btn gold" data-a="keep"'+(e.cur<0?" disabled":"")+'>Keep this one</button><button type="button" class="btn" data-a="undo">Undo all</button><button type="button" class="btn" data-a="done">Finish</button></div>';
- SH.innerHTML=h+"</section></div>";bind()}
+ SH.innerHTML=h+"</section></div>";if(SHfocus){const f=SH.querySelector('section[data-f="'+SHfocus+'"]');if(f)f.classList.add("pxfocus")}bind()}
 function bind(){const id=sheetId,c=cfg(id),q=s=>SH.querySelector(s);
  SH.querySelectorAll(".pxseg").forEach(g=>g.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const v=b.dataset.v,lab=g.getAttribute("aria-label");
   if(lab==="Touch switching"){c.touch=Object.assign({thr:-28},c.touch,{mode:v});delete TR[id];engine()}
@@ -3322,7 +3368,7 @@ function bind(){const id=sheetId,c=cfg(id),q=s=>SH.querySelector(s);
  [["#pxlo","lo"],["#pxhi","hi"]].forEach(([sel,key])=>{const el=q(sel);if(el)el.addEventListener("input",()=>{c.pick[key]=el.value/100;el.nextElementSibling.textContent=el.value+"%";delete PR[id];save()})});
  const fr=q("#pxf");if(fr)fr.addEventListener("input",()=>{const f=Math.round(120*Math.pow(10,fr.value/100)/10)*10;c.split.f=f;q("#pxfv").textContent=f+" Hz";applySplit(id);save()});
  SH.querySelectorAll("[data-a]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.a;
-  if(a==="close")SH.close();
+  if(a==="close")SH.close();else if(a==="back")chooser(SHfocus);
   else if(a==="calib"){engine();calib={id,step:0,t0:performance.now(),v:[],n:L.attN};const el=q("#pxcal");if(el)el.textContent="Pick near the neck…";kick()}
   else if(a==="evo"){engine();if(evStart(id)){tags(id);render()}}
   else if(a==="keep"){evKeep(id);render()}
@@ -3345,10 +3391,13 @@ function loop(){raf=0;const now=performance.now(),dt=Math.min(100,now-last);last
  if(measure(now)){for(const id in X){if(!PUI[id]||!st.pd[id])continue;if(touchOn(id))touchStep(id,now,dt);if(pickK(id))pickStep(id,now,dt)}sheetLive(now)}
  if(needLive()&&!document.hidden)raf=requestAnimationFrame(loop)}
 function kick(){if(!raf&&needLive()){last=performance.now();raf=requestAnimationFrame(loop)}}
+(function(){const fx=$("#c-fx"),rb=fx&&fx.querySelector(".rwbar");if(!rb)return;const w=document.createElement("div");w.className="pwr";
+ w.innerHTML='<div class="pwrh"><b>Pedal powers</b><span>Tap a power, then pick a pedal</span></div><div class="pwrg">'+[["touch","Touch"],["pick","Pick-hand"],["split","Band split"],["evo","Evolve"]].map(f=>'<button type="button" data-f="'+f[0]+'">'+svg(IC[f[0]],22)+"<span>"+f[1]+"</span></button>").join("")+"</div>";
+ fx.insertBefore(w,rb);w.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>chooser(b.dataset.f)))})();
 decorate();rwTick();kick();
 setInterval(()=>{decorate();for(const id in PUI)tags(id);splitsCheck();rwTick();kick()},500);
 document.addEventListener("visibilitychange",kick);
-window.hxPowers={L,X,RW,EV,open:openSheet,split:applySplit};
+window.hxPowers={L,X,RW,EV,open:openSheet,choose:chooser,split:applySplit};
 })();</script>
 
 </body>
