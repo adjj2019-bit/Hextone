@@ -6239,7 +6239,7 @@ const handle=m=>{const s=m[0];
  if(t===0x19){const d=m.slice(5);if(d[0]===2&&d.length>=9){const x=pre.drums;x.on=d[1]!==0;x.style=d[2];x.level=d[3];x.b=d[4];x.m=d[5];x.t=d[6];x.tempo=d[8]+(d[7]<<7);savePre();emit("drums")}return}
  if(t===0x7E){const d=m.slice(5);if(d[0]===2&&d[1]===0x19)send(syx(0x19,2,[]))}};
 /* connecting */
-const BT=navigator.bluetooth||navigator.webble||null;
+const NATIVE=!!window.__HX_INIT__,BT=navigator.bluetooth||navigator.webble||null;
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const live=()=>!!(NX.chr||NX.fake)&&NX.state!=="idle"&&NX.state!=="lost";
 const readAll=async()=>{NX.state="reading";NX.ready=false;NX.raw=[];NX.done=[];NX.pieces=[];NX.sel=[];NX.on=[];NX.vals=[];NX.curFinal=false;NX.lastCur=null;NX.sx.sx=null;emit("all");
@@ -6314,7 +6314,7 @@ const NUXN=/nux|mighty|nga-?3/i;
 NX.rigOn=()=>{try{return !!liveG}catch(e){return false}};
 NX.rigIn=()=>{try{return liveSrc.mediaStream.getAudioTracks()[0].label||""}catch(e){return ""}};
 NX.rigOut=null;
-const pickOut=async()=>{NX.rigOut=null;try{if(typeof C.setSinkId!=="function")return;const o=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==="audiooutput"&&NUXN.test(x.label||"")),x=o.find(y=>y.deviceId!=="default"&&y.deviceId!=="communications")||o[0];
+const pickOut=async()=>{NX.rigOut=null;if(NATIVE){const I=window.__HX_INIT__||{};NX.rigOut={ok:true,label:I.outName||"The app's own audio output"};return}try{if(typeof C.setSinkId!=="function")return;const o=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==="audiooutput"&&NUXN.test(x.label||"")),x=o.find(y=>y.deviceId!=="default"&&y.deviceId!=="communications")||o[0];
   if(!x){NX.rigOut={ok:false};return}await C.setSinkId(x.deviceId);const el=document.querySelector("#outdev");if(el)el.value=x.deviceId;NX.rigOut={ok:true,label:x.label}}catch(e){NX.rigOut={ok:false}}};
 NX.startRig=async()=>{if(!NX.rigOn())await startLive();if(NX.rigOn())await pickOut();emit("rig");return NX.rigOn()};
 NX.stopRig=()=>{stopLive();NX.rigOut=null;emit("rig")};
@@ -6387,7 +6387,7 @@ const gateUI=(need,box)=>{need.hidden=NX.ready;box.hidden=!NX.ready};
  const steps=h("ol",{class:"wbt-steps"},h("li",{},"Turn the amp on."),h("li",{},"Close the NUX app or Mightier Amp, so it lets go of the amp."),h("li",{},"Tap Connect and choose MIGHTY LITE BT MKII (it may show as NUX NGA-3BT)."));
  const help=h("div",{class:"wbt-help"}),warn=h("div",{class:"wbt-help"});
  if(!BT){const framed=typeof FRAMED!=="undefined"&&FRAMED,cp=W.msg();
-  help.append(h("div",{class:"wbt-warn"},h("p",{},framed?"The Claude app can't use Bluetooth. Open HEXTONE's own link instead.":isIOS?"Safari on iPhone can't use Bluetooth, so this tab needs a browser that can. Bluefy is a free one on the App Store: open HEXTONE's link in it and tap Connect. On iOS 26, the WebBLE extension for Safari may work too.":"This browser can't use Bluetooth. Chrome or Edge on a computer or an Android phone can, and so can Bluefy on iPhone."),
+  help.append(h("div",{class:"wbt-warn"},h("p",{},NATIVE?"The HEXTONE app can't connect over Bluetooth yet. To control the amp's own sounds, open HEXTONE's link in Bluefy. To play HEXTONE through the amp, you only need Speaker mode below.":framed?"The Claude app can't use Bluetooth. Open HEXTONE's own link instead.":isIOS?"Safari on iPhone can't use Bluetooth, so this tab needs a browser that can. Bluefy is a free one on the App Store: open HEXTONE's link in it and tap Connect. On iOS 26, the WebBLE extension for Safari may work too.":"This browser can't use Bluetooth. Chrome or Edge on a computer or an Android phone can, and so can Bluefy on iPhone."),
    W.row(W.btn("Copy HEXTONE's link",()=>W.copy(LINK,cp)),isIOS?h("a",{class:"btn",href:"https://apps.apple.com/app/id1492822055",target:"_blank",rel:"noopener"},"Get Bluefy"):""),cp))}
  else if(BT.getAvailability)BT.getAvailability().then(a=>{if(!a)warn.append(h("div",{class:"wbt-warn"},"Bluetooth looks switched off on this device. Turn it on, then tap Connect."))}).catch(()=>{});
  if(!BT)steps.hidden=true;b.append(pill,W.row(go,again,off),help,steps,warn,W.row(demo));
@@ -6399,7 +6399,7 @@ const gateUI=(need,box)=>{need.hidden=NX.ready;box.hidden=!NX.ready};
 /* 2 */F("Speaker mode","Play HEXTONE's own amps and pedals through your Mighty Lite. The amp takes your guitar in, HEXTONE makes the sound, and the amp's speaker plays it. This one needs the USB-C cable between the amp and your phone or computer.",(b,card)=>{
  const flow=h("div",{class:"wbt-flow","aria-label":"Guitar into the amp, clean guitar to HEXTONE, HEXTONE's sound back to the amp's speaker"});["Guitar","Mighty Lite","HEXTONE","Amp speaker"].forEach((t,i)=>{if(i)flow.appendChild(h("i",{},"→"));flow.appendChild(h("span",{class:i===2?"is-hx":""},t))});
  /* step 1 */
- const need=h("div",{class:"wbt-need"},h("span",{},BT?"Connect the amp above and HEXTONE can do this for you. You only need to do it once.":"This browser can't use Bluetooth, so set it up with the steps below. You only need to do it once.")),box=h("div",{class:"wbt-body"}),m=W.msg();let ch=6;
+ const need=h("div",{class:"wbt-need"},h("span",{},BT?"Connect the amp above and HEXTONE can do this for you. You only need to do it once.":(NATIVE?"The HEXTONE app can't use Bluetooth yet":"This browser can't use Bluetooth")+", so set it up with the steps below. You only need to do it once.")),box=h("div",{class:"wbt-body"}),m=W.msg();let ch=6;
  const opts=[];for(let i=0;i<7;i++)opts.push([i,"Use preset "+(i+1)]);const sel=W.select(opts,ch,v=>{ch=+v;note()},"Preset to use for speaker mode"),why=h("p",{class:"wsmall"});
  const note=()=>{why.textContent="This silences the amp's own sound on preset "+(ch+1)+". HEXTONE keeps a copy of what's in it now and puts it back when you turn speaker mode off."};note();
  const on=W.btn("Turn on speaker mode",async()=>{m.textContent="Setting up the amp…";const ok=await NX.speakerOn(ch);const n=(spkGet()||{ch}).ch+1;m.textContent=NX.fake?"Preview only: no real amp was changed.":ok?"Done. Preset "+n+" on the amp is now your speaker preset.":"The amp didn't confirm the change. Tap the button again to retry."},"gold");
