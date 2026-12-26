@@ -1373,6 +1373,38 @@ html.hx-qb #app{padding-bottom:calc(146px + env(safe-area-inset-bottom,0px))}
 .wcmdx{width:100%;padding:11px 12px;border:0;border-radius:10px;cursor:pointer;text-align:left;font:600 14px Manrope,sans-serif;color:#f1f3f8;background:transparent}.wcmdl li.wbest .wcmdx{background:rgba(255,255,255,.08)}.wcmdx:hover{background:rgba(255,255,255,.1)}
 
 #app .wck .wgigx{margin-left:auto;align-self:center}#app .wck span{flex:1 1 auto}#app .warr li>.btn{margin-left:auto}#app .warr li b{flex:1 1 auto}
+/* ===== Bluetooth amp link ===== */
+#app .wbt-status{display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+#app .wbt-status b{display:block;font-size:15px;color:#f1f3f8}#app .wbt-status span{display:block;margin-top:2px;font-size:12.5px;line-height:1.4;color:#a3aabd}
+#app .wbt-led{flex:none;width:12px;height:12px;border-radius:50%;background:#4b5163;box-shadow:0 0 0 4px rgba(75,81,99,.25)}
+#app .wbt-led.on{background:#5ee0a0;box-shadow:0 0 0 4px rgba(94,224,160,.18),0 0 14px rgba(94,224,160,.55)}
+#app .wbt-led.busy{background:#ffc35c;box-shadow:0 0 0 4px rgba(255,195,92,.18);animation:wbtp .8s ease-in-out infinite alternate}#app .wbt-led.bad{background:#ff6f5e;box-shadow:0 0 0 4px rgba(255,111,94,.18)}
+@keyframes wbtp{to{opacity:.35}}@media (prefers-reduced-motion:reduce){#app .wbt-led.busy{animation:none}}
+#app .wbt-steps{margin:0;padding-left:20px;display:grid;gap:3px;font-size:13px;line-height:1.5;color:#c9cedb}
+#app .wbt-help{display:grid;gap:8px}#app .wbt-help:empty{display:none}
+#app .wbt-warn{display:grid;gap:9px;padding:12px 13px;border-radius:13px;font-size:13px;line-height:1.5;color:#e9edf6;background:rgba(255,195,92,.07);box-shadow:inset 0 0 0 1px rgba(255,195,92,.32)}#app .wbt-warn p{margin:0}
+#app .wbt-need{padding:12px 14px;border-radius:13px;font-size:13px;line-height:1.5;color:#a3aabd;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+#app .wbt-need[hidden],#app .wbt-body[hidden]{display:none}
+#app .wbt-lnk{padding:0;border:0;background:none;cursor:pointer;font:inherit;color:#ffcf7a;text-decoration:underline;text-underline-offset:3px}
+#app .wbt-body{display:grid;gap:11px}
+#app .wbt-presets{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#app .wbt-pre{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-height:64px;padding:9px 2px;border:0;border-radius:12px;cursor:pointer;color:#e9edf6;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+#app .wbt-pre b{font:400 17px/1 Michroma,sans-serif}#app .wbt-pre span{max-width:100%;font-size:10px;line-height:1.2;color:#9aa1b3;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#app .wbt-pre[aria-pressed=true]{background:#dfe6f7;color:#0b0d14}#app .wbt-pre[aria-pressed=true] span{color:#3b4152}
+#app .wbt-blk{position:relative;display:grid;gap:9px;padding:12px 12px 12px 17px;border-radius:14px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+#app .wbt-blk::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:var(--c);transition:opacity .15s}
+#app .wbt-blk.is-off::before{opacity:.25}#app .wbt-blk.is-off .wbt-ps{opacity:.45}
+#app .wbt-bh{display:flex;align-items:center;gap:10px}#app .wbt-bh b{flex:1;font-size:14.5px;color:#f1f3f8}
+#app .wbt-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--c)}#app .is-off .wbt-dot{opacity:.3}
+#app .wbt-sw{min-width:64px;min-height:36px;padding:6px 14px;border:0;border-radius:999px;cursor:pointer;font:700 12.5px Manrope,system-ui,sans-serif;color:#cfd4e2;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+#app .wbt-sw[aria-pressed=true]{color:#0b0d14;background:var(--c);box-shadow:none}
+#app .wbt-ps{display:grid;gap:7px}#app .wbt-swp{display:grid;gap:6px}#app .wbt-swp>span{font-size:12.5px;color:#a9afc0}
+#app .wbt-map li{justify-content:space-between}#app .wbt-map li span{color:#a3aabd}#app .wbt-map li b{color:#f1f3f8}
+#app .wbt-tips{margin:0;padding-left:18px;display:grid;gap:7px;font-size:13px;line-height:1.5;color:#c9cedb}
+#app .wbt-note{opacity:.8}
+#app .toptabs .tab.on svg{color:#0b0d14!important}
+#app .wbt-steps[hidden]{display:none}
+#app .wbody a.btn{text-decoration:none}
 </style>
 </head>
 <body>
@@ -6110,6 +6142,265 @@ setTimeout(()=>{menuBtn();qb();document.querySelectorAll(".view").forEach(v=>new
 /* 8 */F("All tabs menu","With so many tabs, the All button at the start of the top strip shows every tab at once, so you can jump straight to any of them.",b=>{b.append(W.row(W.btn("Show all tabs",openMenu,"gold")),W.seg([["1","Show the All button"],["0","Hide it"]],U.menu?"1":"0",v=>{U.menu=v==="1";save();menuBtn()},"All button"))});
 /* 9 */F("Interface sounds","A soft tick when you tap a button, and a tiny buzz on phones that support it, so you know every tap landed.",b=>{b.append(W.seg([["1","Ticks on"],["0","Off"]],U.sounds?"1":"0",v=>{U.sounds=v==="1";save()},"Sounds"),W.msg("Ticks never end up in your recordings."))});
 /* 10 */F("Layout","On wider screens like an iPad or a laptop, show the tools in columns. Focus mode hides the tuner and meter bar at the top while you practise.",b=>{b.append(W.seg([["auto","Columns on wide screens"],["off","Always one column"]],U.cols,v=>{U.cols=v;save();applyClasses()},"Columns"),W.seg([["0","Show the top bar"],["1","Focus mode"]],U.focus?"1":"0",v=>{U.focus=v==="1";save();applyClasses()},"Top bar"))});
+})();</script>
+<script>/* HEXTONE Bluetooth tab: controls the NUX Mighty Lite BT MkII's own sounds over Bluetooth.
+The amp's Bluetooth messages, model lists and control numbers come from Mightier Amp,
+the open-source app for NUX Mighty amps: https://github.com/tuntorius/mightier_amp
+Mightier Amp's licence:
+
+MIT License
+
+Copyright (c) 2020-2021 Dian Iliev (Tuntorius)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+NUX and Mighty are trademarks of Cherub Technology. */
+(function(){const W=window.HXW,h=W.h,F=(t,d,b)=>W.F("bt",t,d,b);
+const NUXD={slots:[["Gate",5,5,[["Noise Gate",1,[["Sensitivity",43,49,50,"p"],["Decay",44,50,50,"p"]]]]],["EFX",2,2,[["Distortion+",1,[["Output",17,20,75,"p"],["Sensitivity",18,21,80,"p"]]],["RC Boost",2,[["Volume",18,21,40,"p"],["Gain",17,20,35,"p"],["Bass",19,22,35,"p"],["Treble",20,23,70,"p"]]],["AC Boost",3,[["Volume",18,21,40,"p"],["Gain",17,20,60,"p"],["Bass",19,22,35,"p"],["Treble",20,23,50,"p"]]],["Dist One",4,[["Level",17,20,50,"p"],["Drive",19,22,40,"p"],["Tone",18,21,55,"p"]]],["T Screamer",5,[["Level",19,22,55,"p"],["Drive",17,20,60,"p"],["Tone",18,21,60,"p"]]],["Blues Drive",6,[["Level",17,20,40,"p"],["Gain",19,22,65,"p"],["Tone",18,21,50,"p"]]],["Morning Drive",7,[["Volume",17,20,50,"p"],["Drive",18,21,70,"p"],["Tone",19,22,65,"p"]]],["Eat Dist",8,[["Volume",19,22,60,"p"],["Distortion",17,20,65,"p"],["Filter",18,21,70,"p"]]],["Red Dirt",9,[["Level",19,22,50,"p"],["Drive",17,20,65,"p"],["Tone",18,21,50,"p"]]],["Crunch",10,[["Volume",17,20,25,"p"],["Gain",19,22,45,"p"],["Tone",18,21,50,"p"]]],["Muff Fuzz",11,[["Volume",17,20,40,"p"],["Sustain",19,22,40,"p"],["Tone",18,21,50,"p"]]],["Katana",12,[["Volume",18,21,45,"p"],["Boost",17,20,0,"bo"]]],["ST Singer",13,[["Volume",17,20,50,"p"],["Gain",18,21,50,"p"],["Filter",19,22,40,"p"]]],["Rose Comp",14,[["Sustain",17,20,50,"p"],["Level",18,21,50,"p"]]],["K Comp",15,[["Sustain",17,15,50,"p"],["Level",18,16,50,"p"],["Clipping",19,22,50,"p"]]],["Touch Wah",16,[["Type",17,0,0,"tw"],["Wow",18,0,60,"p"],["Sense",19,0,27,"p"]]],["Tremolo",17,[["Rate",17,20,70,"p"],["Depth",18,21,15,"p"]]],["U-Vibe",18,[["Rate",17,20,50,"p"],["Depth",18,21,80,"p"],["Mode",19,22,0,"vm"]]],["PH 100",19,[["Intensity",17,20,60,"p"],["Rate",18,21,39,"p"]]]]],["Amp",3,3,[["Jazz Clean",1,[["Gain",23,27,65,"p"],["Master",24,28,70,"p"],["Bass",25,29,50,"p"],["Middle",26,30,65,"p"],["Treble",27,31,55,"p"],["Bright",28,32,1,"br"]],{"c":1,"g":"Guitar"}],["Deluxe Rvb",2,[["Gain",23,27,65,"p"],["Master",24,28,80,"p"],["Bass",25,29,50,"p"],["Middle",26,30,70,"p"],["Treble",27,31,60,"p"]],{"c":2}],["Bass Mate",3,[["Gain",23,27,60,"p"],["Master",24,28,85,"p"],["Bass",25,29,60,"p"],["Middle",26,30,70,"p"],["Treble",27,31,55,"p"],["Presence",28,32,100,"p"]],{"c":17,"g":"Bass"}],["Tweedy",4,[["Gain",23,27,78,"p"],["Master",24,28,80,"p"],["Tone",28,32,68,"p"]],{"c":2,"g":"Guitar"}],["Twin Reverb",5,[["Gain",23,27,50,"p"],["Master",24,28,50,"p"],["Bass",25,29,50,"p"],["Middle",26,30,50,"p"],["Treble",27,31,50,"p"],["Bright",28,32,1,"br"]],{"c":3}],["Hiwire",6,[["Gain",23,27,50,"p"],["Master",24,28,76,"p"],["Bass",25,29,75,"p"],["Middle",26,30,62,"p"],["Treble",27,31,50,"p"],["Presence",28,32,54,"p"]],{"c":4}],["Cali Crunch",7,[["Gain",23,27,60,"p"],["Master",24,28,92,"p"],["Bass",25,29,42,"p"],["Middle",26,30,59,"p"],["Treble",27,31,66,"p"],["Presence",28,32,49,"p"]],{"c":5}],["Class A15",8,[["Gain",23,27,50,"p"],["Master",24,28,50,"p"],["Bass",25,29,50,"p"],["Treble",27,31,50,"p"],["Cut",28,32,50,"p"]],{"c":6}],["Class A30",9,[["Gain",23,27,50,"p"],["Master",24,28,80,"p"],["Bass",25,29,60,"p"],["Treble",27,31,60,"p"],["Cut",28,32,40,"p"]],{"c":18}],["Plexi 100",10,[["Gain",23,27,71,"p"],["Master",24,28,66,"p"],["Bass",25,29,60,"p"],["Middle",26,30,62,"p"],["Treble",27,31,53,"p"],["Presence",28,32,67,"p"]],{"c":7}],["Plexi 45",11,[["Gain",23,27,26,"p"],["Master",24,28,53,"p"],["Bass",25,29,60,"p"],["Middle",26,30,62,"p"],["Treble",27,31,53,"p"],["Presence",28,32,67,"p"]],{"c":7}],["Brit 800",12,[["Gain",23,27,44,"p"],["Master",24,28,81,"p"],["Bass",25,29,35,"p"],["Middle",26,30,71,"p"],["Treble",27,31,52,"p"],["Presence",28,32,58,"p"]],{"c":9}],["1987x50",13,[["Gain",23,27,44,"p"],["Master",24,28,81,"p"],["Bass",25,29,35,"p"],["Middle",26,30,71,"p"],["Treble",27,31,52,"p"],["Presence",28,32,58,"p"]],{"c":10}],["Slo 100",14,[["Gain",23,27,44,"p"],["Master",24,28,81,"p"],["Bass",25,29,35,"p"],["Middle",26,30,71,"p"],["Treble",27,31,52,"p"],["Presence",28,32,58,"p"]],{"c":11}],["Fireman HBE",15,[["Gain",23,27,70,"p"],["Master",24,28,77,"p"],["Bass",25,29,55,"p"],["Middle",26,30,65,"p"],["Treble",27,31,60,"p"],["Presence",28,32,70,"p"]],{"c":12}],["Dual Rect",16,[["Gain",23,27,60,"p"],["Master",24,28,70,"p"],["Bass",25,29,55,"p"],["Middle",26,30,65,"p"],["Treble",27,31,50,"p"],["Presence",28,32,65,"p"]],{"c":13}],["DIE VH4",17,[["Gain",23,27,68,"p"],["Master",24,28,72,"p"],["Bass",25,29,41,"p"],["Middle",26,30,64,"p"],["Treble",27,31,55,"p"],["Presence",28,32,51,"p"]],{"c":14}],["Vibro King",18,[["Gain",23,27,50,"p"],["Master",24,28,50,"p"],["Bass",25,29,50,"p"],["Middle",26,30,50,"p"],["Treble",27,31,50,"p"],["Bright",28,32,1,"br"]],{"c":24}],["Budda",19,[["Gain",23,27,50,"p"],["Master",24,28,50,"p"],["Bass",25,29,50,"p"],["Middle",26,30,50,"p"],["Treble",27,31,50,"p"],["Cut",28,32,50,"p"]],{"c":21}],["Mr. Z38",20,[["Gain",23,27,44,"p"],["Master",24,28,81,"p"],["Bass",25,29,35,"p"],["Middle",26,30,71,"p"],["Treble",27,31,52,"p"],["Cut",28,32,58,"p"]],{"c":22}],["Super Rvb",21,[["Gain",23,27,65,"p"],["Master",24,28,70,"p"],["Bass",25,29,50,"p"],["Middle",26,30,65,"p"],["Treble",27,31,55,"p"],["Bright",28,32,1,"br"]],{"c":23}],["Brit Blues",22,[["Gain",23,27,50,"p"],["Master",24,28,50,"p"],["Bass",25,29,50,"p"],["Middle",26,30,50,"p"],["Treble",27,31,50,"p"],["Presence",28,32,50,"p"]],{"c":7}],["Match D30",23,[["Gain",23,27,50,"p"],["Master",24,28,50,"p"],["Bass",25,29,50,"p"],["Treble",27,31,50,"p"],["Cut",28,32,50,"p"]],{"c":15}],["Brit 2000",24,[["Gain",23,27,50,"p"],["Master",24,28,50,"p"],["Bass",25,29,50,"p"],["Middle",26,30,50,"p"],["Treble",27,31,50,"p"],["Presence",28,32,50,"p"]],{"c":9}],["Uber HiGain",25,[["Gain",23,27,50,"p"],["Master",24,28,50,"p"],["Bass",25,29,50,"p"],["Middle",26,30,50,"p"],["Treble",27,31,50,"p"],["Presence",28,32,50,"p"]],{"c":16}],["AGL",26,[["Gain",23,27,61,"p"],["Master",24,28,89,"p"],["Bass",25,29,72,"p"],["Mid Freq",28,32,63,"p"],["Middle",26,30,50,"p"],["Treble",27,31,63,"p"]],{"c":25,"g":"Bass"}],["MLD",27,[["Gain",23,27,70,"p"],["Master",24,28,91,"p"],["Bass",25,29,59,"p"],["Mid Freq",28,32,63,"p"],["Middle",26,30,50,"p"],["Treble",27,31,61,"p"]],{"c":31}],["Optima Air",28,[["Gain",23,27,72,"p"],["Master",24,28,100,"p"],["Bass",25,29,50,"p"],["Middle",26,30,50,"p"],["Treble",27,31,50,"p"]],{"c":33,"g":"Acoustic"}],["Stageman",29,[["Gain",23,27,60,"p"],["Master",24,28,90,"p"],["Bass",25,29,50,"p"],["Middle",26,30,50,"p"],["Treble",27,31,50,"p"]],{"c":34}]]],["Cab",9,9,[["JZ120",1,0,{"g":"Electric IR"}],["DR112",2,0],["TR212",3,0],["HIWIRE412",4,0],["CALI 112",5,0],["A112",6,0],["GB412",7,0],["M1960AX",8,0],["M1960AV",9,0],["M1960TV",10,0],["SLO412",11,0],["FIREMAN 412",12,0],["RECT 412",13,0],["DIE412",14,0],["MATCH212",15,0],["UBER412",16,0],["BS410",17,0],["A212",18,0],["M1960AHW",19,0],["M1936",20,0],["BUDDA112",21,0],["Z212",22,0],["SUPERVERB410",23,0],["VIBROKING310",24,0],["AGL_DB810",25,0,{"g":"Bass IR"}],["AMP_SV212",26,0],["AMP_SV410",27,0],["AMP_SV810",28,0],["BASSGUY410",29,0],["EDEN410",30,0],["MKB410",31,0],["G-HBIRD",32,0,{"g":"Acoustic IR"}],["G-J15",33,0],["M-D45",34,0],["User IR 1",35,0,{"g":"User IRs"}],["User IR 2",36,0],["User IR 3",37,0],["User IR 4",38,0],["User IR 5",39,0],["User IR 6",40,0],["User IR 7",41,0],["User IR 8",42,0],["User IR 9",43,0],["User IR 10",44,0],["User IR 11",45,0],["User IR 12",46,0],["User IR 13",47,0],["User IR 14",48,0],["User IR 15",49,0],["User IR 16",50,0],["User IR 17",51,0],["User IR 18",52,0],["User IR 19",53,0],["User IR 20",54,0]]],["Mod",6,6,[["CE-1",1,[["Rate",49,56,39,"p"],["Depth",48,55,60,"p"],["Intensity",47,54,32,"p"]]],["CE-2",2,[["Rate",47,54,50,"p"],["Depth",48,55,50,"p"]]],["ST Chorus",3,[["Rate",49,56,60,"p"],["Width",48,55,36,"p"],["Intensity",47,54,74,"p"]]],["Vibrato",4,[["Rate",47,54,56,"p"],["Depth",48,55,68,"p"]]],["Flanger",5,[["Rate",48,55,59,"p"],["Width",49,56,63,"p"],["Level",47,54,59,"p"],["Feedback",50,57,63,"p"]]],["Phase 90",6,[["Speed",47,54,60,"p"]]],["Phase 100",7,[["Speed",48,55,39,"p"],["Intensity",47,54,60,"p"]]],["S.C.F.",8,[["Speed",47,54,60,"p"],["Width",48,55,70,"p"],["Intensity",50,57,60,"p"],["Mode",49,56,1,"sc"]]],["U-Vibe",9,[["Rate",47,54,50,"p"],["Depth",48,55,80,"p"],["Mode",49,56,0,"vm"]]],["Tremolo",10,[["Rate",47,54,70,"p"],["Depth",48,55,15,"p"]]],["SCH-1",11,[["Rate",47,54,30,"p"],["Depth",48,55,70,"p"],["Tone",49,56,60,"p"]]]]],["Delay",7,7,[["Analog",1,[["Time",53,61,50,"ta"],["Repeat",54,62,50,"p"],["Mix",55,63,50,"p"]]],["Digital",2,[["Time",53,61,50,"ta"],["Repeat",54,62,50,"p"],["Mix",55,63,50,"p"]]],["Modulation",3,[["Time",53,61,49,"tm"],["Repeat",54,62,48,"p"],["Mix",55,63,68,"p"],["Mod",56,64,68,"p"]]],["Tape Echo",4,[["Time",53,61,61,"te"],["Repeat",54,62,56,"p"],["Mix",55,63,43,"p"]]],["Phi Delay",5,[["Time",53,61,50,"t"],["Repeat",54,62,50,"p"],["Mix",55,63,45,"p"]]]]],["Reverb",8,8,[["Room",1,[["Decay",61,70,50,"p"],["Level",62,71,50,"p"],["Tone",63,72,50,"p"]]],["Hall",2,[["Decay",61,70,50,"p"],["Level",62,71,50,"p"],["Tone",63,72,50,"p"]]],["Plate",3,[["Level",62,71,50,"p"],["Decay",61,70,50,"p"]]],["Spring",4,[["Level",62,71,50,"p"],["Decay",61,70,32,"p"]]],["Damp",5,[["Decay",61,70,50,"p"],["Level",62,71,50,"p"]]]]]],cabp:[["Level",68,78,50,"db"],["Low Cut",69,79,0,"lf"],["High Cut",70,80,100,"hf"]],drums:[["Rock",[["Standard",0],["Swing Rock",1],["Power Beat",2],["Smooth",3],["Mega Drive",4],["Hard Rock",5],["Boogie",6]]],["Country",[["Walk Line",7],["Blue Grass",8],["Country",9],["Waltz",10],["Train",11],["Country Rock",12],["Slowly",13]]],["Blues",[["Slow Blues",14],["Chicago",15],["R&B",16],["Blues Rock",17],["Road Train",18],["Shuffle",19]]],["Metal",[["2X Bass",20],["Close Beat",21],["Heavy Bass",22],["Fast",23],["Holy Case",24],["Open Hat",25],["Epic",26]]],["Funk",[["Bounce",27],["East Coast",28],["New Mann",29],["R&B Funk",30],["80s Funk",31],["Soul",32],["Uncle Jam",33]]],["Jazz",[["Blues Jazz",34],["Classic 1",35],["Classic 2",36],["Easy Jazz",37],["Fast",38],["Walking",39],["Smooth",40]]],["Ballad",[["Bluesy",41],["Grooves",42],["Ballad Rock",43],["Slow Rock",44],["Tutorial",45],["R&B Ballad",46],["Gospel",47]]],["Pop",[["Beach Side",48],["Big City",49],["Funky Pop",50],["Modern",51],["School Pop",52],["Motown",53],["Resistor",54]]],["Reggae",[["Sheriff",55],["Santeria",56],["Reggae 3",57],["Reggae 4",58],["Reggae 5",59],["Reggae 6",60],["Reggae 7",61]]],["Electronic",[["Electronic 1",62],["Electronic 2",63],["Electronic 3",64],["Elec-EDM",65],["Elec-Tech",66]]]]};
+W.tab("bt","Bluetooth",'<path d="M6.5 6.5l11 11L12 23V1l5.5 5.5-11 11"/>',"Connect to your Mighty Lite BT MkII over Bluetooth and play the amp's own sounds from HEXTONE: amps, cabs, pedals, presets, drums and USB audio, with no cable to your phone.");
+const SVC="03b80e5a-ede8-4b33-a751-6ce34ec4c700",CHR="7772e5db-3868-4112-a1a9-f2669d106bf3",LINK="https://adjj2019-bit.github.io/Hextone/#bt";
+const LABEL=["Noise gate","Drive and EFX","Amp","Cab","Modulation","Delay","Reverb"],COL=["#9aa6b8","#ffb35c","#ff6f5e","#d2ad79","#62c7ff","#7fe3b6","#b893ff"];
+const HEADSLOT={5:0,2:1,3:2,9:3,6:4,7:5,8:6};
+const SWL={br:["Off","On"],bo:["Off","On"],vm:["Chorus","Vibrato"],sc:["Chorus","P.M.","Flanger"],tw:["Cry","VX","Full","Talk"]};
+const TT={t:[.07972789115646259,.16124716553287982,.5031292517006802,.7398412698412699,.9902292],ta:[.0402708333333333,.1602916666666667,.2803125,.3307291666666667,.4007708333333333],tm:[.01825,.198292,.5982083,1.0399583,1.1918125],te:[.0533125,.1883125,.3980416666666667,.4881458333333333,.5459375]};
+const p2t=(f,p)=>{const T=TT[f],x=Math.max(0,Math.min(100,p))/25,lo=Math.floor(x),hi=Math.ceil(x),w=x-lo;return T[lo]*(1-w)+T[hi]*w};
+const t2p=(f,t)=>{const T=TT[f];if(t<=T[0])return 0;for(let k=1;k<5;k++)if(t<T[k])return 25*(k-1)+25*(t-T[k-1])/(T[k]-T[k-1]);return 100};
+const fmtv=(f,v)=>{if(f==="db"){const d=v/100*24-12;return (d>=0?"+":"")+d.toFixed(1)+" dB"}if(f==="lf")return Math.round(20+v/100*280)+" Hz";if(f==="hf")return (Math.pow(10,Math.log10(5000)+(Math.log10(20000)-Math.log10(5000))*v/100)/1000).toFixed(1)+" kHz";if(TT[f])return Math.round(p2t(f,v)*1000)+" ms";if(f==="bpm")return Math.round(v)+" bpm";return String(Math.round(v))};
+const fxList=slot=>NUXD.slots[slot][3];
+const params=(slot,i)=>{const e=fxList(slot)[i]||fxList(slot)[0];return e[2]===0?NUXD.cabp:e[2]};
+const pre=W.load("bt",{});pre.match=pre.match!==false;pre.usb=Object.assign({mode:1,loop:false,dw:50,rec:50,play:50},pre.usb||{});pre.drums=Object.assign({on:false,style:0,level:50,tempo:100,b:50,m:50,t:50},pre.drums||{});
+const savePre=()=>W.store("bt",pre);
+const tc=s=>String(s).toLowerCase().replace(/(^|[\s-])(\w)/g,(m,a,c)=>a+c.toUpperCase());
+/* ---------- talking to the amp: Bluetooth MIDI, the same messages the NUX app sends ---------- */
+const NX={dev:null,chr:null,fake:null,state:"idle",note:"",ready:false,cur:0,raw:[],done:[],pieces:[],sel:[],on:[],vals:[],master:[],ir:{},irSeen:{},subs:new Set(),q:[],busy:false,log:[],rxLog:[],curFinal:false,lastCur:null,manual:false,tries:0,name:"",sx:{sx:null}};
+window.HXNUX=NX;
+const emit=w=>NX.subs.forEach(f=>{try{f(w)}catch(e){}});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const waitFor=async(test,ms)=>{const t0=Date.now();while(Date.now()-t0<ms){if(test())return true;await sleep(25)}return test()};
+const cc=(n,v)=>[0x80,0x80,0xB0,n&127,Math.max(0,Math.min(127,Math.round(v)))];
+const pc=n=>[0x80,0x80,0xC0,n&127];
+const syx=(type,dir,data)=>[0x80,0x80,0xF0,0x43,0x58,0x70,type,dir].concat(data||[],[0x80,0xF7]);
+const wr=(b,alt)=>{if(NX.fake)return NX.fake.rx(b);const c=NX.chr,u=new Uint8Array(b);if(!alt&&c.writeValueWithoutResponse)return c.writeValueWithoutResponse(u);return c.writeValue?c.writeValue(u):c.writeValueWithResponse(u)};
+const send=b=>{if(!NX.chr&&!NX.fake)return;if(b[2]===0xB0)NX.q=NX.q.filter(x=>!(x[2]===0xB0&&x[3]===b[3]));NX.q.push(b);pump()};
+const pump=async()=>{if(NX.busy)return;NX.busy=true;try{while(NX.q.length&&(NX.chr||NX.fake)){const b=NX.q.shift();NX.log.push(b);if(NX.log.length>600)NX.log.splice(0,200);try{await wr(b)}catch(e){await sleep(40);try{await wr(b,true)}catch(e2){}}}}finally{NX.busy=false}};
+/* split one Bluetooth MIDI packet into MIDI messages (handles timestamps, running status and long SysEx) */
+const parse=p=>{const out=[],st=NX.sx;if(p.length<2||!(p[0]&0x80))return out;let i=1,run=0;
+ if(st.sx){while(i<p.length){const c=p[i];if(c<0x80){st.sx.push(c);i++;continue}if(p[i+1]===0xF7){st.sx.push(0xF7);out.push(st.sx);i+=2}st.sx=null;break}if(st.sx)return out}
+ while(i<p.length){let c=p[i];
+  if(c&0x80){i++;if(i>=p.length)break;c=p[i];
+   if(c&0x80){i++;
+    if(c===0xF0){const sx=[0xF0];let end=false,bad=false;while(i<p.length){const d=p[i];if(d<0x80){sx.push(d);i++;continue}if(p[i+1]===0xF7){sx.push(0xF7);i+=2;end=true}else bad=true;break}
+     if(end)out.push(sx);else if(!bad)st.sx=sx;else break;run=0;continue}
+    if(c===0xF7||c>=0xF8)continue;run=c}}
+  if(!run){i++;continue}
+  const n=(run&0xE0)===0xC0?1:2;if(i+n>p.length)break;let ok=true;const m=[run];for(let k=0;k<n;k++){if(p[i+k]&0x80){ok=false;break}m.push(p[i+k])}
+  if(!ok)continue;i+=n;out.push(m)}
+ return out};
+const packet=bytes=>{const p=Array.from(bytes);NX.rxLog.push(p);if(NX.rxLog.length>300)NX.rxLog.splice(0,100);parse(p).forEach(handle)};
+NX.packet=packet;NX.parse=parse;
+/* read a preset's raw data into the controls */
+const decode=ch=>{const r=NX.raw[ch];if(!r)return;NX.sel[ch]=NX.sel[ch]||[];NX.on[ch]=NX.on[ch]||[];NX.vals[ch]=NX.vals[ch]||[];
+ NUXD.slots.forEach((s,slot)=>{const list=s[3],v=r[s[2]]||0,nux=(v&~0x40)&0x7f;let i=list.findIndex(e=>e[1]===nux);const found=i>=0;if(!found)i=0;
+  NX.sel[ch][slot]=i;NX.on[ch][slot]=found&&(v&0x40)===0;NX.vals[ch][slot]=NX.vals[ch][slot]||[];
+  if(found){const old=NX.vals[ch][slot][i];NX.vals[ch][slot][i]=params(slot,i).map((p,k)=>p[2]>0&&r.length>p[2]?r[p[2]]:(old?old[k]:p[3]))}});
+ NX.master[ch]=r.length>84?r[84]:50};
+NX.valsOf=(ch,slot,i)=>{NX.vals[ch]=NX.vals[ch]||[];NX.vals[ch][slot]=NX.vals[ch][slot]||[];return NX.vals[ch][slot][i]||(NX.vals[ch][slot][i]=params(slot,i).map(p=>p[3]))};
+const onCC=(n,v)=>{const c=NX.cur;
+ if(n===73){NX.master[c]=v;emit("master");return}
+ if(n===77){pre.drums.on=v>0;emit("drums");return}if(n===78){pre.drums.style=v;emit("drums");return}if(n===79){pre.drums.level=v;emit("drums");return}
+ if(n===104||n===105||n===106){pre.drums["bmt"[n-104]]=v;emit("drums");return}
+ if(n===83||(n>=112&&n<=115))return;
+ if(!NX.sel[c])return;
+ if(HEADSLOT[n]!=null){const slot=HEADSLOT[n],i=fxList(slot).findIndex(e=>e[1]===(v&0x3f));if(i>=0)NX.sel[c][slot]=i;NX.on[c][slot]=(v&0xC0)===0;emit("slot");return}
+ for(let slot=0;slot<7;slot++){const i=NX.sel[c][slot]|0,k=params(slot,i).findIndex(p=>p[1]===n);if(k>=0){NX.valsOf(c,slot,i)[k]=v;emit("param");return}}};
+const irName=msg=>{const d=msg.slice(5,-1).concat([0x80,0xF7]);if(d.length<=8)return;const index=d[1],has=d[d.length-3]!==0;let end=0;
+ for(let i=8;i<d.length-1;i++){if(d[i]===0&&d[i+1]===0){end=i;break}}if(end<8)end=d.length-3;let name="";
+ if(has){const enc=d.slice(8,end),dec=[];for(let i=0;i<enc.length;i++){if(i%3===0)dec.push((enc[i]&1)<<6);else if(i%3===1)dec[dec.length-1]|=enc[i]>>1;else dec.push(enc[i])}name=String.fromCharCode.apply(null,dec.filter(x=>x>=32&&x<127)).trim()}
+ NX.ir[index+1]=has?(name||"Loaded"):"";NX.irSeen[index+1]=true;emit("ir")};
+const handle=m=>{const s=m[0];
+ if((s&0xF0)===0xB0){onCC(m[1],m[2]);return}
+ if((s&0xF0)===0xC0){if(m[1]<7&&NX.ready){NX.cur=m[1];decode(m[1]);emit("all")}return}
+ if(s!==0xF0||m[1]!==0x43||m[2]!==0x58||m[3]!==0x70)return;const t=m[4];
+ if(t===0x0B){const ch=m[6],pb=m[7],total=pb>>4,part=pb&15,pay=m.slice(8,m.length-1);if(ch>6||!total||part>=total)return;
+  if(part===0||!NX.pieces[ch]||NX.pieces[ch].length!==total)NX.pieces[ch]=new Array(total).fill(null);NX.pieces[ch][part]=pay;
+  if(NX.pieces[ch].every(Boolean)){NX.raw[ch]=[].concat.apply([],NX.pieces[ch]);NX.pieces[ch]=null;NX.done[ch]=true;decode(ch);if(NX.ready)emit("all")}return}
+ if(t===0x0C){const ch=m[6];if(ch<7){NX.lastCur=ch;if(m[7]===0x32){NX.cur=ch;NX.curFinal=true;if(NX.ready){decode(ch);emit("all")}}}return}
+ if(t===0x09){irName(m);return}
+ if(t===0x14){const d=m.slice(5);if(d.length>19){const u=pre.usb;u.mode=d[18]&7;u.loop=!!(d[18]&0x10);u.rec=d[16];u.play=d[17];u.dw=d[19];NX.usbSeen=true;savePre();emit("usb")}return}
+ if(t===0x19){const d=m.slice(5);if(d[0]===2&&d.length>=9){const x=pre.drums;x.on=d[1]!==0;x.style=d[2];x.level=d[3];x.b=d[4];x.m=d[5];x.t=d[6];x.tempo=d[8]+(d[7]<<7);savePre();emit("drums")}return}
+ if(t===0x7E){const d=m.slice(5);if(d[0]===2&&d[1]===0x19)send(syx(0x19,2,[]))}};
+/* connecting */
+const BT=navigator.bluetooth||navigator.webble||null;
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const live=()=>!!(NX.chr||NX.fake)&&NX.state!=="idle"&&NX.state!=="lost";
+const readAll=async()=>{NX.state="reading";NX.ready=false;NX.raw=[];NX.done=[];NX.pieces=[];NX.sel=[];NX.on=[];NX.vals=[];NX.curFinal=false;NX.lastCur=null;NX.sx.sx=null;emit("all");
+ await sleep(NX.fake?120:1000);
+ for(let ch=0;ch<7;ch++){if(!live())return;NX.note="Reading the amp's preset "+(ch+1)+" of 7…";emit("status");
+  for(let a=0;a<3&&!NX.done[ch]&&live();a++){send(syx(0x0B,2,[ch]));await waitFor(()=>NX.done[ch],a?3000:2200)}}
+ if(!live())return;NX.note="Finding the current preset…";emit("status");
+ for(let a=0;a<2&&!NX.curFinal&&live();a++){send(syx(0x0C,2,[]));await waitFor(()=>NX.curFinal,1800)}
+ if(!NX.curFinal&&NX.lastCur!=null)NX.cur=NX.lastCur;
+ if(!live())return;
+ if(!NX.done.some(Boolean)){NX.state="idle";NX.note="The amp didn't answer. Check it's a Mighty Lite BT MkII and that no other app is connected to it, then try again.";try{NX.manual=true;if(NX.dev&&NX.dev.gatt)NX.dev.gatt.disconnect()}catch(e){}NX.chr=null;emit("all");return}
+ for(let ch=0;ch<7;ch++)if(!NX.done[ch]){NX.raw[ch]=NX.raw.find(Boolean).slice();decode(ch)}
+ NX.state="ready";NX.ready=true;decode(NX.cur);NX.note=NX.fake?"Nothing is sent anywhere. Connect your amp to hear it.":NX.name+".";emit("all");
+ for(let i=0;i<20&&live();i++){send(syx(0x09,2,[34+i]));await waitFor(()=>NX.irSeen[35+i],1200)}
+ if(live())send(syx(0x14,2,[]))};
+const gone=()=>{const was=NX.state;NX.chr=null;NX.q=[];NX.ready=false;
+ if(NX.manual||NX.fake){if(!NX.fake){NX.state="idle";NX.note="Disconnected.";emit("all")}return}
+ NX.state="lost";NX.note="Lost the connection to "+NX.name+".";emit("all");
+ if(was!=="idle"&&NX.tries<2&&NX.dev){NX.tries++;NX.note="Lost the connection. Reconnecting…";emit("status");setTimeout(()=>{if(!NX.chr&&!NX.manual&&NX.state==="lost")attach(NX.dev,true)},1500)}};
+const attach=async(dev,auto)=>{NX.fake=null;NX.dev=dev;NX.name=dev.name||"your amp";NX.manual=false;if(!auto)NX.tries=0;NX.state="connecting";NX.ready=false;NX.note="Connecting to "+NX.name+"…";emit("all");
+ if(!dev.__hx){dev.__hx=1;dev.addEventListener("gattserverdisconnected",gone)}
+ try{const g=await dev.gatt.connect(),sv=await g.getPrimaryService(SVC),c=await sv.getCharacteristic(CHR);
+  if(!c.__hx){c.__hx=1;c.addEventListener("characteristicvaluechanged",ev=>{const v=ev.target.value;packet(new Uint8Array(v.buffer,v.byteOffset,v.byteLength))})}
+  await c.startNotifications();NX.chr=c}
+ catch(e){NX.chr=null;NX.state="idle";NX.note="Couldn't connect"+(e&&e.message?": "+e.message:"")+". Make sure the NUX app isn't connected to the amp, then try again.";emit("all");return}
+ await readAll()};
+NX.kind=n=>/NGA-3BT|LITE BT MK ?II/i.test(n||"")?"mk2":/MIGHTY LITE/i.test(n||"")?"mk1":"other";
+NX.connect=async()=>{if(!BT){emit("status");return}let dev;
+ try{dev=await BT.requestDevice({filters:[{namePrefix:"NUX"},{namePrefix:"MIGHTY"},{services:[SVC]}],optionalServices:[SVC]})}
+ catch(e){NX.note=e&&e.name==="NotFoundError"?"No amp chosen. Turn the amp on, close the NUX app, then tap Connect again.":e&&e.name==="SecurityError"?"This page isn't allowed to use Bluetooth here. Open HEXTONE in its own browser tab.":"Bluetooth didn't start"+(e&&e.message?": "+e.message:"")+".";emit("status");return}
+ await attach(dev)};
+NX.disconnect=()=>{NX.manual=true;NX.q=[];if(NX.fake){NX.fake=null;NX.state="idle";NX.ready=false;NX.note="Preview closed.";emit("all");return}try{if(NX.dev&&NX.dev.gatt)NX.dev.gatt.disconnect()}catch(e){}NX.chr=null;NX.state="idle";NX.ready=false;NX.note="Disconnected.";emit("all")};
+NX.reconnect=()=>{if(NX.dev)attach(NX.dev)};
+/* actions */
+const sendFx=slot=>{const c=NX.cur,i=NX.sel[c][slot]|0,on=!!NX.on[c][slot];send(cc(NUXD.slots[slot][1],fxList(slot)[i][1]|(on?0:0x40)));const vs=NX.valsOf(c,slot,i);params(slot,i).forEach((p,k)=>send(cc(p[1],vs[k])))};
+NX.setPreset=ch=>{if(!NX.ready)return;NX.cur=ch;send(pc(ch));decode(ch);emit("all")};
+NX.setOn=(slot,on)=>{if(!NX.ready)return;const c=NX.cur,i=NX.sel[c][slot]|0;NX.on[c][slot]=on;send(cc(NUXD.slots[slot][1],fxList(slot)[i][1]|(on?0:0x40)));emit("slot")};
+NX.setFx=(slot,i)=>{if(!NX.ready)return;const c=NX.cur;NX.sel[c][slot]=i;sendFx(slot);
+ if(slot===2&&pre.match){const want=(fxList(2)[i][3]||{}).c,ci=fxList(3).findIndex(e=>e[1]===want);if(ci>=0&&ci!==NX.sel[c][3]){NX.sel[c][3]=ci;sendFx(3)}}emit("all")};
+NX.setParam=(slot,k,v)=>{if(!NX.ready)return;const c=NX.cur,i=NX.sel[c][slot]|0;NX.valsOf(c,slot,i)[k]=v;send(cc(params(slot,i)[k][1],v))};
+NX.setMaster=v=>{if(!NX.ready)return;NX.master[NX.cur]=v;send(cc(73,v))};
+NX.save=async()=>{if(!NX.ready)return;const ch=NX.cur;send(syx(0x75,1,[48,ch]));await sleep(500);NX.done[ch]=false;send(syx(0x0B,2,[ch]));await waitFor(()=>NX.done[ch],2500);emit("all")};
+NX.revert=()=>NX.setPreset(NX.cur);
+NX.setDrums=(k,v)=>{const d=pre.drums;d[k]=v;savePre();if(!NX.ready)return;
+ if(k==="on")send(cc(77,v?1:0));else if(k==="style")send(cc(78,v));else if(k==="level")send(cc(79,v));else if(k==="b"||k==="m"||k==="t")send(cc(104+"bmt".indexOf(k),v));
+ else if(k==="tempo"){const t=Math.round(v);send(syx(0x19,1,[d.on?1:0,d.style|0,Math.round(d.level),Math.round(d.b),Math.round(d.m),Math.round(d.t),t>>7,t&127]))}};
+NX.setUsb=(k,v)=>{const u=pre.usb;u[k]=v;savePre();if(!NX.ready)return;
+ if(k==="mode"||k==="loop")send(cc(88,(u.mode&7)|(u.mode===1&&u.loop?0x10:0)));else if(k==="rec")send(cc(86,v));else if(k==="play")send(cc(87,v));else if(k==="dw")send(cc(89,v))};
+/* HEXTONE sound to the amp's nearest models */
+const AMAP={"Brit Chime 30":"Class A30","Cream OD 100":"Budda","Tweed Bass 59":"Tweedy","Glass C30":"Match D30","Studio 100":"Hiwire","Brit Plexi 100":"Plexi 100","Catalog 100":"Super Rvb","Hi-Fi 100":"Super Rvb","Blackface Dlx 22":"Deluxe Rvb","Blackface Super":"Super Rvb","Brit Lead 800":"Brit 800","Polar Chorus 120":"Jazz Clean","Colossus 200":"Super Rvb"};
+const TSMAP={vox:"Class A30",marshall:"Plexi 100",lead800:"Brit 800",fender:"Deluxe Rvb",blackface:"Deluxe Rvb",blackfaceMid:"Super Rvb",hiwatt:"Hiwire",jc:"Jazz Clean",dumble:"Budda",ampeg:"Super Rvb",colossus:"Super Rvb"};
+const SYN={Gain:["Gain","Drive","Boost","Fuzz"],Drive:["Drive","Gain","Fuzz","Boost"],Distortion:["Gain","Drive","Fuzz"],Sustain:["Sustain","Fuzz","Gain","Drive"],Sensitivity:["Gain","Drive","Sens"],Tone:["Tone","Treble"],Filter:["Tone","Treble"],Level:["Level","Output","Volume"],Volume:["Level","Volume","Output"],Output:["Output","Level"],Rate:["Rate","Speed"],Speed:["Speed","Rate"],Depth:["Depth"],Width:["Depth"],Intensity:["Depth","Wet","Mix"],Repeat:["Feedback","Repeats"],Mix:["Wet","Mix"],Decay:["Decay"],Wow:["Pedal","Sens"],Sense:["Sens"]};
+const pick=(pv,name)=>{const ks=SYN[name]||[name];for(const k of ks)if(pv&&pv[k]!=null)return pv[k];return null};
+const pedName=id=>{try{return (PEDALS.find(x=>x.id===id)||{}).name||id}catch(e){return id}};
+NX.plan=q=>{q=q||{};let ai=0;try{ai=typeof ampIdx==="function"?ampIdx(q):(q.amp|0)}catch(e){ai=q.amp|0}
+ const A=(typeof AMPS!=="undefined"&&AMPS[ai])||{name:"",ts:""},av=q.av||{},pd=q.pd||{},isOn=id=>!!(pd[id]&&pd[id].on),pv=id=>(pd[id]&&pd[id].v)||{},plan=[];
+ const an=AMAP[A.name]||TSMAP[A.ts]||"Deluxe Rvb";
+ plan.push({slot:2,fx:an,on:true,src:A.name||"Amp",v:{Gain:av.Gain,Bass:av.Bass,Middle:av.Mid,Treble:av.Treble,Presence:av.Presence,Tone:av.Treble,Cut:av.Presence!=null?1-av.Presence:null,"Mid Freq":.5,Master:q.m!=null?.35+q.m*.5:.7,Bright:q.sw&&q.sw.bright?1:0}});
+ plan.push({slot:3,cabFor:an,on:true});
+ const D=[["od","T Screamer"],["ds","Dist One"],["fz","Muff Fuzz"],["oc","Muff Fuzz"],["tbd","Muff Fuzz"],["bm","Muff Fuzz"],["td","Blues Drive"],["tb","RC Boost"],["cp","Rose Comp"],["aw","Touch Wah"]];
+ const d=D.find(x=>isOn(x[0]));plan.push(d?{slot:1,fx:d[1],on:true,v:pv(d[0]),src:pedName(d[0])}:{slot:1,on:false});
+ const M=[["ch","ST Chorus"],["uv","U-Vibe"],["ph","Phase 90"],["tr","Tremolo"],["ro","U-Vibe"]];let mo=M.find(x=>isOn(x[0]));
+ if(!mo&&A.ts==="jc"&&q.jc&&(q.jc.mode|0)>0)mo=["jc","ST Chorus"];
+ plan.push(mo?{slot:4,fx:mo[1],on:true,v:mo[0]==="jc"?{Rate:q.jc.speed,Depth:q.jc.depth,Intensity:.6}:pv(mo[0]),src:mo[0]==="jc"?"Amp chorus":pedName(mo[0])}:{slot:4,on:false});
+ const dl=["dl","ti"].find(isOn);
+ if(dl){const v=pv(dl),t=dl==="dl"?.06+(v.Time!=null?v.Time:.3)*.94:.45,f=t<=.4007?"Analog":t<=.5459?"Tape Echo":"Phi Delay",code=f==="Analog"?"ta":f==="Tape Echo"?"te":"t";
+  plan.push({slot:5,fx:f,on:true,v:{Time:t2p(code,t)/100,Repeat:v.Feedback!=null?v.Feedback:v.Repeats,Mix:v.Wet!=null?v.Wet:v.Mix},src:pedName(dl)})}else plan.push({slot:5,on:false});
+ const rv=["rv","pz","gd","ms"].find(isOn);
+ if(rv){const v=pv(rv),dec=v.Decay!=null?v.Decay:v.Size!=null?v.Size:.5;plan.push({slot:6,fx:dec>.6?"Hall":"Room",on:true,v:{Decay:dec,Level:v.Wet!=null?v.Wet:v.Mix,Tone:v.Tone},src:pedName(rv)})}else plan.push({slot:6,on:false});
+ let gate=false;try{gate=!!(typeof LV!=="undefined"&&LV.gate)}catch(e){}plan.push({slot:0,fx:"Noise Gate",on:gate,v:{}});
+ return plan};
+NX.applyPlan=plan=>{if(!NX.ready)return;const c=NX.cur;
+ plan.forEach(p=>{const list=fxList(p.slot);let i;
+  if(p.slot===3){const ae=fxList(2).find(e=>e[0]===p.cabFor),cab=ae&&ae[3]?ae[3].c:null;i=list.findIndex(e=>e[1]===cab);if(i<0)i=NX.sel[c][3]|0}
+  else{i=p.fx?list.findIndex(e=>e[0]===p.fx):NX.sel[c][p.slot]|0;if(i<0)i=0}
+  NX.sel[c][p.slot]=i;NX.on[c][p.slot]=!!p.on;const vs=NX.valsOf(c,p.slot,i).slice();
+  if(p.v)params(p.slot,i).forEach((q,k)=>{let x=p.v[q[0]];if(x==null)x=pick(p.v,q[0]);if(x==null||isNaN(x))return;vs[k]=SWL[q[4]]?Math.round(x):Math.round(Math.max(0,Math.min(1,x))*100)});
+  NX.vals[c][p.slot][i]=vs;sendFx(p.slot)});
+ emit("all")};
+/* a pretend amp for trying the panel without one (nothing leaves the page) */
+const Preview=function(){const mk=cfg=>{const r=new Array(125).fill(0);NUXD.slots.forEach((s,slot)=>{const list=s[3],w=cfg[slot]||[list[0][0],false];let i=list.findIndex(e=>e[0]===w[0]);if(i<0)i=0;r[s[2]]=list[i][1]|(w[1]?0:0x40);params(slot,i).forEach(p=>{if(p[2]>0)r[p[2]]=p[3]})});r[84]=50;return r};
+ const P=[mk({0:["Noise Gate",false],1:["T Screamer",false],2:["Jazz Clean",true],3:["JZ120",true],4:["ST Chorus",true],5:["Digital",false],6:["Hall",true]}),mk({0:["Noise Gate",true],1:["T Screamer",true],2:["Plexi 100",true],3:["M1960AX",true],5:["Analog",true],6:["Room",true]}),
+  mk({0:["Noise Gate",true],1:["Dist One",false],2:["Dual Rect",true],3:["RECT 412",true],6:["Room",false]}),mk({1:["Blues Drive",true],2:["Deluxe Rvb",true],3:["DR112",true],4:["U-Vibe",false],6:["Spring",true]}),
+  mk({1:["Muff Fuzz",true],2:["Class A30",true],3:["A212",true],5:["Tape Echo",true],6:["Plate",true]}),mk({2:["Twin Reverb",true],3:["TR212",true],4:["Tremolo",true],6:["Spring",true]}),mk({0:["Noise Gate",true],1:["RC Boost",true],2:["Brit 800",true],3:["M1960AV",true],5:["Digital",true],6:["Hall",true]})];
+ let cur=0,ed=P[0].slice();const out=b=>setTimeout(()=>packet(new Uint8Array(b)),6);
+ const ccIn=(n,v)=>{if(HEADSLOT[n]!=null){ed[NUXD.slots[HEADSLOT[n]][2]]=v;return}if(n===73){ed[84]=v;return}for(let slot=0;slot<7;slot++){const s=NUXD.slots[slot],i=s[3].findIndex(e=>e[1]===((ed[s[2]]&~0x40)&0x7f)),ps=params(slot,i<0?0:i),p=ps.find(x=>x[1]===n);if(p&&p[2]>0){ed[p[2]]=v;return}}};
+ this.rx=b=>{if(b[2]===0xF0&&b[3]===0x43&&b[5]===0x70){const t=b[6],d=b.slice(7,-2);
+   if(t===0x0B){const ch=d[1],r=P[ch],half=Math.ceil(r.length/2);[r.slice(0,half),r.slice(half)].forEach((x,k)=>out([0x80,0x80,0xF0,0x43,0x58,0x70,0x0B,0x02,ch,0x20|k].concat(x,[0x80,0xF7])))}
+   else if(t===0x0C)[0x30,0x31,0x32].forEach((x,k)=>setTimeout(()=>out([0x80,0x80,0xF0,0x43,0x58,0x70,0x0C,0x02,cur,x,0x80,0xF7]),k*15));
+   else if(t===0x09)out([0x80,0x80,0xF0,0x43,0x58,0x70,0x09,0x02,d[1],0,0,0,0,0,0,0,0,0,0,0x80,0xF7]);
+   else if(t===0x75&&d[1]===48)P[d[2]]=ed.slice()}
+  else if(b[2]===0xC0){cur=b[3];ed=P[cur].slice()}else if(b[2]===0xB0)ccIn(b[3],b[4]);return Promise.resolve()}};
+NX.preview=()=>{NX.manual=true;try{if(NX.dev&&NX.dev.gatt&&NX.dev.gatt.connected)NX.dev.gatt.disconnect()}catch(e){}NX.chr=null;NX.fake=new Preview();NX.name="Preview amp";NX.manual=false;readAll()};
+/* ---------- controls ---------- */
+const rng=(label,min,max,val,f,fn)=>{const o=h("output",{},fmtv(f,val)),i=h("input",{type:"range",min,max,step:1,value:val,"aria-label":label});let drag=false;i.addEventListener("pointerdown",()=>{drag=true});["pointerup","pointercancel","change","blur"].forEach(e=>i.addEventListener(e,()=>{drag=false}));i.addEventListener("input",()=>{o.textContent=fmtv(f,+i.value);fn(+i.value)});
+ const el=h("label",{class:"wsl"},h("span",{},label),i,o);el.set=v=>{if(v==null||drag)return;i.value=v;o.textContent=fmtv(f,+i.value)};return el};
+const slider=(label,val,f,fn)=>rng(label,0,100,val,f,fn);
+const segc=(label,opts,val,fn)=>{const g=h("div",{class:"wseg",role:"group","aria-label":label});const bs=opts.map(o=>{const b=h("button",{type:"button","aria-pressed":String(o[0]===val)},o[1]);b.onclick=()=>{bs.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));fn(o[0])};g.appendChild(b);return b});g.set=v=>bs.forEach((b,k)=>b.setAttribute("aria-pressed",String(opts[k][0]===v)));return g};
+const swc=(p,fn)=>{const g=segc(p[0],SWL[p[4]].map((l,k)=>[k,l]),p[3],fn),el=h("div",{class:"wbt-swp"},h("span",{},p[0]),g);el.set=v=>g.set(v);return el};
+const fxSel=slot=>{const s=h("select",{class:"wsel","aria-label":LABEL[slot]+" model"});let grp=null;fxList(slot).forEach((e,i)=>{if(e[3]&&e[3].g){grp=h("optgroup",{label:e[3].g});s.appendChild(grp)}(grp||s).appendChild(h("option",{value:i},e[0]))});return s};
+const cabNames=sel=>{[...sel.options].forEach(o=>{const e=fxList(3)[+o.value];if(e&&e[1]>34){const n=e[1]-34,nm=NX.ir[e[1]];o.textContent=nm?"User IR "+n+": "+nm:NX.irSeen[e[1]]?"User IR "+n+" (empty)":"User IR "+n}})};
+const block=slot=>{const list=fxList(slot),el=h("div",{class:"wbt-blk",style:"--c:"+COL[slot]}),sw=h("button",{type:"button",class:"wbt-sw","aria-pressed":"false","aria-label":LABEL[slot]+" on or off"},"Off"),sel=list.length>1?fxSel(slot):null,ps=h("div",{class:"wbt-ps"});
+ let shown=-1,ctl=[];sw.onclick=()=>NX.setOn(slot,sw.getAttribute("aria-pressed")!=="true");if(sel)sel.addEventListener("change",()=>NX.setFx(slot,+sel.value));
+ el.append(h("div",{class:"wbt-bh"},h("i",{class:"wbt-dot"}),h("b",{},LABEL[slot]),sw));if(sel)el.appendChild(sel);el.appendChild(ps);
+ el.sync=()=>{const c=NX.cur;if(!NX.sel[c])return;const i=NX.sel[c][slot]|0,on=!!NX.on[c][slot];sw.setAttribute("aria-pressed",String(on));sw.textContent=on?"On":"Off";el.classList.toggle("is-off",!on);
+  if(sel){if(slot===3)cabNames(sel);if(sel.value!==String(i))sel.value=String(i)}
+  if(i!==shown){shown=i;ps.innerHTML="";ctl=params(slot,i).map((p,k)=>SWL[p[4]]?swc(p,v=>NX.setParam(slot,k,v)):slider(p[0],p[3],p[4],v=>NX.setParam(slot,k,v)));ctl.forEach(x=>ps.appendChild(x))}
+  const vs=NX.valsOf(c,slot,i);ctl.forEach((x,k)=>x.set(vs[k]))};
+ return el};
+const needMsg=()=>h("div",{class:"wbt-need"},h("span",{},"Connect your amp at the top of this tab, or try "),h("button",{type:"button",class:"wbt-lnk",onclick:()=>NX.preview()},"the preview"),h("span",{}," to look around first."));
+const gateUI=(need,box)=>{need.hidden=NX.ready;box.hidden=!NX.ready};
+/* 1 */F("Connect your amp","Pair HEXTONE with your Mighty Lite BT MkII. Every change you make in this tab then plays through the amp's own speaker, with nothing plugged into your phone.",b=>{
+ const dot=h("i",{class:"wbt-led"}),st=h("b",{}),nm=h("span",{}),pill=h("div",{class:"wbt-status",role:"status","aria-live":"polite"},dot,h("div",{},st,nm));
+ const go=W.btn("Connect",()=>NX.connect(),"gold"),again=W.btn("Reconnect",()=>NX.reconnect(),"gold"),off=W.btn("Disconnect",()=>NX.disconnect()),demo=W.btn("Preview without an amp",()=>NX.preview());
+ const steps=h("ol",{class:"wbt-steps"},h("li",{},"Turn the amp on."),h("li",{},"Close the NUX app or Mightier Amp, so it lets go of the amp."),h("li",{},"Tap Connect and choose MIGHTY LITE BT MKII (it may show as NUX NGA-3BT)."));
+ const help=h("div",{class:"wbt-help"}),warn=h("div",{class:"wbt-help"});
+ if(!BT){const framed=typeof FRAMED!=="undefined"&&FRAMED,cp=W.msg();
+  help.append(h("div",{class:"wbt-warn"},h("p",{},framed?"The Claude app can't use Bluetooth. Open HEXTONE's own link instead.":isIOS?"Safari on iPhone can't use Bluetooth, so this tab needs a browser that can. Bluefy is a free one on the App Store: open HEXTONE's link in it and tap Connect. On iOS 26, the WebBLE extension for Safari may work too.":"This browser can't use Bluetooth. Chrome or Edge on a computer or an Android phone can, and so can Bluefy on iPhone."),
+   W.row(W.btn("Copy HEXTONE's link",()=>W.copy(LINK,cp)),isIOS?h("a",{class:"btn",href:"https://apps.apple.com/app/id1492822055",target:"_blank",rel:"noopener"},"Get Bluefy"):""),cp))}
+ else if(BT.getAvailability)BT.getAvailability().then(a=>{if(!a)warn.append(h("div",{class:"wbt-warn"},"Bluetooth looks switched off on this device. Turn it on, then tap Connect."))}).catch(()=>{});
+ if(!BT)steps.hidden=true;b.append(pill,W.row(go,again,off),help,steps,warn,W.row(demo));
+ const sync=()=>{const s=NX.state;dot.className="wbt-led"+(s==="ready"?" on":s==="connecting"||s==="reading"?" busy":s==="lost"?" bad":"");
+  st.textContent=s==="ready"?(NX.fake?"Preview amp":"Connected"):s==="connecting"?"Connecting":s==="reading"?"Reading the amp":s==="lost"?"Connection lost":"Not connected";
+  let n=NX.note||(BT?"Tap Connect when the amp is on.":"Bluetooth isn't available in this browser.");if(s==="ready"&&!NX.fake){const k=NX.kind(NX.name);if(k==="mk1")n+=" This looks like the first Mighty Lite, which speaks a different language, so some controls may not work.";else if(k==="other")n+=" This isn't a Mighty Lite BT MkII, so some controls may not work."}nm.textContent=n;
+  const busy=s==="connecting"||s==="reading";go.hidden=!BT||busy||s==="ready"&&!NX.fake||s==="lost";again.hidden=!(s==="lost"&&NX.dev);off.hidden=!(busy||s==="ready");demo.hidden=busy||!!NX.fake;go.textContent=NX.fake?"Connect a real amp":"Connect";off.textContent=NX.fake?"Close the preview":"Disconnect"};
+ NX.subs.add(sync);sync()});
+/* 2 */F("Amp presets","The amp's seven presets. Tap one to switch the amp to it, change anything in the cards below, then save it back to the amp.",b=>{
+ const need=needMsg(),box=h("div",{class:"wbt-body"}),grid=h("div",{class:"wbt-presets",role:"group","aria-label":"Amp presets"}),btns=[],m=W.msg();
+ for(let i=0;i<7;i++){const x=h("button",{type:"button",class:"wbt-pre","aria-pressed":"false"},h("b",{},String(i+1)),h("span",{}));x.onclick=()=>{NX.setPreset(i);m.textContent=""};btns.push(x);grid.appendChild(x)}
+ const lvl=slider("Patch level",50,"db",v=>NX.setMaster(v));
+ box.append(grid,lvl,W.row(W.btn("Save to preset",async()=>{const n=NX.cur+1;m.textContent="Saving to preset "+n+"…";await NX.save();m.textContent=NX.fake?"Preview only: nothing was saved to a real amp.":"Saved to preset "+n+" on the amp."},"gold"),W.btn("Undo changes",()=>{NX.revert();m.textContent="Back to the saved version of preset "+(NX.cur+1)+"."})),m);
+ b.append(need,box);
+ const sync=()=>{gateUI(need,box);if(!NX.ready)return;btns.forEach((x,i)=>{x.setAttribute("aria-pressed",String(i===NX.cur));const s=NX.sel[i];x.querySelector("span").textContent=s?fxList(2)[s[2]|0][0]:""});lvl.set(NX.master[NX.cur]!=null?NX.master[NX.cur]:50)};
+ NX.subs.add(sync);sync()});
+/* 3 */F("Amp and cab","Choose from the amp's 29 amp models and 34 speaker cabs, plus any IRs you've loaded, and shape them with the same controls as the NUX app.",b=>{
+ const need=needMsg(),box=h("div",{class:"wbt-body"}),a=block(2),c=block(3),mt=segc("Cab when changing amp",[[1,"Match the cab to the amp"],[0,"Keep my cab"]],pre.match?1:0,v=>{pre.match=!!v;savePre()});
+ box.append(a,mt,c);b.append(need,box);const sync=()=>{gateUI(need,box);if(NX.ready){a.sync();c.sync()}};NX.subs.add(sync);sync()});
+/* 4 */F("Pedals","The amp's noise gate, drive, modulation, delay and reverb. Switch each one on or off, pick a model and set its knobs.",b=>{
+ const need=needMsg(),box=h("div",{class:"wbt-body"}),bl=[0,1,4,5,6].map(block);box.append(...bl);b.append(need,box);const sync=()=>{gateUI(need,box);if(NX.ready)bl.forEach(x=>x.sync())};NX.subs.add(sync);sync()});
+/* 5 */F("Send HEXTONE's sound","Copy a HEXTONE sound onto the amp's nearest models: amp, cab, drive, modulation, delay and reverb. It's a close starting point, so fine-tune it above, then save it to a preset.",b=>{
+ const need=needMsg(),box=h("div",{class:"wbt-body"}),list=h("ul",{class:"wlist wbt-map"}),m=W.msg();let src="cur";
+ const opts=[["cur","My current HEXTONE sound"]];try{Object.keys(store.get()).forEach(n=>opts.push(["u:"+n,"Mine: "+n]))}catch(e){}try{Object.keys(ARTIST).forEach(n=>opts.push(["a:"+n,"Artist: "+tc(n)]))}catch(e){}try{Object.keys(FACT).forEach(n=>opts.push(["f:"+n,"Factory: "+tc(n)]))}catch(e){}
+ const q=()=>{try{return src==="cur"?snap():getP(src)}catch(e){return null}};
+ const show=()=>{list.innerHTML="";const s=q();if(!s)return;NX.plan(s).filter(p=>p.on&&p.fx&&p.slot!==0).forEach(p=>list.appendChild(h("li",{},h("span",{},p.src||LABEL[p.slot]),h("b",{},p.fx))))};
+ const sel=W.select(opts,src,v=>{src=v;show();m.textContent=""},"Sound to send");
+ box.append(sel,h("p",{class:"wsmall"},"HEXTONE sound on the left, the amp model it becomes on the right."),list,W.row(W.btn("Send to the amp",()=>{const s=q();if(!s)return;NX.applyPlan(NX.plan(s));m.textContent=NX.fake?"Preview only: with your amp connected, this would play on it.":"Sent. To keep it, tap Save to preset in Amp presets (preset "+(NX.cur+1)+")."},"gold")),m);
+ b.append(need,box);const sync=w=>{gateUI(need,box);if(NX.ready&&(w==="all"||!list.children.length))show()};NX.subs.add(sync);sync("all")});
+/* 6 */F("Drum machine","The amp's own drummer: 66 grooves from rock and blues to funk, jazz and reggae, played by the amp itself.",b=>{
+ const d=pre.drums,need=needMsg(),box=h("div",{class:"wbt-body"});
+ const on=segc("Drums",[[1,"Play"],[0,"Stop"]],d.on?1:0,v=>NX.setDrums("on",!!v));
+ const s=h("select",{class:"wsel","aria-label":"Drum style"});NUXD.drums.forEach(c=>{const g=h("optgroup",{label:c[0]});c[1].forEach(x=>g.appendChild(h("option",{value:x[1]},x[0])));s.appendChild(g)});s.value=String(d.style);s.addEventListener("change",()=>NX.setDrums("style",+s.value));
+ const tp=rng("Tempo",40,240,d.tempo,"bpm",v=>NX.setDrums("tempo",v)),lv=slider("Level",d.level,"p",v=>NX.setDrums("level",v));
+ box.append(on,s,tp,lv);b.append(need,box);
+ const sync=()=>{gateUI(need,box);on.set(pre.drums.on?1:0);if(s.value!==String(pre.drums.style))s.value=String(pre.drums.style);tp.set(pre.drums.tempo);lv.set(pre.drums.level)};NX.subs.add(sync);sync()});
+/* 7 */F("USB audio","Choose what the amp sends to your phone or computer over its USB cable. Dry out sends only your clean guitar, so HEXTONE's own amps and pedals aren't stacked on top of the amp's.",b=>{
+ const u=pre.usb,need=needMsg(),box=h("div",{class:"wbt-body"}),info=h("p",{class:"wsmall"});
+ const mode=segc("Route",[[1,"Normal"],[0,"Dry out"],[2,"Reamp"]],u.mode,v=>{NX.setUsb("mode",v);fill()});
+ const loop=segc("Loopback",[[1,"Loopback on"],[0,"Loopback off"]],u.loop?1:0,v=>NX.setUsb("loop",!!v));
+ const dw=slider("Dry / wet",u.dw,"p",v=>NX.setUsb("dw",v)),rec=slider("Recording level",u.rec,"p",v=>NX.setUsb("rec",v)),play=slider("Playback level",u.play,"p",v=>NX.setUsb("play",v));
+ const fill=()=>{const n=pre.usb.mode===1;loop.hidden=!n;dw.hidden=!n;info.textContent=pre.usb.mode===0?"Dry out: your phone gets your clean guitar only. This is the one to use with HEXTONE's own amps and pedals.":pre.usb.mode===2?"Reamp: audio from your phone plays through the amp's own amp and effects.":"Normal: your phone gets the amp's sound. Dry / wet mixes in your clean guitar, and loopback sends your phone's audio back to it too."};
+ box.append(mode,info,loop,dw,rec,h("p",{class:"wsmall"},"Recording level sets how loud your guitar arrives over USB. If HEXTONE's input meter sits in the red, turn it down."),play,h("p",{class:"wsmall wbt-note"},"The amp doesn't always report these, so they show what you last set here."));
+ b.append(need,box);const sync=()=>{gateUI(need,box);mode.set(pre.usb.mode);loop.set(pre.usb.loop?1:0);dw.set(pre.usb.dw);rec.set(pre.usb.rec);play.set(pre.usb.play);fill()};NX.subs.add(sync);sync()});
+/* 8 */F("About the Bluetooth link","How this works, and what to try if it won't connect.",b=>{
+ b.append(h("ul",{class:"wbt-tips"},h("li",{},"HEXTONE sends the amp the same Bluetooth messages the NUX app does, so the sound comes from the amp's own amps, cabs and effects. HEXTONE's own pedals still need the USB cable."),h("li",{},"Only one app can control the amp at a time. If Connect finds nothing, close the NUX app and Mightier Amp, switch the amp off and on, then try again."),h("li",{},"If the link drops, HEXTONE tries to reconnect by itself. If it can't, tap Reconnect."),h("li",{},"Changes play straight away but aren't kept when you switch preset or turn the amp off. Tap Save to preset to keep them.")),
+  h("p",{class:"wsmall"},"The amp's Bluetooth language comes from Mightier Amp, the open-source app by Dian Iliev (MIT licence), which this tab builds on. NUX and Mighty are trademarks of Cherub Technology."))});
+if(location.hash==="#bt")setTimeout(()=>{const t=document.querySelector('.toptabs .tab[data-v="bt"]');if(t)t.click()},450);
 })();</script>
 <script>HXW.start()</script>
 </body>
