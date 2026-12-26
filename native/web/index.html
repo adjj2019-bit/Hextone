@@ -1484,7 +1484,7 @@ html.hx-lefty #app .wns,html.hx-lefty #app .wfr{direction:rtl}
 <p class="desc">Film yourself playing with your HEXTONE sound, the band and your loops all in the video. Save it or share it straight away.</p>
 <div class="vbw"><video id="vbv" playsinline muted hidden></video><video id="vbout" playsinline controls hidden></video><span class="vbtime" id="vbtime">0:00</span></div>
 <div class="byrow"><button class="btn" id="vbcam">Camera on</button><button class="btn" id="vbflip">Flip camera</button><button class="btn gold" id="vbrec" aria-pressed="false" disabled>Record</button></div>
-<div class="byrow"><a class="btn" id="vbsave" hidden>Save video</a><button class="btn" id="vbshare" hidden>Share</button></div>
+<div class="byrow"><a class="btn" id="vbsave" hidden>Save video</a><button class="btn" id="vbshare" hidden>Share</button><a class="btn" id="vbopen" href="https://adjj2019-bit.github.io/Hextone/" target="_blank" rel="noopener" hidden>Open in Safari</a></div>
 <div class="msg" id="vbmsg" aria-live="polite">Turn the camera on to start.</div></div>
 <div class="card" id="c-fb"><div class="cardh"><b>Fretboard map</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div>
 <p class="desc">See any scale across the whole neck. Turn on lighting and every note you play glows in every place it lives.</p>
@@ -4421,21 +4421,54 @@ lpUI("Tap Record, play a phrase, and tap again to close the loop.");
 
 /* ---------- 3. VIDEO BOOTH: film yourself with your HEXTONE sound ---------- */
 const VB={cam:null,rec:null,chunks:[],url:null,facing:"user",t0:0,iv:0,blob:null,type:""};
-async function vbCam(){boot();try{if(VB.cam)VB.cam.getTracks().forEach(t=>t.stop());VB.cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:VB.facing,width:{ideal:1280},height:{ideal:720}},audio:false});
-  const v=$("#vbv");v.srcObject=VB.cam;v.classList.toggle("mirror",VB.facing==="user");v.hidden=false;$("#vbout").hidden=true;await v.play().catch(()=>{});$("#vbrec").disabled=false;say("#vbmsg","Camera ready. Tap Record when you're set.")}
- catch(e){say("#vbmsg","The camera is blocked. Allow camera access for this page in Safari's settings, then try again.")}}
+const VB_URL="https://adjj2019-bit.github.io/Hextone/";
+const camAllowedHere=()=>{try{const fp=document.permissionsPolicy||document.featurePolicy;if(fp&&fp.allowsFeature)return fp.allowsFeature("camera")}catch(e){}return !(typeof FRAMED!=="undefined"&&FRAMED)};
+const vbLink=on=>{const a=$("#vbopen");if(a)a.hidden=!on};
+const vbRecording=()=>!!(VB.rec&&VB.rec.state==="recording");
+const vbStop=()=>{if(VB.cam){VB.cam.getTracks().forEach(t=>{t.onended=null;t.stop()});VB.cam=null}const v=$("#vbv");try{v.srcObject=null}catch(e){}v.hidden=true;$("#vbrec").disabled=true;$("#vbcam").textContent="Camera on"};
+async function vbCam(){
+ if(vbRecording()){say("#vbmsg","Stop recording first.");return}
+ if(VB.cam){vbStop();say("#vbmsg","Camera off.");return}
+ boot();vbLink(false);const framed=typeof FRAMED!=="undefined"&&FRAMED;
+ if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=="function"||(framed&&!camAllowedHere())){say("#vbmsg",framed?"This viewer doesn't let pages use the camera (the Claude app never does). Open HEXTONE in Safari to film yourself.":"This browser can't use the camera. Open HEXTONE in Safari.");vbLink(framed);return}
+ say("#vbmsg","Asking for the camera…");const t0=performance.now();
+ try{let s;try{s=await navigator.mediaDevices.getUserMedia({video:{facingMode:VB.facing,width:{ideal:1280},height:{ideal:720}},audio:false})}
+  catch(e){if(e&&(e.name==="NotAllowedError"||e.name==="SecurityError"))throw e;s=await navigator.mediaDevices.getUserMedia({video:true,audio:false})}
+  VB.cam=s;const v=$("#vbv");v.muted=true;v.setAttribute("playsinline","");v.srcObject=s;v.classList.toggle("mirror",VB.facing==="user");v.hidden=false;$("#vbout").hidden=true;await v.play().catch(()=>{});
+  $("#vbrec").disabled=false;$("#vbcam").textContent="Camera off";say("#vbmsg","Camera ready. Tap Record when you're set.");
+  s.getVideoTracks().forEach(t=>{t.onended=()=>{if(VB.cam===s&&!vbRecording()){vbStop();say("#vbmsg","The camera was switched off, maybe by another app. Tap Camera on to start it again.")}}})}
+ catch(e){const n=e&&e.name,fast=performance.now()-t0<450;
+  say("#vbmsg",framed&&(n==="NotAllowedError"||n==="SecurityError")?"This viewer blocked the camera (the Claude app never allows it). Open HEXTONE in Safari to film yourself.":
+   n==="NotAllowedError"||n==="SecurityError"?(fast?"Safari refused the camera straight away, so it was probably turned off for this site before. ":"Camera access wasn't allowed. ")+"In Safari, open the page menu next to the address, choose Website Settings and set Camera to Allow (or in the Settings app: Apps, Safari, Camera). Then tap Camera on again.":
+   n==="NotFoundError"||n==="OverconstrainedError"?"No camera was found.":
+   n==="NotReadableError"||n==="AbortError"?"The camera is busy. Close any other app using it, like FaceTime or Camera, then try again.":
+   "The camera couldn't start ("+(n||"unknown error")+"). Try again.");vbLink(framed)}}
 function vbFmt(){const s=Math.floor((performance.now()-VB.t0)/1000);say("#vbtime",Math.floor(s/60)+":"+String(s%60).padStart(2,"0"))}
-$("#vbcam").onclick=vbCam;$("#vbflip").onclick=()=>{VB.facing=VB.facing==="user"?"environment":"user";if(VB.cam)vbCam()};
-$("#vbrec").onclick=()=>{if(VB.rec&&VB.rec.state==="recording"){VB.rec.stop();return}const D=typeof dest!=="undefined"?dest:null;if(!VB.cam||!D){say("#vbmsg","Turn the camera on first.");return}
- if(typeof MediaRecorder==="undefined"){say("#vbmsg","This browser can't record video.");return}
- const ms=new MediaStream([...VB.cam.getVideoTracks(),...D.stream.getAudioTracks()]),types=["video/mp4;codecs=avc1,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
- VB.type=types.find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||"";VB.chunks=[];
- try{VB.rec=new MediaRecorder(ms,VB.type?{mimeType:VB.type,videoBitsPerSecond:5e6,audioBitsPerSecond:192e3}:undefined)}catch(e){VB.rec=new MediaRecorder(ms)}
+const vbTypes=["video/mp4;codecs=avc1,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+const vbMake=ms=>{const ok=t=>{try{return !!(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))}catch(e){return false}},type=vbTypes.find(ok)||"",tries=[];
+ if(type)tries.push({mimeType:type,videoBitsPerSecond:5e6,audioBitsPerSecond:192e3},{mimeType:type});tries.push(null);
+ for(const o of tries){try{const rec=o?new MediaRecorder(ms,o):new MediaRecorder(ms);return {rec,type:o?o.mimeType:""}}catch(e){}}return null};
+const vbStart=x=>{if(!x)return false;try{x.rec.start(500);return true}catch(e){try{x.rec.start();return true}catch(e2){return false}}};
+async function vbRecord(){
+ if(vbRecording()){try{VB.rec.stop()}catch(e){}return}
+ if(!VB.cam||!VB.cam.getVideoTracks().some(t=>t.readyState==="live")){if(VB.cam)vbStop();say("#vbmsg","Turn the camera on first.");return}
+ if(typeof MediaRecorder==="undefined"){say("#vbmsg","This browser can't record video. Update iOS, or open HEXTONE in Safari.");return}
+ $("#vbrec").disabled=true;say("#vbmsg","Getting ready…");boot();for(let i=0;i<30&&(typeof dest==="undefined"||!dest);i++)await new Promise(r=>setTimeout(r,100));
+ try{if(typeof C!=="undefined"&&C&&C.state!=="running")await C.resume()}catch(e){}$("#vbrec").disabled=false;
+ const D=typeof dest!=="undefined"?dest:null,aud=D&&D.stream?D.stream.getAudioTracks().filter(t=>t.readyState==="live"):[];let noSound=!aud.length,m=vbMake(new MediaStream([...VB.cam.getVideoTracks(),...aud]));
+ if(!vbStart(m)){noSound=true;m=vbMake(new MediaStream([...VB.cam.getVideoTracks()]));if(!vbStart(m)){say("#vbmsg","Safari wouldn't start recording. Close other tabs that use the camera, or restart Safari, then try again.");return}}
+ VB.rec=m.rec;VB.type=m.type;VB.chunks=[];VB.err=null;
  VB.rec.ondataavailable=e=>{if(e.data&&e.data.size)VB.chunks.push(e.data)};
- VB.rec.onstop=()=>{clearInterval(VB.iv);$("#vbrec").textContent="Record";press("#vbrec",false);const type=VB.rec.mimeType||VB.type||"video/mp4";VB.blob=new Blob(VB.chunks,{type});if(VB.url)URL.revokeObjectURL(VB.url);VB.url=URL.createObjectURL(VB.blob);
-  const o=$("#vbout");o.src=VB.url;o.hidden=false;$("#vbv").hidden=true;const ext=type.includes("webm")?"webm":"mp4",a=$("#vbsave");a.href=VB.url;a.download="HEXTONE take."+ext;a.hidden=false;$("#vbshare").hidden=!(navigator.canShare&&navigator.canShare({files:[new File([VB.blob],"HEXTONE take."+ext,{type})]}));
-  say("#vbmsg","Done. Watch it back, then save or share it.")};
- VB.rec.start(500);VB.t0=performance.now();VB.iv=setInterval(vbFmt,250);vbFmt();$("#vbrec").textContent="Stop";press("#vbrec",true);$("#vbv").hidden=false;$("#vbout").hidden=true;$("#vbsave").hidden=true;$("#vbshare").hidden=true;say("#vbmsg","Recording your camera and your HEXTONE sound.")};
+ VB.rec.onerror=e=>{VB.err=(e&&e.error&&e.error.name)||"error"};
+ VB.rec.onstop=()=>{clearInterval(VB.iv);$("#vbrec").textContent="Record";press("#vbrec",false);if(!VB.chunks.length){$("#vbv").hidden=!VB.cam;say("#vbmsg","Nothing was recorded"+(VB.err?" ("+VB.err+")":"")+". Try again.");return}
+  const type=(VB.rec.mimeType||VB.type||"video/mp4").split(";")[0]||"video/mp4";VB.blob=new Blob(VB.chunks,{type});if(VB.url)URL.revokeObjectURL(VB.url);VB.url=URL.createObjectURL(VB.blob);
+  const o=$("#vbout");o.src=VB.url;o.hidden=false;$("#vbv").hidden=true;const ext=type.includes("webm")?"webm":"mp4",a=$("#vbsave");a.href=VB.url;a.download="HEXTONE take."+ext;a.hidden=false;
+  let share=false;try{share=!!(navigator.canShare&&navigator.canShare({files:[new File([VB.blob],"HEXTONE take."+ext,{type})]}))}catch(e){}$("#vbshare").hidden=!share;
+  say("#vbmsg",(noSound?"Done, but without sound: this browser wouldn't put HEXTONE's audio in the video. ":"Done. ")+"Watch it back, then save or share it.")};
+ VB.t0=performance.now();VB.iv=setInterval(vbFmt,250);vbFmt();$("#vbrec").textContent="Stop";press("#vbrec",true);$("#vbv").hidden=false;$("#vbout").hidden=true;$("#vbsave").hidden=true;$("#vbshare").hidden=true;
+ say("#vbmsg",noSound?"Recording your camera. The sound couldn't be added in this browser.":"Recording your camera and your HEXTONE sound.")}
+$("#vbcam").onclick=vbCam;$("#vbflip").onclick=()=>{if(vbRecording()){say("#vbmsg","Stop recording first.");return}VB.facing=VB.facing==="user"?"environment":"user";if(VB.cam){vbStop();vbCam()}};
+$("#vbrec").onclick=vbRecord;
 $("#vbshare").onclick=async()=>{if(!VB.blob)return;const ext=VB.blob.type.includes("webm")?"webm":"mp4";try{await navigator.share({files:[new File([VB.blob],"HEXTONE take."+ext,{type:VB.blob.type})],title:"HEXTONE take"})}catch(e){}};
 
 /* ---------- 4. FRETBOARD MAP: any scale on the neck, and the notes you play light up ---------- */
