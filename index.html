@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* When TONE3000 finishes in its small window, pass the answer to the rig that opened it and close */
+(function(){try{var q=new URLSearchParams(location.search);if(q.has("state")&&(q.has("code")||q.has("canceled")||q.has("error"))&&sessionStorage.getItem("hx_t3_popup")){sessionStorage.removeItem("hx_t3_popup");
+ var m={type:"hx_t3",q:location.search};try{if(window.opener)window.opener.postMessage(m,location.origin)}catch(e){}try{var b=new BroadcastChannel("hx_t3");b.postMessage(m)}catch(e){}
+ window.stop();document.documentElement.innerHTML='<body style="margin:0;display:grid;place-items:center;height:100vh;background:#2b1410;color:#f3eddf;font:500 19px system-ui">Done. You can close this window.</body>';setTimeout(function(){window.close()},250)}}catch(e){}})();
+</script>
 <title>HEXTONE · Six-String Atelier</title>
 <meta name="claude:search" content="HEXTONE Six-String Atelier, a premium guitar rig app with painted pedals, pedal powers and new pedals like Time Machine. Its Beyond tab writes tab as you play and turns photos into tones. Its Studio tab adds a jam band, a loop station, a video booth, a fretboard map, ear training, a tempo ladder, a chord library with capo helper, a riff generator, a practice log and a bend coach. Similar to a guitar amp modeler or practice app.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Michroma&family=Big+Shoulders+Display:wght@600;700;800;900&family=Cinzel:wght@500;600&family=Orbitron:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -1547,7 +1552,7 @@ html body #app .tgbig[aria-pressed="true"]>i{background:#12463a!important;box-sh
 html body #app .tgbig>i::after,html body #app .tgbig>i::before{background-color:#f1eadb!important}
 html body #app input[type=range]{accent-color:#d9c9a6}
 html body #app .kn b{font:400 14px/1.2 "Jost",sans-serif!important;letter-spacing:0!important;color:var(--txt2)!important}
-html body #app :is(#aknobs,#mknobs,#rknobs,#lknobs,#capknobs,#dualk,.rkks,.rkrow) .kn b{display:block;text-transform:lowercase}html body #app :is(#aknobs,#mknobs,#rknobs,#lknobs,#capknobs,#dualk,.rkks,.rkrow) .kn b::first-letter{text-transform:uppercase}
+html body #app :is(#aknobs,#mknobs,#rknobs,#lknobs,#dualk,.rkks,.rkrow) .kn b{display:block;text-transform:lowercase}html body #app :is(#aknobs,#mknobs,#rknobs,#lknobs,#dualk,.rkks,.rkrow) .kn b::first-letter{text-transform:uppercase}
 html body #app .byhead{margin:0 0 9px!important;padding:14px 16px 15px!important;border-radius:5px;color:var(--ink);background:var(--brush) 0 0/512px 96px,linear-gradient(180deg,var(--p1),var(--p2) 60%,var(--p3))!important;background-blend-mode:soft-light!important;box-shadow:inset 0 1px 0 var(--eng),0 8px 16px -6px rgba(0,0,0,.6)}
 html body #app .byhead h2{font:500 26px/1.1 "Jost",sans-serif!important;letter-spacing:-.005em!important;text-transform:none!important;color:var(--ink)!important;text-shadow:0 1px 0 var(--eng)!important}
 html body #app .byhead p{font:400 16px/1.42 "Jost",sans-serif!important;color:var(--ink2)!important;margin-top:7px!important;letter-spacing:0!important}
@@ -1714,6 +1719,33 @@ html body #app .wmenut,html body .wmenut{border-radius:5px!important;font:400 15
 html body #app .wmenuh b,html body .wmenuh b,html body .wmenuh h2{font:500 24px/1.1 "Jost",sans-serif!important;letter-spacing:0!important;text-transform:none!important}
 .rkfin{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}.rkfin button{position:relative;height:74px;border:0;border-radius:4px;cursor:pointer;background-size:224px 320px;box-shadow:0 0 0 1px #000,inset 0 1px 0 rgba(255,255,255,.2);display:flex;align-items:flex-end;padding:0;overflow:hidden}.rkfin span{width:100%;padding:8px 10px;font:500 14.500px/1.1 "Jost",sans-serif;color:var(--fi);background:var(--fp);text-align:left}.rkfin button[aria-pressed="true"]{box-shadow:0 0 0 2px #0b100e,0 0 0 4px var(--vf)}
 .rkfin .rose{background-image:var(--w-rose);--fp:linear-gradient(#efe5d2,#cbbd9f);--fi:#2b221a}.rkfin .ebony{background-image:var(--w-ebony);--fp:linear-gradient(#e6e7e8,#a9adb2);--fi:#1c2023}.rkfin .maple{background-image:var(--w-maple);--fp:linear-gradient(#fffaf0,#dcd1bd);--fi:#2b2118}.rkfin .walnut{background-image:var(--w-walnut);--fp:linear-gradient(#c9a679,#8b6a3e);--fi:#1c1208}
+/* ---- bringing tones in ---- */
+.tnst{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:4px;background:#060b09;color:var(--vfd);font:400 16px/1.3 "Jost",sans-serif;box-shadow:inset 0 2px 6px #000,0 0 0 1px rgba(255,246,226,.1)}
+.tnst::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#4d5a54}.tnst[data-on="1"]{color:var(--vf)}.tnst[data-on="1"]::before{background:#a5f3dd;box-shadow:0 0 9px #5fe9c6}
+#c-cap .rkdet{margin:6px 0 4px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}#c-cap .rkdet[open]{padding-bottom:14px}
+html body #app #c-cap .steps{margin:10px 0 12px;padding-left:22px}html body #app #c-cap .steps li{font:400 16px/1.45 "Jost",sans-serif!important;color:var(--txt)!important;margin:0 0 7px;padding-left:4px}
+#c-cap a{color:var(--vf);text-underline-offset:3px}#c-cap #t3key{flex:1;min-width:0}
+.tnlink{border:0;background:none;padding:8px 6px;margin:-8px 0;cursor:pointer;color:var(--vf);font:500 15px/1 "Jost",sans-serif;text-decoration:underline;text-underline-offset:3px}
+#t3ru{font-weight:500;color:var(--bone);overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.tnh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 6px}.tnh b{font:500 17px/1.25 "Jost",sans-serif;color:var(--bone)}
+.tnr{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--hair)}
+.tnr img{width:52px;height:52px;object-fit:cover;border-radius:4px;background:#1f1e1a;box-shadow:0 0 0 1px #000}.tnr img.no{visibility:hidden}
+.tnr b{display:block;font:500 16px/1.22 "Jost",sans-serif;color:var(--bone);overflow-wrap:anywhere}.tnr small{display:block;margin-top:3px;font:400 14px/1.25 "Jost",sans-serif;color:var(--txt3)}html body #app .tnr .btn{min-width:68px}
+.nset{display:block;font:400 12px/1.1 "Jost",sans-serif;color:var(--txt3)}
+.packrow{display:flex;align-items:flex-end;gap:10px;margin:14px 6px 2px}.packrow[hidden]{display:none}.packrow label{flex:1;min-width:0;display:block}html body #app .packrow label span{display:block;margin:0 0 5px 2px;font:500 14px/1 "Jost",sans-serif!important;color:var(--ai)}html body #app .packrow select{width:100%;min-width:0;text-overflow:ellipsis}.packrow .rkk{flex:none}
+#tndrop{position:fixed;inset:0;z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(12,8,6,.86);box-shadow:inset 0 0 0 6px var(--p2);color:var(--bone);pointer-events:none}#tndrop.on{display:flex}#tndrop b{font:500 34px/1.1 "Jost",sans-serif}#tndrop span{font:400 18px/1.3 "Jost",sans-serif;color:var(--txt2)}
+html body #app .lib .li b{font:500 16px/1.25 "Jost",sans-serif}html body #app .lib .li small{font:400 14px/1.3 "Jost",sans-serif}
+/* the saved captures list: readable names and real buttons */
+html body #app .lib .li{border:0!important;border-radius:4px!important;background:#151a17!important;box-shadow:0 0 0 1px rgba(255,246,226,.1)!important;padding:12px!important;margin:0 0 8px}
+html body #app .lib .li b{color:var(--bone)!important;-webkit-text-fill-color:currentColor}html body #app .lib .li small{color:var(--txt3)!important}
+html body #app .lib .acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+html body #app .lib .acts button{min-height:42px;padding:8px 13px!important;border:0!important;border-radius:4px!important;cursor:pointer;background:linear-gradient(180deg,#34322d,#1c1b18)!important;color:var(--bone)!important;font:500 15px/1.15 "Jost",sans-serif!important;letter-spacing:0!important;opacity:1!important;box-shadow:0 0 0 1px #000,0 2px 0 #0a0907,inset 0 1px 0 rgba(255,248,230,.17)!important}
+html body #app .lib .acts button[aria-pressed="true"]{background:#0d1815!important;color:var(--vf)!important;box-shadow:0 0 0 1px #000,inset 0 2px 5px #000,inset 0 -2px 0 rgba(165,243,221,.55)!important}
+html body #app .cardh .wstar{color:var(--ink2)!important}html body #app #flow s{color:var(--txt3)!important}
+html body #app #c-cap .row{margin-bottom:10px}html body #app #c-cap .desc{margin:0 0 6px}#c-cap .t3logo{margin:6px 0 10px}
+.tnr img.no{visibility:visible;background:linear-gradient(160deg,#2a2824,#161512)}
+#vault.nam .anam,#vault.nam .aadd{order:-1}
+html body #app .at.anam .nname,html body #app .at.aadd .nname{font:500 13px/1.12 "Jost",sans-serif!important;letter-spacing:0!important;text-transform:none!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head>
 <body>
@@ -1735,13 +1767,23 @@ html body #app .wmenuh b,html body .wmenuh b,html body .wmenuh h2{font:500 24px/
 <div class="card" id="c-ghost"><div class="cardh"><b>Ghost duet</b></div><div class="desc">Play a phrase and pause. A ghost guitarist answers it back through your rig: in harmony with your key, an octave up, a fifth, an echo, or reversed. Jam with yourself.</div><div class="ghrow"><button class="btn" id="ghon" aria-pressed="false">Ghost Duet</button><select id="ghmode" aria-label="How the ghost answers"><option value="harmony">Harmony (3rd in key)</option><option value="fifth">A fifth up</option><option value="octave">An octave up</option><option value="echo">Echo</option><option value="reverse">Reversed</option></select></div><div class="msg" id="ghmsg"></div></div>
 <div class="card" id="c-art"><div class="cardh" data-go="presets"><b>Signature tones</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></div><div class="artrow" id="artrow"></div></div>
 <div class="card" id="c-amp"><div class="cardh"><b>Amp vault</b><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg></div><div class="vmode" role="group" aria-label="Amp type"><button class="vm" id="vm0" aria-pressed="true">Built-in amps</button><button class="vm" id="vm1" aria-pressed="false">NAM captures</button></div><div class="vault" id="vault"></div></div>
-<div class="card ampface" id="c-face"><div class="tolex"><div class="ftop"><div><div class="fname" id="facename">Cream OD 100</div><div class="finfo" id="faceinfo"></div></div><div class="ftubes" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div></div><div class="plate"><div class="faceknobs" id="faceknobs"></div><div class="jcrow" id="jcrow" hidden></div><div class="fsw2"><button class="dsw" id="facedual" aria-pressed="false" aria-label="Dual amp on or off"><i></i></button><span>Dual amp</span></div></div></div>
+<div class="card ampface" id="c-face"><div class="tolex"><div class="ftop"><div><div class="fname" id="facename">Cream OD 100</div><div class="finfo" id="faceinfo"></div></div><div class="ftubes" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div></div><div class="plate"><div class="faceknobs" id="faceknobs"></div><div class="packrow" id="packrow" hidden><button class="rkk" id="packprev" aria-label="Previous setting"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.500 6.500"/></svg></button><label><span>Setting</span><select id="packsel" aria-label="Capture setting"></select></label><button class="rkk" id="packnext" aria-label="Next setting"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.500 5.500L16 12l-6.500 6.500"/></svg></button></div><div class="jcrow" id="jcrow" hidden></div><div class="fsw2"><button class="dsw" id="facedual" aria-pressed="false" aria-label="Dual amp on or off"><i></i></button><span>Dual amp</span></div></div></div>
 <div class="card ampface bface" id="c-faceB" hidden><div class="tolex"><div class="ftop"><div><div class="fname" id="facenameB">B</div><div class="finfo" id="faceinfoB"></div></div><div class="ftubes" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div><span class="bvlab">Choose amp B, swipe for more</span><div class="bvault" id="bvault" aria-label="Amp B models"></div></div><div class="plate"><div class="faceknobs" id="faceknobsB"></div><div class="jcrow" id="jcrowB" hidden></div><div class="fsw2"><button class="dsw" id="facedualB" aria-pressed="false" aria-label="Dual amp on or off"><i></i></button><span>Dual amp</span></div></div></div>
 <div class="card" id="c-cap"><div class="cardh"><b>NAM &amp; IR captures</b></div>
-<div class="desc">Play real amp, pedal and cabinet captures. Download free .nam captures and .wav IRs from tone3000.com, import them here, then make any amp in the vault play them.</div>
-<div class="row"><button class="btn gold" id="t3nam">Browse TONE3000 captures</button><button class="btn" id="t3ir">TONE3000 IRs</button></div><div class="row"><button class="btn" id="namimp">Captures from Files</button><button class="btn" id="irimp">IRs from Files</button></div>
-<div class="t3sp" id="t3splash" hidden><div class="t3logo">TONE<b>3000</b></div><p>HEXTONE partners with TONE3000 for NAM captures and IRs: thousands of real amps, pedals and cabinets, captured by players and free to use. Sign in or make a free account, pick a tone, and it loads straight into HEXTONE.</p><div class="row"><button class="btn gold" id="t3go">Continue to TONE3000</button><button class="btn" id="t3no">Not now</button></div></div>
-<input type="file" id="namfile" accept=".nam,application/json,application/octet-stream,text/plain" multiple hidden><input type="file" id="irfiles" accept=".wav,audio/wav,audio/x-wav" multiple hidden>
+<div class="tnst" id="tnstat" role="status">Downloads don’t load themselves yet</div>
+<div class="row"><button class="btn gold" id="t3nam">Find a tone</button><button class="btn" id="namimp">Add downloaded files</button><button class="btn" id="t3ir">Find a cab IR</button></div>
+<div class="desc">Add a TONE3000 download just as it comes, zip and all. On a computer you can also drop it anywhere on this page.</div>
+<details class="rkdet" id="tnset"><summary>Make downloads load themselves</summary>
+<div id="tnkeybox"><div class="t3logo">TONE<b>3000</b></div><p class="desc">Connect your TONE3000 account once. After that, click Download on any tone on their site and it lands in your NAM captures, ready to play. Nothing to unzip or find.</p>
+<ol class="steps"><li><a href="https://www.tone3000.com/settings" target="_blank" rel="noopener">Open your TONE3000 settings</a>, sign in, and find API Keys.</li><li>Create a key and copy the publishable one. It starts with <b>t3k_pub</b>.</li><li>Paste it here and tap Connect.</li></ol>
+<div class="row"><input type="text" id="t3key" placeholder="t3k_pub…" autocomplete="off" spellcheck="false" aria-label="TONE3000 publishable key"><button class="btn gold" id="t3save">Connect</button></div>
+<p class="desc">If TONE3000 asks for a redirect URL, give it this one: <b id="t3ru"></b> <button class="tnlink" id="t3copy" type="button">Copy</button></p></div>
+<div id="tnlive" hidden><button class="tgbig" id="tnauto" aria-pressed="true"><i></i><span>Load new downloads by themselves<em>Checks every few seconds while HEXTONE is open</em></span></button>
+<div class="row"><button class="btn" id="tnsite">Open the TONE3000 site</button><button class="btn" id="tnoff">Disconnect</button></div>
+<div class="tnh"><b id="tnlh">Checking your TONE3000 downloads…</b><button class="btn" id="tnall" hidden>Add all</button></div><div id="tnlist"></div><div class="row"><button class="btn" id="tnmore" hidden>Show all</button></div></div>
+<div id="fwbox" hidden><div class="tnh"><b>Or watch a folder</b></div><p class="desc">No account key needed. Make a folder inside Downloads, such as Tones, choose it here, and save your tones there. Each one loads as it arrives.</p><div class="row"><button class="btn" id="fwpick">Choose a folder</button><button class="btn gold" id="fwall" hidden>Add them</button><button class="btn" id="fwstop" hidden>Stop watching</button></div></div></details>
+<div class="t3sp" id="t3splash" hidden><div class="t3logo">TONE<b>3000</b></div><p>HEXTONE partners with TONE3000 for NAM captures and IRs: thousands of real amps, pedals and cabinets, captured by players and free to use. Sign in, pick a tone, and it loads straight into HEXTONE.</p><div class="row"><button class="btn gold" id="t3go">Continue to TONE3000</button><button class="btn" id="t3no">Not now</button></div></div>
+<input type="file" id="namfile" accept=".nam,.zip,.wav,.json,application/zip,application/x-zip-compressed,application/json,application/octet-stream,audio/wav,text/plain" multiple hidden><input type="file" id="irfiles" accept=".wav,.zip,audio/wav,audio/x-wav,application/zip,application/x-zip-compressed" multiple hidden>
 <div class="capline"><span class="lab">This amp plays</span><b id="capnow">Circuit model</b></div>
 <div class="row"><button class="tgbig" id="capfull" aria-pressed="false"><i></i><span>Capture includes a cab<em>Skip the cab sim and IRs</em></span></button></div>
 <div class="lk cabk" id="capknobs"></div>
@@ -1959,11 +2001,7 @@ html body #app .wmenuh b,html body .wmenuh b,html body .wmenuh h2{font:500 24px/
 </section>
 
 <section class="view" id="v-settings">
-<div class="card" id="c-t3"><div class="cardh"><b>TONE3000</b></div><div class="t3logo">TONE<b>3000</b></div>
-<div class="desc">Connect once and “Browse TONE3000” opens their catalogue: pick a capture or IR and it drops straight into HEXTONE, no downloading. Free for independent players.</div>
-<ol class="steps"><li>Sign in at <b>tone3000.com</b>, open <b>Settings › API</b> and create a <b>publishable key</b> (it starts with t3k_pub or similar; never use the secret key).</li><li>Add this redirect URL there: <b id="t3ru"></b></li><li>Paste the publishable key here and tap Save.</li></ol>
-<div class="row"><input type="text" id="t3key" placeholder="TONE3000 publishable key" autocomplete="off" aria-label="TONE3000 publishable key"><button class="btn gold" id="t3save">Save</button></div>
-<div class="row"><button class="btn" id="t3nam2">Browse TONE3000 now</button></div><div class="msg" id="t3msg"></div></div>
+<div class="card" id="c-t3"><div class="cardh"><b>TONE3000</b></div><div class="desc">Connect your account so the tones you download turn up in HEXTONE by themselves. It lives with your NAM captures, in the Amp bay.</div><div class="row"><button class="btn gold" id="t3nam2">Set up automatic loading</button></div><div class="msg" id="t3msg"></div></div>
 <div class="card"><div class="cardh"><b>NUX amp + iPhone setup</b></div>
 <ol class="steps">
 <li><b>Open HEXTONE in Safari, not in the Claude app.</b> The Claude app’s viewer blocks every page from the microphone and USB inputs. Put this HTML file on any https:// host (for example drag it onto Netlify Drop, or a GitHub Pages site), then open that address in Safari. A file opened from the Files app won’t work either, because it isn’t https.</li>
@@ -3967,7 +4005,6 @@ async function startLive(){
    n==="OverconstrainedError"?"That input isn’t available. Choose Default input and try again.":
    "Could not open audio input ("+(n||"unknown error")+"). Check the cable and try again.");
  }}
-$("#irload").onclick=()=>{init();$("#irfiles").click()};
 $("#irclear").onclick=()=>{const L=LINKS[st.amp]||{};delete L.irA;delete L.irB;LINKS[st.amp]=L;saveLinks();applyIR();libRender()};
 $("#live").onclick=()=>{if(liveG)stopLive();else startLive()};
 $("#scan").onclick=async()=>{if(FRAMED&&!micAllowedHere()){mm("Inputs can’t be listed inside the Claude app’s viewer. Open HEXTONE in Safari.");return}const d=await devList();mm(d.length?"Found "+d.length+" input"+(d.length>1?"s":"")+". On iPhone, keep Default input: the USB amp takes over automatically.":"No inputs listed yet. Tap Use live input first so the browser can ask for permission.")};
@@ -4207,14 +4244,14 @@ async function afterInit(){const c=C;STG&&stageApply();dualApply();
 var LIBNAMES={};
 async function libRender(){const box=$("#lib");if(!box)return;const items=await libAll();items.sort((a,b)=>a.kind<b.kind?1:a.kind>b.kind?-1:a.name.localeCompare(b.name));
  const L=LINKS[st.amp]||{};LIBNAMES={};items.forEach(it=>{LIBNAMES[it.id]=it.name});
- if(!items.length){box.innerHTML='<div class="msg">Your library is empty. Download .nam captures and .wav IRs from tone3000.com, then import them here. They stay on this device.</div>';return}
+ if(!items.length){box.innerHTML='<div class="msg">Your library is empty. Tones you add are kept here, on this device.</div>';return}
  box.innerHTML="";items.forEach(it=>{const d=document.createElement("div");d.className="li";
   const tg=document.createElement("span");tg.className="tag "+it.kind;tg.textContent=it.kind==="nam"?"NAM":"IR";
   const nm=document.createElement("div"),b=document.createElement("b"),sm=document.createElement("small");b.textContent=it.name;
-  sm.textContent=it.kind==="nam"?[it.arch,it.type,(it.n/1000).toFixed(1)+"k weights",it.sr?Math.round(it.sr/1000)+" kHz":""].filter(Boolean).join(" · "):(it.dur?it.dur.toFixed(2)+" s impulse":"impulse response");nm.append(b,sm);
+  sm.textContent=(it.pack&&it.pack!==it.name?it.pack+". ":"")+(it.src&&it.src.includes(" · ")?"By "+it.src.split(" · ")[1]+" on TONE3000. ":"");if(!it.pack)sm.textContent+=it.kind==="nam"?[it.arch,it.type,(it.n/1000).toFixed(1)+"k weights",it.sr?Math.round(it.sr/1000)+" kHz":""].filter(Boolean).join(" · "):(it.dur?it.dur.toFixed(2)+" s impulse":"impulse response");nm.append(b,sm);
   const acts=document.createElement("div");acts.className="acts";
   const btn=(t,on,f)=>{const x=document.createElement("button");x.textContent=t;x.setAttribute("aria-pressed",!!on);x.onclick=f;acts.appendChild(x)};
-  if(it.kind==="nam"){btn(L.nam===it.id?"On this amp ✓":"Use as this amp",L.nam===it.id,()=>linkNam(it.id));btn(PEDCAP===it.id?"In Capture pedal ✓":"Use in pedal",PEDCAP===it.id,()=>pedNam(it.id))}
+  if(it.kind==="nam"){btn(st.capMode&&st.capId===it.id?"Playing ✓":"Play this",st.capMode&&st.capId===it.id,()=>selectNam(it.id));acts.lastChild.dataset.play=it.id;btn(L.nam===it.id?"Tied to this amp ✓":"Tie to this amp",L.nam===it.id,()=>linkNam(it.id));btn(PEDCAP===it.id?"In Capture pedal ✓":"Use in pedal",PEDCAP===it.id,()=>pedNam(it.id))}
   else{btn(L.irA===it.id?"IR A ✓":"IR A",L.irA===it.id,()=>linkIR("irA",it.id));btn(L.irB===it.id?"IR B ✓":"IR B",L.irB===it.id,()=>linkIR("irB",it.id))}
   btn("Remove",false,async()=>{await libDel(it.id);for(const k in LINKS){const l=LINKS[k];["nam","irA","irB"].forEach(f=>{if(l[f]===it.id)delete l[f]})}if(PEDCAP===it.id){PEDCAP="";try{localStorage.setItem("hextone.pedcap.v1","")}catch(e){}}saveLinks();libRender();applyLinks(st.amp)});
   d.append(tg,nm,acts);box.appendChild(d)});
@@ -4227,21 +4264,10 @@ async function pedNam(id){init();if(PEDCAP===id){PEDCAP=""}else PEDCAP=id;try{lo
 function capUI(){const n=$("#capnow");if(!n)return;const L=LINKS[st.amp]||{};
  n.textContent=CAPT&&CAPT.active?"Capture · "+CAPT.name+(CAPT.cpu?" · CPU "+Math.round(CAPT.cpu*100)+"%":""):"Circuit model";
  const f=$("#capfull");if(f){f.setAttribute("aria-pressed",!!L.full);f.disabled=!L.nam}flowUpd()}
-$("#namimp").onclick=()=>{init();$("#namfile").click()};$("#irimp").onclick=()=>{init();$("#irfiles").click()};
-$("#namfile").onchange=async e=>{const fs=[...e.target.files];e.target.value="";let last=null;
- for(const f of fs){try{const txt=await f.text();const j=JSON.parse(txt);const nf=namInfo(j);
-   const md=nf.md,it={id:"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:"nam",name:String(md.name||f.name.replace(/\.nam$/i,"")).slice(0,60),arch:nf.arch,n:nf.n,sr:nf.sr,type:md.gear_type||"",data:txt};
-   await libPut(it);last=it;capMsg("Added "+it.name+". Tap “Use as this amp” to play it.")}catch(err){capMsg("Couldn't add "+f.name+": "+(err.message||err)+".")}}
- await libRender();if(last&&fs.length===1&&!(LINKS[st.amp]||{}).nam)linkNam(last.id)};
-$("#irfiles").onchange=async e=>{const fs=[...e.target.files];e.target.value="";init();let last=null;
- for(const f of fs){try{const buf=await f.arrayBuffer();const b=await C.decodeAudioData(buf.slice(0));if(b.duration>3)throw new Error("it's longer than 3 seconds");
-   const it={id:"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:"ir",name:f.name.replace(/\.wav$/i,"").slice(0,60),dur:b.duration,data:buf};await libPut(it);last=it;capMsg("Added IR "+it.name+".")}
-  catch(err){capMsg("Couldn't add "+f.name+": "+(err.message||"not a readable WAV")+".")}}
- await libRender();if(last&&fs.length===1){const L=LINKS[st.amp]||{};if(!L.irA)linkIR("irA",last.id);else if(!L.irB)linkIR("irB",last.id)}};
 $("#capfull").onclick=()=>{const L=LINKS[st.amp];if(!L||!L.nam)return;L.full=!L.full;if(CAPT)CAPT.full=L.full;saveLinks();capUI();wire()};
-const CAPK={in:knob("CAP IN",(CAPS.in+12)/24,v=>{CAPS.in=v*24-12;if(CAPT){CAPT.inG=CAPS.in;slotGains(CAPT)}saveLinks()}),
- out:knob("CAP OUT",(CAPS.out+12)/24,v=>{CAPS.out=v*24-12;if(CAPT){CAPT.outG=CAPS.out;slotGains(CAPT)}saveLinks()}),
- bl:knob("IR A ↔ B",CAPS.irBlend,v=>{CAPS.irBlend=v;saveLinks();applyIR()})};
+const CAPK={in:knob("Capture in",(CAPS.in+12)/24,v=>{CAPS.in=v*24-12;if(CAPT){CAPT.inG=CAPS.in;slotGains(CAPT)}saveLinks()}),
+ out:knob("Capture out",(CAPS.out+12)/24,v=>{CAPS.out=v*24-12;if(CAPT){CAPT.outG=CAPS.out;slotGains(CAPT)}saveLinks()}),
+ bl:knob("IR blend",CAPS.irBlend,v=>{CAPS.irBlend=v;saveLinks();applyIR()})};
 ["in","out","bl"].forEach(k=>$("#capknobs").appendChild(CAPK[k]));
 /* ===================== DUAL AMP + STEREO STAGE ===================== */
 (function(){const s=$("#dualsel");AMPS.forEach((a,i)=>{const o=document.createElement("option");o.value=i;o.textContent=AMPUI[i][1];s.appendChild(o)});s.value=st.dual.amp;
@@ -4351,58 +4377,153 @@ function cabQ(){if(cabT)return;const w=Math.max(0,70-(performance.now()-cabLast)
 /* ---------- Living tube stages: swap the static curves for valves with bias shift and power-supply sag once the audio worklet is ready ---------- */
 function tubeUp(A){if(!A||A.tp||!C)return;try{const mk=m=>{const n=new AudioWorkletNode(C,"hx-tube",{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});n.parameters.get("mode").value=m;TUBES.push(n);return n};
  const t1=mk(0),t2=mk(1);A.pre2.disconnect();A.pre2.connect(t1);t1.connect(A.sh1b);A.st2.disconnect();A.st2.connect(t2);t2.connect(A.sh2);A.tp=[t1,t2];A.cur=null}catch(e){}}
-/* ---------- TONE3000: browse and load captures and IRs straight into HEXTONE (OAuth with PKCE, publishable key only) ---------- */
+/* ===================== BRINGING TONES IN =====================
+   Everything that ends in a .nam capture or an IR comes through tonesFrom(): zips, single files, dropped files, a watched folder and TONE3000 itself */
 const T3="https://www.tone3000.com",T3K="hextone.t3.v1";
 const t3cfg=()=>{try{return JSON.parse(localStorage.getItem(T3K)||"{}")}catch(e){return{}}};
 const t3save=o=>{try{localStorage.setItem(T3K,JSON.stringify({...t3cfg(),...o}))}catch(e){}};
 const b64u=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/[+]/g,"-").replace(/[/]/g,"_").replace(/=+$/,"");
 const t3redirect=()=>location.origin+location.pathname;
+const tnPC=()=>matchMedia("(pointer:fine)").matches&&!/iPhone|iPad|Android/i.test(navigator.userAgent);
 function t3msg(t){capMsg(t);const e=$("#irstatus");if(e)e.textContent=t;const s=$("#t3msg");if(s)s.textContent=t}
-function t3Browse(kind){init();const key=(t3cfg().key||"").trim();
- if(FRAMED){t3msg("TONE3000 can’t open inside the Claude app. Open HEXTONE in Safari (your GitHub link) and tap this again.");return}
- if(!key){window.open(T3+(kind==="ir"?"/search?format=ir":"/search?format=nam"),"_blank");
-  t3msg("TONE3000 opened in a new tab. Download a capture there, come back and tap “From Files”. To load straight into HEXTONE with no downloading, add your free TONE3000 key once in Settings › TONE3000.");goTab("settings");setTimeout(()=>{const e=$("#c-t3");if(e)e.scrollIntoView({behavior:"smooth"})},150);return}
+const tnToast=t=>{if(window.RACK&&RACK.toast)RACK.toast(t)};
+/* a zip reader small enough to live here: finds the file list at the end, then unpacks what is asked for */
+async function unzip(ab){const d=new DataView(ab),u=new Uint8Array(ab),N=ab.byteLength;let e=-1;for(let i=N-22;i>=0&&i>N-66000;i--)if(d.getUint32(i,true)===0x06054b50){e=i;break}
+ if(e<0)throw new Error("the zip is damaged or only half downloaded");let p=d.getUint32(e+16,true);const n=d.getUint16(e+10,true),out=[],td=new TextDecoder();
+ for(let k=0;k<n&&p+46<=N&&d.getUint32(p,true)===0x02014b50;k++){const m=d.getUint16(p+10,true),cs=d.getUint32(p+20,true),nl=d.getUint16(p+28,true),xl=d.getUint16(p+30,true),cl=d.getUint16(p+32,true),off=d.getUint32(p+42,true),name=td.decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+  if(name.endsWith("/")||/(^|[/])(__MACOSX|[.])/.test(name)||!/[.](nam|json|wav|zip)$/i.test(name))continue;
+  const s=off+30+d.getUint16(off+26,true)+d.getUint16(off+28,true),raw=u.slice(s,s+cs);let data;
+  if(m===0)data=raw.buffer;else if(m===8){if(!window.DecompressionStream)throw new Error("this browser is too old to open zips");data=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer()}else continue;
+  out.push({name:name.split("/").pop(),data})}
+ return out}
+const tnHash=async b=>{try{return b64u(await crypto.subtle.digest("SHA-1",b))}catch(e){return""}};
+const tnClean=s=>String(s||"").replace(/[.](nam|json|wav|zip)$/i,"").replace(/ ?[(]\d+[)]$/,"").replace(/_+/g," ").replace(/\s+/g," ").trim();
+const tnFull=g=>{g=String(g||"").toLowerCase();return !g?undefined:/cab|rig/.test(g)?true:/amp|head/.test(g)?false:undefined};
+/* files: [{name,data}]  meta: {title,by,gear,id} when TONE3000 told us about the tone */
+async function tonesFrom(files,meta){meta=meta||{};const R={nam:[],ir:[],bad:[],fresh:0},have=await libAll(),byH=new Map(have.filter(x=>x.h).map(x=>[x.h,x])),flat=[];
+ for(const f of files){const u8=new Uint8Array(f.data,0,Math.min(4,f.data.byteLength));if(u8[0]===80&&u8[1]===75){try{let z=await unzip(f.data);const more=[];for(const q of z)if(/[.]zip$/i.test(q.name))more.push(...await unzip(q.data));z=z.filter(q=>!/[.]zip$/i.test(q.name)).concat(more);if(!z.length)R.bad.push({name:f.name,why:"there are no captures or IRs inside"});z.forEach(q=>flat.push({...q,pack:tnClean(f.name)}))}catch(e){R.bad.push({name:f.name,why:e.message||"it couldn’t be opened"})}}else flat.push(f)}
+ flat.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+ for(const f of flat){try{const h=await tnHash(f.data),old=h&&byH.get(h);if(old){R[old.kind==="nam"?"nam":"ir"].push(old);continue}
+   const u8=new Uint8Array(f.data,0,Math.min(4,f.data.byteLength)),id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),src=meta.id?"TONE3000"+(meta.by?" · "+meta.by:""):"",pack=meta.title||f.pack||"";let it;
+   if(u8[0]===82&&u8[1]===73&&u8[2]===70&&u8[3]===70){const oc=C||new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,48000),b=await oc.decodeAudioData(f.data.slice(0));if(b.duration>3)throw new Error("it’s a recording, not an IR (longer than 3 seconds)");
+    it={id:"i"+id,kind:"ir",name:(tnClean(f.name)||pack||"IR").slice(0,60),dur:b.duration,data:f.data,h,src,pack}}
+   else{const txt=new TextDecoder().decode(f.data);let j;try{j=JSON.parse(txt)}catch(e){throw new Error("it isn’t a NAM capture or an IR")}const nf=namInfo(j),g=meta.gear||nf.md.gear_type||"";
+    it={id:"n"+id,kind:"nam",name:(tnClean(f.name)||nf.md.name||pack||"Capture").slice(0,60),arch:nf.arch,n:nf.n,sr:nf.sr,type:g,full:tnFull(g),data:txt,h,src,pack}}
+   await libPut(it);if(h)byH.set(h,it);R[it.kind==="nam"?"nam":"ir"].push(it);R.fresh++}catch(e){R.bad.push({name:f.name,why:e.message||"it couldn’t be read"})}}
+ if(R.fresh){await libRender();try{const b=new BroadcastChannel("hx_lib");b.postMessage(1);b.close()}catch(e){}}
+ return R}
+try{new BroadcastChannel("hx_lib").onmessage=()=>libRender()}catch(e){}
+/* put what just arrived on the rig */
+async function tonePlay(R,title){const a=R.nam[0],i=R.ir[0],n=R.nam.length,nm=title||(a&&a.pack&&n>1?a.pack:a?a.name:i?i.name:"");let t="";
+ if(a&&/^(pedal|outboard)$/i.test(a.type||"")){if(PEDCAP!==a.id)await pedNam(a.id);if(!st.pd.nm.on)PUI.nm.f.click();await libRender();t="“"+nm+"” is a pedal, so it’s on your Capture pedal and switched on."}
+ else if(a){if(C)await selectNam(a.id);else{st.capMode=true;st.capId=a.id;if(a.full!=null)st.capFull=a.full;capModeSave();vaultSel();faceUpd()}
+  t="“"+nm+"” is on your amp now, and saved in NAM captures"+(n>1?" with its "+n+" settings. Choose between them on the amp.":".")}
+ else if(i){const L=LINKS[st.amp]=LINKS[st.amp]||{};L.irA=i.id;saveLinks();await libRender();if(C)applyIR();t="“"+nm+"” is your cab now"+(R.ir.length>1?". "+(R.ir.length===2?"Its other IR is":"Its other "+(R.ir.length-1)+" IRs are")+" saved too.":".")}
+ if(R.bad.length)t+=(t?" ":"")+(R.bad.length===1?"Skipped "+R.bad[0].name+": "+R.bad[0].why+".":"Skipped "+R.bad.length+" files HEXTONE can’t play.");
+ if(!t)t="Nothing in there that HEXTONE can play.";t3msg(t);if(a||i){tnToast(nm+" is loaded");tnTitle(nm)}return t}
+/* if you are on another tab, this tab's name tells you it worked */
+const TNT=document.title;function tnTitle(n){if(!document.hidden)return;document.title="✓ "+n;const f=()=>{if(!document.hidden){document.title=TNT;document.removeEventListener("visibilitychange",f)}};document.addEventListener("visibilitychange",f)}
+async function tonesAdd(fileList){const fs=[...fileList];if(!fs.length)return;t3msg(fs.length>1?"Adding "+fs.length+" files…":"Adding "+fs[0].name+"…");const q=[];for(const f of fs)q.push({name:f.name,data:await f.arrayBuffer()});const R=await tonesFrom(q);return tonePlay(R)}
+
+/* ---------- TONE3000: sign in once (OAuth with PKCE, publishable key only), then downloads on their site arrive here by themselves ---------- */
+const T3S={busy:0,t:0,hot:0,last:0,list:null,err:"",pop:null,fails:{},cool:0};
+const t3on=()=>{const c=t3cfg();return !!(c.key&&c.tok&&c.tok.r)};
+const t3form=async b=>{const r=await fetch(T3+"/api/v1/oauth/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(b)}),j=await r.json().catch(()=>({}));if(!r.ok||!j.access_token){const e=new Error(j.error_description||j.error||"sign-in failed ("+r.status+")");e.status=r.status;throw e}return j};
+const t3keep=j=>{const old=t3cfg().tok||{};t3save({out:0,tok:{a:j.access_token,r:j.refresh_token||old.r,e:Date.now()+(j.expires_in||3600)*1000}})};
+const t3lock=(n,o,f)=>navigator.locks?navigator.locks.request(n,o,f):f({});
+async function t3token(force){let k=t3cfg().tok;if(!k)throw new Error("not connected");if(!force&&Date.now()<k.e-60000)return k.a;const was=k.a;
+ return t3lock("hx_t3_tok",{},async()=>{const c=t3cfg();if(!c.tok)throw new Error("not connected");if(c.tok.a!==was&&Date.now()<c.tok.e-60000)return c.tok.a;
+  try{t3keep(await t3form({grant_type:"refresh_token",refresh_token:c.tok.r,client_id:c.key}))}catch(e){if(e.status===400||e.status===401){t3save({tok:null,out:1});tnUI();throw new Error("TONE3000 signed you out. Tap Connect to carry on")}throw e}return t3cfg().tok.a})}
+async function t3api(path,raw){const url=/^https:/.test(path)?path:T3+path,go=async f=>fetch(url,{headers:{Authorization:"Bearer "+await t3token(f)}});let r=await go(false);if(r.status===401)r=await go(true);
+ if(r.status===429){T3S.cool=Date.now()+60000;throw new Error("TONE3000 asked us to slow down for a minute")}if(!r.ok)throw new Error("TONE3000 answered with error "+r.status);return raw?r.arrayBuffer():r.json()}
+/* fetch every capture of one tone. TONE3000 only lists its new A2 captures when asked for them by name */
+async function t3Add(tone,play){const id=tone.id||tone;if(!tone.title)try{tone=await t3api("/api/v1/tones/"+encodeURIComponent(id)+"?architecture=2")}catch(e){tone={id}}
+ const title=String(tone.title||"TONE3000 tone").slice(0,60),by=tone.user&&(tone.user.username||tone.user.display_name)||"",ir=tone.format==="ir";t3msg("Bringing in “"+title+"”…");
+ const list=async a=>{const j=await t3api("/api/v1/models?"+new URLSearchParams({tone_id:id,page_size:"100",...(a?{architecture:a}:{})}));return(j.data||[]).filter(m=>m.model_url)};
+ let ms=ir?await list():await list("2");if(!ms.length)ms=await list();if(!ms.length&&ir)ms=await list("2");if(!ms.length)throw new Error("“"+title+"” has no files HEXTONE can play");
+ /* older tones come in several sizes: a computer gets the most detailed, a phone gets the light one */
+ const P=tnPC()?["standard","custom","lite","feather","nano"]:["lite","feather","standard","nano","custom"],rk=m=>{const i=P.indexOf(m.size);return i<0?2.5:i},best=new Map();ms.forEach(m=>{const k=m.name||m.id,b=best.get(k);if(!b||rk(m)<rk(b))best.set(k,m)});ms=[...best.values()];const all=ms.length;ms=ms.slice(0,40);
+ const files=[];let miss=0;for(let i=0;i<ms.length;i++){if(ms.length>1)t3msg("Bringing in “"+title+"”: "+(i+1)+" of "+ms.length+"…");try{files.push({name:ms[i].name||title,data:await t3api(ms[i].model_url,true)})}catch(e){miss++;if(miss>2&&!files.length)throw e}}
+ const R=await tonesFrom(files,{id,title,by,gear:tone.gear});if(!R.nam.length&&!R.ir.length)throw new Error("“"+title+"” couldn’t be loaded"+(R.bad[0]?": "+R.bad[0].why:""));
+ const c=t3cfg(),got=c.got||{};got[id]=1;t3save({got});if(play){await tonePlay(R,title);if(all>40)t3msg("“"+title+"” has "+all+" captures. The first 40 are in your NAM captures.")}tnUI();return R}
+/* look for something new in your TONE3000 downloads */
+async function t3Poll(){if(FRAMED||!t3on()||T3S.busy)return;const c0=t3cfg();if(c0.auto===false&&T3S.list)return;if(Date.now()<T3S.cool)return;T3S.busy=1;T3S.last=Date.now();
+ try{await t3lock("hx_t3_poll",{ifAvailable:true},async l=>{if(!l)return;const j=await t3api("/api/v1/tones/downloaded?page=1&page_size=50"),L=j.data||[],ids=L.map(t=>t.id),c=t3cfg();const ch=JSON.stringify(ids)!==JSON.stringify((T3S.list||[]).map(t=>t.id));T3S.list=L;T3S.err="";
+   if(!c.seen){t3save({seen:ids,top:ids[0]||0});tnUI();return}
+   if(ch)tnUI();if(c.auto===false){t3save({seen:[...new Set([...c.seen,...ids])],top:ids[0]||0});return}
+   const seen=new Set(c.seen),got=c.got||{};let nw=L.filter(t=>!seen.has(t.id));if(!nw.length&&ids[0]&&ids[0]!==c.top&&!got[ids[0]])nw=[L[0]];
+   for(const t of nw.slice(0,6).reverse()){try{await t3Add(t,true);seen.add(t.id)}catch(e){const k=T3S.fails[t.id]=(T3S.fails[t.id]||0)+1;if(k>=3)seen.add(t.id);t3msg("Couldn’t bring in “"+(t.title||"that tone")+"”: "+(e.message||e)+(k<3?". Trying again.":"."))}}
+   if(nw.length>6)nw.slice(6).forEach(t=>seen.add(t.id));t3save({seen:[...seen].slice(-3000),top:ids[0]||0})})}
+ catch(e){T3S.err=(e&&e.message)||"";tnStat()}finally{T3S.busy=0}}
+function t3Loop(){clearTimeout(T3S.t);if(!t3on()||FRAMED)return;const hot=Date.now()<T3S.hot;T3S.t=setTimeout(async()=>{await t3Poll();t3Loop()},hot?5000:45000)}
+const t3Hot=()=>{T3S.hot=Date.now()+20*60000;t3Loop()};
+document.addEventListener("visibilitychange",()=>{if(!t3on())return;if(document.hidden)t3Hot();else if(Date.now()-T3S.last>1500)t3Poll()});addEventListener("focus",()=>{if(t3on()&&Date.now()-T3S.last>1500)t3Poll()});addEventListener("blur",()=>{if(t3on())t3Hot()});
+/* sign-in and the TONE3000 picker. On a computer it opens in a small window so your rig keeps running */
+async function t3Go(kind){if(location.protocol==="file:"){t3msg("TONE3000 can only connect to the web version. Open https://adjj2019-bit.github.io/Hextone/ in Chrome or Edge and connect there.");return}const key=(t3cfg().key||"").trim();if(!key){tnSetup();return}
+ const v=b64u(crypto.getRandomValues(new Uint8Array(48))),state=b64u(crypto.getRandomValues(new Uint8Array(18))),ch=b64u(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)));
+ t3save({pend:{v,state,kind,t:Date.now()}});
+ const q=new URLSearchParams({client_id:key,redirect_uri:t3redirect(),response_type:"code",code_challenge:ch,code_challenge_method:"S256",state,menubar:"true"});
+ if(kind!=="connect"){q.set("prompt","select_tone");q.set("preview","true");if(kind==="ir")q.set("format","ir");else{q.set("format","nam");q.set("architecture","2")}}
+ const url=T3+"/api/v1/oauth/authorize?"+q.toString();
+ if(tnPC()){sessionStorage.setItem("hx_t3_popup","1");const w=kind==="connect"?520:1000,H=760;T3S.pop=window.open(url,"hx_t3","popup,width="+w+",height="+H+",left="+Math.max(0,Math.round(screenX+(outerWidth-w)/2))+",top="+Math.max(0,Math.round(screenY+(outerHeight-H)/2)));sessionStorage.removeItem("hx_t3_popup");if(T3S.pop){t3msg(kind==="connect"?"Sign in to TONE3000 in the small window.":"Pick a tone in the TONE3000 window and it loads here.");return}}
+ location.href=url}
+async function t3Finish(u){const c=t3cfg(),p=c.pend;if(!p)return;if(p.state!==u.get("state")){t3msg("That TONE3000 answer didn’t match this session, so nothing was loaded. Try again.");return}t3save({pend:null});try{if(T3S.pop&&!T3S.pop.closed)T3S.pop.close()}catch(e){}
+ if(!u.get("code")){t3msg(u.has("error")?"TONE3000 said no: "+(u.get("error_description")||u.get("error"))+".":"TONE3000 closed before you signed in.");return}
+ try{t3keep(await t3form({grant_type:"authorization_code",code:u.get("code"),code_verifier:p.v,redirect_uri:t3redirect(),client_id:c.key}));T3S.list=null;
+  try{const me=await t3api("/api/v1/user");t3save({user:me.username||me.display_name||""})}catch(e){}
+  t3Hot();tnUI();const tone=u.get("tone_id");
+  if(tone&&!u.has("canceled")){await t3Add(tone,true);const s=t3cfg().seen;if(s)t3save({seen:[...new Set([...s,+tone||tone])]});t3Poll()}
+  else{await t3Poll();t3msg("Connected. Download any tone on TONE3000 and it loads itself here.");tnToast("TONE3000 is connected")}}
+ catch(e){t3msg("TONE3000 couldn’t finish: "+((e&&e.message)||"network error")+". Try again, or add a downloaded file instead.")}tnUI()}
+addEventListener("message",e=>{if(e.origin===location.origin&&e.data&&e.data.type==="hx_t3")t3Finish(new URLSearchParams(e.data.q))});
+try{new BroadcastChannel("hx_t3").onmessage=e=>{if(e.data&&e.data.type==="hx_t3")t3Finish(new URLSearchParams(e.data.q))}}catch(e){}
+function t3Browse(kind){if(FRAMED){t3msg("TONE3000 can’t open inside the Claude app. Open HEXTONE from its web link and tap this again.");return}
+ if(!(t3cfg().key||"").trim()){window.open(T3+(kind==="ir"?"/search?format=ir":"/search?format=nam"),"_blank");t3msg("TONE3000 is open in a new tab. Download a tone, then drop the file anywhere on this page or tap Add downloaded files. Set up below and it happens by itself.");tnSetup();return}
+ if(t3on()){t3Go(kind).catch(e=>t3msg("Couldn’t open TONE3000: "+(e.message||e)));return}
  const sp=$("#t3splash");sp.dataset.kind=kind;sp.hidden=false;sp.scrollIntoView({behavior:"smooth",block:"center"})}
-async function t3Go(kind){const key=(t3cfg().key||"").trim();
- const v=b64u(crypto.getRandomValues(new Uint8Array(48))),state=b64u(crypto.getRandomValues(new Uint8Array(18)));
- const ch=b64u(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)));
- t3save({pend:{v,state,kind,amp:st.amp,t:Date.now()}});
- const q=new URLSearchParams({client_id:key,redirect_uri:t3redirect(),response_type:"code",code_challenge:ch,code_challenge_method:"S256",state,prompt:"select_tone",menubar:"true"});
- if(kind==="ir")q.set("format","ir");else{q.set("format","nam");q.set("gears","amp_amp-cab_pedal")}
- location.href=T3+"/api/v1/oauth/authorize?"+q.toString()}
-async function t3Return(){const u=new URLSearchParams(location.search);if(!u.has("state")||!(u.has("code")||u.has("canceled")||u.has("error")))return;
- history.replaceState(null,"",t3redirect());const cfg=t3cfg(),p=cfg.pend;t3save({pend:null});goTab("board");setTimeout(()=>{const e=$("#c-cap");if(e)e.scrollIntoView({behavior:"smooth"})},300);
- if(u.has("canceled")||u.has("error")){t3msg("TONE3000 closed without picking a tone.");return}
- if(!p||p.state!==u.get("state")){t3msg("That TONE3000 return didn’t match this session, so nothing was loaded. Tap Browse TONE3000 again.");return}
- const tone=u.get("tone_id");t3msg("Loading your tone from TONE3000…");
- try{const tr=await fetch(T3+"/api/v1/oauth/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({grant_type:"authorization_code",code:u.get("code"),code_verifier:p.v,redirect_uri:t3redirect(),client_id:cfg.key})});
-  const tk=await tr.json();if(!tr.ok||!tk.access_token)throw new Error(tk.error_description||tk.error||"sign-in failed ("+tr.status+")");
-  const H={Authorization:"Bearer "+tk.access_token};
-  const tj=await (await fetch(T3+"/api/v1/tones/"+encodeURIComponent(tone),{headers:H})).json().catch(()=>({}));
-  const title=String(tj.title||"TONE3000 tone").slice(0,44),by=tj.user&&(tj.user.display_name||tj.user.username)||"";
-  const mr=await fetch(T3+"/api/v1/models?"+new URLSearchParams({tone_id:tone,page_size:"50"}),{headers:H});const mj=await mr.json();if(!mr.ok)throw new Error(mj.error||"couldn’t list the files ("+mr.status+")");
-  let ms=(mj.data||[]).filter(m=>m.model_url);if(!ms.length)throw new Error("this tone has no files HEXTONE can load");
-  const pref={feather:0,lite:1,nano:2,standard:3,custom:4};ms.sort((a,b)=>(pref[a.size]??5)-(pref[b.size]??5));ms=ms.slice(0,p.kind==="ir"?6:4);
-  init();let firstN=null,firstI=null,n=0,skip="";
-  for(const m of ms){try{const r=await fetch(m.model_url,{headers:H});if(!r.ok)throw new Error("download failed ("+r.status+")");const ab=await r.arrayBuffer(),u8=new Uint8Array(ab,0,4);
-   const nm=(title+(m.size&&m.size!=="custom"?" · "+m.size:m.name&&ms.length>1?" · "+m.name:"")).slice(0,60);
-   if(u8[0]===82&&u8[1]===73&&u8[2]===70&&u8[3]===70){const b=await C.decodeAudioData(ab.slice(0));if(b.duration>3)throw new Error("IR longer than 3 s");
-    const it={id:"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:"ir",name:nm,dur:b.duration,data:ab,src:"TONE3000"+(by?" · "+by:"")};await libPut(it);if(!firstI)firstI=it;n++}
-   else{const txt=new TextDecoder().decode(ab),j=JSON.parse(txt);let nf;try{nf=namInfo(j)}catch(e){skip=j.architecture;continue}
-    const md=nf.md,it={id:"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:"nam",name:nm,arch:nf.arch,n:nf.n,sr:nf.sr,type:md.gear_type||"",data:txt,src:"TONE3000"+(by?" · "+by:"")};
-    await libPut(it);if(!firstN)firstN=it;n++}}catch(e){skip=skip||(e.message||"")}}
-  if(!n)throw new Error(skip?"its files use a format HEXTONE can’t play yet ("+skip+")":"no files downloaded");
-  const L=LINKS[st.amp]=LINKS[st.amp]||{};if(firstN)L.nam=firstN.id;if(firstI)L.irA=firstI.id;saveLinks();await libRender();
-  if(firstN)applyLinks(st.amp);if(firstI)applyIR();capUI();faceUpd();
-  t3msg("Loaded “"+title+"”"+(by?" by "+by:"")+" from TONE3000 ("+n+" file"+(n>1?"s":"")+"). It’s now on the "+AMPS[st.amp].name+(firstN&&firstN.name.includes("·")?", using the "+firstN.name.split("· ").pop()+" size, which runs best on a phone":"")+". Tap anywhere to hear it.")}
- catch(e){t3msg("Couldn’t load from TONE3000: "+((e&&e.message)||"network error")+". You can still download the file on TONE3000 and add it with “From Files”.")}}
-(function t3UI(){const k=$("#t3key");if(k)k.value=t3cfg().key||"";const ru=$("#t3ru");if(ru)ru.textContent=t3redirect();
- const sv=$("#t3save");if(sv)sv.onclick=()=>{t3save({key:$("#t3key").value.trim()});$("#t3msg").textContent=$("#t3key").value.trim()?"Saved. Browse TONE3000 now loads tones straight into HEXTONE.":"Key removed."};
- ["#t3nam","#t3nam2"].forEach(id=>{const b=$(id);if(b)b.onclick=()=>t3Browse("nam")});["#t3ir","#irload"].forEach(id=>{const b=$(id);if(b)b.onclick=()=>t3Browse("ir")});
- const ff=$("#irfile2");if(ff)ff.onclick=()=>{init();$("#irfiles").click()};
- const go=$("#t3go");if(go)go.onclick=()=>{const sp=$("#t3splash");t3Go(sp.dataset.kind||"nam").catch(e=>t3msg("Couldn’t start TONE3000 sign-in: "+(e.message||e)))};
- const no=$("#t3no");if(no)no.onclick=()=>{$("#t3splash").hidden=true};
- t3Return()})();
+
+/* ---------- a folder HEXTONE keeps an eye on (Chrome and Edge on a computer) ---------- */
+const FW={h:null,ok:false,t:0,seen:null,wait:[],busy:0};
+const fwDB=(m,f)=>new Promise((res,rej)=>{const r=indexedDB.open("hextone-folder",1);r.onupgradeneeded=()=>r.result.createObjectStore("k");r.onerror=()=>rej(r.error);r.onsuccess=()=>{const t=r.result.transaction("k",m),q=f(t.objectStore("k"));t.oncomplete=()=>{res(q&&q.result);r.result.close()};t.onerror=()=>rej(t.error)}});
+async function fwList(){const o=[],add=async(d,deep)=>{for await(const [n,e] of d.entries()){if(e.kind==="directory"){if(!deep&&!/^[.]/.test(n))await add(e,1).catch(()=>{})}else if(/[.](nam|zip|wav)$/i.test(n)&&o.length<3000)o.push([n,e])}};await add(FW.h,0);return o}
+async function fwScan(first){if(!FW.ok||FW.busy)return;FW.busy=1;try{const L=await fwList(),S=FW.seen||{};const nw=[];for(const [n,e] of L){const f=await e.getFile();const k=n+"|"+f.size+"|"+f.lastModified;if(!S[k]){S[k]=1;if(f.size)nw.push(f)}}FW.seen=S;await fwDB("readwrite",s=>s.put(S,"seen"));
+  if(first){FW.wait=nw.filter(f=>!/wav$/i.test(f.name)).sort((a,b)=>b.lastModified-a.lastModified);tnUI()}else{const w=nw.filter(f=>!(/wav$/i.test(f.name)&&f.size>3e6));for(const f of w.slice(0,8)){t3msg("Found "+f.name+" in your folder…");await tonePlay(await tonesFrom([{name:f.name,data:await f.arrayBuffer()}]))}}}
+ catch(e){if(e&&(e.name==="NotAllowedError"||e.name==="NotFoundError")){FW.ok=false;tnUI()}}finally{FW.busy=0}}
+function fwRun(){clearInterval(FW.t);if(FW.ok)FW.t=setInterval(()=>fwScan(false),2500)}
+async function fwPick(){let h;try{h=await window.showDirectoryPicker({id:"hxtones",mode:"read",startIn:"downloads"})}catch(e){t3msg("No folder chosen. Browsers won’t share the Downloads folder itself, so make a folder inside it, such as Tones, and choose that.");return}
+ FW.h=h;FW.ok=true;FW.seen={};await fwDB("readwrite",s=>s.put(h,"h")).catch(()=>{});await fwScan(true);fwRun();tnUI();t3msg("Watching “"+h.name+"”. Save a TONE3000 download there and it loads itself.")}
+async function fwBack(){if(!window.showDirectoryPicker)return;try{const h=await fwDB("readonly",s=>s.get("h"));if(!h)return;FW.h=h;FW.seen=await fwDB("readonly",s=>s.get("seen"))||{};FW.ok=(await h.queryPermission({mode:"read"}))==="granted";tnUI();if(FW.ok){fwScan(false);fwRun()}}catch(e){}}
+async function fwStop(){clearInterval(FW.t);FW.h=null;FW.ok=false;FW.wait=[];await fwDB("readwrite",s=>s.clear()).catch(()=>{});tnUI()}
+
+/* ---------- the panel in NAM captures ---------- */
+function tnStat(){const s=$("#tnstat");if(!s)return;const c=t3cfg(),on=t3on(),w=FW.h;s.dataset.on=on||(w&&FW.ok)?"1":"";
+ s.textContent=on?(T3S.err?"Can’t reach TONE3000 just now: "+T3S.err:c.auto===false?"Connected to TONE3000. Automatic loading is off":"Listening for your TONE3000 downloads"+(c.user?", "+c.user:"")):w&&FW.ok?"Watching your “"+w.name+"” folder":c.out?"TONE3000 signed you out. Tap Connect to carry on":"Downloads don’t load themselves yet"}
+function tnSetup(){const d=$("#tnset");if(!d)return;d.open=true;const c=$("#c-cap");if(c){c.scrollIntoView({block:"start"});setTimeout(()=>d.scrollIntoView({behavior:"smooth",block:"center"}),120)}}
+const tnGear={"amp":"Amp head","amp-cab":"Amp and cab","full-rig":"Amp and cab","pedal":"Pedal","outboard":"Outboard","cab":"Cab","ir":"Cab","space":"Room","experimental":"Experimental"};
+function tnUI(){const on=t3on(),c=t3cfg(),got=c.got||{};tnStat();const g=(id,h)=>{const e=$(id);if(e)e.hidden=h};g("#tnkeybox",on);g("#tnlive",!on);const d=$("#tnset");if(d){d.hidden=FRAMED;d.querySelector("summary").textContent=on||FW.ok?"Automatic loading":"Make downloads load themselves"}
+ const a=$("#tnauto");if(a)a.setAttribute("aria-pressed",c.auto!==false);const k=$("#t3key");if(k&&document.activeElement!==k)k.value=c.key||"";
+ const f=$("#fwbox");if(f){f.hidden=!window.showDirectoryPicker||FRAMED;$("#fwpick").textContent=!FW.h?"Choose a folder":FW.ok?"Choose another folder":"Carry on watching “"+FW.h.name+"”";$("#fwpick").className="btn"+(FW.h&&!FW.ok?" gold":"");$("#fwstop").hidden=!FW.h;$("#fwall").hidden=!FW.wait.length;$("#fwall").textContent=FW.wait.length===1?"Add the tone already in there":"Add the "+FW.wait.length+" files already in there"}
+ const L=$("#tnlist");if(L){L.innerHTML="";const items=on?(T3S.list||[]):[];$("#tnlh").hidden=!on;$("#tnlh").textContent=!T3S.list?"Checking your TONE3000 downloads…":items.length?"Your TONE3000 downloads":"Nothing in your TONE3000 downloads yet. Download a tone there and it appears here.";
+  const left=items.filter(t=>!got[t.id]);items.slice(0,S_MORE?50:6).forEach(t=>{const r=document.createElement("div");r.className="tnr";const im=document.createElement("img");im.alt="";im.loading="lazy";const src=(t.images||[])[0];if(src&&/^https:/.test(src))im.src=src;else im.className="no";const w=document.createElement("div"),b=document.createElement("b"),s=document.createElement("small");b.textContent=t.title||"Tone";s.textContent=[t.format==="ir"?"IR":"NAM",tnGear[t.gear]||""].filter(Boolean).join(", ")+(t.user&&t.user.username?", by "+t.user.username:"");w.append(b,s);
+   const x=document.createElement("button");x.className="btn";x.textContent=got[t.id]?"Play":"Add";x.setAttribute("aria-label",(got[t.id]?"Play ":"Add ")+(t.title||"tone"));x.onclick=async()=>{x.disabled=true;try{await t3Add(t,true)}catch(e){t3msg("Couldn’t load it: "+(e.message||e)+".");x.disabled=false}};r.append(im,w,x);L.appendChild(r)});
+  const m=$("#tnmore");m.hidden=S_MORE||items.length<=6;m.textContent="Show all "+items.length;const al=$("#tnall");al.hidden=left.length<2;al.textContent="Add all "+left.length}}
+let S_MORE=false;
+(function(){const ru=$("#t3ru");if(ru)ru.textContent=t3redirect();const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+ on("#t3nam",()=>t3Browse("nam"));on("#t3nam2",()=>{const c=$("#c-cap");if(c){goTab("board");c.scrollIntoView({block:"start"});tnSetup()}});["#t3ir","#irload"].forEach(id=>on(id,()=>t3Browse("ir")));on("#irfile2",()=>$("#irfiles").click());
+ on("#t3go",()=>{const sp=$("#t3splash");sp.hidden=true;t3Go(sp.dataset.kind||"nam").catch(e=>t3msg("Couldn’t start TONE3000 sign-in: "+(e.message||e)))});on("#t3no",()=>{$("#t3splash").hidden=true});
+ const conn=()=>{const k=$("#t3key").value.trim();if(!k){t3msg("Paste your TONE3000 key first. It starts with t3k_pub.");$("#t3key").focus();return}if(/^t3k_cs/i.test(k)){$("#t3key").value="";t3msg("That’s the secret key, which should stay private. Copy the other one, which starts with t3k_pub.");return}t3save({key:k});t3Go("connect").catch(e=>t3msg("Couldn’t start TONE3000 sign-in: "+(e.message||e)))};on("#t3save",conn);const ki=$("#t3key");if(ki)ki.onkeydown=e=>{if(e.key==="Enter")conn()};
+ on("#t3copy",async()=>{try{await navigator.clipboard.writeText(t3redirect());tnToast("Copied")}catch(e){}});
+ on("#tnauto",()=>{const n=t3cfg().auto===false;t3save({auto:n});tnUI();if(n){t3Hot();t3Poll()}});on("#tnoff",()=>{t3save({tok:null,seen:null,top:0,user:""});T3S.list=null;tnUI();t3msg("Disconnected from TONE3000. Your saved tones stay here.")});
+ on("#tnsite",()=>{window.open(T3+"/search?format=nam","_blank");t3Hot()});on("#tnmore",()=>{S_MORE=true;tnUI()});
+ on("#tnall",async()=>{const got=t3cfg().got||{},L=(T3S.list||[]).filter(t=>!got[t.id]);let ok=0,last=null;const b=$("#tnall");b.disabled=true;for(const t of L){try{last=await t3Add(t,false);ok++}catch(e){}}b.disabled=false;t3msg("Added "+ok+(ok===1?" tone":" tones")+" to your NAM captures."+(ok<L.length?" "+(L.length-ok)+" couldn’t be loaded.":""));tnUI()});
+ on("#fwpick",async()=>{if(FW.h&&!FW.ok){try{FW.ok=(await FW.h.requestPermission({mode:"read"}))==="granted"}catch(e){}if(FW.ok){fwScan(false);fwRun();tnUI();return}}fwPick()});on("#fwstop",fwStop);
+ on("#fwall",async()=>{const w=FW.wait;FW.wait=[];tnUI();const q=[];for(const f of w.slice(0,40))q.push({name:f.name,data:await f.arrayBuffer()});tonePlay(await tonesFrom(q))});
+ $("#namimp").onclick=()=>$("#namfile").click();["#namfile","#irfiles"].forEach(id=>{$(id).onchange=e=>{const fs=[...e.target.files];tonesAdd(fs).catch(x=>t3msg("Couldn’t add that: "+(x.message||x)));e.target.value=""}});
+ /* drop files anywhere on the page */
+ let ov=null,dn=0;const isF=e=>e.dataTransfer&&[...e.dataTransfer.types].includes("Files");addEventListener("dragenter",e=>{if(!isF(e))return;e.preventDefault();dn++;if(!ov){ov=document.createElement("div");ov.id="tndrop";ov.innerHTML="<b>Drop your tone here</b><span>Zips, .nam captures and .wav IRs</span>";document.body.appendChild(ov)}ov.classList.add("on")});
+ addEventListener("dragover",e=>{if(isF(e))e.preventDefault()});addEventListener("dragleave",e=>{if(isF(e)&&--dn<=0){dn=0;if(ov)ov.classList.remove("on")}});addEventListener("drop",e=>{if(!isF(e))return;e.preventDefault();dn=0;if(ov)ov.classList.remove("on");tonesAdd(e.dataTransfer.files).catch(x=>t3msg("Couldn’t add that: "+(x.message||x)))});
+ const u=new URLSearchParams(location.search);if(u.has("state")&&(u.has("code")||u.has("canceled")||u.has("error"))){history.replaceState(null,"",t3redirect());goTab("board");setTimeout(()=>{const e=$("#c-cap");if(e)e.scrollIntoView({block:"start"})},700);t3Finish(u)}
+ setTimeout(()=>{tnUI();fwBack();if(t3on()){t3Hot();t3Poll()}},900)})();
 
 /* ===================== NAM CAPTURE MODE: captures become amp heads in the vault ===================== */
 var CAPT2=null;
@@ -4438,24 +4559,29 @@ function capUI(){const n=$("#capnow");if(!n)return;const L=capLink(st.amp);
  const f=$("#capfull");if(f){f.setAttribute("aria-pressed",!!L.full);f.disabled=!L.nam}flowUpd()}
 function faceUpd(){const n=$("#facename");if(!n)return;const L=capLink(st.amp),nm=st.capMode&&CAPT&&CAPT.active;
  n.textContent=(st.dual&&st.dual.on?"A · ":"")+(nm?"NAM · "+CAPT.name:AMPUI[st.amp][1]);document.getElementById("c-face").classList.toggle("namface",!!(st.capMode&&st.capId));document.getElementById("c-face").classList.toggle("ssface",!!AMPS[st.amp].ss&&!nm);document.getElementById("c-face").classList.toggle("bigface",!!AMPS[st.amp].colos&&!nm);{const jr=$("#jcrow");if(jr)jr.hidden=!(AMPS[st.amp].jc&&!nm)}
- $("#faceinfo").textContent=nm?"Neural capture · "+(CAPT.subs?"A2, size "+(CAPT.slim+1)+" of "+CAPT.subs:"")+" · amp knobs are bypassed, use CAP IN / OUT":CAPT&&CAPT.active?"Running your capture: "+CAPT.name:(L.nam?"Capture loading: tap anywhere if it stays silent":"Circuit model · "+(AMPS[st.amp].ss?"solid state, stereo chorus":(AMPS[st.amp].tb||[]).join(" / ")));
+ $("#faceinfo").textContent=nm?"Neural capture · "+(CAPT.subs?"A2, size "+(CAPT.slim+1)+" of "+CAPT.subs:"")+" · set its level with Capture in and Capture out below":CAPT&&CAPT.active?"Running your capture: "+CAPT.name:(L.nam?"Capture loading: tap anywhere if it stays silent":"Circuit model · "+(AMPS[st.amp].ss?"solid state, stereo chorus":(AMPS[st.amp].tb||[]).join(" / ")));
  if(AK.Mid)AK.Mid.classList.toggle("dis",!!AMPS[st.amp].nomid||!!nm);["Gain","Bass","Treble","Presence"].forEach(k=>AK[k]&&AK[k].classList.toggle("dis",!!nm));
  const fd=$("#facedual");if(fd)fd.setAttribute("aria-pressed",!!st.dual.on)}
-$("#capfull").onclick=()=>{if(st.capMode&&st.capId){st.capFull=!st.capFull;capModeSave();if(CAPT)CAPT.full=st.capFull;capUI();wire();return}
+$("#capfull").onclick=()=>{if(st.capMode&&st.capId){st.capFull=!st.capFull;capModeSave();libGet(st.capId).then(it=>{if(it){it.full=st.capFull;libPut(it)}});if(CAPT)CAPT.full=st.capFull;capUI();wire();return}
  const L=LINKS[st.amp];if(!L||!L.nam)return;L.full=!L.full;if(CAPT)CAPT.full=L.full;saveLinks();capUI();wire()};
-function vaultSel(){document.querySelectorAll("#vault .at").forEach(b=>{const nid=b.dataset.nam;b.classList.toggle("sel",st.capMode?nid===st.capId:(!nid&&+b.dataset.i===st.amp))});
- pr("#vm0",!st.capMode);pr("#vm1",!!st.capMode)}
-function selectNam(id){init();st.capMode=true;st.capId=id;capModeSave();vaultSel();faceUpd();applyLinks(st.amp);flowUpd()}
+function vaultSel(){document.querySelectorAll("#vault .at").forEach(b=>{const nid=b.dataset.nam;b.classList.toggle("sel",st.capMode?(nid===st.capId||!!(b._ids&&b._ids.includes(st.capId))):(!nid&&+b.dataset.i===st.amp))});
+ pr("#vm0",!st.capMode);pr("#vm1",!!st.capMode);packUI()}
+async function selectNam(id){init();st.capMode=true;st.capId=id;const it=await libGet(id);if(st.capId!==id)return;if(it&&it.full!=null)st.capFull=!!it.full;capModeSave();vaultSel();faceUpd();await applyLinks(st.amp);flowUpd()}
 function selectBuilt(i){st.capMode=false;capModeSave();setAmp(i,true);vaultSel()}
 document.querySelectorAll("#vault .at").forEach((b,i)=>{b.dataset.i=i;b.onclick=()=>selectBuilt(i)});
+/* a tone often comes as a pack: the same amp at several knob settings. The vault shows one tile per pack, and the amp gets a Setting switch */
+let PACKS={};const PKL=(()=>{try{return JSON.parse(localStorage.getItem("hextone.packs.v1")||"{}")}catch(e){return{}}})();
+function packUI(){const vt=$("#vault");if(vt)vt.classList.toggle("nam",!!st.capMode);document.querySelectorAll("#lib [data-play]").forEach(b=>{const on=st.capMode&&st.capId===b.dataset.play;b.textContent=on?"Playing ✓":"Play this";b.setAttribute("aria-pressed",on)});const r=$("#packrow");if(!r)return;let p=null;for(const k in PACKS)if(PACKS[k].some(x=>x.id===st.capId))p=k;const show=!!(st.capMode&&p&&PACKS[p].length>1);r.hidden=!show;if(!show)return;const s=$("#packsel"),L=PACKS[p];if(s.dataset.p!==p+L.length){s.dataset.p=p+L.length;s.innerHTML="";L.forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.name;s.appendChild(o)})}s.value=st.capId;if(PKL[p]!==st.capId){PKL[p]=st.capId;try{localStorage.setItem("hextone.packs.v1",JSON.stringify(PKL))}catch(e){}}}
+{const go=d=>{const s=$("#packsel"),n=s.options.length;if(n)selectNam(s.options[(s.selectedIndex+d+n)%n].value)};$("#packprev").onclick=()=>go(-1);$("#packnext").onclick=()=>go(1);$("#packsel").onchange=e=>selectNam(e.target.value)}
 async function vaultNam(){const v=$("#vault");if(!v)return;v.querySelectorAll(".anam,.aadd").forEach(e=>e.remove());const items=(await libAll()).filter(x=>x.kind==="nam");
- items.forEach(it=>{const b=document.createElement("button");b.className="at anam";b.dataset.nam=it.id;b.setAttribute("aria-label","NAM capture "+it.name);
-  b.innerHTML='<span class="nlogo">NAM</span><span class="nname"></span><span class="nled"></span>';b.querySelector(".nname").textContent=it.name;b.onclick=()=>selectNam(it.id);v.appendChild(b)});
- const add=document.createElement("button");add.className="at aadd";add.innerHTML='<span class="nlogo">+</span><span class="nname">ADD NAM</span>';add.onclick=()=>t3Browse("nam");v.appendChild(add);
+ PACKS={};items.sort((x,y)=>x.name.localeCompare(y.name,undefined,{numeric:true}));items.forEach(it=>{if(it.pack)(PACKS[it.pack]=PACKS[it.pack]||[]).push({id:it.id,name:it.name})});const done={};
+ items.forEach(it=>{const P=it.pack&&PACKS[it.pack].length>1?PACKS[it.pack]:null;if(P){if(done[it.pack])return;done[it.pack]=1}const nm=P?it.pack:it.name,b=document.createElement("button");b.className="at anam";b.dataset.nam=it.id;if(P)b._ids=P.map(x=>x.id);b.setAttribute("aria-label","NAM capture "+nm+(P?", "+P.length+" settings":""));
+  b.innerHTML='<span class="nlogo">NAM</span><span class="nname"></span><span class="nset"></span><span class="nled"></span>';b.querySelector(".nname").textContent=nm;if(P)b.querySelector(".nset").textContent=P.length+" settings";b.onclick=()=>selectNam(P?(P.some(x=>x.id===PKL[it.pack])?PKL[it.pack]:P[0].id):it.id);v.appendChild(b)});
+ const add=document.createElement("button");add.className="at aadd";add.innerHTML='<span class="nlogo">+</span><span class="nname">Add a tone</span>';add.onclick=()=>t3Browse("nam");v.appendChild(add);
  if(st.capId&&!items.some(x=>x.id===st.capId)){st.capId=null;st.capMode=false;capModeSave()}vaultSel();dualSelSync();if(typeof bVault==="function"&&typeof BK!=="undefined")bVault()}
 const _lr0=libRender;libRender=async function(){await _lr0();await vaultNam()};
 $("#vm0").onclick=()=>selectBuilt(st.amp);
-$("#vm1").onclick=async()=>{const items=(await libAll()).filter(x=>x.kind==="nam");if(!items.length){capMsg("No NAM captures yet. Tap ADD NAM in the vault to browse TONE3000, or import one from Files.");t3msg("No NAM captures yet: tap ADD NAM to browse TONE3000.");return}selectNam(st.capId&&items.some(x=>x.id===st.capId)?st.capId:items[0].id)};
+$("#vm1").onclick=async()=>{const items=(await libAll()).filter(x=>x.kind==="nam");if(!items.length){capMsg("No NAM captures yet. Tap ADD NAM in the vault to browse TONE3000, or add a downloaded file.");t3msg("No NAM captures yet. Tap Find a tone, or add a file you downloaded.");return}selectNam(st.capId&&items.some(x=>x.id===st.capId)?st.capId:items[0].id)};
 /* dual amp: second amp can be a built-in model or a NAM capture */
 function dualSelSync(){const s=$("#dualsel");if(!s)return;libAll().then(all=>{const caps=all.filter(x=>x.kind==="nam");s.innerHTML="";
  const g1=document.createElement("optgroup");g1.label="Built-in amps";AMPS.forEach((a,i)=>{const o=document.createElement("option");o.value="a:"+i;o.textContent=AMPUI[i][1];g1.appendChild(o)});s.appendChild(g1);
@@ -7248,7 +7374,7 @@ const pl=$("#pload");if(pl)pl.addEventListener("click",()=>{const v=$("#plist").
 document.querySelectorAll(".chip[data-n]").forEach(c=>{c.textContent=axT(c.dataset.n)});
 {const c=document.querySelector(".chip.sel[data-n]");if(c)curP="a:"+c.dataset.n}
 bay(BAYS.some(b=>b[0]===S.bay)?S.bay:"play");applyF();faceSync();lastS=baseS=JSON.stringify(snap());U=[lastS];upd();drawMap();showP();onTab();setTimeout(()=>{layNeck();seeFret()},600);
-window.RACK={bay,closeUp,openPed,loadP,undo,redo,setFin,setFilt,list:all,ENG,sync:()=>SYN.forEach(f=>f())};
+window.RACK={toast,bay,closeUp,openPed,loadP,undo,redo,setFin,setFilt,list:all,ENG,sync:()=>SYN.forEach(f=>f())};
 })();
 </script>
 </body>
