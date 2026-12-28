@@ -3087,6 +3087,44 @@ class HxLim extends AudioWorkletProcessor{
   for(let n=0;n<xl.length;n++){const l=xl[n]*G,r=xr[n]*G,p=Math.max(l<0?-l:l,r<0?-r:r),t=p>c*0.9?Math.log(p/(c*0.9)):0;this.g+=(t-this.g)*(t>this.g?ka:kr);this.s+=(this.g-this.s)*ks;const g=Math.exp(-Math.max(this.g,this.s*0.6));L[n]=cl(l*g);R[n]=cl(r*g)}
   return true}}
 registerProcessor("hx-lim",HxLim);
+/* ===== Drive stages. The browser's own oversampled wave-shaper holds the sound back by 4 ms each time; this one runs at four times the rate with
+   recursive half-band filters, so it stays as clean but costs about a tenth of a millisecond. ===== */
+const SA=[0.05421753,0.38308733,0.74872094],SB=[0.19679797,0.57313641,0.91429371],SC=[0.07211253,0.68901195],SD=[0.29034984];
+class HxShape extends AudioWorkletProcessor{
+ constructor(o){super();const c=o&&o.processorOptions&&o.processorOptions.curve;this.c=c||null;this.st=[];this.port.onmessage=e=>{this.c=e.data||null}}
+ mk(){return{u:new Float64Array(12),v:new Float64Array(6),w:new Float64Array(6),x:new Float64Array(6),y:new Float64Array(6),d:new Float64Array(12)}}
+ process(ins,outs){const i=ins[0],o=outs[0];if(!o||!o[0])return true;if(!i||!i[0]){for(const b of o)b.fill(0);return true}
+  const c=this.c;
+  for(let ch=0;ch<o.length;ch++){const X=i[ch]||i[0],Y=o[ch];if(!c){Y.set(X);continue}
+   const s=this.st[ch]||(this.st[ch]=this.mk()),N=c.length-1,h=N/2,u=s.u,v=s.v,w=s.w,xx=s.x,yy=s.y,d=s.d;
+   /* one all-pass chain: t holds [x1,y1] pairs starting at p */
+   const sh=q=>{const t=(q+1)*h;if(t<=0)return c[0];if(t>=N)return c[N];const k=t|0,f=t-k;return c[k]+(c[k+1]-c[k])*f};
+   for(let n=0;n<X.length;n++){const z=X[n]+1e-20;
+    /* up to twice the rate */
+    let a=z,b=z,t;t=(a-u[1])*SA[0]+u[0];u[0]=a;u[1]=t;a=t;t=(a-u[3])*SA[1]+u[2];u[2]=a;u[3]=t;a=t;t=(a-u[5])*SA[2]+u[4];u[4]=a;u[5]=t;a=t;
+    t=(b-u[7])*SB[0]+u[6];u[6]=b;u[7]=t;b=t;t=(b-u[9])*SB[1]+u[8];u[8]=b;u[9]=t;b=t;t=(b-u[11])*SB[2]+u[10];u[10]=b;u[11]=t;b=t;
+    /* each of those two to four times, through the curve, and back down to two */
+    let r0=0,r1=0;
+    for(let k=0;k<2;k++){const e=k?b:a;let p=e,q=e;t=(p-v[1])*SC[0]+v[0];v[0]=p;v[1]=t;p=t;t=(p-v[3])*SC[1]+v[2];v[2]=p;v[3]=t;p=t;t=(q-v[5])*SD[0]+v[4];v[4]=q;v[5]=t;q=t;
+     p=sh(p);q=sh(q);
+     let g=q,m=p;t=(g-w[1])*SC[0]+w[0];w[0]=g;w[1]=t;g=t;t=(g-w[3])*SC[1]+w[2];w[2]=g;w[3]=t;g=t;t=(m-w[5])*SD[0]+w[4];w[4]=m;w[5]=t;m=t;const r=.5*(g+m);if(k)r1=r;else r0=r}
+    /* down to the normal rate */
+    a=r1;b=r0;t=(a-d[1])*SA[0]+d[0];d[0]=a;d[1]=t;a=t;t=(a-d[3])*SA[1]+d[2];d[2]=a;d[3]=t;a=t;t=(a-d[5])*SA[2]+d[4];d[4]=a;d[5]=t;a=t;
+    t=(b-d[7])*SB[0]+d[6];d[6]=b;d[7]=t;b=t;t=(b-d[9])*SB[1]+d[8];d[8]=b;d[9]=t;b=t;t=(b-d[11])*SB[2]+d[10];d[10]=b;d[11]=t;b=t;
+    Y[n]=.5*(a+b)}}
+  return true}}
+registerProcessor("hx-shape",HxShape);
+/* ===== Watches how late the audio thread runs (Safari keeps every late moment as extra delay), and times a click out and back ===== */
+class HxClock extends AudioWorkletProcessor{
+ constructor(){super();this.z();this.port.onmessage=e=>{const d=e.data;if(d==="zero")this.z();else if(d&&d.lag){this.tpl=d.lag;this.gap=d.gap;this.reps=d.reps;this.rec=new Float32Array(d.gap*d.reps);this.k=0}}}
+ z(){this.t0=0;this.avg=null;this.ex=0;this.fr=0;this.bl=[];this.last=0;this.n=0}
+ process(ins,outs){const t=Date.now(),a=currentTime*1000,o=outs[0][0];
+  if(t!==this.t0){const late=t-a;if(this.t0&&this.fr){this.bl.push(this.fr);if(this.bl.length>60)this.bl.shift()}this.fr=0;this.t0=t;if(this.avg==null||this.n<20)this.avg=this.avg==null?late:Math.min(this.avg,late);const x=late-this.avg;if(this.n>=20&&x>this.ex)this.ex=x;this.avg+=x*(x<0?0.05:0.0005);this.n++}
+  this.fr+=128;
+  if(this.rec){const x=ins[0][0],g=this.gap,L=this.tpl.length;for(let i=0;i<128;i++,this.k++){if(this.k>=this.rec.length)break;const p=this.k%g;o[i]=p<L?this.tpl[p]:0;this.rec[this.k]=x?x[i]:0}if(this.k>=this.rec.length){this.port.postMessage({rec:this.rec});this.rec=null}}
+  if(t-this.last>400){this.last=t;const b=this.bl.slice().sort((p,q)=>p-q);this.port.postMessage({ex:Math.round(this.ex),buf:b[b.length>>1]||0})}
+  return true}}
+registerProcessor("hx-clock",HxClock);
 `;
 /* The Claude app (and any sandboxed iframe) refuses microphone/USB capture for every page. Detect it so the user is told plainly. */
 const FRAMED=(()=>{try{return window.self!==window.top}catch(e){return true}})();
@@ -3094,7 +3132,17 @@ const micAllowedHere=()=>{try{const fp=document.permissionsPolicy||document.feat
 const F=(t,f,q=.7)=>{const n=C.createBiquadFilter();n.type=t;n.frequency.value=f;n.Q.value=q;return n};
 const G=(v=1)=>{const g=C.createGain();g.gain.value=v;return g};
 const curve=(k,asym)=>{const n=1024,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/(n-1)-1;c[i]=asym?(x>0?Math.tanh(k*x):Math.tanh(k*.4*x)*1.2):Math.tanh(k*x)}return c};
-const S=k=>{const w=C.createWaveShaper();w.curve=curve(k);w.oversample="4x";return w};
+/* Swaps a browser wave-shaper for hx-shape as soon as the audio engine has loaded, without anything around it noticing:
+   connections, disconnections and curve changes made on the original are passed on. */
+const SHPS=new Set(),shpCurve=(()=>{let p=null;return()=>p||(p=Object.getOwnPropertyDescriptor(WaveShaperNode.prototype,"curve"))})();
+function fastShape(w){const ctx=C,A=AudioNode.prototype,cd=shpCurve();if(!cd||!cd.set)return w;let k=null,cv=w.curve,outs=[];
+ w.connect=(...a)=>{outs.push(a);A.connect.apply(k||w,a);return a[0]};
+ w.disconnect=(...a)=>{if(!a.length||typeof a[0]==="number")outs=[];else outs=outs.filter(o=>o[0]!==a[0]);A.disconnect.apply(k||w,a)};
+ Object.defineProperty(w,"curve",{configurable:true,get:()=>cv,set:v=>{cv=v;if(k)k.port.postMessage(v?new Float32Array(v):null);else cd.set.call(w,v)}});
+ const go=()=>{if(k||ctx!==C||!ctx._hxGate)return;try{const n=new AudioWorkletNode(ctx,"hx-shape",{numberOfInputs:1,numberOfOutputs:1,processorOptions:{curve:cv?new Float32Array(cv):null}});A.disconnect.call(w);cd.set.call(w,null);w.oversample="none";A.connect.call(w,n);for(const o of outs)A.connect.apply(n,o);k=n}catch(e){}};
+ w.hxGo=go;if(ctx._hxGate)go();else SHPS.add(w);return w}
+const fastAll=()=>{for(const w of SHPS)w.hxGo();SHPS.clear()};
+const S=k=>{const w=C.createWaveShaper();w.curve=curve(k);w.oversample="4x";return fastShape(w)};
 const tube=(k,b=0)=>{const n=2048,c=new Float32Array(n),o=Math.tanh(k*b);for(let i=0;i<n;i++){const x=i*2/(n-1)-1;c[i]=Math.tanh(k*(x+b))-o}return c};
 /* Triode stage: soft grid-conduction limiting on one side, harder cutoff on the other, so it makes the even harmonics real tube preamps do. */
 const ssCurve=k=>{const n=4096,c=new Float32Array(n);for(let i=0;i<n;i++){const x=(i*2/(n-1)-1)*k,ax=Math.abs(x);c[i]=Math.sign(x)*(ax<.7?ax:.7+.3*Math.tanh((ax-.7)/.3))}return c};
@@ -3103,7 +3151,7 @@ const diode=k=>{const n=2048,c=new Float32Array(n);for(let i=0;i<n;i++){const x=
 const ger=()=>{const n=2048,c=new Float32Array(n),vt=.35;for(let i=0;i<n;i++){const x=i*2/(n-1)-1;c[i]=Math.sign(x)*vt*(1-Math.exp(-Math.abs(x)/vt))}return c};
 /* Zero-latency output guard: clean below -2 dBFS, then rounds off smoothly instead of a look-ahead compressor. */
 const softClip=()=>{const n=4096,c=new Float32Array(n);for(let i=0;i<n;i++){const y=(i*2/(n-1)-1)*2,a=Math.abs(y),k=.8;c[i]=Math.sign(y)*(a<k?a:k+(1-k)*Math.tanh((a-k)/(1-k)))}return c};
-const SW=c=>{const w=C.createWaveShaper();w.curve=c;w.oversample="4x";return w};
+const SW=c=>{const w=C.createWaveShaper();w.curve=c;w.oversample="4x";return fastShape(w)};
 const chain=(...n)=>{for(let i=0;i<n.length-1;i++)n[i].connect(n[i+1])};
 const T=(p,v)=>p.setTargetAtTime(v,C.currentTime,.02);
 function withMix(m){const i=G(),o=G(),dry=G(0),wet=G(1);i.connect(dry);dry.connect(o);i.connect(m.in);m.out.connect(wet);wet.connect(o);return{...m,in:i,out:o,Wet:v=>T(wet.gain,v),Dry:v=>T(dry.gain,v)}}
@@ -3231,7 +3279,7 @@ const PEDALS=[
    Input:v=>{slot.inG=(v-.5)*24;slotGains(slot)},Level:v=>{slot.outG=(v-.5)*24;slotGains(slot)}}}},
 {id:"oc",group:"pre",name:"Octave Fuzz",color:"#f0e14a",k:{Fuzz:.6,Octave:.7,Tone:.5,Level:.5,Wet:1,Dry:0},
  make(){const i=G(),pre=G(),bh=F("highpass",130),bl=F("lowpass",2400),rect=C.createWaveShaper(),hp=F("highpass",180),oct=G(.7),orig=G(.3),sum=G(),sh=SW(tube(6)),lp=F("lowpass",3200),o=G();
-  rect.curve=Float32Array.from({length:1024},(_,k)=>Math.abs(k*2/1023-1));rect.oversample="4x";
+  rect.curve=Float32Array.from({length:1024},(_,k)=>Math.abs(k*2/1023-1));rect.oversample="4x";fastShape(rect);
   i.connect(pre);chain(pre,bh,bl,rect,hp,oct);oct.connect(sum);pre.connect(orig);orig.connect(sum);chain(sum,sh,lp,o);
   return{in:i,out:o,Fuzz:v=>T(pre.gain,2+v*12),Octave:v=>{T(oct.gain,v*1.4);T(orig.gain,1-v*.7)},Tone:v=>T(lp.frequency,1200+v*5500),Level:v=>T(o.gain,v*.9)}}},
 {id:"td",group:"pre",name:"Transparent Drive",color:"#ffd166",k:{Gain:.3,Treble:.5,Output:.55,Wet:1,Dry:0},
@@ -3428,7 +3476,7 @@ function tsMakeup(name){if(tsMkCache[name])return tsMkCache[name];const c=tsAnal
  return tsMkCache[name]=Math.pow(10,-mx/20)}
 function buildAmp(){const i=G(),hp=F("highpass",70),bri=F("highshelf",2500,.7),pre=G(),sh=C.createWaveShaper(),cpl=F("highpass",40,.6),kb=F("lowshelf",250,.7),pre2=G(),sh1b=C.createWaveShaper(),dc=F("highpass",30),m1=F("lowpass",12000,.5),tgt=F("highpass",60,.6),foc=F("peaking",800,.7),m2=F("lowpass",11000,.5),dmud=F("peaking",280,.8),defoc=F("peaking",800,.7),bite=F("peaking",1900,.8),thump=F("lowshelf",100,.7),spl=F("lowpass",140,.707),spl2=F("lowpass",140,.707),lowMix=G(0),tsIn=G(),tsOut=G(),tsMk=G(1),
  vb=F("lowshelf",120),vx=F("peaking",650,.9),br=F("highshelf",2500),rj=F("highshelf",4000),st2=G(1),sh2=C.createWaveShaper(),sag=G(1),res=F("peaking",110,1),dip=F("peaking",420,1),pres=F("peaking",2800,1),cab=F("lowpass",5000,.9),cab2=F("lowpass",7500,.7),o=G();
- sh.oversample=sh1b.oversample=sh2.oversample="4x";res.gain.value=3;dip.gain.value=-3;
+ sh.oversample=sh1b.oversample=sh2.oversample="4x";fastShape(sh);fastShape(sh1b);fastShape(sh2);res.gain.value=3;dip.gain.value=-3;
  chain(i,hp,bri,pre,sh,m1,cpl,kb,tgt,foc,pre2,sh1b,m2,dc,dmud,defoc,bite,thump,tsIn);chain(i,spl,spl2,lowMix,res);chain(tsOut,tsMk,vb,vx,br,rj,st2,sh2,sag,res,dip,pres,cab,cab2,o);
  /* the two-speaker chorus of the Polar Chorus 120: dry to one side, a pitch-swept copy (a bucket-brigade style delay) to the other. Off for every other amp. */
  const dL=G(1),dR=G(1),wL=G(0),wR=G(0),jd=C.createDelay(.05),jl=F("lowpass",8000,.55),jh=F("highpass",50,.7),mg=C.createChannelMerger(2),lfo=C.createOscillator(),ld=G(0);
@@ -4024,6 +4072,37 @@ async function devList(){try{const d=(await navigator.mediaDevices.enumerateDevi
 function stopLive(){clearTimeout(liveWD);if(LC){try{LC.out.disconnect()}catch(e){}LC=null}if(liveG){liveG.disconnect();liveG=null}if(liveSrc){liveSrc.disconnect();liveSrc=null}
  if(micP){micP.then(s=>s.getTracks().forEach(t=>t.stop())).catch(()=>{});micP=null}
  liveAn=null;ipk=0;$("#live").textContent="Use live input";pr("#live",false);$("#inb").style.width="0%"}
+/* ===================== KEEPING THE DELAY DOWN =====================
+   Safari's audio engine keeps two stores of sound between the guitar and the speaker. Whenever the audio thread is late, even once while HEXTONE is loading,
+   the store on the way out grows by that much and never shrinks again. Opening the output afresh empties it. The store on the way in is sized when the guitar is
+   opened, so it is opened a second time once everything is running and the small buffers are in force. */
+const SAF=/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|Chromium|Edg|Android/.test(navigator.userAgent);
+const TI={clk:null,ctx:null,ex:0,buf:0,at:0,runs:[],busy:false,quiet:0,wait:0,note:"",got:null};
+const tiSleep=ms=>new Promise(r=>setTimeout(r,ms));
+function tiClock(){if(!C||!C._hxGate)return null;if(TI.clk&&TI.ctx===C)return TI.clk;
+ try{const n=new AudioWorkletNode(C,"hx-clock",{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});TI.gate=C.createGain();TI.gate.gain.value=0;n.connect(TI.gate);TI.gate.connect(C.destination);n.port.onmessage=e=>{const d=e.data;if(d.rec){if(TI.got)TI.got(d.rec);return}TI.ex=d.ex;TI.buf=d.buf;tiWatch()};TI.clk=n;TI.ctx=C;return n}catch(e){return null}}
+/* open the output afresh: the sound stops for a moment, and whatever was stored is gone */
+async function tiFlush(){const ctx=C,D=ctx.destination,ch=D.channelCount;try{D.channelCount=ch===1?2:1;D.channelCount=ch}catch(e){try{D.channelCount=ch}catch(e2){}return false}
+ const a=ctx.currentTime;await tiSleep(260);if(C!==ctx)return false;if(ctx.currentTime<=a){try{await ctx.suspend();await ctx.resume()}catch(e){}await tiSleep(200)}return ctx.currentTime>a}
+/* open the guitar a second time while the first is still running, so the phone has no reason to ask again */
+async function tiInput(fresh){const g=liveG,ctx=C;if(!g||!liveSrc)return false;const old=liveSrc.mediaStream,ot=old.getAudioTracks()[0];let s=old;
+ if(fresh&&ot)try{const id=ot.getSettings&&ot.getSettings().deviceId,raw={echoCancellation:false,noiseSuppression:false,autoGainControl:false},q=navigator.mediaDevices.getUserMedia({audio:id?{...raw,deviceId:{exact:id}}:raw,video:false});let gone=false;const n=await Promise.race([q,tiSleep(2500).then(()=>null)]);if(!n){gone=true;q.then(x=>{if(gone)x.getTracks().forEach(t=>t.stop())}).catch(()=>{});throw 0}const nt=n.getAudioTracks()[0];
+  if(liveG!==g||C!==ctx||!nt||nt.label!==ot.label){n.getTracks().forEach(t=>t.stop());if(liveG!==g||C!==ctx)return false}
+  else{nt.onmute=ot.onmute;nt.onunmute=ot.onunmute;nt.onended=ot.onended;s=n}}catch(e){}
+ const src=ctx.createMediaStreamSource(s),was=liveSrc;src.connect(liveAn);src.connect(g);was.disconnect();liveSrc=src;if(TI.tap)TI.tap(src);
+ if(s!==old){micP=Promise.resolve(s);old.getTracks().forEach(t=>{t.onended=null;t.stop()})}return true}
+async function tighten(fresh){if(!SAF||TI.busy||!liveG||!C||C.state!=="running")return false;TI.busy=true;
+ try{await tiFlush();if(liveG)await tiInput(fresh);TI.at=performance.now();TI.runs.push(TI.at);TI.ex=0;if(TI.clk&&TI.ctx===C)TI.clk.port.postMessage("zero");return true}catch(e){return false}finally{TI.busy=false}}
+/* later on: if the audio thread has been late, empty the stores again in a gap between notes. If it keeps happening the phone needs the slack, so leave it be. */
+function tiWatch(){if(!SAF||!liveG||TI.busy||TI.hold||!TI.at)return;const now=performance.now();if(now-TI.at<8000||TI.ex<14)return;TI.runs=TI.runs.filter(t=>now-t<120000);if(TI.runs.length>=4)return;
+ let pk=0;try{const a=an,b=new Float32Array(a.fftSize);a.getFloatTimeDomainData(b);for(const v of b)pk=Math.max(pk,Math.abs(v))}catch(e){return}
+ if(pk<.006){if(!TI.quiet)TI.quiet=now;else if(now-TI.quiet>700){TI.quiet=0;tighten(false)}}else TI.quiet=0}
+/* times a click from HEXTONE, out of the phone, through whatever loops it back, and in again. Answers in ms, or null if nothing came back. */
+async function tiRound(){const n=tiClock();if(!n||!liveSrc)return null;const sr=C.sampleRate,L=Math.round(sr*.012),tpl=new Float32Array(L);let sd=7;for(let i=0;i<L;i++){sd=(sd*16807)%2147483647;tpl[i]=(sd/1073741823-1)*.42*Math.sin(Math.PI*i/L)}
+ let s=0;for(let i=0;i<L;i++){const v=tpl[i];tpl[i]=(v+s)*.6;s=v}
+ const gap=Math.round(sr*.45),reps=5;TI.tap=x=>{try{x.connect(n)}catch(e){}};TI.tap(liveSrc);TI.gate.gain.value=1;const p=new Promise(r=>{TI.got=r;setTimeout(()=>r(null),6000)});n.port.postMessage({lag:tpl,gap,reps});const rec=await p;TI.got=null;TI.gate.gain.value=0;TI.tap=null;try{liveSrc.disconnect(n)}catch(e){}if(!rec)return null;
+ let te=0;for(const v of tpl)te+=v*v;const out=[];for(let r=0;r<reps-1;r++){const o=r*gap;let best=0,bi=0,e=0;for(let i=0;i<L;i++)e+=rec[o+i]**2;for(let d=0;d<gap;d++){let c=0;for(let i=0;i<L;i+=1)c+=rec[o+d+i]*tpl[i];const q=Math.abs(c)/Math.sqrt(te*e+1e-9);if(q>best){best=q;bi=d}e+=rec[o+d+L]**2-rec[o+d]**2}if(best>.45)out.push(bi/sr*1000)}
+ if(out.length<2)return null;out.sort((a,b)=>a-b);return out[out.length>>1]}
 async function startLive(){
  const tap0=performance.now();diagLines.length=0;window.HXERR=null;
  try{
@@ -4056,7 +4135,7 @@ async function startLive(){
   liveSrc=C.createMediaStreamSource(s);liveG=G(lvIn*8);try{s.getAudioTracks()[0].applyConstraints({latency:0}).catch(()=>{})}catch(e){}liveG.channelCount=1;liveG.channelCountMode="explicit";liveG.channelInterpretation="speakers";
   liveAn=C.createAnalyser();liveAn.fftSize=2048;liveAn.smoothingTimeConstant=.15;
   liveSrc.connect(liveAn);liveSrc.connect(liveG);const L=await buildLiveChain();liveG.connect(L.in);L.out.connect(input);diagLine("Noise gate: "+(L.gate?"sample-accurate":"not available in this browser")+" · hum filter "+(LV.hum?"on":"off")+" · dry guitar "+(LV.dryOff?"off":"on"));
-  $("#live").textContent="Live input on";pr("#live",true);
+  $("#live").textContent="Live input on";pr("#live",true);tiClock();TI.at=0;TI.runs=[];{const g=liveG;TI.ready=tiSleep(1400).then(()=>liveG===g?tighten(true):false)}
   const lab=(tr&&tr.label)||"Default audio input",channels=settings.channelCount||1;
   diagLine("Input device: "+lab);diagLine("Track state: "+(tr?tr.readyState+(tr.muted?" (muted by the system)":""):"none"));
   diagLine("Input rate: "+(rate||"not reported")+" · engine: "+C.sampleRate+" Hz · channels: "+channels);
@@ -4247,7 +4326,7 @@ if(FRAMED&&!micAllowedHere()){$("#fnote").hidden=false;$("#fnote2").hidden=false
 liveApply();
 /* ===================== CAPTURE LAB · NAM captures + IR library ===================== */
 function hxLoad(){if(!C||!C.audioWorklet)return Promise.reject(new Error("no worklet"));
- if(!C._hxP){const url=URL.createObjectURL(new Blob([GATE_SRC],{type:"application/javascript"}));C._hxP=C.audioWorklet.addModule(url).then(()=>{C._hxGate=1})}return C._hxP}
+ if(!C._hxP){const url=URL.createObjectURL(new Blob([GATE_SRC],{type:"application/javascript"}));{const X=C;C._hxP=C.audioWorklet.addModule(url).then(()=>{X._hxGate=1;if(X===C)fastAll()})}}return C._hxP}
 const capMsg=t=>{const e=$("#capmsg");if(e)e.textContent=t};
 function saveLinks(){try{localStorage.setItem("hextone.links.v1",JSON.stringify(LINKS));localStorage.setItem("hextone.cap.v1",JSON.stringify(CAPS))}catch(e){}}
 function slotGains(s){if(!s||!s.node||!C)return;const t=C.currentTime;s.node.parameters.get("inGain").setTargetAtTime(Math.pow(10,(s.inG||0)/20),t,.02);s.node.parameters.get("outGain").setTargetAtTime((s.norm||1)*Math.pow(10,(s.outG||0)/20),t,.02)}
@@ -7279,6 +7358,7 @@ const gateUI=(need,box)=>{need.hidden=NX.ready;box.hidden=!NX.ready};
   L.push("Input: "+(tr?(tr.label||"unnamed")+", "+tr.readyState+(tr.muted?", muted":"")+", "+JSON.stringify(tr.getSettings?tr.getSettings():{}):"none")+(E?" | error "+E.name+": "+E.message:""));
   try{L.push("Inputs listed: "+[...document.querySelectorAll("#indev option")].map(o=>o.textContent).join(" / "))}catch(e){}
   try{L.push("Engine: "+C.state+", "+C.sampleRate+" Hz, session "+(navigator.audioSession?navigator.audioSession.type:"n/a")+", guitar "+(ST.gdb!=null?ST.gdb+" dB":"?")+", out "+(ST.odb!=null?ST.odb+" dB":"?")+", volume "+Math.round(vol*100)+(muted?", muted":""))}catch(e){}
+  try{L.push("Delay: "+(TI.said||"not measured")+", phone buffer "+TI.buf+", late by "+TI.ex+" ms, tightened "+TI.runs.length+" times")}catch(e){}
   L.push("Browser: "+navigator.userAgent);const t=L.join("\n");NX.report=t;W.copy(t,rep);rep.textContent="Copied. Paste it to Claude and it will show what's wrong."});
  const repRow=W.row(report);repRow.hidden=true;
  const REPLUG="Check the amp is switched on, unplug the cable at both ends, plug it back in, then tap the button again. Some USB-C cables only charge, so try another one if this keeps happening.";
@@ -7308,20 +7388,28 @@ const gateUI=(need,box)=>{need.hidden=NX.ready;box.hidden=!NX.ready};
   if(!NX.rigOn()){row("in","bad",whyIn());if(!ampDone)await setAmp();running=false;sync();return}
   const lab=NX.rigIn(),named=NUXN.test(lab);row("in",named||isIOS||!lab?"ok":"warn",lab?(named||isIOS?"The guitar is coming in through "+lab+".":"Coming in through "+lab+", which doesn't look like the amp. Check the cable."):"The guitar input is open.");
   if(!ampDone)await setAmp();if(id!==runId)return;running=false;sync();
-  row("gtr","busy","Strum now, and keep strumming…");const g=await peak(()=>liveAn,12000,-42);if(id!==runId)return;ST.gdb=g;
+  row("gtr","busy","Getting the delay down first…");try{await TI.ready}catch(e){}if(id!==runId)return;row("gtr","busy","Strum now, and keep strumming…");const g=await peak(()=>liveAn,12000,-42);if(id!==runId)return;ST.gdb=g;
   if(g<=-42){row("gtr","bad",g<-75?"Nothing is arriving. Turn your guitar's volume up and push both ends of the guitar lead in. Then tap Stop and start again.":"Only a faint sound is arriving. Turn your guitar's volume up"+(NX.ready?", and Guitar level below,":"")+" then tap Stop and start again.");ask.hidden=false;return}
   row("gtr","ok","Loud and clear.");row("hx","busy","Keep strumming…");let was=false;try{was=muted;if(muted)document.querySelector("#tuner").click()}catch(e){}
   const o=await peak(()=>an,6000,-50);if(id!==runId)return;ST.odb=o;const zero=typeof vol!=="undefined"&&vol<.03;
   if(o<=-50||zero){row("hx","bad",zero?"Volume is at zero. Turn it up below.":"Your guitar is reaching HEXTONE, but nothing is coming out of it. Load any preset in the Rack, then start again.");ask.hidden=false;return}
   row("hx","ok",was?"Playing. It was muted, so I turned it back on.":"Your amps and pedals are playing.");done.textContent="You're playing through HEXTONE. Everything you change in the Rack now changes what you hear.";done.hidden=false;ask.hidden=false};
  const pb=W.btn("Play through my amp",()=>{if(NX.rigOn()){runId++;running=false;NX.stopRig();ck.hidden=done.hidden=ask.hidden=true;return}NX.through()},"gold");pb.classList.add("wbt-thru");
+ /* the amp can send what it plays straight back down the cable, which times the whole trip without a microphone */
+ const delayMsg=h("p",{class:"wsmall"},"Times the whole trip: out of HEXTONE, through the amp and back. You'll hear a few ticks. Don't play while it runs."),delayBtn=W.btn("Measure the delay",async()=>{if(!NX.ready||!NX.rigOn()||TI.busy)return;delayBtn.disabled=true;TI.hold=true;const g=liveG,v=g.gain.value;let a=null,b=null;
+  const run=async()=>{send(cc(88,0x11));await wait(350);const r=await tiRound();send(cc(88,0));await wait(250);return r};
+  try{delayMsg.textContent="Timing it…";g.gain.setTargetAtTime(0,C.currentTime,.01);await wait(200);a=await run();if(a!=null&&SAF){delayMsg.textContent="It was "+Math.round(a)+" ms. Tightening it up…";await tighten(true);await wait(500);b=await run()}}finally{send(cc(88,0));if(liveG===g)g.gain.setTargetAtTime(v,C.currentTime,.05);TI.hold=false;delayBtn.disabled=false}
+  const n=b!=null?Math.min(a,b):a;if(n==null){delayMsg.textContent="The ticks didn't come back, so I can't time it. Check the amp is still connected at the top of this tab, then try again.";TI.said="no echo";return}
+  const d=Math.round(n),was=b!=null&&a-b>2?"It was "+Math.round(a)+" ms and is now ":"The delay is ";TI.said=(b!=null?Math.round(a)+" ms, then "+Math.round(b):Math.round(a))+" ms";
+  delayMsg.textContent=was+d+" ms, "+(d<=15?"which feels instant.":d<=25?"about the same as standing "+Math.round(d*.343)+" metres from an amp. Most players don't notice it.":d<=40?"which you may just feel on fast playing.":"which is more than it should be. Close other apps and tabs, unplug the cable and plug it back in, then measure again.")}),
+  delay=h("div",{class:"wbt-ask",hidden:""},h("b",{},"Delay"),delayMsg,W.row(delayBtn));
  const volNote=h("p",{class:"wsmall wbt-note"},"Set how loud it is with Volume here. The VOLUME knob on the amp brings the amp's own sound back, so leave it down.");
  const ckSync=live=>{pb.disabled=running;pb.textContent=running?"Setting up…":live?"Stop":"Play through my amp";toRack.parentNode.hidden=!live;if(!live&&!running){ask.hidden=done.hidden=true;["gtr","hx"].forEach(k=>{if(ST[k]&&ST[k][0]==="ok"||ST[k]&&ST[k][0]==="busy")row(k,"wait","")});if(ST.in&&ST.in[0]==="ok")row("in","wait","Stopped.")}};
  const more=h("details",{class:"wbt-man wbt-more"},h("summary",{},"Do it step by step, or put the amp back"),h("div",{class:"wbt-body"},h("b",{class:"wbt-st"},"1. Set up the amp"),need,box,manual,h("b",{class:"wbt-st"},"2. Plug in and play"),h("p",{class:"wsmall"},"Join the amp to this device with a USB-C cable that carries data, then start HEXTONE."),W.row(go),rm,io));
- b.append(flow,h("p",{class:"wsmall"},"Plug your guitar into the amp, join the amp to your "+where+" with the USB-C cable, then tap the button."+(BT?" It borrows preset 7 on the amp and keeps a copy of what was in it.":"")),W.row(pb),ck,done,W.row(toRack),ask,mt,mtx,rec,vl,volNote,repRow,rep,more);
+ b.append(flow,h("p",{class:"wsmall"},"Plug your guitar into the amp, join the amp to your "+where+" with the USB-C cable, then tap the button."+(BT?" It borrows preset 7 on the amp and keeps a copy of what was in it.":"")),W.row(pb),ck,done,W.row(toRack),ask,delay,mt,mtx,rec,vl,volNote,repRow,rep,more);
  const sync=()=>{const s=spkGet(),live=NX.rigOn(),busy=!!NX.spkBusy;need.hidden=NX.ready;box.hidden=!NX.ready;
   if(NX.ready){sel.hidden=why.hidden=on.hidden=!!s;off.hidden=!s;const away=!!s&&NX.cur!==s.ch;back.hidden=!away;state.hidden=!s;if(s)state.textContent=away?"The amp is on preset "+(NX.cur+1)+", so you'll hear its own sound too. The speaker preset is "+(s.ch+1)+".":"Speaker mode is on: the amp's own sound is silent on preset "+(s.ch+1)+".";[on,back,off].forEach(x=>{x.disabled=busy})}
-  go.textContent=live?"Stop":"Start playing";io.innerHTML="";io.hidden=mt.hidden=mtx.hidden=!live;rec.hidden=!live||!NX.ready;vl.hidden=volNote.hidden=!live;rec.set(pre.usb.rec);ckSync(live);
+  go.textContent=live?"Stop":"Start playing";io.innerHTML="";io.hidden=mt.hidden=mtx.hidden=!live;rec.hidden=!live||!NX.ready;vl.hidden=volNote.hidden=!live;delay.hidden=!live||!NX.ready||!!NX.fake;rec.set(pre.usb.rec);ckSync(live);
   if(live){const inn=NX.rigIn(),o=NX.rigOut,good=NUXN.test(inn);io.append(h("li",{class:good||!inn?"":"is-bad"},h("b",{},"Guitar in"),h("span",{},inn?inn+(good||isIOS?"":". That doesn't look like the amp, so check the cable."):"Your phone hasn't named it")),
     h("li",{class:o&&!o.ok?"is-bad":""},h("b",{},"Sound out"),h("span",{},o?(o.ok?o.label:"The amp isn't in this device's list of speakers. Check the cable."):isIOS?"Chosen by your iPhone. With the cable in, that's the amp.":"This device's normal output. Choose the amp in your sound settings.")));rm.textContent=""}
   else if(!go.disabled){const t=(document.querySelector("#msg")||{}).textContent||"";if(rm.textContent.startsWith("Asking"))rm.textContent=t.replace(/Use live input( twice)?/g,"Start playing").replace(/the recorder/g,"the amp")}};
