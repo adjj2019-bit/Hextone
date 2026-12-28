@@ -2309,14 +2309,14 @@ class ZHalf{constructor(){this.A=[0.07711507983241622,0.4820706250610472,0.79682
  a(v){const c=this.A,X=this.ax,Y=this.ay;for(let i=0;i<4;i++){const y=X[i]+c[i]*(v-Y[i]);X[i]=v;Y[i]=y;v=y}return v}
  b(v){const c=this.B,X=this.bx,Y=this.by;for(let i=0;i<4;i++){const y=X[i]+c[i]*(v-Y[i]);X[i]=v;Y[i]=y;v=y}return v}}
 class HxTube extends AudioWorkletProcessor{
- static get parameterDescriptors(){return[{name:"k",defaultValue:2},{name:"mode",defaultValue:0},{name:"sag",defaultValue:0.4},{name:"bias",defaultValue:0.04},{name:"blk",defaultValue:0.5},{name:"hd",defaultValue:1},{name:"feel",defaultValue:0.5}]}
+ static get parameterDescriptors(){return[{name:"k",defaultValue:2},{name:"mode",defaultValue:0},{name:"sag",defaultValue:0.4},{name:"bias",defaultValue:0.04},{name:"blk",defaultValue:0.5},{name:"hd",defaultValue:1},{name:"feel",defaultValue:0.5},{name:"asy",defaultValue:1}]}
  constructor(){super();this.xp=0;this.Fp=0;this.cb=0;this.env=0;this.gs=1;this.first=1;this.up=new ZHalf();this.dn=new ZHalf()}
  process(ins,outs,P){const o=outs[0];if(!o||!o[0])return true;const y=o[0],i=ins[0],x=i&&i[0];if(!x){y.fill(0);return true}
   const hd=P.hd[0]>0.5,feel=P.feel[0],k=Math.max(0.05,P.k[0]),mode=P.mode[0],sag=P.sag[0]*(0.35+1.3*feel),bi=P.bias[0],blk=P.blk[0],sr=sampleRate*(hd?2:1);
   const leak=Math.exp(-1/(sr*0.035)),chg=(1-Math.exp(-1/(sr*0.003)))*blk,eA=1-Math.exp(-1/(sr*0.006)),eR=1-Math.exp(-1/(sr*0.09)),gR=1-Math.exp(-1/(sr*(0.07+0.14*feel))),gA=1-Math.exp(-1/(sr*0.012));
   const tb=Math.tanh(k*bi),S=this;
-  const f0=v=>v>=0?Math.tanh(k*v):-(1-Math.exp(1.5*k*v))/1.5;
-  const F0=v=>v>=0?lc(k*v)/k:-v/1.5+(Math.exp(1.5*k*v)-1)/(2.25*k);
+  const aq=P.asy[0],ar=1-aq;const f0=v=>v>=0?Math.tanh(k*v):-aq*(1-Math.exp(1.5*k*v))/1.5+ar*Math.tanh(k*v);
+  const F0=v=>v>=0?lc(k*v)/k:aq*(-v/1.5+(Math.exp(1.5*k*v)-1)/(2.25*k))+ar*lc(k*v)/k;
   const f1=v=>Math.tanh(k*(v+bi))-tb;
   const F1=v=>lc(k*(v+bi))/k-tb*v;
   const one=v=>{let out;
@@ -3146,6 +3146,7 @@ const S=k=>{const w=C.createWaveShaper();w.curve=curve(k);w.oversample="4x";retu
 const tube=(k,b=0)=>{const n=2048,c=new Float32Array(n),o=Math.tanh(k*b);for(let i=0;i<n;i++){const x=i*2/(n-1)-1;c[i]=Math.tanh(k*(x+b))-o}return c};
 /* Triode stage: soft grid-conduction limiting on one side, harder cutoff on the other, so it makes the even harmonics real tube preamps do. */
 const ssCurve=k=>{const n=4096,c=new Float32Array(n);for(let i=0;i<n;i++){const x=(i*2/(n-1)-1)*k,ax=Math.abs(x);c[i]=Math.sign(x)*(ax<.7?ax:.7+.3*Math.tanh((ax-.7)/.3))}return c};
+const triodeA=(k,q)=>{const n=4096,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/(n-1)-1;c[i]=x>=0?Math.tanh(k*x):-q*(1-Math.exp(1.5*k*x))/1.5+(1-q)*Math.tanh(k*x)}return c};
 const triode=k=>{const n=4096,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/(n-1)-1;c[i]=x>=0?Math.tanh(k*x):-(1-Math.exp(1.5*k*x))/1.5}return c};
 const diode=k=>{const n=2048,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/(n-1)-1;c[i]=Math.sign(x)*(1-Math.exp(-k*Math.abs(x)))}return c};
 const ger=()=>{const n=2048,c=new Float32Array(n),vt=.35;for(let i=0;i<n;i++){const x=i*2/(n-1)-1;c[i]=Math.sign(x)*vt*(1-Math.exp(-Math.abs(x)/vt))}return c};
@@ -3154,6 +3155,26 @@ const softClip=()=>{const n=4096,c=new Float32Array(n);for(let i=0;i<n;i++){cons
 const SW=c=>{const w=C.createWaveShaper();w.curve=c;w.oversample="4x";return fastShape(w)};
 const chain=(...n)=>{for(let i=0;i<n.length-1;i++)n[i].connect(n[i+1])};
 const T=(p,v)=>p.setTargetAtTime(v,C.currentTime,.02);
+const AMATCH={"Glass C30":{"lo":-8.69,"mi":1.39,"hi":-0.55,"g":0.259,"g2":1.208,"cl":0,"as":-0.028,"b2":0.022,"eq":[8.1,8.7,10.4,13.2,15.2,13.9,12,12,12.3,11.9,10.6,8.2,5.5,3.7,2.3,0.9,0.4,1.6,2.9,0.5,-0.5,-0.5]},"Blackface Dlx 22":{"lo":12,"mi":5.87,"hi":1.25,"g":0.454,"g2":0.955,"cl":0.37,"as":0.542,"b2":0.015,"eq":[2.6,2.2,2.4,3.6,5.8,7.7,8.1,7,5.8,5.3,5.6,6.5,7.6,7.9,6.8,4.6,1.3,-4.1,-10.3,-11,-10.7,-10.7]},"Tweed Bass 59":{"lo":-8.43,"mi":2.48,"hi":3.93,"g":1.3323,"g2":4.055,"cl":0.607,"as":0.888,"b2":0.111,"eq":[-9.2,-8.8,-7.6,-7.3,-8,-9.4,-11.6,-13.6,-14.5,-14.2,-12.8,-12,-11.1,-9,-8.4,-8.4,-7.9,-6.2,-2.9,-1.5,-2.6,-3.1]},"Brit Plexi 100":{"lo":2.11,"mi":4.46,"hi":-0.7,"g":1.006,"g2":0.202,"cl":0.368,"as":1.573,"b2":0.079,"eq":[7.7,8.3,8.2,8.6,8.9,8.7,8.1,6.9,3.8,0.3,-1.7,0.7,4.5,7.4,6.8,7.7,8.1,7,7.3,8.4,4.6,3.1]},"Brit Lead 800":{"lo":-11.01,"mi":-6.58,"hi":1.98,"g":0.111,"g2":0.746,"cl":0,"as":1.411,"b2":-0.025,"eq":[8.9,10.3,12.1,12.5,10.7,8.5,6.4,4.5,3.1,2.7,3.9,7.2,10.6,10.7,8.4,6.5,5.6,4.6,4,4.1,3.2,2.8]},"Brit Chime 30":{"lo":6.86,"mi":9.24,"hi":1.28,"g":0.322,"g2":0.717,"cl":0.254,"as":0.984,"b2":0.058,"eq":[3.9,4.2,4.6,5.2,6.5,7.5,7.8,6.9,4.8,2.8,0.9,-0.2,1.3,0.9,0,0.1,2,3.3,3.9,1,-2.8,-3.7]},"Cream OD 100":{"lo":10.34,"mi":0.24,"hi":-7.79,"g":7.389,"g2":1.277,"cl":0,"as":0.677,"b2":0.369,"eq":[-4.2,-5.2,-7.6,-9.4,-7.5,-3.8,-2.2,0.8,1.9,-0.3,-1.3,-1.9,-3.1,0.5,3.5,2.7,-0.5,-6,-11.7,-16.4,-20.4,-21.5]},"Blackface Super":{"lo":-1.77,"mi":-3.75,"hi":-5.48,"g":0.472,"g2":1.181,"cl":0,"as":-0.091,"b2":-0.046,"eq":[1.7,0.6,2.3,4.5,6,7,7.6,7.6,7,6.1,4.9,3.7,2.9,2.4,2.3,2.7,3.9,6,8.2,9.8,10.2,10.2]}};
+const PMATCH={"td":{"lo":-4.31,"mi":0.8,"hi":-7.84,"cl":1.2,"d0":0.018,"d1":0.758,"dp":1.222,"eq":[12.6,15.4,13.8,11.1,9.3,8.5,8.8,9.6,9.5,6.6,2.1,-0.2,1.4,3.7,4.5,4.4,4.8,3.2,1.1,-2.8,-4.6,-4.9]},"ds":{"lo":-4.94,"mi":1.21,"hi":-1.75,"cl":1.2,"d0":0.0811,"d1":0.484,"dp":4.055,"bi":0.149,"eq":[2.8,2.1,1,0.6,1.4,2.2,1.8,0.4,-0.9,-1.8,0.2,3.6,4.5,4.9,4.2,4.4,5.1,6.9,10.5,13.8,14.6,14.6]},"od":{"lo":9.52,"mi":-6.28,"hi":-3.01,"d0":0.3121,"d1":2.174,"dp":0.92,"un":0.61,"eq":[10.3,12,13.6,15.6,17.6,18.5,17.6,15.6,12.6,9.5,7,5.3,4,3.1,1.7,-0.9,-2.9,-3.5,-2.4,-2.4,-3.6,-3.9]},"bm":{"lo":6.01,"mi":12,"hi":-14,"cl":0.718,"d0":-0.06,"d1":0.08,"dp":1.066,"eq":[1.6,1.9,2.2,4,5.7,6,6.6,6.7,4.9,1.9,-0.5,-0.1,0.8,-0.6,-1.1,-0.2,-0.1,-3.2,-7.2,-8.8,-9,-9]}};
+/* ===================== MATCHED TO THE REAL THING =====================
+   Each amp and drive pedal that could be compared with a capture of the real one carries a small set of numbers: tone shaping going into the clipping, how hard and how
+   lopsided it clips, and a fine tone curve afterwards in third-octave steps from 80 Hz to 10 kHz. The curve becomes a minimum-phase filter, which adds no delay. */
+const VO=new Map(),MDRV={od:"Drive",td:"Gain",ds:"Gain",bm:"Sustain"};
+function voiceIR(eq){const sr=C.sampleRate,key=sr+"|"+eq.join();let v=VO.get(key);if(!v){const n=4096,re=new Float64Array(n),im=new Float64Array(n),h=n/2;
+  const ft=(inv)=>{for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}for(let l=2;l<=n;l<<=1){const a=(inv?2:-2)*Math.PI/l,q=l>>1;for(let k=0;k<q;k++){const c=Math.cos(a*k),s=Math.sin(a*k);for(let i=k;i<n;i+=l){const j=i+q,x=re[j]*c-im[j]*s,y=re[j]*s+im[j]*c;re[j]=re[i]-x;im[j]=im[i]-y;re[i]+=x;im[i]+=y}}}if(inv)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}};
+  const L=eq.length-1;for(let i=0;i<=h;i++){const f=Math.max(20,i*sr/n),p=Math.max(0,Math.min(L,Math.log2(f/80)*3)),k=Math.min(L-1,p|0),t=p-k,u=t*t*(3-2*t);re[i]=(eq[k]+(eq[k+1]-eq[k])*u)*Math.LN10/20;if(i&&i<h)re[n-i]=re[i]}
+  ft(true);for(let i=1;i<h;i++){re[i]*=2;im[i]=0;re[n-i]=0;im[n-i]=0}im[0]=im[h]=0;ft(false);for(let i=0;i<n;i++){const m=Math.exp(re[i]),a=im[i];re[i]=m*Math.cos(a);im[i]=m*Math.sin(a)}ft(true);
+  v=new Float32Array(1024);for(let i=0;i<1024;i++)v[i]=re[i]*(i<700?1:.5+.5*Math.cos(Math.PI*(i-700)/324));if(VO.size>80)VO.clear();VO.set(key,v)}
+ const b=C.createBuffer(1,v.length,sr);b.copyToChannel(v,0);return b}
+/* the shaping before the clipping, and the curve after it */
+function voicePre(){const l=F("lowshelf",220),m=F("peaking",750,.6),h=F("highshelf",2200);chain(l,m,h);return{in:l,out:h,set(c){T(l.gain,c?c.lo||0:0);T(m.gain,c?c.mi||0:0);T(h.gain,c?c.hi||0:0)}}}
+function voicePost(){const i=G(),o=G(),dry=G(1),wet=G(0);i.connect(dry);dry.connect(o);wet.connect(o);let cv=null,key="";return{in:i,out:o,set(eq){const k=eq?eq.join():"";if(k===key)return;key=k;const old=cv;cv=null;
+  if(eq){const n=C.createConvolver();n.normalize=false;n.buffer=voiceIR(eq);const g=G(0);i.connect(n);n.connect(g);g.connect(wet);g.gain.setTargetAtTime(1,C.currentTime,.01);cv={n,g}}
+  if(old){old.g.gain.setTargetAtTime(0,C.currentTime,.01);setTimeout(()=>{try{i.disconnect(old.n);old.g.disconnect()}catch(e){}},150)}T(wet.gain,eq?1:0);T(dry.gain,eq?0:1)}}}
+/* a drive pedal with its matching layer: dr maps the drive knob, so 0 to 10 sweeps the same range as the real pedal */
+function matched(id,m,dr){const a=voicePre(),z=voicePost();a.out.connect(m.in);m.out.connect(z.in);let c=PMATCH[id]||null,v=null;const raw=m[dr],go=()=>{const k=!FX.match?null:c;a.set(k);z.set(k?k.eq:null);if(m.Cl)m.Cl(k&&k.cl!=null?k.cl:1);if(m.Un)m.Un(k&&k.un!=null?k.un:null);if(m.Bi)m.Bi(k&&k.bi!=null?k.bi:null);if(v!=null)raw(k?k.d0+(k.d1-k.d0)*Math.pow(v,k.dp||1):v)};
+ const r={...m,in:a.in,out:z.out,[dr]:x=>{v=x;go()},cal(x){c=x;go()},remat:go};go();return r}
 function withMix(m){const i=G(),o=G(),dry=G(0),wet=G(1);i.connect(dry);dry.connect(o);i.connect(m.in);m.out.connect(wet);wet.connect(o);return{...m,in:i,out:o,Wet:v=>T(wet.gain,v),Dry:v=>T(dry.gain,v)}}
 /* Pedal order in this list is the order on the board's signal chain: compressor, wah, boost, fuzz, then drives, then modulation. */
 /* builds a pedal around one of the worklet engines: knobs map to engine parameters, the switch to an on/off parameter */
@@ -3162,11 +3183,11 @@ function hxNode(proc,def,map,swp,onmsg){const i=G(),o=G();i.connect(o);let node=
  const r={in:i,out:o,attach(){if(node)return;node=new AudioWorkletNode(C,proc,{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[2]});if(onmsg)node.port.onmessage=e=>onmsg(e.data);i.disconnect();i.connect(node);node.connect(o);send()}};
  for(const K in map)r[K]=x=>{v[map[K]]=x;send(map[K])};if(swp)r.setSw=on=>{v[swp]=on?1:0;send(swp)};return r}
 /* ===== FAREWELL EDITION: master controls shared by the sound engine and the new rack ===== */
-const FX={hd:1,feel:.5,cone:.35,fin:1,warm:.3,glue:.3,width:.25,air:.25,even:1,pp:0,pick:0,room:0,roomAmt:.35};
+const FX={match:1,hd:1,feel:.5,cone:.35,fin:1,warm:.3,glue:.3,width:.25,air:.25,even:1,pp:0,pick:0,room:0,roomAmt:.35};
 try{Object.assign(FX,JSON.parse(localStorage.getItem("hextone.fx.v1")||"{}"))}catch(e){}
 let fxT=0;const fxSave=()=>{clearTimeout(fxT);fxT=setTimeout(()=>{try{localStorage.setItem("hextone.fx.v1",JSON.stringify(FX))}catch(e){}},300)};
 let PKUP=null,CONE=null,FIN=null,ROOMS=null,TUBES=[],EVEN={},evName="",evMs=[],evLv=1;
-try{EVEN=JSON.parse(localStorage.getItem("hextone.even.v1")||"{}")}catch(e){}
+try{EVEN=JSON.parse(localStorage.getItem("hextone.even.v2")||"{}")}catch(e){}
 /* Pickup swap: what your own pickup would have to do to sound like another one. Minimum-phase filters, so there is no delay. Each entry: [type, Hz, Q, dB] */
 const PKNAMES=["As it is","Single coil","Humbucker","P-90","Jazz box","Acoustic"];
 const PKSET=[[],[["highpass",95,.6,0],["peaking",420,.8,-2.5],["peaking",3900,1.6,6],["peaking",1500,.9,-1.5],["highshelf",6200,.7,2]],[["lowshelf",170,.7,2.5],["peaking",620,.7,3],["peaking",2500,1.3,2.5],["highshelf",4300,.7,-7],["peaking",5200,1.5,-3]],[["peaking",260,.8,1.5],["peaking",900,.7,3.5],["peaking",3000,1.2,3],["highshelf",5200,.7,-3.5]],[["lowshelf",210,.7,4],["peaking",480,.8,2],["peaking",1500,.8,-3],["highshelf",2300,.7,-10],["lowpass",4200,.6,0]],[["highpass",75,.7,0],["peaking",105,2.2,5],["peaking",210,2,3],["peaking",780,.8,-9],["peaking",1700,.9,-4],["highshelf",3600,.7,6],["peaking",7000,1,3]]];
@@ -3200,11 +3221,11 @@ function fxSet(){if(!C)return;const P=(n,k,v)=>{const p=n&&n.parameters&&n.param
  for(const n of TUBES)if(n.context===C){P(n,"hd",FX.hd?1:0);P(n,"feel",FX.feel)}
  if(PKUP)PKUP.set(FX.pick);if(ROOMS)ROOMS.set(FX.room,FX.roomAmt);if(NP.dl&&NP.dl.ping)NP.dl.ping(FX.pp)}
 /* Even loudness: for the first ten seconds you play a sound it learns how loud that sound is to the ear, brings it level with the others, then leaves it alone so boosts and solos stay loud */
-const EV_TARGET=-16,EV0={"Aurora Lights":9.0,"Twin Paradox":9.0,"Cosmic Strings":9.0,"Polar Vibrato":9.0,"Celestial Choir":9.0,"Thrash Clean":8.9,"Polar Chorus Clean":8.8,"Time Crystal Pad":8.8,"Colossus + Polar Stereo":7.2,"Leslie Organ-ish":5.6,"Retro Soul":5.2,"Surf Splash":5.1,"Last Sacrifice":4.2,"Big Clean":2.2,"Fingerstyle Sparkle":1.8,"Chaos Garden":1.4,"Colossus Clean":0.6,"Dive Bomb":0.4,"Big Bang Lead":0.4,"Moonbounce Radio":0.2,"Granular Cloud":0.0,"Frozen Pad":0.0,"Indie Jangle":0.0,"Theory of Everything":-0.1,"Parallel Duet":-0.3,"Constellation Arpeggio":-0.4,"Chime Clean":-1.0,"Tesla Coil":-1.0,"Sympathy Field":-1.1,"Bender Riff":-1.4,"Cello Section":-1.4,"Cranked Combo":-1.5,"Sixties Blues":-1.6,"Texas Blues":-1.6,"Boutique Blues":-1.7,"Desert Fuzz":-1.7,"New Wave Trio":-1.8,"Klon Blues Crunch":-1.9,"Floating Lead":-2.0,"Gothic Rock Chime":-2.0,"Sustain Lead":-2.2,"Stadium Crunch":-2.2,"Brown Sound":-2.4,"Sunset Lead":-2.4,"Hi-Gain Solo":-2.5,"Octave Fuzz Psych":-2.5,"Harmony Dream":-2.5,"Psychedelic Fuzz":-2.5,"Phased Brown":-2.7,"Boosted Chime":-2.9,"Octave Squeal":-3.1,"Concert Violin":-3.1,"Falling Apples":-3.5,"Phoenix Lead":-4.2};let finMsg=null,evSec=0,evDb=0;
+const EV_TARGET=-16,EV0={"Aurora Lights":9.0,"Twin Paradox":9.0,"Cosmic Strings":9.0,"Polar Vibrato":9.0,"Celestial Choir":7.9,"Thrash Clean":5.9,"Polar Chorus Clean":8.8,"Time Crystal Pad":8.8,"Colossus + Polar Stereo":5.4,"Leslie Organ-ish":-1.4,"Retro Soul":9.0,"Surf Splash":7.9,"Last Sacrifice":5.2,"Big Clean":3.8,"Fingerstyle Sparkle":4.0,"Chaos Garden":7.4,"Colossus Clean":-1.5,"Dive Bomb":0.4,"Big Bang Lead":0.4,"Moonbounce Radio":4.4,"Granular Cloud":5.2,"Frozen Pad":0.0,"Indie Jangle":1.0,"Theory of Everything":-2.1,"Parallel Duet":-0.3,"Constellation Arpeggio":2.4,"Chime Clean":2.1,"Tesla Coil":-1.0,"Sympathy Field":1.5,"Bender Riff":-1.4,"Cello Section":-1.4,"Cranked Combo":-0.3,"Sixties Blues":-1.6,"Texas Blues":-0.5,"Boutique Blues":-0.3,"Desert Fuzz":-1.7,"New Wave Trio":-1.8,"Klon Blues Crunch":-0.8,"Floating Lead":-2.0,"Gothic Rock Chime":-2.0,"Sustain Lead":-2.2,"Stadium Crunch":-2.2,"Brown Sound":-1.4,"Sunset Lead":-1.1,"Hi-Gain Solo":-0.5,"Octave Fuzz Psych":-2.5,"Harmony Dream":3.4,"Psychedelic Fuzz":-2.5,"Phased Brown":-0.3,"Boosted Chime":-2.9,"Octave Squeal":-2.1,"Concert Violin":-2.1,"Falling Apples":0.0,"Phoenix Lead":-4.2};let finMsg=null,evSec=0,evDb=0;
 function evenTick(d){finMsg=d;const L=-.691+10*Math.log10(d.ms+1e-12);if(L<-50||!FX.even||!evName||evSec>=10)return;
  evSec+=.2;evMs.push(d.ms);if(evMs.length<6)return;const s=[...evMs].sort((a,b)=>a-b),now=-.691+10*Math.log10(s[Math.floor(s.length*.7)]+1e-12)-evDb,want=Math.max(-9,Math.min(9,EV_TARGET-now)),nx=evDb+Math.max(-.35,Math.min(.35,want-evDb));
  evDb=nx;evLv=Math.pow(10,nx/20);EVEN[evName]=[+nx.toFixed(2),+evSec.toFixed(1)];if(C&&FIN)FIN.parameters.get("lvl").setTargetAtTime(evLv,C.currentTime,.15);
- if(!evenTick.t)evenTick.t=setTimeout(()=>{evenTick.t=0;try{localStorage.setItem("hextone.even.v1",JSON.stringify(EVEN))}catch(e){}},4000)}
+ if(!evenTick.t)evenTick.t=setTimeout(()=>{evenTick.t=0;try{localStorage.setItem("hextone.even.v2",JSON.stringify(EVEN))}catch(e){}},4000)}
 function evenFor(name){evName=name||"";evMs=[];const g=EVEN[evName]||[EV0[evName.replace(/^[afu]:/,"")]||EV0[evName.toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toUpperCase())]||0,0];evDb=g[0];evSec=g[1];evLv=Math.pow(10,evDb/20);if(C&&FIN)FIN.parameters.get("lvl").setTargetAtTime(FX.even?evLv:1,C.currentTime,.02)}
 function evenKey(q,name){if(name)return name;const on=[];for(const k in (q&&q.pd)||{})if(q.pd[k]&&q.pd[k].on)on.push(k);return"#"+ampIdx(q)+on.join("")+Math.round(((q.av&&q.av.Gain)||0)*20)+"/"+Math.round((q.m==null?.5:q.m)*20)}
 const CPG=4;
@@ -3270,8 +3291,8 @@ const PEDALS=[
 {id:"bm",group:"pre",name:"Sustainer",color:"#e0474b",sw:"Flat mids",k:{Sustain:.6,Tone:.5,Volume:.45,Wet:1,Dry:0},
  make(){/* Two cascaded clipping stages, then a passive low-pass/high-pass blend tone control that scoops the mids, like the classic sustain fuzz. */
   const i=G(),hp=F("highpass",90),g1=G(),c1=SW(diode(4)),hp2=F("highpass",110),g2=G(7),c2=SW(diode(4)),lp=F("lowpass",480,.6),hpt=F("highpass",1150,.6),lg=G(),hg=G(),sum=G(),dm=F("peaking",260,.8),mid=F("peaking",850,.7),lp2=F("lowpass",6500,.6),lv=G(),o=G(),lo=F("lowpass",130,.6),lo2=F("lowpass",130,.6),loG=G(0);
-  chain(i,hp,g1,c1,hp2,g2,c2);c2.connect(lp);c2.connect(hpt);lp.connect(lg);hpt.connect(hg);lg.connect(sum);hg.connect(sum);chain(sum,dm,mid,lp2,lv,o);chain(i,lo,lo2,loG,lv);
-  return{in:i,out:o,Sustain:v=>{T(g1.gain,3+v*v*50);T(hp.frequency,90+60*v);T(hp2.frequency,110+40*v);T(dm.gain,-2*v);T(loG.gain,.6+1.0*v)},Tone:v=>{T(lg.gain,1.1-v*.95);T(hg.gain,.15+v*1.15)},Volume:v=>T(lv.gain,v*1.2),setSw:on=>T(mid.gain,on?7:0)}}},
+  chain(i,hp,g1,c1,hp2,g2,c2);c2.connect(lp);c2.connect(hpt);lp.connect(lg);hpt.connect(hg);lg.connect(sum);hg.connect(sum);chain(sum,dm,mid,lp2,lv,o);const cg=G(1);chain(i,lo,lo2,loG,cg,lv);
+  return{in:i,out:o,Cl:v=>T(cg.gain,v),Sustain:v=>{T(g1.gain,3+v*v*50);T(hp.frequency,90+60*v);T(hp2.frequency,110+40*v);T(dm.gain,-2*v);T(loG.gain,.6+1.0*v)},Tone:v=>{T(lg.gain,1.1-v*.95);T(hg.gain,.15+v*1.15)},Volume:v=>T(lv.gain,v*1.2),setSw:on=>T(mid.gain,on?7:0)}}},
 {id:"nm",group:"pre",name:"Capture Pedal",color:"#3fd0c9",k:{Input:.5,Level:.5,Wet:1,Dry:0},
  make(){/* Plays a NAM pedal capture from your library (drive, fuzz, boost). Empty until you load one in the Capture Lab. */
   const i=G(),o=G();i.connect(o);const slot={node:null,inG:0,outG:0,norm:1,name:"",cpu:0};
@@ -3285,17 +3306,17 @@ const PEDALS=[
 {id:"td",group:"pre",name:"Transparent Drive",color:"#ffd166",k:{Gain:.3,Treble:.5,Output:.55,Wet:1,Dry:0},
  make(){const i=G(),cl=G(),cf=F("lowpass",12000,.5),gp=F("highpass",90),hump=F("peaking",1000,1.1),pre=G(),sh=SW(ger()),gl=F("lowpass",9000),gw=G(.15),sum=G(),tr=F("highshelf",1200),o=G();
   i.connect(cf);cf.connect(cl);cl.connect(sum);i.connect(gp);chain(gp,hump,pre,sh,gl,gw);gw.connect(sum);chain(sum,tr,o);
-  const apply=g=>{T(cl.gain,Math.pow(1-g,1.4));T(cf.frequency,12000*Math.pow(.05,g));T(pre.gain,1+g*g*28);T(hump.gain,4+g*9);T(gp.frequency,80+g*220);T(gw.gain,.15+.85*g)};
+  const apply=g=>{T(cl.gain,Math.pow(Math.max(0,1-g),1.4));T(cf.frequency,12000*Math.pow(.05,Math.min(1,g)));T(pre.gain,1+g*g*28);T(hump.gain,4+g*9);T(gp.frequency,80+g*220);T(gw.gain,.15+.85*g)};
   return{in:i,out:o,Gain:apply,Treble:v=>T(tr.gain,(v-.5)*22),Output:v=>T(o.gain,v*1.8)}}},
 {id:"od",group:"pre",name:"Overdrive",color:"#9be564",k:{Drive:.4,Tone:.5,Level:.6,Wet:1,Dry:0},
  make(){const i=G(),un=G(.55),hp=F("highpass",720),pre=G(),sh=SW(tube(2.2)),sum=G(),lp=F("lowpass",4000),o=G();
   i.connect(un);un.connect(sum);chain(i,hp,pre,sh);sh.connect(sum);chain(sum,lp,o);
-  return{in:i,out:o,Drive:v=>T(pre.gain,1+v*16),Tone:v=>T(lp.frequency,1500+v*5500),Level:v=>T(o.gain,v*1.5)}}},
+  return{in:i,out:o,Un:v=>T(un.gain,v==null?.55:v),Drive:v=>T(pre.gain,1+v*16),Tone:v=>T(lp.frequency,1500+v*5500),Level:v=>T(o.gain,v*1.5)}}},
 {id:"ds",group:"pre",name:"Distortion",color:"#ff9f43",k:{Gain:.5,Tone:.5,Level:.5,Wet:1,Dry:0},
  make(){/* clarity: the more gain, the tighter the lows going in; the bass under 140 Hz bypasses the clipping and is blended back clean */
   const i=G(),hp=F("highpass",100,.6),pre=G(),s1=SW(tube(3,.06)),dc=F("highpass",30),mil=F("lowpass",9000,.5),mid=F("peaking",1400,.8),sh=SW(diode(7)),post=F("highpass",80,.6),dm=F("peaking",300,.8),lp=F("lowpass",3500),lvl=G(),o=G(),lo=F("lowpass",140,.6),lo2=F("lowpass",140,.6),loG=G(0);
-  mid.gain.value=3;chain(i,hp,pre,s1,dc,mil,mid,sh,post,dm,lp,lvl,o);chain(i,lo,lo2,loG,lvl);
-  return{in:i,out:o,Gain:v=>{T(pre.gain,2+v*40);T(hp.frequency,100+v*150);T(dm.gain,-(1+3*v));T(loG.gain,.6+v*1.0);T(mil.frequency,10000-v*3000)},Tone:v=>T(lp.frequency,900+v*7000),Level:v=>T(lvl.gain,v*.8)}}},
+  mid.gain.value=3;chain(i,hp,pre,s1,dc,mil,mid,sh,post,dm,lp,lvl,o);const cg=G(1);chain(i,lo,lo2,loG,cg,lvl);
+  return{in:i,out:o,Cl:v=>T(cg.gain,v),Bi:v=>{s1.curve=tube(3,v==null?.06:v)},Gain:v=>{T(pre.gain,2+v*40);T(hp.frequency,100+v*150);T(dm.gain,-(1+3*v));T(loG.gain,.6+v*1.0);T(mil.frequency,10000-v*3000)},Tone:v=>T(lp.frequency,900+v*7000),Level:v=>T(lvl.gain,v*.8)}}},
 {id:"hm",group:"pre",name:"Harmony",color:"#5ef0c3",sw:"Minor",k:{"3rd":.6,"5th":.5,"6th":0,Wet:1,Dry:1},
  make(){/* follows the key HEXTONE hears, so every harmony note belongs to your scale (hx-harm). With no key yet it uses the Major/Minor switch */
   const n=hxNode("hx-harm",{v3:.6,v5:.5,v6:0,min:0,key:-1,mode:0},{"3rd":"v3","5th":"v5","6th":"v6",Key:"key",Kmode:"mode"},"min");return n}},
@@ -3474,25 +3495,25 @@ const tsMkCache={};
 function tsMakeup(name){if(tsMkCache[name])return tsMkCache[name];const c=tsAnalog(TSV[name],.5,.5,taper(.5));let mx=-99;
  for(let f=80;f<=6000;f*=1.12){const w=2*Math.PI*f,nr=c.b[0]-c.b[2]*w*w,ni=c.b[1]*w-c.b[3]*w*w*w,dr=c.a[0]-c.a[2]*w*w,di=c.a[1]*w-c.a[3]*w*w*w;mx=Math.max(mx,20*Math.log10(Math.hypot(nr,ni)/Math.hypot(dr,di)))}
  return tsMkCache[name]=Math.pow(10,-mx/20)}
-function buildAmp(){const i=G(),hp=F("highpass",70),bri=F("highshelf",2500,.7),pre=G(),sh=C.createWaveShaper(),cpl=F("highpass",40,.6),kb=F("lowshelf",250,.7),pre2=G(),sh1b=C.createWaveShaper(),dc=F("highpass",30),m1=F("lowpass",12000,.5),tgt=F("highpass",60,.6),foc=F("peaking",800,.7),m2=F("lowpass",11000,.5),dmud=F("peaking",280,.8),defoc=F("peaking",800,.7),bite=F("peaking",1900,.8),thump=F("lowshelf",100,.7),spl=F("lowpass",140,.707),spl2=F("lowpass",140,.707),lowMix=G(0),tsIn=G(),tsOut=G(),tsMk=G(1),
+function buildAmp(){const vA=voicePre(),vZ=voicePost(),i=G(),hp=F("highpass",70),bri=F("highshelf",2500,.7),pre=G(),sh=C.createWaveShaper(),cpl=F("highpass",40,.6),kb=F("lowshelf",250,.7),pre2=G(),sh1b=C.createWaveShaper(),dc=F("highpass",30),m1=F("lowpass",12000,.5),tgt=F("highpass",60,.6),foc=F("peaking",800,.7),m2=F("lowpass",11000,.5),dmud=F("peaking",280,.8),defoc=F("peaking",800,.7),bite=F("peaking",1900,.8),thump=F("lowshelf",100,.7),spl=F("lowpass",140,.707),spl2=F("lowpass",140,.707),lowMix=G(0),tsIn=G(),tsOut=G(),tsMk=G(1),
  vb=F("lowshelf",120),vx=F("peaking",650,.9),br=F("highshelf",2500),rj=F("highshelf",4000),st2=G(1),sh2=C.createWaveShaper(),sag=G(1),res=F("peaking",110,1),dip=F("peaking",420,1),pres=F("peaking",2800,1),cab=F("lowpass",5000,.9),cab2=F("lowpass",7500,.7),o=G();
  sh.oversample=sh1b.oversample=sh2.oversample="4x";fastShape(sh);fastShape(sh1b);fastShape(sh2);res.gain.value=3;dip.gain.value=-3;
- chain(i,hp,bri,pre,sh,m1,cpl,kb,tgt,foc,pre2,sh1b,m2,dc,dmud,defoc,bite,thump,tsIn);chain(i,spl,spl2,lowMix,res);chain(tsOut,tsMk,vb,vx,br,rj,st2,sh2,sag,res,dip,pres,cab,cab2,o);
+ chain(i,hp,vA.in);chain(vA.out,bri,pre,sh,m1,cpl,kb,tgt,foc,pre2,sh1b,m2,dc,dmud,defoc,bite,thump,tsIn);chain(i,spl,spl2,lowMix,res);chain(tsOut,tsMk,vb,vx,br,rj,st2,sh2,sag,res,dip,pres,cab,cab2,vZ.in);vZ.out.connect(o);
  /* the two-speaker chorus of the Polar Chorus 120: dry to one side, a pitch-swept copy (a bucket-brigade style delay) to the other. Off for every other amp. */
  const dL=G(1),dR=G(1),wL=G(0),wR=G(0),jd=C.createDelay(.05),jl=F("lowpass",8000,.55),jh=F("highpass",50,.7),mg=C.createChannelMerger(2),lfo=C.createOscillator(),ld=G(0);
  jd.delayTime.value=.0072;lfo.type="triangle";lfo.frequency.value=.5;lfo.connect(ld);ld.connect(jd.delayTime);try{lfo.start()}catch(e){}
  o.connect(dL);o.connect(dR);o.connect(jd);jd.connect(jl);jl.connect(jh);jh.connect(wL);jh.connect(wR);dL.connect(mg,0,0);wL.connect(mg,0,0);dR.connect(mg,0,1);wR.connect(mg,0,1);
- const A={in:i,out:mg,dc,hp,bri,pre,sh,cpl,kb,pre2,sh1b,m1,tgt,foc,m2,dmud,defoc,bite,thump,spl,spl2,lowMix,tsIn,tsOut,tsMk,sh2,st2,vb,vx,br,rj,pres,cab,cab2,o,res,dip,sag,dL,dR,wL,wR,jd,ld,lfo,cur:null,tsKey:"",tsCur:null,tsT:0,iir:typeof C.createIIRFilter==="function"};
+ const A={vA,vZ,in:i,out:mg,dc,hp,bri,pre,sh,cpl,kb,pre2,sh1b,m1,tgt,foc,m2,dmud,defoc,bite,thump,spl,spl2,lowMix,tsIn,tsOut,tsMk,sh2,st2,vb,vx,br,rj,pres,cab,cab2,o,res,dip,sag,dL,dR,wL,wR,jd,ld,lfo,cur:null,tsKey:"",tsCur:null,tsT:0,iir:typeof C.createIIRFilter==="function"};
  if(!A.iir)tsIn.connect(tsOut);return A}
 function tsSet(name,t,m,l,amp){if(!C||!amp||!amp.iir)return;let n;try{const d=tsDigital(TSV[name],t,m,l,C.sampleRate);n=C.createIIRFilter(d.B,d.A)}catch(e){if(!amp.tsCur){amp.tsIn.connect(amp.tsOut);amp.iir=false}return}
  const g=G(0),now=C.currentTime;amp.tsIn.connect(n);n.connect(g);g.connect(amp.tsOut);g.gain.setTargetAtTime(1,now,.008);
  const old=amp.tsCur,A0=amp;if(old){old.g.gain.setTargetAtTime(0,now,.008);setTimeout(()=>{try{A0.tsIn.disconnect(old.n);old.g.disconnect()}catch(e){}},150)}amp.tsCur={n,g}}
-function ampApplyTo(amp,ai,tubes,av,mm,sw,jc){if(!C||!amp)return;if(mm==null)mm=st.m;const a=AMPS[ai],v=av||st.av,S=sw||st.sw,dv=!!a.dumble,[g0,g1]=a.g,PT=PRET[tubes.pre]||PRET["12AX7"],PW=PWRT[tubes.pw]||PWRT["6L6"],cabOn=!!(st.cab&&st.cab.on),key=a.name+tubes.pre+tubes.pw,mid=a.nomid?.99:v.Mid;
- if(amp.cur!==key){amp.sh.curve=a.ss?ssCurve(a.k*PT.k):triode(a.k*PT.k*.8);if(amp.tp){amp.sh1b.curve=null;amp.sh2.curve=null}else{amp.sh1b.curve=a.ss?ssCurve(a.k*PT.k):triode(a.k*PT.k);amp.sh2.curve=a.ss?ssCurve(a.k2*PW.k):tube(a.k2*PW.k*(1+PW.sag*.35),.04)}T(amp.vx.frequency,a.vf||650);T(amp.cpl.frequency,a.cpl||40);amp.cur=key;amp.tsKey=""}
- const tot=g0*Math.pow(g1/g0,v.Gain)*PT.g*(dv&&!S.rock?.6:1),sq=Math.sqrt(tot);
+function ampApplyTo(amp,ai,tubes,av,mm,sw,jc){if(!C||!amp)return;if(mm==null)mm=st.m;const a=AMPS[ai],ca=!FX.match?null:(a.cal!==undefined?a.cal:AMATCH[a.name]||null),v=av||st.av,S=sw||st.sw,dv=!!a.dumble,[g0,g1]=a.g,PT=PRET[tubes.pre]||PRET["12AX7"],PW=PWRT[tubes.pw]||PWRT["6L6"],cabOn=!!(st.cab&&st.cab.on),key=a.name+tubes.pre+tubes.pw+(ca?ca.as:""),mid=a.nomid?.99:v.Mid;
+ if(amp.cur!==key){amp.sh.curve=a.ss?ssCurve(a.k*PT.k):ca?triodeA(a.k*PT.k*.8,ca.as):triode(a.k*PT.k*.8);if(amp.tp){amp.sh1b.curve=null;amp.sh2.curve=null}else{amp.sh1b.curve=a.ss?ssCurve(a.k*PT.k):triode(a.k*PT.k);amp.sh2.curve=a.ss?ssCurve(a.k2*PW.k):tube(a.k2*PW.k*(1+PW.sag*.35),.04)}T(amp.vx.frequency,a.vf||650);T(amp.cpl.frequency,a.cpl||40);amp.cur=key;amp.tsKey=""}
+ amp.vA.set(ca);amp.vZ.set(ca?ca.eq:null);const tot=(ca?ca.g:1)*g0*Math.pow(g1/g0,v.Gain)*PT.g*(dv&&!S.rock?.6:1),sq=Math.sqrt(tot);
  T(amp.pre.gain,sq);T(amp.pre2.gain,sq);
  /* clarity voicing: the more gain, the tighter the lows going into each stage, the more the clipping focuses on the mids, and the less fizz between stages; then lows come back after the clipping as clean thump */
- {const K=window.CLV||CLV0,tg=a.tg||.5,Gn=v.Gain,gt=Gn*tg,al=Math.min(.95,tg*Math.pow(Gn,K.ap)*K.as);
+ {const K=window.CLV||CLV0,tg=(a.tg||.5)*(ca?ca.cl:1),Gn=v.Gain,gt=Gn*tg,al=Math.min(.95,tg*Math.pow(Gn,K.ap)*K.as);
   /* clean low split: below ~160 Hz the bass skips the distortion and rejoins after it, so chords stay clear and the low end stays tight but full */
   T(amp.lowMix.gain,al*K.lm*(.35+1.3*v.Bass));T(amp.dc.frequency,30+al*K.ph);T(amp.spl.frequency,K.sf+30*tg);T(amp.spl2.frequency,K.sf+30*tg);T(amp.pre.gain,sq*(1+K.mk*al));
   T(amp.hp.frequency,a.hp+K.hf*gt);T(amp.tgt.frequency,Math.max(a.cpl||40,Math.min(230,45+K.tf*Math.pow(Gn,1.3)*tg)));
@@ -3503,7 +3524,7 @@ function ampApplyTo(amp,ai,tubes,av,mm,sw,jc){if(!C||!amp)return;if(mm==null)mm=
  if(tk!==amp.tsKey){amp.tsKey=tk;clearTimeout(amp.tsT);const go=()=>tsSet(tn,v.Treble,mid,v.Bass,amp);if(amp.tsCur)amp.tsT=setTimeout(go,25);else go()}
  const c=a.vc||[0,0,0,0];
  T(amp.vb.gain,c[0]+PW.lo+(dv?(S.deep?5:-4):0));T(amp.vx.gain,c[1]+PW.mid+(dv?(S.deep?-4:4):0));T(amp.br.gain,c[2]+PT.br+PW.hf*.5+(dv&&S.bright?5:0));T(amp.rj.gain,c[3]+PW.hf*.5+(dv?(S.rock?2:-5):0));
- const pd=.55+.9*mm;T(amp.st2.gain,a.g2*pd);if(amp.tp){const P=(n,k,x)=>n.parameters.get(k).setTargetAtTime(x,C.currentTime,.03);P(amp.tp[0],"k",a.k*PT.k);P(amp.tp[0],"blk",a.ss?0:.25+.6*v.Gain);P(amp.tp[0],"mode",a.ss?1:0);P(amp.tp[0],"sag",0);P(amp.tp[0],"bias",0);P(amp.tp[1],"k",a.k2*PW.k*(1+PW.sag*.15));P(amp.tp[1],"sag",PW.sag*(.35+.9*mm));P(amp.tp[1],"bias",a.ss?0:.04)}
+ const pd=.55+.9*mm;T(amp.st2.gain,a.g2*pd*(ca?ca.g2:1));if(amp.tp){const P=(n,k,x)=>n.parameters.get(k).setTargetAtTime(x,C.currentTime,.03);P(amp.tp[0],"k",a.k*PT.k);P(amp.tp[0],"blk",a.ss?0:.25+.6*v.Gain);P(amp.tp[0],"mode",a.ss?1:0);P(amp.tp[0],"sag",0);P(amp.tp[0],"bias",0);P(amp.tp[0],"asy",ca?ca.as:1);P(amp.tp[1],"k",a.k2*PW.k*(1+PW.sag*.15));P(amp.tp[1],"sag",PW.sag*(.35+.9*mm));P(amp.tp[1],"bias",a.ss?0:.04+(ca?ca.b2:0))}
  T(amp.o.gain,1.5*a.trim*mm/pd);jcApply(amp,a,jc||st.jc)}
 function jcApply(A,a,J){if(!C||!A||!A.jd)return;const t=C.currentTime,md=a&&a.jc?((J&&J.mode)|0):0,sp=J&&J.speed!=null?J.speed:.35,dp=J&&J.depth!=null?J.depth:.6,V=(g,x)=>g.gain.setTargetAtTime(x,t,.04),vib=md===2;
  V(A.dL,vib?0:1);V(A.dR,md===0?1:0);V(A.wL,vib?1:0);V(A.wR,md===0?0:1);
@@ -3518,7 +3539,7 @@ function newCtx(){const o={latencyHint:0};if(wantRate)o.sampleRate=wantRate;try{
 function init(){if(C){if(C.state!=="running")C.resume().catch(()=>{});return}
  C=newCtx();input=G(.35);tunA=C.createAnalyser();tunA.fftSize=4096;keyA=C.createAnalyser();keyA.fftSize=16384;keyA.smoothingTimeConstant=.7;recG=G(rLevel*3);recG.connect(input);amp=buildAmp();ampB=buildAmp();
  lim=G(.5);limWS=C.createWaveShaper();limWS.curve=softClip();lim.connect(limWS);outG=G(muted?0:vol*2);limWS.connect(outG);dest=C.createMediaStreamDestination();STG=buildStage();outG.connect(STG.in);STG.out.connect(C.destination);STG.out.connect(dest);an=C.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.8;limWS.connect(an);EQ=buildEQ();LM=buildLM();CU=buildCU();CAB=buildCab();CAPT=buildCapt();DUAL=buildDual();tmInit();mixW=G(st.mw);mixD=G(LV.dryOff?0:st.md*2);mixW.connect(lim);mixD.connect(lim);TUBES=[];PKUP=buildPick();ROOMS=buildRooms();ROOMS.out.connect(lim);{const o=CAB.out,x=G();o.connect(x);CAB.pre=o;CAB.fxOut=x;CAB.out=x}
- PEDALS.forEach(p=>{NP[p.id]=withMix(p.make());for(const k in p.k)NP[p.id][k](st.pd[p.id].v[k]);if(NP[p.id].setSw)NP[p.id].setSw(!!st.pd[p.id].sw)});
+ PEDALS.forEach(p=>{NP[p.id]=withMix(MDRV[p.id]?matched(p.id,p.make(),MDRV[p.id]):p.make());for(const k in p.k)NP[p.id][k](st.pd[p.id].v[k]);if(NP[p.id].setSw)NP[p.id].setSw(!!st.pd[p.id].sw)});
  ampApply();cabApply();wire();$("#stat").textContent=(C.sampleRate/1000).toFixed(1).replace(".0","")+" kHz";afterInit();
  C.onstatechange=()=>{if(C&&C.state!=="running"&&liveG)diagLine("Audio was paused by iOS (state: "+C.state+"). Tap anywhere to resume.")}}
 /* Rebuild the whole audio engine at a new sample rate so it matches the USB amp exactly. A mismatch is a known cause of silent or crackly USB input on iPhone. */
@@ -7501,8 +7522,8 @@ const mk=(id,bay,title,...c)=>{const e=card(id,title,...c);PLACE[id]=bay;return 
 const PKD=["Your own pickup, untouched.","Brighter and thinner, with the snap of a single coil.","Thicker mids and a softer top, like a full-size humbucker.","Raw midrange bite, between the two.","Round and dark, like a hollow-body neck pickup.","Scooped mids, string sparkle and a wooden body thump."];
 const pkMsg=h("div",{class:"msg"},PKD[FX.pick]),pkSeg=seg(PKNAMES.map((n,i)=>[i,n]),()=>FX.pick,v=>{FX.pick=v;pkMsg.textContent=PKD[v];if(PKUP)PKUP.set(v);if(C)wire()},"Pickup");SYN.push(()=>{pkSeg.upd();pkMsg.textContent=PKD[FX.pick]});
 const cPick=mk("c-pick","play","Pickup swap",h("div",{class:"desc"},"Make the guitar in your hands sound as if it had a different pickup. It adds no delay."),pkSeg,pkMsg);
-const feel=seg([[.1,"Tight"],[.5,"Vintage"],[.95,"Spongy"]],()=>FX.feel<.3?.1:FX.feel<.72?.5:.95,v=>{FX.feel=v;feelM.textContent=FM(v)},"Amp feel"),FM=v=>v<.3?"Stiff and fast. Every pick attack comes straight back at you.":v<.72?"A little give when you dig in, like a valve amp at gig volume.":"The power supply sags on hard notes and blooms as they ring.",feelM=h("div",{class:"msg"},FM(FX.feel)),hdT=tog("HD valves","Twice the detail, far less fizz",()=>FX.hd,v=>{FX.hd=v?1:0});SYN.push(()=>{feel.upd();feelM.textContent=FM(FX.feel);hdT.upd()});
-const cFeel=mk("c-feel","amp","Feel",feel,feelM,h("div",{class:"row"},hdT));
+const feel=seg([[.1,"Tight"],[.5,"Vintage"],[.95,"Spongy"]],()=>FX.feel<.3?.1:FX.feel<.72?.5:.95,v=>{FX.feel=v;feelM.textContent=FM(v)},"Amp feel"),FM=v=>v<.3?"Stiff and fast. Every pick attack comes straight back at you.":v<.72?"A little give when you dig in, like a valve amp at gig volume.":"The power supply sags on hard notes and blooms as they ring.",feelM=h("div",{class:"msg"},FM(FX.feel)),hdT=tog("HD valves","Twice the detail, far less fizz",()=>FX.hd,v=>{FX.hd=v?1:0}),mtM=h("div",{class:"msg"}),mtT=tog("Real amp match","Tuned against captures of the real gear",()=>FX.match,v=>{FX.match=v?1:0;if(C){ampApply();for(const k in NP)if(NP[k].remat)NP[k].remat()}mtU()}),mtU=()=>{const a=AMPS[st.amp];mtM.textContent=!FX.match?"Off: the amps and drive pedals sound the way they did before.":AMATCH[a.name]?a.name+" is tuned against a capture of the real kind of amp, so its tone, drive and response follow it.":"There’s no open capture to compare "+a.name+" with yet, so it runs on its circuit model alone."};mtU();document.addEventListener("click",()=>setTimeout(mtU,80));SYN.push(()=>{mtT.upd();mtU();feel.upd();feelM.textContent=FM(FX.feel);hdT.upd()});
+const cFeel=mk("c-feel","amp","Feel",feel,feelM,h("div",{class:"row"},hdT),h("div",{class:"row"},mtT),mtM);
 const kCone=fk("Cone","cone"),cCone=mk("c-cone","cab","Speaker feel",h("div",{class:"rkrow"},h("div",{class:"desc"},"A real speaker cone moves. Turn this up and low notes push it, the highs bend with it, and hard playing makes it break up."),kCone));
 const ROOMD=["No room. Just the rig.","A small treated booth.","A low ceiling and a warm crowd.","Plush seats and a tall stage.","Stone, height and a very long tail.","Open air, with the far wall answering late."],roomM=h("div",{class:"msg"},ROOMD[FX.room]),roomS=seg(ROOMN.map((n,i)=>[i,n]),()=>FX.room,v=>{FX.room=v;roomM.textContent=ROOMD[v]},"Room"),kRoom=fk("Amount","roomAmt");SYN.push(()=>{roomS.upd();roomM.textContent=ROOMD[FX.room];kRoom.set(FX.roomAmt);kCone.set(FX.cone)});
 const cRoom=mk("c-room","mix","Rooms",roomS,h("div",{class:"rkrow"},roomM,kRoom));
