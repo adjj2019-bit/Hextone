@@ -1814,6 +1814,13 @@ html body #app .jcsw button[aria-pressed="true"]{background:#0d1815;color:var(--
 html.hx-jam #app{padding-bottom:calc(186px + env(safe-area-inset-bottom,0px))!important}html.hx-jam.hx-qb #app{padding-bottom:calc(240px + env(safe-area-inset-bottom,0px))!important}html.hx-jam #rktoast{bottom:calc(176px + env(safe-area-inset-bottom,0px))}
 html body #app .btn.wstopb{background:linear-gradient(180deg,#d8432f,#9c2314)!important;color:#fff!important}
 @media (prefers-reduced-motion:reduce){#rkjam s{animation:none;transform:scaleY(.6)}}
+
+/* ---- the "play through my amp" checklist ---- */
+#app .wbt-ck{list-style:none;margin:0;padding:0;display:grid;gap:2px;border-radius:6px;overflow:hidden}#app .wbt-ck[hidden]{display:none}
+#app .wbt-ck li{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;padding:12px 14px;background:rgba(255,255,255,.045)}
+#app .wbt-ck .wbt-led{margin:5px 0 0 4px}#app .wbt-ck b{display:block;font-size:15.500px;line-height:1.3;color:#f6f5f3}#app .wbt-ck span{display:block;margin-top:3px;font-size:14.500px;line-height:1.45;color:#c9c6be}#app .wbt-ck span:empty{display:none}
+#app .wbt-ck .is-bad{background:rgba(255,111,94,.13)}#app .wbt-ck .is-bad span{color:#f6e3de}#app .wbt-ck .is-wait b{color:#a5a299}#app .wbt-ck .wbt-led.warn{background:#ffc35c;box-shadow:0 0 0 4px rgba(255,195,92,.18)}
+#app .btn.wbt-thru{width:100%;min-height:54px;font-size:17px}#app .wrow[hidden],#app .wbt-ask[hidden]{display:none}#app .wbt-ask{display:grid;gap:9px;padding:13px 14px;border-radius:6px;background:rgba(255,255,255,.045)}#app .wbt-ask b{font-size:15.500px;color:#f6f5f3}
 </style>
 </head>
 <body>
@@ -4018,7 +4025,7 @@ function stopLive(){clearTimeout(liveWD);if(LC){try{LC.out.disconnect()}catch(e)
  if(micP){micP.then(s=>s.getTracks().forEach(t=>t.stop())).catch(()=>{});micP=null}
  liveAn=null;ipk=0;$("#live").textContent="Use live input";pr("#live",false);$("#inb").style.width="0%"}
 async function startLive(){
- const tap0=performance.now();diagLines.length=0;
+ const tap0=performance.now();diagLines.length=0;window.HXERR=null;
  try{
   if(FRAMED&&!micAllowedHere())throw Object.assign(new Error("framed"),{name:"FramedBlocked"});
   if(!window.isSecureContext)throw Object.assign(new Error("Open HEXTONE from a secure HTTPS page in Safari."),{name:"InsecureContextError"});
@@ -4061,7 +4068,7 @@ async function startLive(){
    if(db<-75){mm("Connected to “"+lab+"”, but no signal is arriving. Check: the USB-C cable carries data, the amp’s USB routing is Dry Out (or Normal), any USB recording level in the MightyAmp app is up, and your guitar volume is up. Then tap Use live input twice to reconnect.");diagLine("Signal check after 5 s: silent ("+db.toFixed(0)+" dB peak).")}
    else diagLine("Signal check after 5 s: OK ("+db.toFixed(0)+" dB peak).")},5000);
  }
- catch(err){stopLive();const n=err&&err.name;diagLine("Error: "+(n||"unknown")+(err&&err.message?" · "+err.message:""));
+ catch(err){stopLive();const n=err&&err.name;window.HXERR={name:n||"unknown",message:(err&&err.message)||"",fast:performance.now()-tap0<400};diagLine("Error: "+(n||"unknown")+(err&&err.message?" · "+err.message:""));
   const fastDeny=performance.now()-tap0<400;
   mm(n==="UsbMissing"?"No USB input found, so HEXTONE kept the iPhone microphone switched off (this stops feedback and room noise). Check the recorder is switched on and set to USB audio, and that the USB-C cable carries data, not just charge. Unplug and replug it, then tap Use live input again.":
    n==="FramedBlocked"||(FRAMED&&(n==="NotAllowedError"||n==="SecurityError"))?"Blocked by the Claude app’s viewer. It never lets a page use the microphone or USB audio, so this can’t be fixed inside the app. Open HEXTONE in Safari from an https:// address (Settings shows how).":
@@ -7235,11 +7242,11 @@ const gateUI=(need,box)=>{need.hidden=NX.ready;box.hidden=!NX.ready};
   help.append(h("div",{class:"wbt-warn"},h("p",{},NATIVE?"The HEXTONE app can't connect over Bluetooth yet. To control the amp's own sounds, open HEXTONE's link in Bluefy. To play HEXTONE through the amp, you only need Speaker mode below.":framed?"The Claude app can't use Bluetooth. Open HEXTONE's own link instead.":isIOS?"Safari on iPhone can't use Bluetooth, so this tab needs a browser that can. Bluefy is a free one on the App Store: open HEXTONE's link in it and tap Connect. On iOS 26, the WebBLE extension for Safari may work too.":"This browser can't use Bluetooth. Chrome or Edge on a computer or an Android phone can, and so can Bluefy on iPhone."),
    W.row(W.btn("Copy HEXTONE's link",()=>W.copy(LINK,cp)),isIOS?h("a",{class:"btn",href:"https://apps.apple.com/app/id1492822055",target:"_blank",rel:"noopener"},"Get Bluefy"):""),cp))}
  else if(BT.getAvailability)BT.getAvailability().then(a=>{if(!a)warn.append(h("div",{class:"wbt-warn"},"Bluetooth looks switched off on this device. Turn it on, then tap Connect."))}).catch(()=>{});
- if(!BT)steps.hidden=true;b.append(pill,W.row(go,again,off),help,steps,warn,W.row(demo));
+ if(!BT)steps.hidden=true;const thru=W.btn("Play HEXTONE through this amp",()=>{const c=document.querySelector("#w-bt-1");if(c)c.scrollIntoView({block:"start"});if(NX.through)NX.through()},"gold");b.append(pill,W.row(thru),W.row(go,again,off),help,steps,warn,W.row(demo));
  const sync=()=>{const s=NX.state;dot.className="wbt-led"+(s==="ready"?" on":s==="connecting"||s==="reading"?" busy":s==="lost"?" bad":"");
   st.textContent=s==="ready"?(NX.fake?"Preview amp":"Connected"):s==="connecting"?"Connecting":s==="reading"?"Reading the amp":s==="lost"?"Connection lost":"Not connected";
   let n=NX.note||(BT?"Tap Connect when the amp is on.":"Bluetooth isn't available in this browser.");if(s==="ready"&&!NX.fake){const k=NX.kind(NX.name);if(k==="mk1")n+=" This looks like the first Mighty Lite, which speaks a different language, so some controls may not work.";else if(k==="other")n+=" This isn't a Mighty Lite BT MkII, so some controls may not work."}nm.textContent=n;
-  const busy=s==="connecting"||s==="reading";go.hidden=!BT||busy||s==="ready"&&!NX.fake||s==="lost";again.hidden=!(s==="lost"&&NX.dev);off.hidden=!(busy||s==="ready");demo.hidden=busy||!!NX.fake;go.textContent=NX.fake?"Connect a real amp":"Connect";off.textContent=NX.fake?"Close the preview":"Disconnect"};
+  const busy=s==="connecting"||s==="reading";go.hidden=!BT||busy||s==="ready"&&!NX.fake||s==="lost";again.hidden=!(s==="lost"&&NX.dev);off.hidden=!(busy||s==="ready");thru.hidden=s!=="ready"||!!NX.fake;thru.parentNode.hidden=thru.hidden;steps.hidden=!BT||s==="ready";demo.hidden=busy||!!NX.fake;go.textContent=NX.fake?"Connect a real amp":"Connect";off.textContent=NX.fake?"Close the preview":"Disconnect"};
  NX.subs.add(sync);sync()});
 /* 2 */F("Speaker mode","Play HEXTONE's own amps and pedals through your Mighty Lite. The amp takes your guitar in, HEXTONE makes the sound, and the amp's speaker plays it. This one needs the USB-C cable between the amp and your phone or computer.",(b,card)=>{
  const flow=h("div",{class:"wbt-flow","aria-label":"Guitar into the amp, clean guitar to HEXTONE, HEXTONE's sound back to the amp's speaker"});["Guitar","Mighty Lite","HEXTONE","Amp speaker"].forEach((t,i)=>{if(i)flow.appendChild(h("i",{},"→"));flow.appendChild(h("span",{class:i===2?"is-hx":""},t))});
@@ -7254,10 +7261,67 @@ const gateUI=(need,box)=>{need.hidden=NX.ready;box.hidden=!NX.ready};
  /* step 2 */
  const go=W.btn("Start playing",async()=>{if(NX.rigOn()){NX.stopRig();return}rm.textContent="Asking for the amp's USB input…";go.disabled=true;try{await NX.startRig()}finally{go.disabled=false}sync()},"gold"),rm=W.msg(),io=h("ul",{class:"wbt-io"}),bar=h("i",{}),mt=h("div",{class:"wbt-mt",role:"img","aria-label":"Guitar level"},bar),mtx=h("p",{class:"wsmall"});
  const rec=slider("Guitar level",pre.usb.rec,"p",v=>NX.setUsb("rec",v)),vl=slider("Volume",Math.round((typeof vol!=="undefined"?vol:.6)*100),"p",v=>{try{VK.set(v/100)}catch(e){}});
- b.append(flow,h("b",{class:"wbt-st"},"1. Set up the amp"),need,box,manual,h("b",{class:"wbt-st"},"2. Plug in and play"),h("p",{class:"wsmall"},"Join the amp to this device with a USB-C cable that carries data, then start HEXTONE."),W.row(go),rm,io,mt,mtx,rec,vl,h("p",{class:"wsmall wbt-note"},"Set how loud it is with Volume here. The VOLUME knob on the amp brings the amp's own sound back, so leave it alone in speaker mode."));
+ /* one button that does the lot, and says which link in the chain is missing */
+ const inBluefy=isIOS&&!!BT,ANDROID=/Android/i.test(navigator.userAgent),where=isIOS?"iPhone":ANDROID?"phone":"computer",wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const ROWS=[["amp","Amp connected"],["mute","Amp's own sound off"],["in","Cable to the "+where],["gtr","Your guitar"],["hx","HEXTONE's sound"]],ST={},ck=h("ul",{class:"wbt-ck","aria-live":"polite",hidden:""}),ckEl={};
+ ROWS.forEach(([k,t])=>{const led=h("i",{class:"wbt-led"}),tx=h("span",{}),li=h("li",{},led,h("div",{},h("b",{},t),tx));ck.appendChild(li);ckEl[k]={li,led,tx}});
+ const row=(k,st,t)=>{ST[k]=[st,t||""];const e=ckEl[k];e.led.className="wbt-led"+(st==="ok"?" on":st==="busy"?" busy":st==="bad"?" bad":st==="warn"?" warn":"");e.li.className=st==="bad"?"is-bad":st==="wait"?"is-wait":"";e.tx.textContent=t||""};
+ const done=h("p",{class:"wbt-state",hidden:""}),toRack=W.btn("Open the Rack",()=>{try{goTab("board")}catch(e){}},"gold");
+ const tone=()=>{try{const t=C.currentTime+.05;[523,659,784].forEach((f,i)=>{const o=C.createOscillator(),g=C.createGain(),a=t+i*.28;o.frequency.value=f;o.type="triangle";g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.32,a+.02);g.gain.exponentialRampToValueAtTime(.001,a+.26);o.connect(g);g.connect(C.destination);o.start(a);o.stop(a+.3)})}catch(e){}};
+ const heardMsg=h("p",{class:"wsmall"}),heard=(k,t)=>{ST.heard=k;heardMsg.textContent=t};
+ const ask=h("div",{class:"wbt-ask",hidden:""},h("b",{},"Is it coming out of the amp?"),W.row(W.btn("Play a test sound",()=>{tone();heardMsg.textContent="Three notes, going up. Where did they come from?"})),W.row(
+  W.btn("The amp",()=>heard("amp","Then everything is working. Pick any amp, pedal or preset in the Rack.")),
+  W.btn("The "+where,()=>heard("phone",isIOS?"The iPhone is keeping the sound for itself. Unplug the cable, wait two seconds, plug it back in with the amp on, then tap Stop and start again. If the iPhone's Bluetooth settings show NUX NGA-3BT as connected, disconnect that too. It's only for playing music.":"Choose the amp as the output in your "+where+"'s sound settings, then try again.")),
+  W.btn("Nowhere",()=>{if(NX.ready)NX.setUsb("play",100);heard("nowhere","Turn up "+(isIOS?"the iPhone's side buttons and ":"")+"Volume below, then play it again. If it's still silent, switch the amp off and on, reconnect, and start again.")})),heardMsg);
+ const rep=W.msg(),report=W.btn("Copy report",()=>{let L=[];const tr=(()=>{try{return liveSrc.mediaStream.getAudioTracks()[0]}catch(e){return null}})(),E=window.HXERR;
+  L.push("HEXTONE setup report, "+new Date().toLocaleString("en-GB"));ROWS.forEach(([k,t])=>L.push(t+": "+(ST[k]?ST[k].join(", "):"not checked")));L.push("Test sound heard from: "+(ST.heard||"not answered"));
+  L.push("Bluetooth: "+(BT?"yes":"no")+", state "+NX.state+", amp "+(NX.name||"none")+", preset "+(NX.ready?NX.cur+1:"?")+", speaker preset "+(spkGet()?spkGet().ch+1:"none")+", usb mode "+pre.usb.mode);
+  L.push("Input: "+(tr?(tr.label||"unnamed")+", "+tr.readyState+(tr.muted?", muted":"")+", "+JSON.stringify(tr.getSettings?tr.getSettings():{}):"none")+(E?" | error "+E.name+": "+E.message:""));
+  try{L.push("Inputs listed: "+[...document.querySelectorAll("#indev option")].map(o=>o.textContent).join(" / "))}catch(e){}
+  try{L.push("Engine: "+C.state+", "+C.sampleRate+" Hz, session "+(navigator.audioSession?navigator.audioSession.type:"n/a")+", guitar "+(ST.gdb!=null?ST.gdb+" dB":"?")+", out "+(ST.odb!=null?ST.odb+" dB":"?")+", volume "+Math.round(vol*100)+(muted?", muted":""))}catch(e){}
+  L.push("Browser: "+navigator.userAgent);const t=L.join("\n");NX.report=t;W.copy(t,rep);rep.textContent="Copied. Paste it to Claude and it will show what's wrong."});
+ const repRow=W.row(report);repRow.hidden=true;
+ const REPLUG="Check the amp is switched on, unplug the cable at both ends, plug it back in, then tap the button again. Some USB-C cables only charge, so try another one if this keeps happening.";
+ const whyIn=()=>{const n=(window.HXERR||{}).name;
+  if(n==="FramedBlocked")return "The Claude app never lets a page hear a guitar. Open HEXTONE's own link instead.";
+  if(n==="NotSupportedError"||n==="InsecureContextError")return "This browser won't pass any sound to HEXTONE. Leave the amp on, open HEXTONE in Safari and tap this same button there.";
+  if(n==="NotAllowedError"||n==="SecurityError")return isIOS?(inBluefy?"The iPhone is blocking the microphone for this browser, and that's the only way a guitar can get in. Open iPhone Settings, Apps, Bluefy and turn Microphone on. Then come back and tap the button again. If there's no Microphone switch there, use Safari instead.":"The microphone is blocked for this page, and that's the only way a guitar can get in. Tap the button at the left of Safari's address bar, open the website settings, set Microphone to Allow, then reload."):"The microphone is blocked for this page, and that's the only way a guitar can get in. Allow it from the icon beside the address bar, then try again.";
+  if(n==="UsbMissing"||n==="NotFoundError"||n==="OverconstrainedError")return "The "+where+" can't see the amp down the cable. It only offered its own microphone, so HEXTONE left that off. "+REPLUG;
+  if(n==="NotReadableError"||n==="AbortError")return "Another app is using the sound. Close GarageBand, the NUX app and any other tab with HEXTONE in it, then tap the button again.";
+  return "The input wouldn't open"+(n?" ("+n+")":"")+". "+REPLUG};
+ let runId=0,running=false,pend=null;
+ const peak=(node,ms,hit)=>new Promise(res=>{const id=runId,t0=performance.now();let b=null,m=0;const f=()=>{let a=null;try{a=node()}catch(e){}if(id!==runId)return res(-99);if(a){if(!b||b.length!==a.fftSize)b=new Float32Array(a.fftSize);a.getFloatTimeDomainData(b);for(let i=0;i<b.length;i++){const v=Math.abs(b[i]);if(v>m)m=v}}const db=20*Math.log10(m+1e-6);if(db>hit||performance.now()-t0>ms)res(Math.round(db));else setTimeout(f,40)};f()});
+ const setAmp=async()=>{if(!NX.ready){const t=NATIVE||!BT?"This "+(NATIVE?"app":"browser")+" can't check the amp. If you set it up in Bluefy and haven't switched it off since, it should still be set. If you hear its own sound, turn the VOLUME knob on the amp right down: that silences its own sound but not HEXTONE's.":"The amp isn't connected over Bluetooth yet. Connect it above and start again, or just turn the VOLUME knob on the amp right down.";row("amp",BT?"warn":"ok",BT?"Not connected over Bluetooth. You can still play, because the sound goes through the cable.":"Not needed here. The sound goes through the cable.");row("mute","warn",t);return}
+  row("amp","ok",(NX.fake?"Preview amp":NX.name||"Mighty Lite")+" is connected.");row("mute","busy","Switching off the amp's own amps, cabs and pedals…");
+  const s=spkGet();let good=false;if(s&&NX.cur!==s.ch){NX.setPreset(s.ch);await wait(300);good=true;NX.setUsb("mode",0);NX.setUsb("play",100)}else if(s){good=true;NX.setUsb("mode",0);NX.setUsb("play",100)}else{good=await NX.speakerOn(ch);if(!good)good=await NX.speakerOn(ch)}
+  const n=(spkGet()||{ch}).ch+1;row("mute",good?"ok":"warn",good?"The amp is silent on preset "+n+", so you'll only hear HEXTONE. Any other preset brings its own sound back.":"The amp didn't confirm it. Turn its VOLUME knob right down: that silences its own sound but not HEXTONE's.")};
+ NX.through=async()=>{if(running)return;const id=++runId;running=true;done.hidden=ask.hidden=true;heardMsg.textContent="";ST.heard=null;ck.hidden=false;repRow.hidden=false;rep.textContent="";ROWS.forEach(([k])=>row(k,"wait",""));pb.textContent="Setting up…";pb.disabled=true;
+  /* the input comes first: phones only allow it straight after a tap */
+  row("in","busy","Asking the "+where+" for the guitar. If it asks about the microphone, choose Allow.");
+  const slow=setTimeout(()=>{if(id===runId&&!NX.rigOn())row("in","bad","The "+where+" hasn't answered. If you can see a question about the microphone, choose Allow. If nothing popped up, "+(inBluefy?"this browser isn't passing the request on: leave the amp on, open HEXTONE in Safari and tap this same button there.":"close this page completely, open it again and tap the button once more."))},9000);
+  if(NX.rigOn())NX.stopRig();else if(pend){try{stopLive()}catch(e){}}
+  const ask1=(pend=NX.startRig()).catch(()=>false),got=await Promise.race([ask1,wait(9200).then(()=>"slow")]);if(id!==runId){clearTimeout(slow);return}
+  /* no answer yet: get the amp ready meanwhile, and carry on if the answer comes later */
+  let ampDone=false;if(got==="slow"&&!NX.rigOn()){await setAmp();ampDone=true;if(id!==runId)return;running=false;sync();await ask1;if(id!==runId)return;running=true;sync()}
+  pend=null;
+  clearTimeout(slow);
+  if(!NX.rigOn()){row("in","bad",whyIn());if(!ampDone)await setAmp();running=false;sync();return}
+  const lab=NX.rigIn(),named=NUXN.test(lab);row("in",named||isIOS||!lab?"ok":"warn",lab?(named||isIOS?"The guitar is coming in through "+lab+".":"Coming in through "+lab+", which doesn't look like the amp. Check the cable."):"The guitar input is open.");
+  if(!ampDone)await setAmp();if(id!==runId)return;running=false;sync();
+  row("gtr","busy","Strum now, and keep strumming…");const g=await peak(()=>liveAn,12000,-42);if(id!==runId)return;ST.gdb=g;
+  if(g<=-42){row("gtr","bad",g<-75?"Nothing is arriving. Turn your guitar's volume up and push both ends of the guitar lead in. Then tap Stop and start again.":"Only a faint sound is arriving. Turn your guitar's volume up"+(NX.ready?", and Guitar level below,":"")+" then tap Stop and start again.");ask.hidden=false;return}
+  row("gtr","ok","Loud and clear.");row("hx","busy","Keep strumming…");let was=false;try{was=muted;if(muted)document.querySelector("#tuner").click()}catch(e){}
+  const o=await peak(()=>an,6000,-50);if(id!==runId)return;ST.odb=o;const zero=typeof vol!=="undefined"&&vol<.03;
+  if(o<=-50||zero){row("hx","bad",zero?"Volume is at zero. Turn it up below.":"Your guitar is reaching HEXTONE, but nothing is coming out of it. Load any preset in the Rack, then start again.");ask.hidden=false;return}
+  row("hx","ok",was?"Playing. It was muted, so I turned it back on.":"Your amps and pedals are playing.");done.textContent="You're playing through HEXTONE. Everything you change in the Rack now changes what you hear.";done.hidden=false;ask.hidden=false};
+ const pb=W.btn("Play through my amp",()=>{if(NX.rigOn()){runId++;running=false;NX.stopRig();ck.hidden=done.hidden=ask.hidden=true;return}NX.through()},"gold");pb.classList.add("wbt-thru");
+ const volNote=h("p",{class:"wsmall wbt-note"},"Set how loud it is with Volume here. The VOLUME knob on the amp brings the amp's own sound back, so leave it down.");
+ const ckSync=live=>{pb.disabled=running;pb.textContent=running?"Setting up…":live?"Stop":"Play through my amp";toRack.parentNode.hidden=!live;if(!live&&!running){ask.hidden=done.hidden=true;["gtr","hx"].forEach(k=>{if(ST[k]&&ST[k][0]==="ok"||ST[k]&&ST[k][0]==="busy")row(k,"wait","")});if(ST.in&&ST.in[0]==="ok")row("in","wait","Stopped.")}};
+ const more=h("details",{class:"wbt-man wbt-more"},h("summary",{},"Do it step by step, or put the amp back"),h("div",{class:"wbt-body"},h("b",{class:"wbt-st"},"1. Set up the amp"),need,box,manual,h("b",{class:"wbt-st"},"2. Plug in and play"),h("p",{class:"wsmall"},"Join the amp to this device with a USB-C cable that carries data, then start HEXTONE."),W.row(go),rm,io));
+ b.append(flow,h("p",{class:"wsmall"},"Plug your guitar into the amp, join the amp to your "+where+" with the USB-C cable, then tap the button."+(BT?" It borrows preset 7 on the amp and keeps a copy of what was in it.":"")),W.row(pb),ck,done,W.row(toRack),ask,mt,mtx,rec,vl,volNote,repRow,rep,more);
  const sync=()=>{const s=spkGet(),live=NX.rigOn(),busy=!!NX.spkBusy;need.hidden=NX.ready;box.hidden=!NX.ready;
   if(NX.ready){sel.hidden=why.hidden=on.hidden=!!s;off.hidden=!s;const away=!!s&&NX.cur!==s.ch;back.hidden=!away;state.hidden=!s;if(s)state.textContent=away?"The amp is on preset "+(NX.cur+1)+", so you'll hear its own sound too. The speaker preset is "+(s.ch+1)+".":"Speaker mode is on: the amp's own sound is silent on preset "+(s.ch+1)+".";[on,back,off].forEach(x=>{x.disabled=busy})}
-  go.textContent=live?"Stop":"Start playing";io.innerHTML="";io.hidden=mt.hidden=mtx.hidden=!live;rec.hidden=!live||!NX.ready;vl.hidden=!live;rec.set(pre.usb.rec);
+  go.textContent=live?"Stop":"Start playing";io.innerHTML="";io.hidden=mt.hidden=mtx.hidden=!live;rec.hidden=!live||!NX.ready;vl.hidden=volNote.hidden=!live;rec.set(pre.usb.rec);ckSync(live);
   if(live){const inn=NX.rigIn(),o=NX.rigOut,good=NUXN.test(inn);io.append(h("li",{class:good||!inn?"":"is-bad"},h("b",{},"Guitar in"),h("span",{},inn?inn+(good||isIOS?"":". That doesn't look like the amp, so check the cable."):"Your phone hasn't named it")),
     h("li",{class:o&&!o.ok?"is-bad":""},h("b",{},"Sound out"),h("span",{},o?(o.ok?o.label:"The amp isn't in this device's list of speakers. Check the cable."):isIOS?"Chosen by your iPhone. With the cable in, that's the amp.":"This device's normal output. Choose the amp in your sound settings.")));rm.textContent=""}
   else if(!go.disabled){const t=(document.querySelector("#msg")||{}).textContent||"";if(rm.textContent.startsWith("Asking"))rm.textContent=t.replace(/Use live input( twice)?/g,"Start playing").replace(/the recorder/g,"the amp")}};
