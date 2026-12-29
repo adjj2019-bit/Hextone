@@ -2,6 +2,7 @@
 #pragma once
 #include <chrono>
 #include "hx_engine.h"
+#include "hx_effects.h"
 #ifndef HX_NO_NAM
 #include "NAM/get_dsp.h"
 #include "NAM/slimmable.h"
@@ -17,54 +18,81 @@ struct Proc {
 };
 
 struct WorkletNode : Node {
-  std::string name; int outCh = 1; std::unique_ptr<Proc> proc;
+  std::string name; int outCh = 1; bool follow = false; double srate = 48000; std::unique_ptr<Proc> proc;
   WorkletNode(const json& o, double sr);
   bool autoPull() override { return true; }
+  int tail() override { return keepOn ? 0 : (int)(6.0 * srate / Q); }   // echoes and reverbs get six seconds of silence before they rest
+  bool keepOn = false;
   void process() override;
-  void onMsg(const json& m) override { if (proc) proc->msg(*this, m); }
+  void onMsg(const json& m) override { if (proc) proc->msg(*this, m); WorkletNode* me = this; E->enqueue([me] { me->asleep = false; me->quiet = 0; }); }
   void post(json m) { E->emit({{"t", "pm"}, {"id", id}, {"d", std::move(m)}}); }
   float* x() { return inb[0].c[0]; }                       // channel 0 of input 0, as the JS processors read it
   bool hasIn() { return inConn[0] != 0; }
   void fanOut() { Bus& o = out[0]; for (int c = 1; c < o.nch; c++) std::memcpy(o.c[c], o.c[0], sizeof(o.c[0])); }
 };
 
-// ---------------------------------------------------------------- hx-gate
-struct GateProc : Proc {
-  double env = 0, g = 1, hold = 0; bool open = true; int cnt = 0;
-  void process(WorkletNode& W) override {
-    Bus& o = W.out[0]; o.silence(W.outCh); if (!W.hasIn()) return;
-    const float* x = W.x(); double sr = W.E->sr; double thr = W.P("thr")->buf[0], on = W.P("on")->buf[0];
-    double aE = std::exp(-1 / (sr * .0015)), rE = std::exp(-1 / (sr * .04)), at = 1 - std::exp(-1 / (sr * .001)), rl = 1 - std::exp(-1 / (sr * .12)), hs = sr * .06, tO = std::pow(10.0, thr / 20), tC = tO * .5;
-    for (int n = 0; n < Q; n++) { double a = std::fabs(x[n]); env = a > env ? a + (env - a) * aE : a + (env - a) * rE;
-      if (env > tO) { open = true; hold = hs; } else if (env < tC) { if (hold > 0) hold--; else open = false; }
-      double tg = (on < .5 || open) ? 1 : 0; g += (tg - g) * (tg > g ? at : rl); o.c[0][n] = (float)(x[n] * g); }
-    W.fanOut(); cnt += Q; if (cnt >= 1920) { cnt = 0; W.post(20 * std::log10(env + 1e-9)); }
+// ---------------------------------------------------------------- the page's own effects (hx_effects.h is made from the page by tools/jsc.mjs)
+inline jsr::V toV(const json& j) {
+  using namespace jsr;
+  if (j.is_null()) return V::null();
+  if (j.is_boolean()) return V(j.get<bool>());
+  if (j.is_number()) return V(j.get<double>());
+  if (j.is_string()) return V(j.get<std::string>());
+  if (j.is_object() && j.contains("$f32")) { auto f = jf32(j); V a = mkT<float>((double)f.size()); if (!f.empty()) std::memcpy(T<float>(a)->d, f.data(), f.size() * 4); return a; }
+  if (j.is_array()) { V a = mkArr(); for (auto& x : j) A(a)->a.push_back(toV(x)); return a; }
+  Dyn* d = new Dyn(); V v(K::Dyn, d); if (j.is_object()) for (auto it = j.begin(); it != j.end(); ++it) d->m[it.key()] = toV(it.value());
+  return v;
+}
+inline json fromV(const jsr::V& v) {
+  using namespace jsr;
+  switch (v.t) {
+    case K::Num: return std::isfinite(v.d) ? json(v.d) : json(nullptr);
+    case K::Bool: return v.d != 0;
+    case K::Str: return ((Str*)v.p)->s;
+    case K::F32: return {{"$f32", f32b64(T<float>(v)->d, (size_t)T<float>(v)->n)}};
+    case K::F64: case K::I32: case K::I8: { std::vector<float> f((size_t)len(v)); for (int i = 0; i < len(v); i++) f[(size_t)i] = (float)numAt(v, i); return {{"$f32", f32b64(f.data(), f.size())}}; }
+    case K::Arr: { json a = json::array(); for (auto& x : A(v)->a) a.push_back(fromV(x)); return a; }
+    case K::Obj: { json o = json::object(); ((Obj*)v.p)->each([&](const char* k, const V& x) { if (x.t != K::Undef) o[k] = fromV(x); }); return o; }
+    case K::Dyn: { json o = json::object(); for (auto& kv : ((Dyn*)v.p)->m) o[kv.first] = fromV(kv.second); return o; }
+    default: return nullptr;
   }
-};
-
-// ---------------------------------------------------------------- hx-tube (anti-aliased triode and push-pull stages with bias shift and sag)
-struct TubeProc : Proc {
-  double xp = 0, Fp = 0, cb = 0, env = 0, gs = 1; bool first = true;
-  static double lc(double z) { double a = std::fabs(z); return a + std::log1p(std::exp(-2 * a)) - 0.6931471805599453; }
+}
+struct FxProc : Proc {
+#ifdef HX_PROF
+  static std::map<std::string, double>& prof() { static std::map<std::string, double> m; return m; }
+#endif
+  const jsr::ProcDef* def; jsr::V self, ins, outs, par, inCh[MAXCH], outChs[MAXCH]; std::vector<Param*> ps; std::vector<jsr::V> pv; bool linked = false;
+  static const jsr::ProcDef* find(const std::string& n) { for (auto& d : jsr::procDefs()) if (n == d.name) return &d; return nullptr; }
+  FxProc(const jsr::ProcDef* d, WorkletNode& W, const json& opt) : def(d) {
+    using namespace jsr;
+    G().sr = W.srate; G().ct = 0; Dyn* o = new Dyn(); V ov(K::Dyn, o); if (opt.contains("processorOptions")) o->m["processorOptions"] = toV(opt["processorOptions"]);
+    self = def->make(ov);
+    for (int c = 0; c < MAXCH; c++) { inCh[c] = view(nullptr, Q); outChs[c] = view(nullptr, Q); }
+    ins = arrOf({mkArr()}); outs = arrOf({mkArr()}); par = mkArr();
+    for (auto& pd : def->par) { Param* p = W.P(pd.name); ps.push_back(p); V a = p ? view(p->buf, 1) : mkT<float>(1.0); if (!p) T<float>(a)->d[0] = (float)pd.def; pv.push_back(a); A(par)->a.push_back(a); }
+  }
+  static jsr::V view(float* d, int n) { auto* t = new jsr::F32(); t->d = d; t->n = n; t->own = false; return jsr::V(jsr::K::F32, t); }
+  jsr::ProcBase* base() { return (jsr::ProcBase*)self.p; }
+  void msg(WorkletNode& W, const json& m) override {   // built on the screen's thread, handed over whole to the audio thread
+    auto v = std::make_shared<jsr::V>(toV(m)); FxProc* me = this; double sr = W.srate;
+    W.E->enqueue([me, v, sr] { jsr::G().sr = sr; if (me->base()->onmsg) me->base()->onmsg(*v); *v = jsr::V(); });
+  }
   void process(WorkletNode& W) override {
-    Bus& o = W.out[0]; o.silence(W.outCh); if (!W.hasIn()) return;
-    const float* x = W.x(); double sr = W.E->sr;
-    double k = std::max(0.05, (double)W.P("k")->buf[0]), mode = W.P("mode")->buf[0], sag = W.P("sag")->buf[0], bi = W.P("bias")->buf[0], blk = W.P("blk")->buf[0];
-    double leak = std::exp(-1 / (sr * 0.035)), chg = (1 - std::exp(-1 / (sr * 0.003))) * blk, eA = 1 - std::exp(-1 / (sr * 0.006)), eR = 1 - std::exp(-1 / (sr * 0.09)), gR = 1 - std::exp(-1 / (sr * 0.14)), gA = 1 - std::exp(-1 / (sr * 0.012));
-    double tb = std::tanh(k * bi);
-    auto f0 = [&](double v) { return v >= 0 ? std::tanh(k * v) : -(1 - std::exp(1.5 * k * v)) / 1.5; };
-    auto F0 = [&](double v) { return v >= 0 ? lc(k * v) / k : -v / 1.5 + (std::exp(1.5 * k * v) - 1) / (2.25 * k); };
-    auto f1 = [&](double v) { return std::tanh(k * (v + bi)) - tb; };
-    auto F1 = [&](double v) { return lc(k * (v + bi)) / k - tb * v; };
-    for (int n = 0; n < Q; n++) {
-      double v = x[n], out;
-      if (mode < 0.5) { v -= cb; double F = F0(v), d = v - xp; out = first ? f0(v) : (d > 1e-5 || d < -1e-5) ? (F - Fp) / d : f0(0.5 * (v + xp));
-        if (v > 0) cb += v * chg; cb *= leak; Fp = F0(v); xp = v; first = false; o.c[0][n] = (float)out; }
-      else { double g = gs; v = v / g; double F = F1(v), d = v - xp; out = (first ? f1(v) : (d > 1e-5 || d < -1e-5) ? (F - Fp) / d : f1(0.5 * (v + xp))) * g;
-        double a = std::fabs(out); env += (a - env) * (a > env ? eA : eR); double tg = 1 / (1 + sag * 0.9 * env); gs += (tg - gs) * (tg < gs ? gA : gR);
-        Fp = F; xp = v; first = false; o.c[0][n] = (float)out; }
-    }
-    W.fanOut();
+    using namespace jsr;
+    if (!linked) { linked = true; WorkletNode* w = &W; base()->post = [w](const V& v) { w->post(fromV(v)); }; }
+    G().sr = W.srate; G().ct = W.E->now();
+    Bus& o = W.out[0]; o.silence(W.outCh); Bus& i = W.inb[0];
+    auto& il = A(at(ins, 0))->a; int nc = W.hasIn() ? i.nch : 0; if ((int)il.size() != nc) { il.clear(); for (int c = 0; c < nc; c++) il.push_back(inCh[c]); }
+    for (int c = 0; c < nc; c++) T<float>(inCh[c])->d = i.c[c];
+    auto& ol = A(at(outs, 0))->a; if ((int)ol.size() != W.outCh) { ol.clear(); for (int c = 0; c < W.outCh; c++) ol.push_back(outChs[c]); }
+    for (int c = 0; c < W.outCh; c++) T<float>(outChs[c])->d = o.c[c];
+    for (size_t k = 0; k < ps.size(); k++) if (ps[k]) { bool vary = false; if (ps[k]->arate) for (int n = 1; n < Q; n++) if (ps[k]->buf[n] != ps[k]->buf[0]) { vary = true; break; } T<float>(pv[k])->n = vary ? Q : 1; }   // one value while nothing moves, as the browser does
+#ifdef HX_PROF
+    auto t0_ = std::chrono::steady_clock::now(); def->run(self.p, ins, outs, par); auto& pr_ = prof()[std::string(def->name) + "#" + std::to_string(W.id)]; pr_ += std::chrono::duration<double>(std::chrono::steady_clock::now() - t0_).count();
+#else
+    def->run(self.p, ins, outs, par);
+#endif
+    for (int c = 0; c < W.outCh; c++) for (int n = 0; n < Q; n++) if (!(std::fabs(o.c[c][n]) < 1e6f)) o.c[c][n] = 0;
   }
 };
 
@@ -107,26 +135,19 @@ struct NamProc : Proc {
 #endif
 
 // ---------------------------------------------------------------- the node
-inline WorkletNode::WorkletNode(const json& o, double) {
-  kind = "Worklet"; name = o.value("name", ""); int ni = o.value("numberOfInputs", 1), no = o.value("numberOfOutputs", 1); setup(ni, no);
+inline WorkletNode::WorkletNode(const json& o, double sr) {
+  srate = sr;
+  kind = "Worklet"; name = o.value("name", ""); keepOn = name == "hx-rec" || name == "hx-listen" || name == "hx-clock"; int ni = o.value("numberOfInputs", 1), no = o.value("numberOfOutputs", 1); setup(ni, no);
   if (o.contains("outputChannelCount") && o["outputChannelCount"].is_array() && !o["outputChannelCount"].empty()) outCh = std::max(1, std::min(MAXCH, o["outputChannelCount"][0].get<int>()));
-  else outCh = 1;
+  else { outCh = 1; follow = ni == 1 && no == 1; }   // no count given: as many channels as come in
   if (o.contains("params")) for (auto& p : o["params"]) addP(p.value("name", "p").c_str(), p.value("defaultValue", 0.0), p.value("minValue", -3.4e38), p.value("maxValue", 3.4e38), p.value("automationRate", std::string("a-rate")) != "k-rate");
-  {  // the page's parameter defaults, in case a descriptor list didn't come through: a missing parameter must never stop the sound
-    static const std::map<std::string, std::vector<std::pair<const char*, double>>> D = {
-      {"hx-gate", {{"thr", -62}, {"on", 1}}}, {"hx-nam", {{"inGain", 1}, {"outGain", 1}}}, {"hx-warp", {{"shift", 12}, {"mix", 1}, {"ramp", 0}, {"full", 0}}},
-      {"hx-tube", {{"k", 2}, {"mode", 0}, {"sag", .4}, {"bias", .04}, {"blk", .5}}}, {"hx-deity", {{"mode", 0}, {"amt", .6}, {"time", .5}, {"mix", .6}, {"hell", 0}}},
-      {"hx-clean", {{"on", 1}, {"amt", .75}}}, {"hx-chamber", {{"decay", .5}, {"echo", .3}, {"prism", .5}, {"mix", .4}, {"big", 0}}},
-      {"hx-violin", {{"bow", .45}, {"vib", .5}, {"tone", .5}}}, {"hx-aurora", {{"sound", 0}, {"color", .5}, {"motion", .5}, {"mix", .6}, {"hold", 0}}}};
-    auto it = D.find(name); if (it != D.end()) for (auto& d : it->second) if (!P(d.first)) addP(d.first, d.second);
-  }
-  if (name == "hx-gate") proc = std::make_unique<GateProc>();
-  else if (name == "hx-tube") proc = std::make_unique<TubeProc>();
 #ifndef HX_NO_NAM
-  else if (name == "hx-nam") proc = std::make_unique<NamProc>();
+  if (name == "hx-nam") { if (!P("inGain")) addP("inGain", 1); if (!P("outGain")) addP("outGain", 1); proc = std::make_unique<NamProc>(); return; }
 #endif
+  if (auto* d = FxProc::find(name)) proc = std::make_unique<FxProc>(d, *this, o);
 }
 inline void WorkletNode::process() {
+  if (follow) outCh = hasIn() ? inb[0].nch : 1;
   if (proc) { proc->process(*this); return; }
   Bus& i = inb[0]; Bus& o = out[0]; o.silence(outCh);      // not ported yet: pass the sound through unchanged
   if (outCh == 2 && i.nch == 2) { std::memcpy(o.c, i.c, sizeof(o.c)); }

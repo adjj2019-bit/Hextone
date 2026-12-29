@@ -65,11 +65,14 @@ struct FFT {
 
 // ---------------------------------------------------------------- buses and channel mixing
 struct Bus {
-  int nch = 1;
+  int nch = 1; bool zero = false;      // zero: nothing above -170 dB in it
   alignas(16) float c[MAXCH][Q];
-  void silence(int n) { nch = n; std::memset(c, 0, sizeof(c)); }
+  void silence(int n) { nch = n; zero = true; std::memset(c, 0, sizeof(c)); }
+  void check() { float m = 0; for (int k = 0; k < nch; k++) for (int n = 0; n < Q; n++) { float a = std::fabs(c[k][n]); m = a > m ? a : m; } zero = m < 3e-9f; }
 };
 inline void mixInto(Bus& d, const Bus& s, bool discrete) {
+  if (s.zero) return;
+  d.zero = false;
   if (s.nch == d.nch) { for (int k = 0; k < d.nch; k++) for (int n = 0; n < Q; n++) d.c[k][n] += s.c[k][n]; }
   else if (s.nch == 1 && d.nch == 2) { for (int n = 0; n < Q; n++) { d.c[0][n] += s.c[0][n]; if (!discrete) d.c[1][n] += s.c[0][n]; } }
   else if (s.nch == 2 && d.nch == 1) { for (int n = 0; n < Q; n++) d.c[0][n] += discrete ? s.c[0][n] : 0.5f * (s.c[0][n] + s.c[1][n]); }
@@ -85,7 +88,7 @@ struct Param {
   struct Ev { int type; double t, v, tc, ts; };  // 0 setValue, 1 linear ramp, 2 exponential ramp, 3 setTarget
   std::vector<Ev> ev; int act = 0; double t0 = 0, v0 = 0, tv = 0, tc = 0, t1 = 0;
   std::vector<std::pair<Node*, int>> in;
-  float buf[Q];
+  float buf[Q]; bool filled = false; float fv = 0;
   void insert(const Ev& e) { auto it = std::upper_bound(ev.begin(), ev.end(), e.t, [](double t, const Ev& x) { return t < x.t; }); ev.insert(it, e); }
   void cancel(double t) { ev.erase(std::remove_if(ev.begin(), ev.end(), [t](const Ev& e) { return e.t >= t; }), ev.end()); if ((act == 1 || act == 2) && t1 >= t) act = 0; }
   double lastEventTime(double now) const { return ev.empty() ? now : std::max(now, ev.back().t); }
@@ -114,6 +117,11 @@ struct Node {
   virtual void call(const std::string&, const json&) {}
   virtual void onMsg(const json&) {}                    // worklet port message, called on the UI thread
   virtual bool autoPull() { return false; }
+  /* Sleep: a node that has had silence in and silence out for longer than its own tail does no work until sound arrives again,
+     so pedals that are switched off cost nothing. 0 = never sleeps. */
+  virtual int tail() { return 0; }
+  int quiet = 1 << 29;
+  bool asleep = false;
   virtual void freeze() {}
 };
 
@@ -144,6 +152,7 @@ struct Engine {
   void emit(json j) { std::lock_guard<std::mutex> l(em); if (events.size() < 4096) events.push_back(std::move(j)); }
   std::vector<json> takeEvents();                       // UI thread: events out, and frees retired nodes
   void pull(Node* n);
+  void settle(Node* n);
   void renderQuantum();                                  // reads devIn, renders dest into dest->inb[0]
   void post(const json& batch);                          // UI thread
   Node* make(const std::string& type, const json& o);    // UI thread
@@ -152,7 +161,8 @@ struct Engine {
 };
 
 inline void Param::compute(Engine& E, double tq, double dt) {
-  if (ev.empty() && act == 0 && in.empty()) { float v = (float)std::min(maxV, std::max(minV, value)); for (int n = 0; n < Q; n++) buf[n] = v; return; }
+  if (ev.empty() && act == 0 && in.empty()) { float v = (float)std::min(maxV, std::max(minV, value)); if (!filled || v != fv) { for (int n = 0; n < Q; n++) buf[n] = v; fv = v; filled = true; } return; }
+  filled = false;
   int N = arate ? Q : 1;
   for (int n = 0; n < N; n++) {
     double t = tq + n * dt;
@@ -173,11 +183,24 @@ inline void Param::compute(Engine& E, double tq, double dt) {
   float lo = (float)minV, hi = (float)maxV; for (int n = 0; n < Q; n++) { float v = buf[n]; buf[n] = v < lo ? lo : v > hi ? hi : v; }
 }
 
+inline void Engine::settle(Node* n) {
+  bool q = true; for (auto& b : n->out) { b.check(); if (!b.zero) q = false; }
+  const int T = n->tail(); if (T <= 0) return;
+  if (q) for (auto& b : n->inb) if (!b.zero) { b.check(); if (!b.zero) { q = false; break; } }
+  if (!q) { n->quiet = 0; return; }
+  if (n->quiet < (1 << 28)) n->quiet++; else n->quiet = 1 << 28;
+  if (n->quiet > T && n->nIn > 0) { n->asleep = true; for (auto& b : n->out) b.silence(b.nch); }
+}
 inline void Engine::pull(Node* n) {
   if (n->pullingIn) n->reent = true;
   if (n->done == qid || n->busy) return;
   n->busy = true;
   double tq = now(), dt = 1.0 / sr;
+  if (n->asleep) {   // look at what is coming in first; stay asleep if it is silence
+    bool any = false; for (int i = 0; i < n->nIn; i++) { bool on = false; for (auto& s : n->ins[i]) { pull(s.first); on = true; if (!s.first->out[s.second].zero) any = true; } n->inConn[i] = on; }
+    if (!any && n->fbPrev.nch == 0) { for (auto& p : n->params) if (!p->ev.empty() || p->act) p->compute(*this, tq, dt); n->done = qid; n->busy = false; return; }
+    n->asleep = false; n->quiet = 0;
+  }
   for (auto& p : n->params) { for (auto& s : p->in) pull(s.first); p->compute(*this, tq, dt); }
   if (n->early()) {   // output from the delay buffer first, then pull and write the input (this is what breaks feedback loops)
     n->produceEarly(); n->done = qid; n->pullingIn = true;
@@ -193,7 +216,7 @@ inline void Engine::pull(Node* n) {
       if (anyCyc) n->fbPrev = n->fbCur; else n->fbPrev.nch = 0;
       n->inConn[i] = L.empty() ? 0 : 1;
     }
-    n->pullingIn = false; n->process(); n->busy = false; return;
+    n->pullingIn = false; n->process(); settle(n); n->busy = false; return;
   }
   for (int i = 0; i < n->nIn; i++) {
     auto& L = n->ins[i]; int mx = 0; for (auto& s : L) { pull(s.first); mx = std::max(mx, s.first->out[s.second].nch); }
@@ -201,18 +224,20 @@ inline void Engine::pull(Node* n) {
     int ch = n->chMode == 2 ? n->chCount : n->chMode == 1 ? std::min(mx, n->chCount) : mx; n->inb[i].silence(std::max(1, std::min(ch, MAXCH)));
     for (auto& s : L) mixInto(n->inb[i], s.first->out[s.second], n->discrete); n->inConn[i] = 1;
   }
-  n->process(); n->done = qid; n->busy = false;
+  n->process(); settle(n); n->done = qid; n->busy = false;
 }
 
 // ================================================================ node types
 struct DestNode : Node { DestNode() { kind = "Destination"; setup(1, 0); chCount = 2; chMode = 2; } void process() override {} };
 
 struct GainNode : Node {
+  int tail() override { return 1; }
   Param* g; GainNode() { kind = "Gain"; setup(1, 1); g = addP("gain", 1); }
   void process() override { Bus& i = inb[0]; Bus& o = out[0]; o.nch = i.nch; for (int k = 0; k < i.nch; k++) for (int n = 0; n < Q; n++) o.c[k][n] = i.c[k][n] * g->buf[n]; }
 };
 
 struct BiquadNode : Node {
+  int tail() override { return 40; }
   Param *f, *det, *q, *g; std::string type = "lowpass"; double b0 = 1, b1 = 0, b2 = 0, a1 = 0, a2 = 0; double z[MAXCH][4] = {};
   double lf = -1, ld = -1, lq = -1, lg = -1; std::string lt;
   BiquadNode(double sr) { kind = "BiquadFilter"; setup(1, 1); f = addP("frequency", 350, 0, sr / 2); det = addP("detune", 0, -153600, 153600); q = addP("Q", 1, -3.4e38, 3.4e38); g = addP("gain", 0, -3.4e38, 1541); }
@@ -274,6 +299,7 @@ struct UpDown {  // one channel, one 2x stage: up (n -> 2n) and down (2n -> n)
 };
 
 struct WaveShaperNode : Node {
+  int tail() override { return 4; }
   std::shared_ptr<std::vector<float>> curve; int os = 0; HalfBand hb; std::vector<std::unique_ptr<UpDown>> s1, s2; float t2[2 * Q], t4[4 * Q];
   WaveShaperNode() { kind = "WaveShaper"; setup(1, 1); for (int k = 0; k < MAXCH; k++) { s1.push_back(std::make_unique<UpDown>(&hb)); s2.push_back(std::make_unique<UpDown>(&hb)); } }
   void setProp(const std::string& k, const json& v) override { if (k == "oversample") { std::string s = v.get<std::string>(); os = s == "4x" ? 4 : s == "2x" ? 2 : 0; } }
@@ -291,6 +317,7 @@ struct WaveShaperNode : Node {
 };
 
 struct IIRNode : Node {
+  int tail() override { return 40; }
   std::vector<double> b, a; std::vector<double> z[MAXCH];
   IIRNode(const json& o) { kind = "IIRFilter"; setup(1, 1); for (auto& x : o["feedforward"]) b.push_back(x.get<double>()); for (auto& x : o["feedback"]) a.push_back(x.get<double>());
     double a0 = a.empty() ? 1 : a[0]; for (auto& x : b) x /= a0; for (auto& x : a) x /= a0; size_t N = std::max(a.size(), b.size()); b.resize(N, 0); a.resize(N, 0); for (auto& zz : z) zz.assign(N, 0); }
@@ -302,78 +329,94 @@ struct IIRNode : Node {
   }
 };
 
-// Convolution: zero-latency uniform partitions (128) for the head, 2048-sample partitions for long tails.
+// Real FFT in single precision, laid out so the compiler can vectorise it.
+struct RFFT {
+  int N = 0, M = 0; std::vector<int> rev; std::vector<std::vector<float>> wr, wi; std::vector<float> ur, ui; mutable std::vector<float> a, b;
+  void init(int n) {
+    N = n; M = n / 2; int lg = 0; while ((1 << lg) < M) lg++; rev.resize((size_t)M); for (int i = 0; i < M; i++) { int r = 0; for (int k = 0; k < lg; k++) if (i & (1 << k)) r |= 1 << (lg - 1 - k); rev[(size_t)i] = r; }
+    wr.clear(); wi.clear(); for (int h = 1; h < M; h <<= 1) { std::vector<float> c((size_t)h), d((size_t)h); for (int k = 0; k < h; k++) { c[(size_t)k] = (float)std::cos(PI * k / h); d[(size_t)k] = (float)-std::sin(PI * k / h); } wr.push_back(c); wi.push_back(d); }
+    ur.resize((size_t)M + 1); ui.resize((size_t)M + 1); for (int k = 0; k <= M; k++) { ur[(size_t)k] = (float)std::cos(2 * PI * k / N); ui[(size_t)k] = (float)-std::sin(2 * PI * k / N); } a.resize((size_t)M); b.resize((size_t)M);
+  }
+  void core(float* re, float* im) const {   // in bit-reversed order in, natural order out
+    size_t st = 0; for (int h = 1; h < M; h <<= 1, st++) { const float *cr = wr[st].data(), *ci = wi[st].data(); for (int i = 0; i < M; i += 2 * h) { float *r0 = re + i, *i0 = im + i, *r1 = re + i + h, *i1 = im + i + h;
+      for (int k = 0; k < h; k++) { float vr = r1[k] * cr[k] - i1[k] * ci[k], vi = r1[k] * ci[k] + i1[k] * cr[k]; r1[k] = r0[k] - vr; i1[k] = i0[k] - vi; r0[k] += vr; i0[k] += vi; } } }
+  }
+  void forward(const float* x, float* re, float* im) const {   // N reals to M + 1 bins
+    float *p = a.data(), *q = b.data(); for (int i = 0; i < M; i++) { int r = rev[(size_t)i]; p[i] = x[2 * r]; q[i] = x[2 * r + 1]; } core(p, q);
+    re[0] = p[0] + q[0]; im[0] = 0; re[M] = p[0] - q[0]; im[M] = 0;
+    for (int k = 1; k < M; k++) { float zr = p[k], zi = q[k], yr = p[M - k], yi = -q[M - k], er = 0.5f * (zr + yr), ei = 0.5f * (zi + yi), dr = 0.5f * (zi - yi), di = -0.5f * (zr - yr); re[k] = er + dr * ur[(size_t)k] - di * ui[(size_t)k]; im[k] = ei + dr * ui[(size_t)k] + di * ur[(size_t)k]; }
+  }
+  void inverse(const float* re, const float* im, float* x) const {   // scaled so that inverse(forward(x)) = x
+    float *p = a.data(), *q = b.data(); const float g = 1.f / (float)M;
+    for (int i = 0; i < M; i++) { int k = rev[(size_t)i]; float ar = re[k], ai = im[k], br = re[M - k], bi = -im[M - k], er = 0.5f * (ar + br), ei = 0.5f * (ai + bi), tr = 0.5f * (ar - br), ti = 0.5f * (ai - bi), cr = ur[(size_t)k], ci = -ui[(size_t)k], orr = tr * cr - ti * ci, oi = tr * ci + ti * cr; p[i] = er - oi; q[i] = -(ei + orr); }
+    core(p, q); for (int i = 0; i < M; i++) { x[2 * i] = p[i] * g; x[2 * i + 1] = -q[i] * g; }
+  }
+};
+inline void cmac(float* yr, float* yi, const float* ar, const float* ai, const float* br, const float* bi, int n) { for (int k = 0; k < n; k++) { yr[k] += ar[k] * br[k] - ai[k] * bi[k]; yi[k] += ar[k] * bi[k] + ai[k] * br[k]; } }
+
+// Convolution with no delay: 128-sample partitions for the first 4096 samples, 2048-sample partitions after that.
+// The long partitions have a whole 2048-sample block to finish in, so their work is shared out evenly and no single block is a heavy one.
 struct ConvKernel {
-  int nch = 0, P = Q, B = 2048, headParts = 0, tailParts = 0; float scale = 1;
-  std::vector<std::vector<std::vector<std::complex<double>>>> H, T;   // [ch][part][bin]
+  static constexpr int P = Q, B = 2048, HB = P + 1, TB = B + 1, SL = B / Q; int nch = 0, headParts = 0, tailParts = 0;
+  std::vector<float> Hr[2], Hi[2], Tr[2], Ti[2];   // [ch][part * bins + bin]
 };
 struct ConvState {   // kernel plus all per-node history, built on the UI thread and swapped in whole
-  std::shared_ptr<ConvKernel> K;
-  std::vector<std::vector<std::vector<std::complex<double>>>> X, XT; int xi[MAXCH] = {0, 0}, xti[MAXCH] = {0, 0};
-  std::vector<float> prev[MAXCH], tacc[MAXCH], tprev[MAXCH], tout[MAXCH]; int tfill = 0, tpos = 0;
+  std::shared_ptr<ConvKernel> K; std::vector<float> Xr[MAXCH], Xi[MAXCH], Zr[MAXCH], Zi[MAXCH], prev[MAXCH], tin[MAXCH], tout[MAXCH], tnext[MAXCH], jr[MAXCH], ji[MAXCH]; int xi = 0, zi = 0, fill = 0; bool job = false;
   explicit ConvState(std::shared_ptr<ConvKernel> k) : K(std::move(k)) {
-    int hp = K ? std::max(1, K->headParts) : 1, tp = K ? std::max(1, K->tailParts) : 1;
-    X.assign(MAXCH, std::vector<std::vector<std::complex<double>>>(hp, std::vector<std::complex<double>>(2 * Q)));
-    if (K && K->tailParts > 0) XT.assign(MAXCH, std::vector<std::vector<std::complex<double>>>(tp, std::vector<std::complex<double>>(2 * K->B)));
-    for (int c = 0; c < MAXCH; c++) { prev[c].assign(Q, 0); tacc[c].assign(2048, 0); tprev[c].assign(2048, 0); tout[c].assign(2048, 0); }
+    using CK = ConvKernel; size_t hp = K ? (size_t)std::max(1, K->headParts) : 1, tp = K ? (size_t)K->tailParts : 0;
+    for (int c = 0; c < MAXCH; c++) { Xr[c].assign(hp * CK::HB, 0); Xi[c].assign(hp * CK::HB, 0); prev[c].assign(CK::P, 0);
+      if (tp) { Zr[c].assign(tp * CK::TB, 0); Zi[c].assign(tp * CK::TB, 0); tin[c].assign(2 * CK::B, 0); tout[c].assign(CK::B, 0); tnext[c].assign(CK::B, 0); jr[c].assign(CK::TB, 0); ji[c].assign(CK::TB, 0); } }
   }
-  void clear() { for (auto& ch : X) for (auto& v : ch) std::fill(v.begin(), v.end(), std::complex<double>(0, 0)); for (auto& ch : XT) for (auto& v : ch) std::fill(v.begin(), v.end(), std::complex<double>(0, 0));
-    for (int c = 0; c < MAXCH; c++) { std::fill(prev[c].begin(), prev[c].end(), 0.f); std::fill(tacc[c].begin(), tacc[c].end(), 0.f); std::fill(tprev[c].begin(), tprev[c].end(), 0.f); std::fill(tout[c].begin(), tout[c].end(), 0.f); } tfill = tpos = 0; }
+  void clear() { for (int c = 0; c < MAXCH; c++) for (auto* v : {&Xr[c], &Xi[c], &Zr[c], &Zi[c], &prev[c], &tin[c], &tout[c], &tnext[c], &jr[c], &ji[c]}) std::fill(v->begin(), v->end(), 0.f); fill = 0; job = false; }
 };
 struct ConvNode : Node {
-  std::unique_ptr<ConvState> S; bool normalize = true; FFT f1, f2; std::vector<std::complex<double>> work, wt; int silentQ = 1 << 30;
-  ConvNode() { kind = "Convolver"; setup(1, 1); chMode = 1; f1.init(2 * Q); f2.init(4096); work.resize(2 * Q); wt.resize(4096); }
+  int tail() override { return S && S->K ? S->K->headParts + (S->K->tailParts + 3) * 16 + 8 : 2; }
+  std::unique_ptr<ConvState> S; bool normalize = true; RFFT f1, f2; std::vector<float> yr, yi, x2, big; int silentQ = 1 << 30;
+  ConvNode() { using CK = ConvKernel; kind = "Convolver"; setup(1, 1); chMode = 1; f1.init(2 * CK::P); f2.init(2 * CK::B); yr.resize(CK::HB); yi.resize(CK::HB); x2.resize(2 * CK::P); big.resize(2 * CK::B); }
   static std::shared_ptr<ConvKernel> build(const ABuf& b, bool norm, double) {
-    auto K = std::make_shared<ConvKernel>(); K->nch = std::min<int>(2, (int)b.ch.size()); int L = b.len();
-    if (norm) { double pw = 0; for (int c = 0; c < (int)b.ch.size(); c++) for (float v : b.ch[c]) pw += (double)v * v; pw = std::sqrt(pw / std::max<double>(1, (double)b.ch.size() * L));
-      if (!std::isfinite(pw) || pw < 0.000125) pw = 0.000125; double sc = 1 / pw * 0.00125; sc *= 44100.0 / b.sr; if (b.ch.size() == 4) sc *= 0.5; K->scale = (float)sc; }
-    FFT a, c; a.init(2 * K->P); c.init(2 * K->B); int head = std::min(L, K->B); K->headParts = (head + K->P - 1) / K->P; K->tailParts = L > K->B ? (L - K->B + K->B - 1) / K->B : 0;
-    K->H.assign(K->nch, {}); K->T.assign(K->nch, {});
-    for (int ch = 0; ch < K->nch; ch++) {
-      for (int p = 0; p < K->headParts; p++) { std::vector<std::complex<double>> v(2 * K->P); for (int j = 0; j < K->P; j++) { int idx = p * K->P + j; v[j] = idx < head ? b.ch[ch][idx] * K->scale : 0.f; } a.run(v.data(), false); K->H[ch].push_back(std::move(v)); }
-      for (int p = 0; p < K->tailParts; p++) { std::vector<std::complex<double>> v(2 * K->B); for (int j = 0; j < K->B; j++) { int idx = K->B + p * K->B + j; v[j] = idx < L ? b.ch[ch][idx] * K->scale : 0.f; } c.run(v.data(), false); K->T[ch].push_back(std::move(v)); }
-    }
+    auto K = std::make_shared<ConvKernel>(); const int P = K->P, B = K->B; K->nch = std::min<int>(2, (int)b.ch.size()); int L = b.len(); double scale = 1;
+    if (norm) { double pw = 0; for (int c = 0; c < (int)b.ch.size(); c++) for (float v : b.ch[(size_t)c]) pw += (double)v * v; pw = std::sqrt(pw / std::max<double>(1, (double)b.ch.size() * L));
+      if (!std::isfinite(pw) || pw < 0.000125) pw = 0.000125; double sc = 1 / pw * 0.00125; sc *= 44100.0 / b.sr; if (b.ch.size() == 4) sc *= 0.5; scale = sc; }
+    RFFT a, c; a.init(2 * P); c.init(2 * B); int head = std::min(L, 2 * B); K->headParts = (head + P - 1) / P; K->tailParts = L > 2 * B ? (L - 2 * B + B - 1) / B : 0; std::vector<float> t;
+    for (int ch = 0; ch < K->nch; ch++) { auto& h = b.ch[(size_t)ch]; auto at = [&](int i) { return i < L ? (float)(h[(size_t)i] * scale) : 0.f; };
+      K->Hr[ch].resize((size_t)(K->headParts * K->HB)); K->Hi[ch] = K->Hr[ch]; K->Tr[ch].resize((size_t)(K->tailParts * K->TB)); K->Ti[ch] = K->Tr[ch];
+      t.assign((size_t)(2 * P), 0); for (int p = 0; p < K->headParts; p++) { for (int j = 0; j < P; j++) t[(size_t)j] = at(p * P + j); a.forward(t.data(), &K->Hr[ch][(size_t)(p * K->HB)], &K->Hi[ch][(size_t)(p * K->HB)]); }
+      t.assign((size_t)(2 * B), 0); for (int p = 0; p < K->tailParts; p++) { for (int j = 0; j < B; j++) t[(size_t)j] = at(2 * B + p * B + j); c.forward(t.data(), &K->Tr[ch][(size_t)(p * K->TB)], &K->Ti[ch][(size_t)(p * K->TB)]); } }
     return K;
   }
   void process() override {
-    Bus& i = inb[0]; Bus& o = out[0]; ConvState* st = S.get();
-    if (!st || !st->K || st->K->nch == 0) { o.silence(i.nch); return; }
-    const ConvKernel& k = *st->K;
-    bool silent = true; for (int c = 0; c < i.nch && silent; c++) for (int n = 0; n < Q; n++) if (i.c[c][n] != 0) { silent = false; break; }
-    if (silent) silentQ++; else silentQ = 0;
-    int outCh = (i.nch == 1 && k.nch == 1) ? 1 : 2; int maxQ = k.headParts + (k.tailParts + 2) * 16 + 4;
-    o.silence(outCh);
+    using CK = ConvKernel; Bus& i = inb[0]; Bus& o = out[0]; ConvState* st = S.get();
+    if (!st || !st->K || st->K->nch == 0 || st->K->headParts == 0) { o.silence(i.nch); return; }
+    const CK& k = *st->K; if (i.zero) silentQ++; else silentQ = 0;
+    int outCh = (i.nch == 1 && k.nch == 1) ? 1 : 2, maxQ = tail(); o.silence(outCh);
     if (silentQ > maxQ) { if (silentQ == maxQ + 1) st->clear(); silentQ = maxQ + 2; return; }
-    int inCh = i.nch;
+    const int hp = k.headParts, tp = k.tailParts; st->xi = (st->xi + hp - 1) % hp;
     for (int oc = 0; oc < outCh; oc++) {
-      int ic = std::min(oc, inCh - 1), kc = std::min(oc, k.nch - 1);
-      auto& Xs = st->X[oc]; int& w = st->xi[oc]; w = (w + (int)Xs.size() - 1) % (int)Xs.size();
-      for (int n = 0; n < Q; n++) { work[n] = st->prev[oc][n]; work[Q + n] = i.c[ic][n]; }
-      f1.run(work.data(), false); Xs[w] = work;
-      std::fill(work.begin(), work.end(), std::complex<double>(0, 0));
-      for (int p = 0; p < k.headParts; p++) { const auto& Xp = Xs[(w + p) % Xs.size()]; const auto& Hp = k.H[kc][p]; for (int b = 0; b < 2 * Q; b++) work[b] += Xp[b] * Hp[b]; }
-      f1.run(work.data(), true); for (int n = 0; n < Q; n++) o.c[oc][n] = (float)work[Q + n].real();
-      for (int n = 0; n < Q; n++) st->prev[oc][n] = i.c[ic][n];
-      if (k.tailParts > 0) for (int n = 0; n < Q; n++) { st->tacc[oc][st->tfill + n] = i.c[ic][n]; o.c[oc][n] += st->tout[oc][st->tpos + n]; }
-    }
-    if (k.tailParts > 0) {
-      st->tfill += Q; st->tpos += Q;
-      if (st->tfill >= k.B) {
-        for (int oc = 0; oc < outCh; oc++) {
-          int kc = std::min(oc, k.nch - 1); auto& Xs = st->XT[oc]; int& w = st->xti[oc]; w = (w + (int)Xs.size() - 1) % (int)Xs.size();
-          for (int n = 0; n < k.B; n++) { wt[n] = st->tprev[oc][n]; wt[k.B + n] = st->tacc[oc][n]; } f2.run(wt.data(), false); Xs[w] = wt;
-          std::fill(wt.begin(), wt.end(), std::complex<double>(0, 0));
-          for (int p = 0; p < k.tailParts; p++) { const auto& Xp = Xs[(w + p) % Xs.size()]; const auto& Hp = k.T[kc][p]; for (int b = 0; b < 2 * k.B; b++) wt[b] += Xp[b] * Hp[b]; }
-          f2.run(wt.data(), true); for (int n = 0; n < k.B; n++) st->tout[oc][n] = (float)wt[k.B + n].real();
-          std::copy(st->tacc[oc].begin(), st->tacc[oc].end(), st->tprev[oc].begin());
+      const int ic = std::min(oc, i.nch - 1), kc = std::min(oc, k.nch - 1); const float* in = i.c[ic];
+      std::memcpy(x2.data(), st->prev[oc].data(), Q * sizeof(float)); std::memcpy(x2.data() + Q, in, Q * sizeof(float)); std::memcpy(st->prev[oc].data(), in, Q * sizeof(float));
+      f1.forward(x2.data(), &st->Xr[oc][(size_t)(st->xi * CK::HB)], &st->Xi[oc][(size_t)(st->xi * CK::HB)]);
+      std::fill(yr.begin(), yr.end(), 0.f); std::fill(yi.begin(), yi.end(), 0.f);
+      for (int p = 0; p < hp; p++) { size_t a = (size_t)(((st->xi + p) % hp) * CK::HB), b = (size_t)(p * CK::HB); cmac(yr.data(), yi.data(), &st->Xr[oc][a], &st->Xi[oc][a], &k.Hr[kc][b], &k.Hi[kc][b], CK::HB); }
+      f1.inverse(yr.data(), yi.data(), x2.data()); std::memcpy(o.c[oc], x2.data() + Q, Q * sizeof(float));
+      if (tp > 0) {
+        const int s = st->fill / Q;   // which sixteenth of the long block this is
+        if (st->job) {                // last block's input, worked through a slice at a time
+          if (s == 0) { f2.forward(held[oc].data(), &st->Zr[oc][(size_t)(st->zi * CK::TB)], &st->Zi[oc][(size_t)(st->zi * CK::TB)]); std::fill(st->jr[oc].begin(), st->jr[oc].end(), 0.f); std::fill(st->ji[oc].begin(), st->ji[oc].end(), 0.f); }
+          else if (s < CK::SL - 1) { int p0 = tp * (s - 1) / (CK::SL - 2), p1 = tp * s / (CK::SL - 2); for (int p = p0; p < p1; p++) { size_t a = (size_t)(((st->zi + p) % tp) * CK::TB), b = (size_t)(p * CK::TB); cmac(st->jr[oc].data(), st->ji[oc].data(), &st->Zr[oc][a], &st->Zi[oc][a], &k.Tr[kc][b], &k.Ti[kc][b], CK::TB); } }
+          else { f2.inverse(st->jr[oc].data(), st->ji[oc].data(), big.data()); std::memcpy(st->tnext[oc].data(), big.data() + CK::B, CK::B * sizeof(float)); }
         }
-        st->tfill = 0; st->tpos = 0;
+        for (int n = 0; n < Q; n++) o.c[oc][n] += st->tout[oc][(size_t)(st->fill + n)];
+        std::memcpy(&st->tin[oc][(size_t)(CK::B + st->fill)], in, Q * sizeof(float));
       }
     }
+    if (tp > 0) { st->fill += Q; if (st->fill >= CK::B) { st->fill = 0; st->zi = (st->zi + tp - 1) % tp;
+        for (int c = 0; c < outCh; c++) { std::swap(st->tout[c], st->tnext[c]); if (!st->job) std::fill(st->tout[c].begin(), st->tout[c].end(), 0.f); held[c].assign(st->tin[c].begin(), st->tin[c].end()); std::memcpy(st->tin[c].data(), st->tin[c].data() + CK::B, CK::B * sizeof(float)); } st->job = true; } }
   }
+  std::vector<float> held[MAXCH];   // the finished long block being worked on
 };
 
 struct DelayNode : Node {
+  int tail() override { return L / Q + 4; }
   Param* d; std::vector<float> buf[MAXCH]; int L = 0, w = 0; int lastCh = 1; bool wasEarly = false;
   DelayNode(double maxT, double sr) { kind = "Delay"; setup(1, 1); d = addP("delayTime", 0, 0, maxT); L = (int)(maxT * sr) + 2 * Q + 4; for (auto& b : buf) b.assign(L, 0); }
   bool early() override { double mn = 1e9; for (int n = 0; n < Q; n++) mn = std::min(mn, (double)d->buf[n]); return mn * E->sr >= Q; }
@@ -389,6 +432,7 @@ struct DelayNode : Node {
 // produceEarly is called before process(): the read uses samples written in previous quanta only
 
 struct PannerNode : Node {
+  int tail() override { return 1; }
   Param* p; PannerNode() { kind = "StereoPanner"; setup(1, 1); chMode = 1; p = addP("pan", 0, -1, 1); }
   void process() override { Bus& i = inb[0]; Bus& o = out[0]; o.nch = 2;
     for (int n = 0; n < Q; n++) { double pan = p->buf[n];
@@ -398,10 +442,12 @@ struct PannerNode : Node {
 };
 
 struct SplitterNode : Node {
+  int tail() override { return 1; }
   SplitterNode(int n) { kind = "ChannelSplitter"; setup(1, n); chCount = n; chMode = 2; discrete = true; }
   void process() override { Bus& i = inb[0]; for (int k = 0; k < nOut; k++) { out[k].nch = 1; if (k < i.nch) std::memcpy(out[k].c[0], i.c[k], sizeof(out[k].c[0])); else std::memset(out[k].c[0], 0, sizeof(out[k].c[0])); } }
 };
 struct MergerNode : Node {
+  int tail() override { return 1; }
   MergerNode(int n) { kind = "ChannelMerger"; setup(n, 1); chCount = 1; chMode = 2; }
   void process() override { Bus& o = out[0]; o.nch = std::min(nIn, MAXCH); for (int k = 0; k < o.nch; k++) std::memcpy(o.c[k], inb[k].c[0], sizeof(o.c[k])); }
 };
@@ -462,6 +508,7 @@ struct AnalyserNode : Node {
 
 // Port of the Chromium/WebKit DynamicsCompressor (6 ms look-ahead, knee curve, adaptive release, automatic makeup gain)
 struct CompNode : Node {
+  int tail() override { return 400; }
   Param *thr, *knee, *ratio, *att, *rel; std::vector<float> pd[MAXCH]; int pr = 0, pw = 0; double detAvg = 1, cg = 1, maxAtt = -1, dbT = -1e9, dbK = -1, rat = -1, linT = 0, slope = 0, kneeT = 0, kneeTdb = 0, ykneeTdb = 0, Kc = 0;
   CompNode() { kind = "DynamicsCompressor"; setup(1, 1); chMode = 1; thr = addP("threshold", -24, -100, 0, false); knee = addP("knee", 30, 0, 40, false); ratio = addP("ratio", 12, 1, 20, false); att = addP("attack", 0.003, 0, 1, false); rel = addP("release", 0.25, 0, 1, false);
     for (auto& b : pd) b.assign(1024, 0); }

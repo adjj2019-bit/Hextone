@@ -16,9 +16,9 @@ namespace hxapp
 {
 using namespace juce;
 
-static const Colour kBack { 0xff07060f };
-static const Colour kInk  { 0xffbfffff };
-static const Colour kNeon { 0xff19f6ff };
+static const Colour kBack { 0xff14100d };
+static const Colour kInk  { 0xfff3eddf };
+static const Colour kNeon { 0xffa5f3dd };
 
 static File dataDir()
 {
@@ -53,6 +53,8 @@ struct AudioCallback final : public AudioIODeviceCallback
     void audioDeviceIOCallbackWithContext (const float* const* in, int numIn, float* const* out, int numOut,
                                            int numSamples, const AudioIODeviceCallbackContext&) override
     {
+        ScopedNoDenormals noDenormals;   // fading tails must not slow the audio thread down
+
         if (auto* e = engine.load())
         {
             e->processDevice (in, numIn, out, numOut, numSamples);
@@ -441,12 +443,34 @@ private:
             d->setAudioPreprocessingEnabled (false);   // iPhone: measurement mode, no automatic gain or voice processing on the guitar
 
        #if JUCE_IOS
-        usbInputName = hxPreferUsbInput();
+        const auto name = hxPreferUsbInput();
+        const bool plugged = name != usbInputName;
+        usbInputName = name;
+
+        // A freshly plugged-in amp or interface often comes up on a bigger buffer: ask once for the small one.
+        if (plugged && ! userChoseBuffer)
+            MessageManager::callAsync ([sp = SafePointer<MainComponent> (this)] { if (sp != nullptr) sp->askForSmallBuffer(); });
        #endif
+    }
+
+    void askForSmallBuffer()
+    {
+        if (auto* d = deviceManager.getCurrentAudioDevice())
+        {
+            if (d->getCurrentBufferSizeSamples() <= hx::Q)
+                return;
+
+            auto setup = deviceManager.getAudioDeviceSetup();
+            setup.bufferSize = hx::Q;
+            deviceManager.setAudioDeviceSetup (setup, true);
+        }
     }
 
     void changeListenerCallback (ChangeBroadcaster*) override
     {
+        if (settings != nullptr)
+            userChoseBuffer = true;   // changed by hand in the settings: leave it alone from now on
+
         if (auto xml = deviceManager.createStateXml())
             xml->writeTo (dataDir().getChildFile ("audio-device.xml"));
 
@@ -483,7 +507,12 @@ private:
         if (d != nullptr && rate > 0)
         {
             const int reported = d->getInputLatencyInSamples() + d->getOutputLatencyInSamples();
-            const int total = jmax (reported, 2 * bs) + (bs % hx::Q == 0 ? 0 : hx::Q);
+            const int ownBuffer = bs % hx::Q == 0 ? 0 : hx::Q;
+           #if JUCE_IOS
+            const int total = reported + 2 * bs + ownBuffer;   // iOS reports the hardware alone; the buffer counts once on the way in and once on the way out
+           #else
+            const int total = jmax (reported, 2 * bs) + ownBuffer;
+           #endif
             latencyMs = 1000.0 * total / rate;
         }
 
@@ -523,7 +552,7 @@ private:
     String problem;
     std::string usbInputName;
     int inputMode = 0, lastInSel = 0;
-    bool devInfoDirty = true;
+    bool devInfoDirty = true, userChoseBuffer = false;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MainComponent)
 };
@@ -565,7 +594,7 @@ class HexToneApp final : public JUCEApplication
 {
 public:
     const String getApplicationName() override      { return "HEXTONE"; }
-    const String getApplicationVersion() override   { return "1.0.0"; }
+    const String getApplicationVersion() override   { return "2.0.0"; }
     bool moreThanOneInstanceAllowed() override      { return false; }
 
     void initialise (const String&) override        { window = std::make_unique<MainWindow> (getApplicationName()); }

@@ -1,14 +1,14 @@
 // Same presets, same strum: output level and spectrum measured the same way in the browser build and through the native engine.
 import {chromium} from '/opt/npm-tools/node_modules/playwright/index.mjs';import {spawn} from 'child_process';import readline from 'readline';
 const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
-const presets=[['Floating Lead',null],['Polar Chorus Clean','f'],['Dive Bomb','f'],['Hi-Gain Solo','f'],['TEXAS BLUES','a'],['GOTHIC ROCK CHIME','a'],['Octave Fuzz Psych','f'],['Big Clean','f']];
+const presets=[['Floating Lead',null],['Polar Chorus Clean','f'],['Dive Bomb','f'],['Hi-Gain Solo','f'],['TEXAS BLUES','a'],['GOTHIC ROCK CHIME','a'],['Octave Fuzz Psych','f'],['Big Clean','f'],['Last Sacrifice','f'],['Tesla Coil','f'],['Aurora Lights','f'],['Celestial Choir','f'],['Harmony Dream','f'],['Granular Cloud','f'],['Phoenix Lead','f'],['Cello Section','f']];
 async function run(native){
  const p=await b.newPage({viewport:{width:430,height:932}});const errs=[];p.on('pageerror',e=>errs.push(e.message));let host=null,tick=null,closed=false;const W=x=>{if(!closed&&host&&host.stdin.writable)host.stdin.write(JSON.stringify(x)+'\n')};
  if(native){host=spawn('/tmp/hxhost',['/tmp/hxp.f32']);const rl=readline.createInterface({input:host.stdout});await p.exposeFunction('__hxSend',s=>W({cmd:s}));
-  rl.on('line',l=>{if(l.length>2)p.evaluate(l=>{for(const f of (window.__hxL||[]))f(l)},l).catch(()=>{})});
-  await p.addInitScript(()=>{window.__hxL=[];window.__JUCE__={backend:{emitEvent:(id,pl)=>{if(id==='hx')window.__hxSend(pl)},addEventListener:(id,f)=>{if(id==='hxev')window.__hxL.push(f)}}}});
+  rl.on('line',l=>{if(l.length>2)p.evaluate(l=>{for(const f of (window.__evL||[]))f(l)},l).catch(()=>{})});
+  await p.addInitScript(()=>{window.__evL=[];window.__JUCE__={backend:{emitEvent:(id,pl)=>{if(id==='hx')window.__hxSend(pl)},addEventListener:(id,f)=>{if(id==='hxev')window.__evL.push(f)}}}});
   tick=setInterval(()=>W({render:1920}),40)}
- await p.goto('http://localhost:8765/'+(native?'nt/index.html':'HEXTONE_Six_String_Atelier.html'));await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(1500);await p.evaluate(()=>init());await p.waitForTimeout(2500);
+ await p.goto('http://localhost:8765/'+(native?'nt/index.html':(process.argv[2]||'HEXTONE_Six_String_Atelier.html')));await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(1500);await p.evaluate(()=>init());await p.waitForTimeout(2500);
  await p.evaluate(()=>{window.TAP=C.createAnalyser();TAP.fftSize=8192;STG.out.connect(TAP);window.BANDS=new Float32Array(4096)});
  const out={};
  for(const [name,kind] of presets){await p.evaluate(([n,k])=>{if(k==='f')applyPreset(FACT[n],'');else if(k==='a')applyPreset(ARTIST[n],n);else applyPreset(ARTIST["FLOATING LEAD"],"FLOATING LEAD")},[name,kind]);await p.waitForTimeout(700);

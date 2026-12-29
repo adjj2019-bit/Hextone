@@ -8,6 +8,7 @@
   const INIT = window.__HX_INIT__ || { sr: 48000, bs: 128, inName: "Audio input", outName: "Audio output", inCh: 2, latencyMs: 0 };
   const backend = J.backend;
   let SR = INIT.sr;
+  try { if (!window.isSecureContext) Object.defineProperty(window, "isSecureContext", { value: true, configurable: true }); } catch (e) { }
 
   /* ---------- batched command channel ---------- */
   const Qd = []; let flushing = false;
@@ -21,6 +22,12 @@
     if (v instanceof ArrayBuffer) return { $f32: b64(new Float32Array(v)) };
     if (Array.isArray(v)) return v.map(enc);
     if (v && typeof v === "object") { const o = {}; for (const k in v) o[k] = enc(v[k]); return o; }
+    return v;
+  }
+
+  function dec(v) {   // and back again
+    if (Array.isArray(v)) return v.map(dec);
+    if (v && typeof v === "object") { if (typeof v.$f32 === "string") return unb64(v.$f32); const o = {}; for (const k in v) o[k] = dec(v[k]); return o; }
     return v;
   }
 
@@ -171,7 +178,7 @@
   /* worklets: the processors are native ports with the same names and parameters; descriptors come from the module source */
   const procs = {};
   async function addModule(url) {
-    let src = ""; try { src = await (await fetch(url)).text(); } catch (e) { return; }
+    let src = ""; try { src = typeof GATE_SRC === "string" ? GATE_SRC : ""; } catch (e) { } if (!src) try { src = await (await fetch(url)).text(); } catch (e) { return; }   // the page's own effect code, for their controls
     try { const Base = class { constructor() { this.port = { postMessage() { }, onmessage: null }; } };
       new Function("AudioWorkletProcessor", "registerProcessor", "sampleRate", "currentTime", "currentFrame", src)(Base, (n, cls) => { procs[n] = (cls && cls.parameterDescriptors) || []; }, SR, 0, 0);
     } catch (e) { console.warn("worklet module scan", e); }
@@ -180,7 +187,7 @@
   class Worklet extends HxNode {
     constructor(c, name, o = {}) {
       const descs = (procs[name] || []).map(d => ({ name: d.name, defaultValue: d.defaultValue == null ? 0 : d.defaultValue, minValue: d.minValue == null ? -3.4028235e38 : d.minValue, maxValue: d.maxValue == null ? 3.4028235e38 : d.maxValue, automationRate: d.automationRate || "a-rate" }));
-      super(c, "Worklet", { name, numberOfInputs: o.numberOfInputs == null ? 1 : o.numberOfInputs, numberOfOutputs: o.numberOfOutputs == null ? 1 : o.numberOfOutputs, outputChannelCount: o.outputChannelCount || [1], params: descs }, o.numberOfInputs == null ? 1 : o.numberOfInputs, o.numberOfOutputs == null ? 1 : o.numberOfOutputs);
+      super(c, "Worklet", { name, numberOfInputs: o.numberOfInputs == null ? 1 : o.numberOfInputs, numberOfOutputs: o.numberOfOutputs == null ? 1 : o.numberOfOutputs, outputChannelCount: o.outputChannelCount || null, params: descs, ...(o.processorOptions ? { processorOptions: enc(o.processorOptions) } : {}) }, o.numberOfInputs == null ? 1 : o.numberOfInputs, o.numberOfOutputs == null ? 1 : o.numberOfOutputs);
       this.parameters = new Map(); descs.forEach(d => { this.parameters.set(d.name, new HxParam(this, d.name, d.defaultValue, d.minValue, d.maxValue)); });
       if (o.parameterData) for (const k in o.parameterData) { const p = this.parameters.get(k); if (p) p.value = o.parameterData[k]; }
       const self = this; const ls = [];
@@ -218,6 +225,7 @@
   }
   window.AudioContext = HxContext; window.webkitAudioContext = HxContext;
   window.AudioWorkletNode = Worklet;
+  window.AudioNode = HxNode; window.AudioParam = HxParam; window.GainNode = Gain; window.WaveShaperNode = Shaper; window.AnalyserNode = Analyser; window.AudioBufferSourceNode = BufSrc;   // the page reaches into these to swap its shapers
 
   /* ---------- the audio interface stands in for the microphone ---------- */
   function fakeStream() {
@@ -237,7 +245,7 @@
     let evs; try { evs = typeof payload === "string" ? JSON.parse(payload) : payload; } catch (e) { return; }
     for (const e of evs) {
       if (e.t === "time") { ctBase = e.ct; perfBase = performance.now(); if (typeof e.cpu === "number") window.__HX_CPU__ = e.cpu; }
-      else if (e.t === "pm") { const w = worklets.get(e.id); if (w) { const ev = { data: e.d }; if (typeof w.port.onmessage === "function") try { w.port.onmessage(ev); } catch (er) { console.error(er); } w.port._ls.forEach(f => { try { f(ev); } catch (er) { } }); } }
+      else if (e.t === "pm") { const w = worklets.get(e.id); if (w) { const ev = { data: dec(e.d) }; if (typeof w.port.onmessage === "function") try { w.port.onmessage(ev); } catch (er) { console.error(er); } w.port._ls.forEach(f => { try { f(ev); } catch (er) { } }); } }
       else if (e.t === "end") { const n = liveSources.get(e.id); if (n) { liveSources.delete(e.id); n._ended(); } }
       else if (e.t === "an") { const a = analysers.get(e.id); if (a) a._feed(unb64(e.d)); }
       else if (e.t === "spin") { const s = scripts.get(e.id); if (s) s._in(unb64(e.d)); }
@@ -252,7 +260,9 @@
 
   /* ---------- a small native audio settings button with the live latency ---------- */
   let badge = null;
+  window.__HX_SETTINGS__ = () => { send(["native", "audioSettings"]); flush(); };
   function updateBadge() {
+    window.dispatchEvent(new Event("hxdev"));
     if (!badge) return;
     const lat = INIT.latencyMs ? " · " + INIT.latencyMs.toFixed(1) + " ms" : "";
     let nm = String(INIT.inName || "").replace(/^(Microphone|Line|Input|Analogue|Analog)\s*\(?/i, "").replace(/\)$/, "").trim(); if (nm.length > 16) nm = nm.slice(0, 15) + "…";
@@ -261,6 +271,7 @@
     badge.title = "Input: " + (INIT.inName || "none") + "\nOutput: " + (INIT.outName || "none") + "\nTap for audio interface settings";
   }
   function addBadge() {
+    if (document.querySelector(".rkst")) return;   // the rack shows the delay in its own top bar
     badge = document.createElement("button"); badge.id = "hxnative";
     badge.style.cssText = "position:fixed;z-index:99999;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 74px);font:600 11px/1 -apple-system,Segoe UI,sans-serif;padding:7px 10px;border-radius:999px;border:1px solid rgba(25,246,255,.6);background:rgba(8,6,20,.85);color:#bff;letter-spacing:.04em";
     badge.title = "Audio device, buffer size and latency"; badge.onclick = () => { send(["native", "audioSettings"]); flush(); };
