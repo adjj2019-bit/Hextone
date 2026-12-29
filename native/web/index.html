@@ -3707,7 +3707,7 @@ function wire(){const on=g=>chainOn(g).map(p=>NP[p.id]);
 function newCtx(){const o={latencyHint:0};if(wantRate)o.sampleRate=wantRate;try{return new AC(o)}catch(e){try{return new AC({latencyHint:"interactive"})}catch(e2){return new AC()}}}
 function init(){if(C){if(C.state!=="running")C.resume().catch(()=>{});return}
  C=newCtx();input=G(.35);tunA=C.createAnalyser();tunA.fftSize=4096;keyA=C.createAnalyser();keyA.fftSize=16384;keyA.smoothingTimeConstant=.7;recG=G(rLevel*3);recG.connect(input);amp=buildAmp();ampB=buildAmp();
- lim=G(.5);limWS=C.createWaveShaper();limWS.curve=softClip();lim.connect(limWS);outG=G(muted?0:vol*2);limWS.connect(outG);dest=C.createMediaStreamDestination();STG=buildStage();outG.connect(STG.in);STG.out.connect(C.destination);STG.out.connect(dest);an=C.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.8;limWS.connect(an);EQ=buildEQ();LM=buildLM();CU=buildCU();CAB=buildCab();CAPT=buildCapt();DUAL=buildDual();tmInit();mixW=G(st.mw);mixD=G(LV.dryOff?0:st.md*2);mixW.connect(lim);mixD.connect(lim);TUBES=[];PKUP=buildPick();ROOMS=buildRooms();ROOMS.out.connect(lim);{const o=CAB.out,x=G();o.connect(x);CAB.pre=o;CAB.fxOut=x;CAB.out=x}
+ lim=G(.5);limWS=C.createWaveShaper();limWS.curve=softClip();lim.connect(limWS);outG=G(muted?0:vol*2);limWS.connect(outG);dest=C.createMediaStreamDestination();STG=buildStage();outG.connect(STG.in);LOUD.nd=null;LOUD.on=0;STG.out.connect(C.destination);STG.out.connect(dest);an=C.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.8;limWS.connect(an);EQ=buildEQ();LM=buildLM();CU=buildCU();CAB=buildCab();CAPT=buildCapt();DUAL=buildDual();tmInit();mixW=G(st.mw);mixD=G(LV.dryOff?0:st.md*2);mixW.connect(lim);mixD.connect(lim);TUBES=[];PKUP=buildPick();ROOMS=buildRooms();ROOMS.out.connect(lim);{const o=CAB.out,x=G();o.connect(x);CAB.pre=o;CAB.fxOut=x;CAB.out=x}
  PEDALS.forEach(p=>{NP[p.id]=withMix(MDRV[p.id]?matched(p.id,p.make(),MDRV[p.id]):p.make());for(const k in p.k)NP[p.id][k](st.pd[p.id].v[k]);if(NP[p.id].setSw)NP[p.id].setSw(!!st.pd[p.id].sw)});
  ampApply();cabApply();wire();$("#stat").textContent=(C.sampleRate/1000).toFixed(1).replace(".0","")+" kHz";afterInit();
  C.onstatechange=()=>{if(C&&C.state!=="running"&&liveG)diagLine("Audio was paused by iOS (state: "+C.state+"). Tap anywhere to resume.")}}
@@ -4325,7 +4325,7 @@ async function startLive(){
   liveSrc=C.createMediaStreamSource(s);liveG=G(lvIn*8);try{s.getAudioTracks()[0].applyConstraints({latency:0}).catch(()=>{})}catch(e){}liveG.channelCount=1;liveG.channelCountMode="explicit";liveG.channelInterpretation="speakers";
   liveAn=C.createAnalyser();liveAn.fftSize=2048;liveAn.smoothingTimeConstant=.15;
   liveSrc.connect(liveAn);liveSrc.connect(liveG);const L=await buildLiveChain();liveG.connect(L.in);L.out.connect(input);diagLine("Noise gate: "+(L.gate?"sample-accurate":"not available in this browser")+" · hum filter "+(LV.hum?"on":"off")+" · dry guitar "+(LV.dryOff?"off":"on"));
-  $("#live").textContent="Live input on";pr("#live",true);tiClock();TI.at=0;TI.runs=[];{const g=liveG;TI.ready=tiSleep(1400).then(()=>liveG===g?tighten(true):false)}
+  $("#live").textContent="Live input on";pr("#live",true);TI.at=0;TI.runs=[];
   const lab=(tr&&tr.label)||"Default audio input",channels=settings.channelCount||1;
   diagLine("Input device: "+lab);diagLine("Track state: "+(tr?tr.readyState+(tr.muted?" (muted by the system)":""):"none"));
   diagLine("Input rate: "+(rate||"not reported")+" · engine: "+C.sampleRate+" Hz · channels: "+channels);
@@ -4522,6 +4522,12 @@ function saveLinks(){try{localStorage.setItem("hextone.links.v1",JSON.stringify(
 function slotGains(s){if(!s||!s.node||!C)return;const t=C.currentTime;s.node.parameters.get("inGain").setTargetAtTime(Math.pow(10,(s.inG||0)/20),t,.02);s.node.parameters.get("outGain").setTargetAtTime((s.norm||1)*Math.pow(10,(s.outG||0)/20),t,.02)}
 function buildCapt(){const s={in:G(1),out:G(1),node:null,active:false,full:false,inG:CAPS.in,outG:CAPS.out,norm:1,name:"",id:null,cpu:0,sr:0};s.in.connect(s.out);return s}
 function buildDual(){const d={in:G(1),pA:C.createStereoPanner(),pB:C.createStereoPanner(),gA:G(.7),gB:G(.7),out:G(1)};d.pA.connect(d.gA);d.pB.connect(d.gB);d.gA.connect(d.out);d.gB.connect(d.out);return d}
+/* Extra loudness for a small amp speaker: a limiter with make-up gain between the volume knob and the output. Out of the path entirely when it isn't wanted. */
+const LOUD={nd:null,on:0,ctx:null,set(db){if(!C||!STG||!outG)return;const on=db>.05;if(LOUD.ctx!==C){LOUD.ctx=C;LOUD.nd=null;LOUD.on=0}
+ if(on&&!LOUD.nd){try{LOUD.nd=new AudioWorkletNode(C,"hx-lim",{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[2]});LOUD.nd.parameters.get("ceil").value=-.8;LOUD.nd.parameters.get("rel").value=.12}catch(e){return}}
+ if(LOUD.nd)LOUD.nd.parameters.get("gain").setTargetAtTime(on?db:0,C.currentTime,.05);
+ if(on&&!LOUD.on){outG.connect(LOUD.nd);LOUD.nd.connect(STG.in);outG.disconnect(STG.in);LOUD.on=1}
+ else if(!on&&LOUD.on){outG.connect(STG.in);outG.disconnect(LOUD.nd);LOUD.nd.disconnect();LOUD.on=0}}};
 function buildStage(){const s={in:G(1),sp:C.createChannelSplitter(2),mg:C.createChannelMerger(2),d1:C.createDelay(.05),d2:C.createDelay(.05),l1:F("lowpass",5200,.6),l2:F("lowpass",4600,.6),g1:G(0),g2:G(0)};
  s.d1.delayTime.value=.013;s.d2.delayTime.value=.019;s.in.connect(s.sp);s.sp.connect(s.mg,0,0);s.sp.connect(s.mg,1,1);
  s.sp.connect(s.d1,0);s.d1.connect(s.l1);s.l1.connect(s.g1);s.g1.connect(s.mg,0,1);s.sp.connect(s.d2,1);s.d2.connect(s.l2);s.l2.connect(s.g2);s.g2.connect(s.mg,0,0);s.out=s.mg;return s}
@@ -7295,14 +7301,14 @@ const SWL={br:["Off","On"],bo:["Off","On"],vm:["Chorus","Vibrato"],sc:["Chorus",
 const TT={t:[.07972789115646259,.16124716553287982,.5031292517006802,.7398412698412699,.9902292],ta:[.0402708333333333,.1602916666666667,.2803125,.3307291666666667,.4007708333333333],tm:[.01825,.198292,.5982083,1.0399583,1.1918125],te:[.0533125,.1883125,.3980416666666667,.4881458333333333,.5459375]};
 const p2t=(f,p)=>{const T=TT[f],x=Math.max(0,Math.min(100,p))/25,lo=Math.floor(x),hi=Math.ceil(x),w=x-lo;return T[lo]*(1-w)+T[hi]*w};
 const t2p=(f,t)=>{const T=TT[f];if(t<=T[0])return 0;for(let k=1;k<5;k++)if(t<T[k])return 25*(k-1)+25*(t-T[k-1])/(T[k]-T[k-1]);return 100};
-const fmtv=(f,v)=>{if(f==="db"){const d=v/100*24-12;return (d>=0?"+":"")+d.toFixed(1)+" dB"}if(f==="lf")return Math.round(20+v/100*280)+" Hz";if(f==="hf")return (Math.pow(10,Math.log10(5000)+(Math.log10(20000)-Math.log10(5000))*v/100)/1000).toFixed(1)+" kHz";if(TT[f])return Math.round(p2t(f,v)*1000)+" ms";if(f==="bpm")return Math.round(v)+" bpm";return String(Math.round(v))};
+const fmtv=(f,v)=>{if(f==="db"){const d=v/100*24-12;return (d>=0?"+":"")+d.toFixed(1)+" dB"}if(f==="bdb")return "+"+Math.round(v)+" dB";if(f==="lf")return Math.round(20+v/100*280)+" Hz";if(f==="hf")return (Math.pow(10,Math.log10(5000)+(Math.log10(20000)-Math.log10(5000))*v/100)/1000).toFixed(1)+" kHz";if(TT[f])return Math.round(p2t(f,v)*1000)+" ms";if(f==="bpm")return Math.round(v)+" bpm";return String(Math.round(v))};
 const fxList=slot=>NUXD.slots[slot][3];
 const params=(slot,i)=>{const e=fxList(slot)[i]||fxList(slot)[0];return e[2]===0?NUXD.cabp:e[2]};
-const pre=W.load("bt",{});pre.match=pre.match!==false;pre.usb=Object.assign({mode:1,loop:false,dw:50,rec:50,play:50},pre.usb||{});pre.drums=Object.assign({on:false,style:0,level:50,tempo:100,b:50,m:50,t:50},pre.drums||{});
+const pre=W.load("bt",{});pre.match=pre.match!==false;pre.boost=pre.boost==null?0:pre.boost;pre.usb=Object.assign({mode:1,loop:false,dw:50,rec:50,play:50},pre.usb||{});pre.drums=Object.assign({on:false,style:0,level:50,tempo:100,b:50,m:50,t:50},pre.drums||{});
 const savePre=()=>{if(!NX.fake)W.store("bt",pre)};let hold=null;const unhold=()=>{if(hold){const x=JSON.parse(hold);hold=null;Object.assign(pre.usb,x.usb);Object.assign(pre.drums,x.drums)}};
 const tc=s=>String(s).toLowerCase().replace(/(^|[\s-])(\w)/g,(m,a,c)=>a+c.toUpperCase());
 /* ---------- talking to the amp: Bluetooth MIDI, the same messages the NUX app sends ---------- */
-const NX={dev:null,chr:null,fake:null,state:"idle",note:"",ready:false,cur:0,raw:[],done:[],pieces:[],sel:[],on:[],vals:[],master:[],ir:{},irSeen:{},subs:new Set(),q:[],busy:false,log:[],rxLog:[],curFinal:false,lastCur:null,manual:false,tries:0,name:"",sx:{sx:null}};
+const NX={thru:false,released:false,sent:{},moved:0,dev:null,chr:null,fake:null,state:"idle",note:"",ready:false,cur:0,raw:[],done:[],pieces:[],sel:[],on:[],vals:[],master:[],ir:{},irSeen:{},subs:new Set(),q:[],busy:false,log:[],rxLog:[],curFinal:false,lastCur:null,manual:false,tries:0,name:"",sx:{sx:null}};
 window.HXNUX=NX;
 const emit=w=>NX.subs.forEach(f=>{try{f(w)}catch(e){}});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -7311,7 +7317,7 @@ const cc=(n,v)=>[0x80,0x80,0xB0,n&127,Math.max(0,Math.min(127,Math.round(v)))];
 const pc=n=>[0x80,0x80,0xC0,n&127];
 const syx=(type,dir,data)=>[0x80,0x80,0xF0,0x43,0x58,0x70,type,dir].concat(data||[],[0x80,0xF7]);
 const wr=(b,alt)=>{if(NX.fake)return NX.fake.rx(b);const c=NX.chr,u=new Uint8Array(b);if(!alt&&c.writeValueWithoutResponse)return c.writeValueWithoutResponse(u);return c.writeValue?c.writeValue(u):c.writeValueWithResponse(u)};
-const send=b=>{if(!NX.chr&&!NX.fake)return;if(b[2]===0xB0)NX.q=NX.q.filter(x=>!(x[2]===0xB0&&x[3]===b[3]));NX.q.push(b);pump()};
+const send=b=>{if(!NX.chr&&!NX.fake)return;if(b[2]===0xB0)NX.sent[b[3]]=[b[4],Date.now()];if(b[2]===0xB0)NX.q=NX.q.filter(x=>!(x[2]===0xB0&&x[3]===b[3]));NX.q.push(b);pump()};
 const pump=async()=>{if(NX.busy)return;NX.busy=true;try{while(NX.q.length&&(NX.chr||NX.fake)){const b=NX.q.shift();NX.log.push(b);if(NX.log.length>600)NX.log.splice(0,200);try{await wr(b)}catch(e){await sleep(40);try{await wr(b,true)}catch(e2){}}}}finally{NX.busy=false}};
 /* split one Bluetooth MIDI packet into MIDI messages (handles timestamps, running status and long SysEx) */
 const parse=p=>{const out=[],st=NX.sx;if(p.length<2||!(p[0]&0x80))return out;let i=1,run=0;
@@ -7335,7 +7341,7 @@ const decode=ch=>{const r=NX.raw[ch];if(!r)return;NX.sel[ch]=NX.sel[ch]||[];NX.o
   if(found){const old=NX.vals[ch][slot][i];NX.vals[ch][slot][i]=params(slot,i).map((p,k)=>p[2]>0&&r.length>p[2]?r[p[2]]:(old?old[k]:p[3]))}});
  NX.master[ch]=r.length>84?r[84]:50};
 NX.valsOf=(ch,slot,i)=>{NX.vals[ch]=NX.vals[ch]||[];NX.vals[ch][slot]=NX.vals[ch][slot]||[];return NX.vals[ch][slot][i]||(NX.vals[ch][slot][i]=params(slot,i).map(p=>p[3]))};
-const onCC=(n,v)=>{const c=NX.cur;
+const onCC=(n,v)=>{if(guardCC(n,v))return;const c=NX.cur;
  if(n===73){NX.master[c]=v;emit("master");return}
  if(n===77){pre.drums.on=v>0;emit("drums");return}if(n===78){pre.drums.style=v;emit("drums");return}if(n===79){pre.drums.level=v;emit("drums");return}
  if(n===104||n===105||n===106){pre.drums["bmt"[n-104]]=v;emit("drums");return}
@@ -7349,7 +7355,7 @@ const irName=msg=>{const d=msg.slice(5,-1).concat([0x80,0xF7]);if(d.length<=8)re
  NX.ir[index+1]=has?(name||"Loaded"):"";NX.irSeen[index+1]=true;emit("ir")};
 const handle=m=>{const s=m[0];
  if((s&0xF0)===0xB0){onCC(m[1],m[2]);return}
- if((s&0xF0)===0xC0){if(m[1]<7&&NX.ready){NX.cur=m[1];decode(m[1]);emit("all")}return}
+ if((s&0xF0)===0xC0){if(m[1]<7&&NX.ready){NX.cur=m[1];decode(m[1]);emit("all");const s=spkGet();if(guarding()&&s&&m[1]!==s.ch){NX.pressed=Date.now();clearTimeout(NX.backT);NX.backT=setTimeout(()=>{if(guarding())NX.hush()},150)}}return}
  if(s!==0xF0||m[1]!==0x43||m[2]!==0x58||m[3]!==0x70)return;const t=m[4];
  if(t===0x0B){const ch=m[6],pb=m[7],total=pb>>4,part=pb&15,pay=m.slice(8,m.length-1);if(ch>6||!total||part>=total)return;
   if(part===0||!NX.pieces[ch]||NX.pieces[ch].length!==total)NX.pieces[ch]=new Array(total).fill(null);NX.pieces[ch][part]=pay;
@@ -7373,13 +7379,13 @@ const readAll=async()=>{NX.state="reading";NX.ready=false;NX.raw=[];NX.done=[];N
  if(!live())return;
  if(!NX.done.some(Boolean)){NX.state="idle";NX.note="The amp didn't answer. Check it's a Mighty Lite BT MkII and that no other app is connected to it, then try again.";try{NX.manual=true;if(NX.dev&&NX.dev.gatt)NX.dev.gatt.disconnect()}catch(e){}NX.chr=null;emit("all");return}
  for(let ch=0;ch<7;ch++)if(!NX.done[ch]){NX.raw[ch]=NX.raw.find(Boolean).slice();decode(ch)}
- NX.state="ready";NX.ready=true;decode(NX.cur);NX.note=NX.fake?"Nothing is sent anywhere. Connect your amp to hear it.":NX.name+".";emit("all");
+ NX.state="ready";NX.ready=true;decode(NX.cur);NX.note=NX.fake?"Nothing is sent anywhere. Connect your amp to hear it.":NX.name+".";emit("all");NX.tries=0;if(guarding())await NX.hush();
  for(let i=0;i<20&&live();i++){send(syx(0x09,2,[34+i]));await waitFor(()=>NX.irSeen[35+i],1200)}
  if(live())send(syx(0x14,2,[]))};
 const gone=()=>{const was=NX.state;NX.chr=null;NX.q=[];NX.ready=false;
  if(NX.manual||NX.fake){if(!NX.fake){NX.state="idle";NX.note="Disconnected.";emit("all")}return}
  NX.state="lost";NX.note="Lost the connection to "+NX.name+".";emit("all");
- if(was!=="idle"&&NX.tries<2&&NX.dev){NX.tries++;NX.note="Lost the connection. Reconnecting…";emit("status");setTimeout(()=>{if(!NX.chr&&!NX.manual&&NX.state==="lost")attach(NX.dev,true)},1500)}};
+ const again=()=>{if(NX.tries<8&&NX.dev&&!NX.chr&&!NX.manual&&NX.state==="lost"){const n=NX.tries++;NX.note="Lost the connection. Reconnecting…";emit("status");setTimeout(async()=>{if(!NX.chr&&!NX.manual&&NX.state==="lost"){await attach(NX.dev,true);if(!NX.chr&&!NX.manual&&NX.state==="idle"&&NX.tries<8){NX.state="lost";again()}}},n<2?1500:4000)}};if(was!=="idle")again()};
 const attach=async(dev,auto)=>{NX.fake=null;NX.fspk=null;unhold();NX.dev=dev;NX.name=dev.name||"your amp";NX.manual=false;if(!auto)NX.tries=0;NX.state="connecting";NX.ready=false;NX.note="Connecting to "+NX.name+"…";emit("all");
  if(!dev.__hx){dev.__hx=1;dev.addEventListener("gattserverdisconnected",gone)}
  try{const g=await dev.gatt.connect(),sv=await g.getPrimaryService(SVC),c=await sv.getCharacteristic(CHR);
@@ -7414,21 +7420,41 @@ NX.setUsb=(k,v)=>{const u=pre.usb;u[k]=v;savePre();if(!NX.ready)return;
 const spkGet=()=>NX.fake?NX.fspk:pre.spk,spkSet=v=>{if(NX.fake)NX.fspk=v;else{pre.spk=v;savePre()}};
 NX.spk=spkGet;const drained=()=>waitFor(()=>!NX.q.length&&!NX.busy,4000);
 const headOf=(c,slot)=>send(cc(NUXD.slots[slot][1],fxList(slot)[NX.sel[c][slot]|0][1]|(NX.on[c][slot]?0:0x40)));
-NX.speakerOn=async ch=>{if(!NX.ready||NX.spkBusy)return false;NX.spkBusy=true;emit("spk");
- try{const old=spkGet();if(!old)spkSet({ch,raw:NX.raw[ch].slice(),usb:Object.assign({},pre.usb)});else ch=old.ch;
-  NX.setPreset(ch);await sleep(250);
-  [0,1,4,5,6].forEach(slot=>{NX.on[ch][slot]=false;headOf(ch,slot)});
+/* The amp's knobs always win over its presets: move VOLUME or GAIN a hair and it jumps to where the knob points, which brings the amp's own sound back.
+   So the sound is shut off twice: first by a pedal in front with its level at zero, which none of the knobs can reach, then by every control on the amp model behind it. */
+const LOCK=fxList(1).findIndex(e=>e[0]==="T Screamer");
+const isQuiet=r=>!!(r&&(r[2]&0x7f)===5&&r[22]===0&&r[3]===1&&r[28]===0),wasQuiet=r=>!!(r&&r[3]===1&&r[27]===0&&r[28]===0&&r[84]===0);
+const shut=ch=>{NX.valsOf(ch,1,LOCK);NX.sel[ch][1]=LOCK;NX.on[ch][1]=true;NX.vals[ch][1][LOCK]=params(1,LOCK).map(()=>0);sendFx(1);
+  [0,4,5,6].forEach(slot=>{NX.on[ch][slot]=false;headOf(ch,slot)});
   const ai=fxList(2).findIndex(e=>e[0]==="Jazz Clean");NX.valsOf(ch,2,ai);NX.sel[ch][2]=ai;NX.on[ch][2]=true;NX.vals[ch][2][ai]=params(2,ai).map(()=>0);sendFx(2);
-  const ci=NX.sel[ch][3]|0;NX.valsOf(ch,3,ci);NX.on[ch][3]=true;NX.vals[ch][3][ci]=[0,100,0];sendFx(3);NX.setMaster(0);
-  pre.usb.loop=false;NX.setUsb("mode",0);NX.setUsb("play",100);await drained();await NX.save();
-  const r=NX.raw[ch];return !!(NX.done[ch]&&r&&r[3]===1&&r[28]===0)}
+  const ci=NX.sel[ch][3]|0;NX.valsOf(ch,3,ci);NX.on[ch][3]=true;NX.vals[ch][3][ci]=[0,100,0];sendFx(3);NX.setMaster(0)};
+/* go to the speaker preset, shut the amp's sound off there, and make sure the amp has it saved */
+const quieten=async ch=>{if(NX.cur!==ch){NX.prevCh=NX.cur;NX.setPreset(ch);await sleep(250)}shut(ch);pre.usb.loop=false;NX.setUsb("mode",0);NX.setUsb("play",100);await drained();if(!NX.done[ch]||!isQuiet(NX.raw[ch])){await NX.save();if(!NX.done[ch])await NX.save()}return !!(NX.done[ch]&&isQuiet(NX.raw[ch]))};
+NX.speakerOn=async ch=>{if(!NX.ready||NX.spkBusy)return false;NX.spkBusy=true;emit("spk");
+ try{const old=spkGet();if(!old)spkSet({ch,raw:(wasQuiet(NX.raw[ch])||isQuiet(NX.raw[ch])?NX.raw.find((r,i)=>i!==ch&&r)||NX.raw[ch]:NX.raw[ch]).slice(),usb:Object.assign({},pre.usb)});else ch=old.ch;
+  return await quieten(ch)}
  finally{NX.spkBusy=false;emit("all")}};
+NX.hush=()=>NX.speakerOn((spkGet()||{ch:6}).ch);
+/* while HEXTONE is playing through the amp, keep the amp's own sound off whatever happens on its front panel, and let its knobs work HEXTONE instead */
+const guarding=()=>NX.thru&&!!spkGet()&&(NX.rigOn()||!!NX.fake);NX.guarding=guarding;
+const PANEL={23:1,24:1,25:1,26:1,27:1,28:1};
+const guardCC=(n,v)=>{const s=spkGet();if(!guarding()||!NX.ready||NX.cur!==s.ch)return false;const e=NX.sent[n];if(e&&e[0]===v&&Date.now()-e[1]<1500)return true;if(!PANEL[n])return false;
+ send(cc(n,0));NX.moved=Date.now();clearTimeout(NX.shutT);NX.shutT=setTimeout(()=>{if(guarding()&&NX.cur===s.ch&&!NX.spkBusy)shut(s.ch)},300);
+ const x=v<=2?0:Math.min(1,v/100);try{if(n===24)VK.set(x);else if(n===23)AK.Gain.set(x);else AK.Treble.set(x)}catch(err){}
+ emit("knob");return true};
+NX.release=()=>{NX.released=true;NX.thru=false;NX.stopRig();NX.released=true;const s=spkGet();if(s&&NX.ready&&NX.cur===s.ch)NX.setPreset(NX.prevCh!=null&&NX.prevCh!==s.ch?NX.prevCh:s.ch?0:1);emit("all")};
+/* louder: only while the sound is going to the amp */
+const ampIn=()=>{const l=NX.rigIn();return NUXN.test(l)||isIOS&&!!l&&!/iphone|ipad|airpod|built|default/i.test(l)};
+const loudNow=()=>{try{LOUD.set(NX.rigOn()&&(NX.thru||ampIn())?pre.boost:0)}catch(e){}};
+setInterval(()=>{const live=NX.rigOn();if(!live){if(NX.thru&&!NX.fake&&!NX.starting){NX.thru=false;emit("rig")}NX.released=false}
+ else if(!NX.thru&&!NX.released&&!NX.starting&&NX.ready&&!NX.fake&&!NX.spkBusy&&spkGet()&&ampIn()){NX.thru=true;NX.hush()}
+ loudNow()},600);
 NX.speakerOff=async()=>{const s=spkGet();if(!s||!NX.ready||NX.spkBusy)return false;NX.spkBusy=true;emit("spk");
  try{const ch=s.ch;NX.setPreset(ch);await sleep(250);NX.raw[ch]=s.raw.slice();NX.vals[ch]=[];decode(ch);
-  [0,1,4,5,6].forEach(slot=>headOf(ch,slot));sendFx(2);sendFx(3);for(let k=0;k<6;k++)send(cc(23+k,s.raw[27+k]));send(cc(73,NX.master[ch]));
+  NX.thru=false;NX.released=true;[0,1,4,5,6].forEach(slot=>headOf(ch,slot));for(let k=0;k<4;k++)send(cc(17+k,s.raw[20+k]));sendFx(2);sendFx(3);for(let k=0;k<6;k++)send(cc(23+k,s.raw[27+k]));send(cc(73,NX.master[ch]));
   [2,3].forEach(slot=>{const v=s.raw[NUXD.slots[slot][2]];send(cc(NUXD.slots[slot][1],v))});
   Object.assign(pre.usb,s.usb);["mode","rec","play","dw"].forEach(k=>NX.setUsb(k,pre.usb[k]));await drained();await NX.save();
-  const ok=NX.done[ch]&&[2,3,5,6,7,8,9,84].concat(params(2,NX.sel[ch][2]).map(p=>p[2]),NUXD.cabp.map(p=>p[2])).every(i=>NX.raw[ch][i]===s.raw[i]);if(ok)spkSet(null);return ok}
+  const ok=NX.done[ch]&&[2,3,5,6,7,8,9,20,21,22,84].concat(params(2,NX.sel[ch][2]).map(p=>p[2]),NUXD.cabp.map(p=>p[2])).every(i=>NX.raw[ch][i]===s.raw[i]);if(ok)spkSet(null);return ok}
  finally{NX.spkBusy=false;emit("all")}};
 /* the sound itself: HEXTONE's live input and output over the amp's USB cable */
 const NUXN=/nux|mighty|nga-?3/i;
@@ -7438,7 +7464,7 @@ NX.rigOut=null;
 const pickOut=async()=>{NX.rigOut=null;if(NATIVE){const I=window.__HX_INIT__||{};NX.rigOut={ok:true,label:I.outName||"The app's own audio output"};return}try{if(typeof C.setSinkId!=="function")return;const o=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==="audiooutput"&&NUXN.test(x.label||"")),x=o.find(y=>y.deviceId!=="default"&&y.deviceId!=="communications")||o[0];
   if(!x){NX.rigOut={ok:false};return}await C.setSinkId(x.deviceId);const el=document.querySelector("#outdev");if(el)el.value=x.deviceId;NX.rigOut={ok:true,label:x.label}}catch(e){NX.rigOut={ok:false}}};
 NX.startRig=async()=>{if(!NX.rigOn())await startLive();if(NX.rigOn())await pickOut();emit("rig");return NX.rigOn()};
-NX.stopRig=()=>{stopLive();NX.rigOut=null;emit("rig")};
+NX.stopRig=()=>{NX.thru=false;stopLive();NX.rigOut=null;try{LOUD.set(0)}catch(e){}emit("rig")};
 /* HEXTONE sound to the amp's nearest models */
 const AMAP={"Brit Chime 30":"Class A30","Cream OD 100":"Budda","Tweed Bass 59":"Tweedy","Glass C30":"Match D30","Studio 100":"Hiwire","Brit Plexi 100":"Plexi 100","Catalog 100":"Super Rvb","Hi-Fi 100":"Super Rvb","Blackface Dlx 22":"Deluxe Rvb","Blackface Super":"Super Rvb","Brit Lead 800":"Brit 800","Polar Chorus 120":"Jazz Clean","Colossus 200":"Super Rvb"};
 const TSMAP={vox:"Class A30",marshall:"Plexi 100",lead800:"Brit 800",fender:"Deluxe Rvb",blackface:"Deluxe Rvb",blackfaceMid:"Super Rvb",hiwatt:"Hiwire",jc:"Jazz Clean",dumble:"Budda",ampeg:"Super Rvb",colossus:"Super Rvb"};
@@ -7501,7 +7527,8 @@ const block=slot=>{const list=fxList(slot),el=h("div",{class:"wbt-blk",style:"--
   const vs=NX.valsOf(c,slot,i);ctl.forEach((x,k)=>x.set(vs[k]))};
  return el};
 const needMsg=()=>h("div",{class:"wbt-need"},h("span",{},"Connect your amp at the top of this tab, or try "),h("button",{type:"button",class:"wbt-lnk",onclick:()=>NX.preview()},"the preview"),h("span",{}," to look around first."));
-const gateUI=(need,box)=>{need.hidden=NX.ready;box.hidden=!NX.ready};
+const ownMsg=()=>h("div",{class:"wbt-need"},h("span",{},"HEXTONE is making the sound, so the amp's own sounds are switched off. "),h("button",{type:"button",class:"wbt-lnk",onclick:()=>NX.release()},"Use the amp's own sounds instead"));
+const gateUI=(need,box,keep)=>{const g=!keep&&NX.ready&&guarding();if(g&&!need.own){need.own=ownMsg();need.after(need.own)}if(need.own)need.own.hidden=!g;need.hidden=NX.ready;box.hidden=!NX.ready||g};
 /* 1 */F("Connect your amp","Pair HEXTONE with your Mighty Lite BT MkII. Every change you make in this tab then plays through the amp's own speaker, with nothing plugged into your phone.",b=>{
  const dot=h("i",{class:"wbt-led"}),st=h("b",{}),nm=h("span",{}),pill=h("div",{class:"wbt-status",role:"status","aria-live":"polite"},dot,h("div",{},st,nm));
  const go=W.btn("Connect",()=>NX.connect(),"gold"),again=W.btn("Reconnect",()=>NX.reconnect(),"gold"),off=W.btn("Disconnect",()=>NX.disconnect()),demo=W.btn("Preview without an amp",()=>NX.preview());
@@ -7519,6 +7546,7 @@ const gateUI=(need,box)=>{need.hidden=NX.ready;box.hidden=!NX.ready};
  NX.subs.add(sync);sync()});
 /* 2 */F("Speaker mode","Play HEXTONE's own amps and pedals through your Mighty Lite. The amp takes your guitar in, HEXTONE makes the sound, and the amp's speaker plays it. This one needs the USB-C cable between the amp and your phone or computer.",(b,card)=>{
  const flow=h("div",{class:"wbt-flow","aria-label":"Guitar into the amp, clean guitar to HEXTONE, HEXTONE's sound back to the amp's speaker"});["Guitar","Mighty Lite","HEXTONE","Amp speaker"].forEach((t,i)=>{if(i)flow.appendChild(h("i",{},"→"));flow.appendChild(h("span",{class:i===2?"is-hx":""},t))});
+ const KNOB="Turn the VOLUME knob on the amp up a little, then all the way down. It has to move for the amp to notice. That silences the amp's own sound but not HEXTONE's.";
  /* step 1 */
  const need=h("div",{class:"wbt-need"},h("span",{},BT?"Connect the amp above and HEXTONE can do this for you. You only need to do it once.":(NATIVE?"The HEXTONE app can't use Bluetooth yet":"This browser can't use Bluetooth")+", so set it up with the steps below. You only need to do it once.")),box=h("div",{class:"wbt-body"}),m=W.msg();let ch=6;
  const opts=[];for(let i=0;i<7;i++)opts.push([i,"Use preset "+(i+1)]);const sel=W.select(opts,ch,v=>{ch=+v;note()},"Preset to use for speaker mode"),why=h("p",{class:"wsmall"});
@@ -7526,7 +7554,7 @@ const gateUI=(need,box)=>{need.hidden=NX.ready;box.hidden=!NX.ready};
  const on=W.btn("Turn on speaker mode",async()=>{m.textContent="Setting up the amp…";const ok=await NX.speakerOn(ch);const n=(spkGet()||{ch}).ch+1;m.textContent=NX.fake?"Preview only: no real amp was changed.":ok?"Done. Preset "+n+" on the amp is now your speaker preset.":"The amp didn't confirm the change. Tap the button again to retry."},"gold");
  const back=W.btn("Go to the speaker preset",()=>{const s=spkGet();if(s)NX.setPreset(s.ch)}),off=W.btn("Turn off and put it back",async()=>{const s=spkGet();if(!s)return;const n=s.ch+1;m.textContent="Putting preset "+n+" back…";const ok=await NX.speakerOff();m.textContent=ok?"Speaker mode is off and preset "+n+" is back as it was.":"The amp didn't confirm preset "+n+". Your copy is still kept here, so tap it again to retry."});
  const state=h("p",{class:"wbt-state"});box.append(state,sel,why,W.row(on,back,off),m);
- const manual=h("details",{class:"wbt-man"},h("summary",{},"Set it up without Bluetooth"),h("ol",{class:"wbt-steps"},h("li",{},"In the NUX app, open the USB audio settings and choose Dry Out. If there's a playback level, turn it right up."),h("li",{},"Turn the VOLUME knob on the amp right down. It only controls the amp's own sound, so HEXTONE still comes through."),h("li",{},"Close the NUX app.")));if(!BT)manual.open=true;
+ const manual=h("details",{class:"wbt-man"},h("summary",{},"Set it up without Bluetooth"),h("ol",{class:"wbt-steps"},h("li",{},"In the NUX app, open the USB audio settings and choose Dry Out. If there's a playback level, turn it right up."),h("li",{},KNOB),h("li",{},"Close the NUX app."),h("li",{},"Turn VOLUME up a little and back down again whenever you switch the amp on or press its PRESET button, because both bring its own sound back.")));if(!BT)manual.open=true;
  /* step 2 */
  const go=W.btn("Start playing",async()=>{if(NX.rigOn()){NX.stopRig();return}rm.textContent="Asking for the amp's USB input…";go.disabled=true;try{await NX.startRig()}finally{go.disabled=false}sync()},"gold"),rm=W.msg(),io=h("ul",{class:"wbt-io"}),bar=h("i",{}),mt=h("div",{class:"wbt-mt",role:"img","aria-label":"Guitar level"},bar),mtx=h("p",{class:"wsmall"});
  const rec=slider("Guitar level",pre.usb.rec,"p",v=>NX.setUsb("rec",v)),vl=slider("Volume",Math.round((typeof vol!=="undefined"?vol:.6)*100),"p",v=>{try{VK.set(v/100)}catch(e){}});
@@ -7538,13 +7566,15 @@ const gateUI=(need,box)=>{need.hidden=NX.ready;box.hidden=!NX.ready};
  const done=h("p",{class:"wbt-state",hidden:""}),toRack=W.btn("Open the Rack",()=>{try{goTab("board")}catch(e){}},"gold");
  const tone=()=>{try{const t=C.currentTime+.05;[523,659,784].forEach((f,i)=>{const o=C.createOscillator(),g=C.createGain(),a=t+i*.28;o.frequency.value=f;o.type="triangle";g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.32,a+.02);g.gain.exponentialRampToValueAtTime(.001,a+.26);o.connect(g);g.connect(C.destination);o.start(a);o.stop(a+.3)})}catch(e){}};
  const heardMsg=h("p",{class:"wsmall"}),heard=(k,t)=>{ST.heard=k;heardMsg.textContent=t};
+ const offMsg=h("p",{class:"wsmall","aria-live":"polite"}),offNow=async k=>{if(k)ST.heard=k;const say=t=>{offMsg.textContent=t;if(k)heardMsg.textContent=t};if(!NX.ready){say(KNOB);return}offBtn.disabled=true;say("Switching it off…");let g=false;try{g=await NX.hush();NX.thru=!!spkGet()&&NX.rigOn()}finally{offBtn.disabled=false}say((g?"Off again. ":"The amp didn't confirm it. ")+"If you still hear it: "+KNOB)},offBtn=W.btn("Silence the amp's own sound",()=>offNow());
  const ask=h("div",{class:"wbt-ask",hidden:""},h("b",{},"Is it coming out of the amp?"),W.row(W.btn("Play a test sound",()=>{tone();heardMsg.textContent="Three notes, going up. Where did they come from?"})),W.row(
   W.btn("The amp",()=>heard("amp","Then everything is working. Pick any amp, pedal or preset in the Rack.")),
   W.btn("The "+where,()=>heard("phone",isIOS?"The iPhone is keeping the sound for itself. Unplug the cable, wait two seconds, plug it back in with the amp on, then tap Stop and start again. If the iPhone's Bluetooth settings show NUX NGA-3BT as connected, disconnect that too. It's only for playing music.":"Choose the amp as the output in your "+where+"'s sound settings, then try again.")),
-  W.btn("Nowhere",()=>{if(NX.ready)NX.setUsb("play",100);heard("nowhere","Turn up "+(isIOS?"the iPhone's side buttons and ":"")+"Volume below, then play it again. If it's still silent, switch the amp off and on, reconnect, and start again.")})),heardMsg);
+  W.btn("Nowhere",()=>{if(NX.ready)NX.setUsb("play",100);heard("nowhere","Turn up "+(isIOS?"the iPhone's side buttons and ":"")+"Volume below, then play it again. If it's still silent, switch the amp off and on, reconnect, and start again.")}),
+  W.btn("The amp, with its own sound too",()=>offNow("both"))),heardMsg);
  const rep=W.msg(),report=W.btn("Copy report",()=>{let L=[];const tr=(()=>{try{return liveSrc.mediaStream.getAudioTracks()[0]}catch(e){return null}})(),E=window.HXERR;
   L.push("HEXTONE setup report, "+new Date().toLocaleString("en-GB"));ROWS.forEach(([k,t])=>L.push(t+": "+(ST[k]?ST[k].join(", "):"not checked")));L.push("Test sound heard from: "+(ST.heard||"not answered"));
-  L.push("Bluetooth: "+(BT?"yes":"no")+", state "+NX.state+", amp "+(NX.name||"none")+", preset "+(NX.ready?NX.cur+1:"?")+", speaker preset "+(spkGet()?spkGet().ch+1:"none")+", usb mode "+pre.usb.mode);
+  L.push("Bluetooth: "+(BT?"yes":"no")+", state "+NX.state+", amp "+(NX.name||"none")+", preset "+(NX.ready?NX.cur+1:"?")+", speaker preset "+(spkGet()?spkGet().ch+1:"none")+", usb mode "+pre.usb.mode+", own sound off "+(NX.ready&&spkGet()?isQuiet(NX.raw[spkGet().ch])?"saved":"not saved":"?")+", guard "+(guarding()?"on":"off")+", knobs moved "+(NX.moved?Math.round((Date.now()-NX.moved)/1000)+" s ago":"no")+", extra "+pre.boost+" dB");
   L.push("Input: "+(tr?(tr.label||"unnamed")+", "+tr.readyState+(tr.muted?", muted":"")+", "+JSON.stringify(tr.getSettings?tr.getSettings():{}):"none")+(E?" | error "+E.name+": "+E.message:""));
   try{L.push("Inputs listed: "+[...document.querySelectorAll("#indev option")].map(o=>o.textContent).join(" / "))}catch(e){}
   try{L.push("Engine: "+C.state+", "+C.sampleRate+" Hz, session "+(navigator.audioSession?navigator.audioSession.type:"n/a")+", guitar "+(ST.gdb!=null?ST.gdb+" dB":"?")+", out "+(ST.odb!=null?ST.odb+" dB":"?")+", volume "+Math.round(vol*100)+(muted?", muted":""))}catch(e){}
@@ -7561,11 +7591,11 @@ const gateUI=(need,box)=>{need.hidden=NX.ready;box.hidden=!NX.ready};
   return "The input wouldn't open"+(n?" ("+n+")":"")+". "+REPLUG};
  let runId=0,running=false,pend=null;
  const peak=(node,ms,hit)=>new Promise(res=>{const id=runId,t0=performance.now();let b=null,m=0;const f=()=>{let a=null;try{a=node()}catch(e){}if(id!==runId)return res(-99);if(a){if(!b||b.length!==a.fftSize)b=new Float32Array(a.fftSize);a.getFloatTimeDomainData(b);for(let i=0;i<b.length;i++){const v=Math.abs(b[i]);if(v>m)m=v}}const db=20*Math.log10(m+1e-6);if(db>hit||performance.now()-t0>ms)res(Math.round(db));else setTimeout(f,40)};f()});
- const setAmp=async()=>{if(!NX.ready){const t=NATIVE||!BT?"This "+(NATIVE?"app":"browser")+" can't check the amp. If you set it up in Bluefy and haven't switched it off since, it should still be set. If you hear its own sound, turn the VOLUME knob on the amp right down: that silences its own sound but not HEXTONE's.":"The amp isn't connected over Bluetooth yet. Connect it above and start again, or just turn the VOLUME knob on the amp right down.";row("amp",BT?"warn":"ok",BT?"Not connected over Bluetooth. You can still play, because the sound goes through the cable.":"Not needed here. The sound goes through the cable.");row("mute","warn",t);return}
+ const setAmp=async()=>{if(!NX.ready&&NX.dev&&BT&&!NX.fake&&!NX.chr){row("amp","busy","Reconnecting to the amp…");try{NX.manual=false;await attach(NX.dev,true)}catch(e){}}if(NX.state==="connecting"||NX.state==="reading"){row("amp","busy","Reading the amp…");await waitFor(()=>NX.ready||NX.state==="idle",15000)}if(!NX.ready){const t=NATIVE||!BT?"This "+(NATIVE?"app":"browser")+" can't switch the amp's own sound off for you. If you hear it: "+KNOB+" Do that again if you press PRESET or switch the amp off and on.":"The amp isn't connected over Bluetooth, so HEXTONE can't switch its own sound off for you. Connect it above and start again, or do it by hand: "+KNOB;row("amp",BT?"warn":"ok",BT?"Not connected over Bluetooth. You can still play, because the sound goes through the cable.":"Not needed here. The sound goes through the cable.");row("mute","warn",t);return}
   row("amp","ok",(NX.fake?"Preview amp":NX.name||"Mighty Lite")+" is connected.");row("mute","busy","Switching off the amp's own amps, cabs and pedals…");
-  const s=spkGet();let good=false;if(s&&NX.cur!==s.ch){NX.setPreset(s.ch);await wait(300);good=true;NX.setUsb("mode",0);NX.setUsb("play",100)}else if(s){good=true;NX.setUsb("mode",0);NX.setUsb("play",100)}else{good=await NX.speakerOn(ch);if(!good)good=await NX.speakerOn(ch)}
-  const n=(spkGet()||{ch}).ch+1;row("mute",good?"ok":"warn",good?"The amp is silent on preset "+n+", so you'll only hear HEXTONE. Any other preset brings its own sound back.":"The amp didn't confirm it. Turn its VOLUME knob right down: that silences its own sound but not HEXTONE's.")};
- NX.through=async()=>{if(running)return;const id=++runId;running=true;done.hidden=ask.hidden=true;heardMsg.textContent="";ST.heard=null;ck.hidden=false;repRow.hidden=false;rep.textContent="";ROWS.forEach(([k])=>row(k,"wait",""));pb.textContent="Setting up…";pb.disabled=true;
+  let good=await NX.speakerOn(ch);if(!good)good=await NX.speakerOn(ch);NX.thru=!!spkGet();emit("all");
+  const n=(spkGet()||{ch}).ch+1;row("mute",good?"ok":"warn",good?"Off, on preset "+n+". It stays off if you touch the amp's knobs or its PRESET button.":"The amp didn't confirm it. If you hear its own sound: "+KNOB)};
+ NX.through=async()=>{if(running)return;const id=++runId;running=true;NX.starting=true;setTimeout(()=>{NX.starting=false},16000);done.hidden=ask.hidden=true;heardMsg.textContent="";ST.heard=null;ck.hidden=false;repRow.hidden=false;rep.textContent="";ROWS.forEach(([k])=>row(k,"wait",""));pb.textContent="Setting up…";pb.disabled=true;
   /* the input comes first: phones only allow it straight after a tap */
   row("in","busy","Asking the "+where+" for the guitar. If it asks about the microphone, choose Allow.");
   const slow=setTimeout(()=>{if(id===runId&&!NX.rigOn())row("in","bad","The "+where+" hasn't answered. If you can see a question about the microphone, choose Allow. If nothing popped up, "+(inBluefy?"this browser isn't passing the request on: leave the amp on, open HEXTONE in Safari and tap this same button there.":"close this page completely, open it again and tap the button once more."))},9000);
@@ -7578,7 +7608,7 @@ const gateUI=(need,box)=>{need.hidden=NX.ready;box.hidden=!NX.ready};
   if(!NX.rigOn()){row("in","bad",whyIn());if(!ampDone)await setAmp();running=false;sync();return}
   const lab=NX.rigIn(),named=NUXN.test(lab);row("in",named||isIOS||!lab?"ok":"warn",lab?(named||isIOS?"The guitar is coming in through "+lab+".":"Coming in through "+lab+", which doesn't look like the amp. Check the cable."):"The guitar input is open.");
   if(!ampDone)await setAmp();if(id!==runId)return;running=false;sync();
-  row("gtr","busy","Getting the delay down first…");try{await TI.ready}catch(e){}if(id!==runId)return;row("gtr","busy","Strum now, and keep strumming…");const g=await peak(()=>liveAn,12000,-42);if(id!==runId)return;ST.gdb=g;
+  NX.starting=false;row("gtr","busy","Strum now, and keep strumming…");const g=await peak(()=>liveAn,12000,-42);if(id!==runId)return;ST.gdb=g;
   if(g<=-42){row("gtr","bad",g<-75?"Nothing is arriving. Turn your guitar's volume up and push both ends of the guitar lead in. Then tap Stop and start again.":"Only a faint sound is arriving. Turn your guitar's volume up"+(NX.ready?", and Guitar level below,":"")+" then tap Stop and start again.");ask.hidden=false;return}
   row("gtr","ok","Loud and clear.");row("hx","busy","Keep strumming…");let was=false;try{was=muted;if(muted)document.querySelector("#tuner").click()}catch(e){}
   const o=await peak(()=>an,6000,-50);if(id!==runId)return;ST.odb=o;const zero=typeof vol!=="undefined"&&vol<.03;
@@ -7588,18 +7618,18 @@ const gateUI=(need,box)=>{need.hidden=NX.ready;box.hidden=!NX.ready};
  /* the amp can send what it plays straight back down the cable, which times the whole trip without a microphone */
  const delayMsg=h("p",{class:"wsmall"},"Times the whole trip: out of HEXTONE, through the amp and back. You'll hear a few ticks. Don't play while it runs."),delayBtn=W.btn("Measure the delay",async()=>{if(!NX.ready||!NX.rigOn()||TI.busy)return;delayBtn.disabled=true;TI.hold=true;const g=liveG,v=g.gain.value;let a=null,b=null;
   const run=async()=>{send(cc(88,0x11));await wait(350);const r=await tiRound();send(cc(88,0));await wait(250);return r};
-  try{delayMsg.textContent="Timing it…";g.gain.setTargetAtTime(0,C.currentTime,.01);await wait(200);a=await run();if(a!=null&&SAF){delayMsg.textContent="It was "+Math.round(a)+" ms. Tightening it up…";await tighten(true);await wait(500);b=await run()}}finally{send(cc(88,0));if(liveG===g)g.gain.setTargetAtTime(v,C.currentTime,.05);TI.hold=false;delayBtn.disabled=false}
+  try{delayMsg.textContent="Timing it…";g.gain.setTargetAtTime(0,C.currentTime,.01);await wait(200);a=await run()}finally{send(cc(88,0));if(liveG===g)g.gain.setTargetAtTime(v,C.currentTime,.05);TI.hold=false;delayBtn.disabled=false}
   const n=b!=null?Math.min(a,b):a;if(n==null){delayMsg.textContent="The ticks didn't come back, so I can't time it. Check the amp is still connected at the top of this tab, then try again.";TI.said="no echo";return}
   const d=Math.round(n),was=b!=null&&a-b>2?"It was "+Math.round(a)+" ms and is now ":"The delay is ";TI.said=(b!=null?Math.round(a)+" ms, then "+Math.round(b):Math.round(a))+" ms";
   delayMsg.textContent=was+d+" ms, "+(d<=15?"which feels instant.":d<=25?"about the same as standing "+Math.round(d*.343)+" metres from an amp. Most players don't notice it.":d<=40?"which you may just feel on fast playing.":"which is more than it should be. Close other apps and tabs, unplug the cable and plug it back in, then measure again.")}),
   delay=h("div",{class:"wbt-ask",hidden:""},h("b",{},"Delay"),delayMsg,W.row(delayBtn));
- const volNote=h("p",{class:"wsmall wbt-note"},"Set how loud it is with Volume here. The VOLUME knob on the amp brings the amp's own sound back, so leave it down.");
+ const volNote=h("p",{class:"wsmall wbt-note"}),bst=rng("Boost",0,12,pre.boost,"bdb",v=>{pre.boost=v;savePre();loudNow()}),offRow=h("div",{class:"wbt-body",hidden:""},W.row(offBtn),offMsg);
  const ckSync=live=>{pb.disabled=running;pb.textContent=running?"Setting up…":live?"Stop":"Play through my amp";toRack.parentNode.hidden=!live;if(!live&&!running){ask.hidden=done.hidden=true;["gtr","hx"].forEach(k=>{if(ST[k]&&ST[k][0]==="ok"||ST[k]&&ST[k][0]==="busy")row(k,"wait","")});if(ST.in&&ST.in[0]==="ok")row("in","wait","Stopped.")}};
  const more=h("details",{class:"wbt-man wbt-more"},h("summary",{},"Do it step by step, or put the amp back"),h("div",{class:"wbt-body"},h("b",{class:"wbt-st"},"1. Set up the amp"),need,box,manual,h("b",{class:"wbt-st"},"2. Plug in and play"),h("p",{class:"wsmall"},"Join the amp to this device with a USB-C cable that carries data, then start HEXTONE."),W.row(go),rm,io));
- b.append(flow,h("p",{class:"wsmall"},"Plug your guitar into the amp, join the amp to your "+where+" with the USB-C cable, then tap the button."+(BT?" It borrows preset 7 on the amp and keeps a copy of what was in it.":"")),W.row(pb),ck,done,W.row(toRack),ask,delay,mt,mtx,rec,vl,volNote,repRow,rep,more);
+ b.append(flow,h("p",{class:"wsmall"},"Plug your guitar into the amp, join the amp to your "+where+" with the USB-C cable, then tap the button."+(BT?" It borrows preset 7 on the amp and keeps a copy of what was in it.":"")),W.row(pb),ck,done,W.row(toRack),ask,delay,mt,mtx,rec,vl,bst,volNote,offRow,repRow,rep,more);
  const sync=()=>{const s=spkGet(),live=NX.rigOn(),busy=!!NX.spkBusy;need.hidden=NX.ready;box.hidden=!NX.ready;
   if(NX.ready){sel.hidden=why.hidden=on.hidden=!!s;off.hidden=!s;const away=!!s&&NX.cur!==s.ch;back.hidden=!away;state.hidden=!s;if(s)state.textContent=away?"The amp is on preset "+(NX.cur+1)+", so you'll hear its own sound too. The speaker preset is "+(s.ch+1)+".":"Speaker mode is on: the amp's own sound is silent on preset "+(s.ch+1)+".";[on,back,off].forEach(x=>{x.disabled=busy})}
-  go.textContent=live?"Stop":"Start playing";io.innerHTML="";io.hidden=mt.hidden=mtx.hidden=!live;rec.hidden=!live||!NX.ready;vl.hidden=volNote.hidden=!live;delay.hidden=!live||!NX.ready||!!NX.fake;rec.set(pre.usb.rec);ckSync(live);
+  go.textContent=live?"Stop":"Start playing";io.innerHTML="";io.hidden=mt.hidden=mtx.hidden=!live;rec.hidden=!live||!NX.ready;vl.hidden=bst.hidden=volNote.hidden=offRow.hidden=!live;if(live){const t=guarding()&&NX.ready?"The knobs on the amp now work HEXTONE: VOLUME is Volume, GAIN and TONE are the amp in the Rack.":"Set how loud it is here and with "+(isIOS?"the iPhone's side buttons":"your "+where+"'s volume")+". The VOLUME knob on the amp only brings the amp's own sound back.";if(volNote.textContent!==t)volNote.textContent=t;try{vl.set(Math.round(vol*100))}catch(e){}}delay.hidden=!live||!NX.ready||!!NX.fake;rec.set(pre.usb.rec);ckSync(live);
   if(live){const inn=NX.rigIn(),o=NX.rigOut,good=NUXN.test(inn);io.append(h("li",{class:good||!inn?"":"is-bad"},h("b",{},"Guitar in"),h("span",{},inn?inn+(good||isIOS?"":". That doesn't look like the amp, so check the cable."):"Your phone hasn't named it")),
     h("li",{class:o&&!o.ok?"is-bad":""},h("b",{},"Sound out"),h("span",{},o?(o.ok?o.label:"The amp isn't in this device's list of speakers. Check the cable."):isIOS?"Chosen by your iPhone. With the cable in, that's the amp.":"This device's normal output. Choose the amp in your sound settings.")));rm.textContent=""}
   else if(!go.disabled){const t=(document.querySelector("#msg")||{}).textContent||"";if(rm.textContent.startsWith("Asking"))rm.textContent=t.replace(/Use live input( twice)?/g,"Start playing").replace(/the recorder/g,"the amp")}};
@@ -7633,7 +7663,7 @@ const gateUI=(need,box)=>{need.hidden=NX.ready;box.hidden=!NX.ready};
  const s=h("select",{class:"wsel","aria-label":"Drum style"});NUXD.drums.forEach(c=>{const g=h("optgroup",{label:c[0]});c[1].forEach(x=>g.appendChild(h("option",{value:x[1]},x[0])));s.appendChild(g)});s.value=String(d.style);s.addEventListener("change",()=>NX.setDrums("style",+s.value));
  const tp=rng("Tempo",40,240,d.tempo,"bpm",v=>NX.setDrums("tempo",v)),lv=slider("Level",d.level,"p",v=>NX.setDrums("level",v));
  box.append(on,s,tp,lv);b.append(need,box);
- const sync=()=>{gateUI(need,box);on.set(pre.drums.on?1:0);if(s.value!==String(pre.drums.style))s.value=String(pre.drums.style);tp.set(pre.drums.tempo);lv.set(pre.drums.level)};NX.subs.add(sync);sync()});
+ const sync=()=>{gateUI(need,box,true);on.set(pre.drums.on?1:0);if(s.value!==String(pre.drums.style))s.value=String(pre.drums.style);tp.set(pre.drums.tempo);lv.set(pre.drums.level)};NX.subs.add(sync);sync()});
 /* 8 */F("USB audio","Choose what the amp sends to your phone or computer over its USB cable. Dry out sends only your clean guitar, so HEXTONE's own amps and pedals aren't stacked on top of the amp's.",b=>{
  const u=pre.usb,need=needMsg(),box=h("div",{class:"wbt-body"}),info=h("p",{class:"wsmall"});
  const mode=segc("Route",[[1,"Normal"],[0,"Dry out"],[2,"Reamp"]],u.mode,v=>{NX.setUsb("mode",v);fill()});
