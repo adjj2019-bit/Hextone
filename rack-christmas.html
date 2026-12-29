@@ -4156,7 +4156,7 @@ async function startLive(){
   liveSrc=C.createMediaStreamSource(s);liveG=G(lvIn*8);try{s.getAudioTracks()[0].applyConstraints({latency:0}).catch(()=>{})}catch(e){}liveG.channelCount=1;liveG.channelCountMode="explicit";liveG.channelInterpretation="speakers";
   liveAn=C.createAnalyser();liveAn.fftSize=2048;liveAn.smoothingTimeConstant=.15;
   liveSrc.connect(liveAn);liveSrc.connect(liveG);const L=await buildLiveChain();liveG.connect(L.in);L.out.connect(input);diagLine("Noise gate: "+(L.gate?"sample-accurate":"not available in this browser")+" · hum filter "+(LV.hum?"on":"off")+" · dry guitar "+(LV.dryOff?"off":"on"));
-  $("#live").textContent="Live input on";pr("#live",true);tiClock();TI.at=0;TI.runs=[];{const g=liveG;TI.ready=tiSleep(1400).then(()=>liveG===g?tighten(true):false)}
+  $("#live").textContent="Live input on";pr("#live",true);TI.at=0;TI.runs=[];
   const lab=(tr&&tr.label)||"Default audio input",channels=settings.channelCount||1;
   diagLine("Input device: "+lab);diagLine("Track state: "+(tr?tr.readyState+(tr.muted?" (muted by the system)":""):"none"));
   diagLine("Input rate: "+(rate||"not reported")+" · engine: "+C.sampleRate+" Hz · channels: "+channels);
