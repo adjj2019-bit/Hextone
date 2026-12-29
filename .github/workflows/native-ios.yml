@@ -20,7 +20,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: native-ios
+  group: native-ios-${{ inputs.runner || 'macos-15-intel' }}
   cancel-in-progress: true
 
 jobs:
