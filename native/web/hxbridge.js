@@ -172,7 +172,7 @@
     constructor(c, bs = 2048, ni = 1, no = 1) { super(c, "ScriptProcessor", { bufferSize: bs || 2048, nin: ni, nout: no }, 1, 1); this.bufferSize = bs || 2048; this._ni = ni; this._no = no; this.onaudioprocess = null; scripts.set(this._id, this); }
     _in(d) { const B = this.bufferSize, ib = mkBuf(this._ni, B, SR), ob = mkBuf(this._no, B, SR); for (let c = 0; c < this._ni; c++) ib.copyToChannel(d.subarray(c * B, (c + 1) * B), c);
       this._fire("audioprocess", { inputBuffer: ib, outputBuffer: ob, playbackTime: nowCT() });
-      const o = new Float32Array(B * this._no); for (let c = 0; c < this._no; c++) o.set(ob.getChannelData(c), c * B); send(["msg", this._id, { $f32: b64(o) }]); }
+      const o = new Float32Array(B * this._no); for (let c = 0; c < this._no; c++) o.set(ob.getChannelData(c), c * B); if (o.some(v => v !== 0)) send(["msg", this._id, { $f32: b64(o) }]); }
   }
   const scripts = new Map();
   /* worklets: the processors are native ports with the same names and parameters; descriptors come from the module source */
@@ -241,17 +241,27 @@
   }
 
   /* ---------- events from the engine ---------- */
-  backend.addEventListener("hxev", payload => {
-    let evs; try { evs = typeof payload === "string" ? JSON.parse(payload) : payload; } catch (e) { return; }
+  /* The page fetches them when it has time, as raw samples. Nothing is ever pushed at it, so a slow moment can't build up a queue. */
+  const onEvents = buf => {
+    if (buf.byteLength < 4) return;
+    const len = new Uint32Array(buf, 0, 1)[0]; let evs, at = 4 + len; try { evs = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, len))); } catch (e) { return; }
     for (const e of evs) {
+      let smp = null; if (e.k !== undefined) { smp = new Float32Array(buf, at, e.k); at += e.k * 4; }
       if (e.t === "time") { ctBase = e.ct; perfBase = performance.now(); if (typeof e.cpu === "number") window.__HX_CPU__ = e.cpu; }
       else if (e.t === "pm") { const w = worklets.get(e.id); if (w) { const ev = { data: dec(e.d) }; if (typeof w.port.onmessage === "function") try { w.port.onmessage(ev); } catch (er) { console.error(er); } w.port._ls.forEach(f => { try { f(ev); } catch (er) { } }); } }
       else if (e.t === "end") { const n = liveSources.get(e.id); if (n) { liveSources.delete(e.id); n._ended(); } }
-      else if (e.t === "an") { const a = analysers.get(e.id); if (a) a._feed(unb64(e.d)); }
-      else if (e.t === "spin") { const s = scripts.get(e.id); if (s) s._in(unb64(e.d)); }
+      else if (e.t === "an") { const a = analysers.get(e.id); if (a) a._feed(smp); }
+      else if (e.t === "spin") { const s = scripts.get(e.id); if (s) s._in(smp); }
       else if (e.t === "dev") { Object.assign(INIT, e); updateBadge(); }
     }
-  });
+  };
+  let pullN = 0;
+  const pull = async () => {
+    const t0 = performance.now(); let wait = 28;
+    try { const r = await fetch("hxev?" + (++pullN), { cache: "no-store" }); if (r.ok) onEvents(await r.arrayBuffer()); else wait = 250; } catch (e) { wait = 250; }
+    setTimeout(pull, Math.max(4, wait - (performance.now() - t0)));
+  };
+  setTimeout(pull, 0);
   // remember scheduled sources and analysers by id so events can reach them (weakly held through the graph links)
   const liveSources = new Map(), analysers = new Map();
   const _sStart = Scheduled.prototype.start; Scheduled.prototype.start = function (...a) { liveSources.set(this._id, this); return _sStart.apply(this, a); };

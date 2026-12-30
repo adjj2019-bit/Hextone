@@ -5,6 +5,7 @@
 #include <juce_audio_utils/juce_audio_utils.h>
 #include "BinaryData.h"
 #include "hx_engine.h"
+#include "LowDelay.h"
 
 #if JUCE_IOS
 std::string hxPreferUsbInput();     // IosAudio.mm: picks the USB audio input (amp or interface) when one is plugged in
@@ -99,9 +100,14 @@ private:
 
 //==============================================================================
 // Audio interface settings, shown in place of the rig (native web views always sit above other components).
-class SettingsPanel final : public Component
+class SettingsPanel final : public Component,
+                            private Timer
 {
 public:
+    // Fills in the line under the "Find the shortest delay" button, and says whether the amp maker's own driver is missing.
+    std::function<String (bool& needsDriver, bool& busy)> status;
+    std::function<void()> findShortest;
+
     SettingsPanel (AudioDeviceManager& dm, int inputMode, std::function<void (int)> onInputMode, std::function<void()> onDone)
         : selector (dm, 1, 2, 2, 2, false, false, false, false),
           inputModeChanged (std::move (onInputMode)),
@@ -117,8 +123,8 @@ public:
             "Plug your amp or interface into the USB-C port. HEXTONE uses it for input automatically. "
             "A smaller buffer means lower latency; raise it if you hear clicks.",
            #else
-            "Pick your audio interface for input and output. For the lowest latency choose "
-            "\"Windows Audio (Exclusive Mode)\" and the smallest buffer that plays without clicks.",
+            "HEXTONE picks the fastest driver for your amp by itself. If you change it by hand below, it keeps your choice. "
+            "If you hear crackles, choose a bigger buffer.",
            #endif
             dontSendNotification);
         hint.setFont (FontOptions (14.0f));
@@ -140,6 +146,26 @@ public:
         addAndMakeVisible (inputBox);
 
         addAndMakeVisible (selector);
+
+       #if JUCE_WINDOWS
+        findButton.setButtonText ("Find the shortest delay");
+        findButton.setColour (TextButton::buttonColourId, kNeon.withAlpha (0.22f));
+        findButton.setColour (TextButton::textColourOffId, kInk);
+        findButton.onClick = [this] { if (findShortest) findShortest(); timerCallback(); };
+        addAndMakeVisible (findButton);
+
+        driverButton.setButtonText ("Get the NUX driver");
+        driverButton.setColour (TextButton::buttonColourId, kNeon.withAlpha (0.22f));
+        driverButton.setColour (TextButton::textColourOffId, kInk);
+        driverButton.onClick = [] { URL ("https://nuxaudio.com/product/mightylitebtmkii/").launchInDefaultBrowser(); };
+        addChildComponent (driverButton);
+
+        statusLabel.setFont (FontOptions (14.0f));
+        statusLabel.setColour (Label::textColourId, kInk);
+        statusLabel.setJustificationType (Justification::topLeft);
+        addAndMakeVisible (statusLabel);
+        startTimerHz (4);
+       #endif
 
         doneButton.setButtonText ("Back to the rig");
         doneButton.setColour (TextButton::buttonColourId, kNeon.withAlpha (0.22f));
@@ -170,16 +196,35 @@ public:
         inputLabel.setBounds (row.removeFromLeft (110));
         inputBox.setBounds (row.withTrimmedLeft (6));
         r.removeFromTop (10);
+       #if JUCE_WINDOWS
+        auto fast = r.removeFromTop (34);
+        findButton.setBounds (fast.removeFromLeft (jmin (200, fast.getWidth() / 2 - 4)));
+        fast.removeFromLeft (8);
+        driverButton.setBounds (fast.removeFromLeft (jmin (180, fast.getWidth())));
+        r.removeFromTop (4);
+        statusLabel.setBounds (r.removeFromTop (72));
+        r.removeFromTop (6);
+       #endif
         doneButton.setBounds (r.removeFromBottom (46).withSizeKeepingCentre (220, 42));
         r.removeFromBottom (10);
         selector.setBounds (r);
     }
 
 private:
-    Label title, hint, inputLabel;
+    void timerCallback() override
+    {
+        if (! status) return;
+        bool needsDriver = false, busy = false;
+        statusLabel.setText (status (needsDriver, busy), dontSendNotification);
+        driverButton.setVisible (needsDriver);
+        findButton.setEnabled (! busy);
+        selector.setEnabled (! busy);
+    }
+
+    Label title, hint, inputLabel, statusLabel;
     ComboBox inputBox;
     AudioDeviceSelectorComponent selector;
-    TextButton doneButton;
+    TextButton doneButton, findButton, driverButton;
     std::function<void (int)> inputModeChanged;
     std::function<void()> done;
 };
@@ -274,6 +319,9 @@ private:
         if (name.isEmpty())
             name = "index.html";
 
+        if (name == "hxev")
+            return eventsForPage();
+
         if (name == "hxinit.js")
         {
             const auto text = ("window.__HX_INIT__=" + deviceInfo().dump (-1, ' ', false, hx::json::error_handler_t::replace) + ";");
@@ -329,6 +377,10 @@ private:
             settings = std::make_unique<SettingsPanel> (deviceManager, inputMode,
                                                         [this] (int m) { setInputMode (m); },
                                                         [this] { MessageManager::callAsync ([sp = SafePointer<MainComponent> (this)] { if (sp != nullptr) sp->showSettings (false); }); });
+           #if JUCE_WINDOWS
+            settings->status = [this] (bool& needsDriver, bool& busy) { return lowDelayStatus (needsDriver, busy); };
+            settings->findShortest = [this] { beginLowDelay (true); };
+           #endif
             addAndMakeVisible (*settings);
             settings->setBounds (getLocalBounds());
             browser->setVisible (false);
@@ -357,7 +409,25 @@ private:
         if (engine == nullptr || browser == nullptr)
             return;
 
-        auto events = engine->takeEvents();   // also frees nodes the page let go of
+       #if JUCE_WINDOWS
+        lowDelayTick();
+
+        if (engine == nullptr)
+            return;
+       #endif
+
+        engine->freeRetired();   // nodes the page has let go of
+    }
+
+    /** The page asks for this about 30 times a second: meters, tuner, clock and messages from the engine, as raw samples.
+        It is pulled, never pushed. Pushing it through emitEvent() meant escaping hundreds of kilobytes of text on this thread,
+        which got slower the further behind it fell, until the window stopped responding. */
+    WebBrowserComponent::Resource eventsForPage()
+    {
+        std::vector<hx::json> extra;
+
+        if (engine == nullptr)
+            return { bytesOf ("\2\0\0\0[]  ", 8), "application/octet-stream" };
 
         const int sel = engine->inSelPub.load();
         if (sel != lastInSel) { lastInSel = sel; devInfoDirty = true; }
@@ -367,16 +437,11 @@ private:
             devInfoDirty = false;
             auto d = deviceInfo();
             d["t"] = "dev";
-            events.push_back (std::move (d));
+            extra.push_back (std::move (d));
         }
 
-        if (events.empty() || ! browser->isVisible())
-            return;
-
-        auto all = hx::json::array();
-        for (auto& e : events) all.push_back (std::move (e));
-
-        browser->emitEventIfBrowserIsVisible ("hxev", var (String (all.dump (-1, ' ', false, hx::json::error_handler_t::replace))));
+        const auto packed = engine->packEvents (std::move (extra));
+        return { bytesOf (packed.data(), packed.size()), "application/octet-stream" };
     }
 
     //==============================================================================
@@ -395,20 +460,12 @@ private:
         deviceManager.initialise (2, 2, saved.get(), true, {}, &preferred);
 
        #if JUCE_WINDOWS
-        if (saved == nullptr)   // first run: the low-latency shared mode, which still lets other apps play
         {
-            for (auto* type : deviceManager.getAvailableDeviceTypes())
-            {
-                if (type->getTypeName() == "Windows Audio (Low Latency Mode)")
-                {
-                    deviceManager.setCurrentAudioDeviceType (type->getTypeName(), true);
-                    auto setup = deviceManager.getAudioDeviceSetup();
-                    setup.bufferSize = 128;
-                    setup.sampleRate = 48000.0;
-                    deviceManager.setAudioDeviceSetup (setup, true);
-                    break;
-                }
-            }
+            auto props = loadSettings();
+            low.auto_ = props.getIntValue ("audioAuto", 0) >= kLowDelayVersion;
+            low.asioFailed = props.getValue ("asioFailed");
+            low.byHand = low.auto_ && props.getBoolValue ("audioByHand", false);
+            low.lookAt = Time::getMillisecondCounter() + 2500;   // once the rig is on screen, look for the amp and its fastest driver
         }
        #endif
 
@@ -416,6 +473,292 @@ private:
         makeEngine (currentRate());
         deviceManager.addChangeListener (this);
     }
+
+   #if JUCE_WINDOWS
+    //==============================================================================
+    // Windows offers several ways to reach the same amp, and they differ by tens of milliseconds. HEXTONE tries them fastest first
+    // (the maker's own ASIO driver, exclusive mode, then the shared modes), listens for dropouts, and keeps the first one that plays cleanly.
+    struct Route { String type, in, out; };
+
+    struct LowDelay
+    {
+        bool on = false, byHand = false, auto_ = false;
+        std::vector<Route> routes;
+        std::vector<int> sizes;
+        size_t route = 0, size = 0;
+        int step = 0, xruns = 0, bumps = 0, watchXruns = 0;
+        uint32 next = 0, quietUntil = 0, lookAt = 0, watchAt = 0;
+        String key, note, asioFailed;
+    } low;
+
+    static constexpr int kLowDelayVersion = 3;
+
+    AudioIODeviceType* typeNamed (const String& n)
+    {
+        for (auto* t : deviceManager.getAvailableDeviceTypes())
+            if (t->getTypeName() == n) return t;
+        return nullptr;
+    }
+
+    StringArray asioDrivers()
+    {
+        if (auto* t = typeNamed ("ASIO")) return t->getDeviceNames();
+        return {};
+    }
+
+    /** The input the guitar is plugged into: the NUX amp or an audio interface, if one is there. */
+    String guitarInput()
+    {
+        if (auto* t = typeNamed ("Windows Audio"))
+            return hxlow::findInterface (t->getDeviceNames (true), asioDrivers(), deviceManager.getAudioDeviceSetup().inputDeviceName);
+        return {};
+    }
+
+    /** Is HEXTONE already playing through that device, in and out, by its best driver? */
+    bool onFastRoute (const String& device)
+    {
+        const auto setup = deviceManager.getAudioDeviceSetup();
+        const auto driver = hxlow::ownAsioDriver (asioDrivers(), device);
+
+        if (deviceManager.getCurrentAudioDevice() == nullptr) return false;
+        if (deviceManager.getCurrentAudioDeviceType() == "ASIO") return setup.inputDeviceName == driver || setup.outputDeviceName == driver;
+        if (driver.isNotEmpty() && driver != low.asioFailed) return false;
+
+        auto* shared = typeNamed ("Windows Audio");
+        const auto out = shared != nullptr ? hxlow::partnerOf (device, shared->getDeviceNames (false)) : String();
+        return hxlow::core (setup.inputDeviceName) == hxlow::core (device) && (out.isEmpty() || hxlow::core (setup.outputDeviceName) == hxlow::core (out));
+    }
+
+    void setByHand (bool b)
+    {
+        low.byHand = b;
+        auto props = loadSettings();
+        props.setValue ("audioByHand", b);
+        saveSettings (props);
+    }
+
+    void beginLowDelay (bool asked)
+    {
+        if (low.on)
+            return;
+
+        for (auto* t : deviceManager.getAvailableDeviceTypes())
+            t->scanForDevices();          // a driver that was installed a minute ago counts too
+
+        const auto setup = deviceManager.getAudioDeviceSetup();
+        auto in = guitarInput(), out = String();
+        auto* shared = typeNamed ("Windows Audio");
+
+        if (shared == nullptr)
+            return;
+
+        if (in.isNotEmpty())
+        {
+            out = hxlow::partnerOf (in, shared->getDeviceNames (false));
+        }
+        else
+        {
+            if (! asked)
+                return;                    // only the user can say which of the other inputs is the guitar
+
+            in = setup.inputDeviceName;
+
+            if (! shared->getDeviceNames (true).contains (in))
+            {
+                low.note = "Plug in your amp or interface, or pick it below, then try again.";
+                return;
+            }
+        }
+
+        if (out.isEmpty())
+            out = shared->getDeviceNames (false).contains (setup.outputDeviceName) ? setup.outputDeviceName : shared->getDeviceNames (false)[jmax (0, shared->getDefaultDeviceIndex (false))];
+
+        low.routes.clear();
+
+        if (const auto d = hxlow::ownAsioDriver (asioDrivers(), in); d.isNotEmpty())
+            low.routes.push_back ({ "ASIO", d, d });
+
+        low.routes.push_back ({ "Windows Audio (Exclusive Mode)", in, out });
+        low.routes.push_back ({ "Windows Audio (Low Latency Mode)", in, out });
+        low.routes.push_back ({ "Windows Audio", in, out });
+
+        low.on = true;
+        low.route = low.size = 0;
+        low.step = 0;
+        low.bumps = 0;
+        low.note = "Trying the fastest drivers. This takes a few seconds and the sound may cut in and out.";
+        low.next = Time::getMillisecondCounter() + 200;
+        if (asked) setByHand (false);
+    }
+
+    bool openRoute (const Route& r, int bufferSize)
+    {
+        if (typeNamed (r.type) == nullptr)
+            return false;
+
+        if (deviceManager.getCurrentAudioDeviceType() != r.type)
+            deviceManager.setCurrentAudioDeviceType (r.type, true);
+
+        auto setup = deviceManager.getAudioDeviceSetup();
+        setup.inputDeviceName = r.in;
+        setup.outputDeviceName = r.out;
+        setup.sampleRate = 48000.0;
+        setup.bufferSize = bufferSize;
+        setup.useDefaultInputChannels = setup.useDefaultOutputChannels = true;
+
+        const auto error = deviceManager.setAudioDeviceSetup (setup, true);
+        auto* d = deviceManager.getCurrentAudioDevice();
+        return error.isEmpty() && d != nullptr && d->isOpen() && d->getActiveInputChannels().countNumberOfSetBits() > 0;
+    }
+
+    void lowDelayTick()
+    {
+        const auto now = Time::getMillisecondCounter();
+
+        if (! low.on)
+        {
+            if (low.lookAt != 0 && now > low.lookAt)
+            {
+                low.lookAt = 0;
+                const auto device = guitarInput();
+                auto* d = deviceManager.getCurrentAudioDevice();
+
+                if (device.isNotEmpty() && ! low.byHand && (! low.auto_ || ! onFastRoute (device)))
+                    beginLowDelay (false);
+                else if (d == nullptr)
+                    openRoute ({ "Windows Audio", {}, {} }, 0);
+            }
+
+            // it was clean when it was chosen, but a heavy preset can ask for more: give it one size more if it keeps dropping out
+            if (low.auto_ && ! low.byHand && now > low.watchAt)
+            {
+                const int x = deviceManager.getXRunCount();
+
+                if (low.watchAt != 0 && x - low.watchXruns > 12 && low.bumps < 2 && low.size + 1 < low.sizes.size() && low.route < low.routes.size())
+                {
+                    ++low.bumps;
+                    low.quietUntil = now + 2000;
+                    openRoute (low.routes[low.route], low.sizes[++low.size]);
+                    devInfoDirty = true;
+                }
+
+                low.watchXruns = deviceManager.getXRunCount();
+                low.watchAt = now + 10000;
+            }
+
+            return;
+        }
+
+        if (now < low.next)
+            return;
+
+        if (low.route >= low.routes.size())
+        {
+            low.on = false;
+            low.quietUntil = now + 1500;
+            low.note = "None of the drivers would open. Close anything else that is using the amp, unplug it and plug it back in, then try again.";
+            return;
+        }
+
+        const auto& r = low.routes[low.route];
+
+        if (low.step == 0)       // open it, and ask which buffer sizes it has
+        {
+            low.sizes.clear();
+            low.size = 0;
+
+            if (! openRoute (r, 0))
+            {
+                nextRoute (now);
+                return;
+            }
+
+            std::vector<int> offered;
+            if (auto* d = deviceManager.getCurrentAudioDevice())
+                for (int b : d->getAvailableBufferSizes()) offered.push_back (b);
+
+            low.sizes = hxlow::sizesToTry (offered, hx::Q, 512);
+            low.step = 1;
+        }
+
+        if (low.step == 1)       // the next size
+        {
+            if (low.size >= low.sizes.size() || ! openRoute (r, low.sizes[low.size]))
+            {
+                nextRoute (now);
+                return;
+            }
+
+            low.step = 2;
+            low.next = Time::getMillisecondCounter() + 1500;   // drivers often hiccup as they start
+            return;
+        }
+
+        if (low.step == 2)
+        {
+            low.xruns = deviceManager.getXRunCount();
+            low.step = 3;
+            low.next = now + 3000;
+            return;
+        }
+
+        if (deviceManager.getXRunCount() - low.xruns > 2 && low.size + 1 < low.sizes.size())
+        {
+            ++low.size;
+            low.step = 1;
+            return;
+        }
+
+        low.on = false;
+        low.auto_ = true;
+        low.quietUntil = now + 1500;
+        low.watchAt = 0;
+        low.note.clear();
+        low.asioFailed = low.routes[0].type == "ASIO" && r.type != "ASIO" ? low.routes[0].in : String();
+        if (low.asioFailed.isNotEmpty())
+            low.note = low.asioFailed + " is installed but wouldn't open, so this is the next fastest.";
+
+        const auto setup = deviceManager.getAudioDeviceSetup();
+        low.key = deviceManager.getCurrentAudioDeviceType() + "|" + setup.inputDeviceName + "|" + setup.outputDeviceName + "|" + String (setup.bufferSize);
+
+        auto props = loadSettings();
+        props.setValue ("audioAuto", kLowDelayVersion);
+        props.setValue ("asioFailed", low.asioFailed);
+        saveSettings (props);
+        devInfoDirty = true;
+    }
+
+    void nextRoute (uint32 now)
+    {
+        ++low.route;
+        low.step = 0;
+        low.next = now + 100;
+    }
+
+    String lowDelayStatus (bool& needsDriver, bool& busy)
+    {
+        busy = low.on;
+        const auto device = guitarInput();
+        const bool noDriver = ! low.on && device.isNotEmpty() && hxlow::ownAsioDriver (asioDrivers(), device).isEmpty();
+        needsDriver = noDriver && hxlow::isNux (device);
+
+        if (low.on)
+            return low.note;
+
+        auto* d = deviceManager.getCurrentAudioDevice();
+
+        if (d == nullptr)
+            return low.note.isNotEmpty() ? low.note : String ("No audio device is open.");
+
+        const auto info = deviceInfo();
+        String s = "Now: about " + String (roundToInt (info.value ("latencyMs", 0.0))) + " ms, " + deviceManager.getCurrentAudioDeviceType()
+                 + ". Sound comes out of " + deviceManager.getAudioDeviceSetup().outputDeviceName + ". ";
+        if (low.note.isNotEmpty()) s << low.note << " ";
+        if (needsDriver) s << "NUX's own driver for your amp should be faster still: install it, then press Find the shortest delay.";
+        else if (noDriver) s << "If the maker of your interface has an ASIO driver, installing it should make this faster.";
+        return s;
+    }
+   #endif
 
     double currentRate() const
     {
@@ -468,8 +811,22 @@ private:
 
     void changeListenerCallback (ChangeBroadcaster*) override
     {
+       #if JUCE_WINDOWS
+        if (Time::getMillisecondCounter() > low.quietUntil && ! low.on)
+        {
+            const auto now = deviceManager.getAudioDeviceSetup();
+            const auto key = deviceManager.getCurrentAudioDeviceType() + "|" + now.inputDeviceName + "|" + now.outputDeviceName + "|" + String (now.bufferSize);
+
+            if (settings != nullptr && low.key.isNotEmpty() && key != low.key)
+                setByHand (true);          // changed by hand in the settings: leave it alone from now on
+
+            low.key = key;
+            low.lookAt = Time::getMillisecondCounter() + 1500;   // something was plugged in, unplugged or changed: see whether the amp is there now
+        }
+       #else
         if (settings != nullptr)
             userChoseBuffer = true;   // changed by hand in the settings: leave it alone from now on
+       #endif
 
         if (auto xml = deviceManager.createStateXml())
             xml->writeTo (dataDir().getChildFile ("audio-device.xml"));
@@ -594,7 +951,7 @@ class HexToneApp final : public JUCEApplication
 {
 public:
     const String getApplicationName() override      { return "HEXTONE"; }
-    const String getApplicationVersion() override   { return "2.0.0"; }
+    const String getApplicationVersion() override   { return "2.1.0"; }
     bool moreThanOneInstanceAllowed() override      { return false; }
 
     void initialise (const String&) override        { window = std::make_unique<MainWindow> (getApplicationName()); }

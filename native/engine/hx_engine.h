@@ -132,7 +132,7 @@ struct Engine {
   std::unordered_map<int, std::shared_ptr<ABuf>> bufs;           // UI thread
   Node* dest = nullptr; std::vector<Node*> pullList;              // audio thread
   std::mutex qm; std::vector<std::function<void()>> pending, running;
-  std::mutex em; std::vector<json> events;
+  std::mutex em; std::vector<json> events; std::vector<std::vector<float>> blobs;   // sample data travels beside the events, in the same order
   std::vector<Node*> dead, all; std::vector<ConvState*> deadConv; std::mutex dm;
   std::vector<std::unique_ptr<Node>> retired;                   // UI thread: nodes waiting for the audio thread to let go of them
   void retire(Node* n);                                         // UI thread
@@ -150,6 +150,10 @@ struct Engine {
   ~Engine() { dest = nullptr; }
   void enqueue(std::function<void()> f) { std::lock_guard<std::mutex> l(qm); pending.push_back(std::move(f)); }
   void emit(json j) { std::lock_guard<std::mutex> l(em); if (events.size() < 4096) events.push_back(std::move(j)); }
+  // meters, tuner and script audio: "k" floats follow the event. Dropped, never queued up, when nobody is collecting them.
+  void emitSamples(json j, const float* d, size_t n) { std::vector<float> v(d, d + n); j["k"] = n; std::lock_guard<std::mutex> l(em); if (events.size() < 4096 && blobs.size() < 128) { events.push_back(std::move(j)); blobs.push_back(std::move(v)); } }
+  void freeRetired();                                   // UI thread: deletes nodes the audio thread has let go of
+  std::vector<char> packEvents(std::vector<json> extra); // UI thread: everything since the last call, as [json length][json][samples]
   std::vector<json> takeEvents();                       // UI thread: events out, and frees retired nodes
   void pull(Node* n);
   void settle(Node* n);
@@ -564,7 +568,7 @@ struct ScriptNode : Node {
   bool autoPull() override { return true; }
   void onMsg(const json& m) override { auto v = jf32(m); if (v.size() < (size_t)B * nout) v.resize((size_t)B * nout, 0.f); std::lock_guard<std::mutex> l(om); if (q.size() - qh > 6) { q.clear(); qh = 0; rpos = 0; } q.push_back(std::move(v)); }
   void process() override { Bus& i = inb[0]; Bus& o = out[0];
-    for (int n = 0; n < Q; n++) { for (int c = 0; c < nin; c++) acc[(size_t)c * B + fill] = c < i.nch ? i.c[c][n] : i.c[0][n]; if (++fill >= B) { fill = 0; E->emit({{"t", "spin"}, {"id", id}, {"d", f32b64(acc.data(), acc.size())}}); } }
+    for (int n = 0; n < Q; n++) { for (int c = 0; c < nin; c++) acc[(size_t)c * B + fill] = c < i.nch ? i.c[c][n] : i.c[0][n]; if (++fill >= B) { fill = 0; E->emitSamples({{"t", "spin"}, {"id", id}}, acc.data(), acc.size()); } }
     int oc = std::min(nout, MAXCH); o.silence(oc); std::unique_lock<std::mutex> l(om, std::try_to_lock); if (!l.owns_lock()) return;
     for (int n = 0; n < Q; n++) { if (qh >= q.size()) break; const auto& blk = q[qh]; for (int c = 0; c < oc; c++) o.c[c][n] = blk[(size_t)c * B + rpos]; if (++rpos >= B) { rpos = 0; qh++; } }
     if (qh > 4) { q.erase(q.begin(), q.begin() + (long)qh); qh = 0; }

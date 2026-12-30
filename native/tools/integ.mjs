@@ -5,7 +5,7 @@ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--
 const p=await b.newPage({viewport:{width:430,height:932}});const errs=[];p.on('pageerror',e=>errs.push('PAGEERR '+e.message+' | '+(e.stack||'').split('\n').slice(1,3).join(' ')));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text()))errs.push('CONSOLE '+m.text().slice(0,200))});
 let nCmd=0,nBytes=0;
 await p.exposeFunction('__hxSend',s=>{nCmd++;nBytes+=s.length;host.stdin.write(JSON.stringify({cmd:s})+'\n')});
-rl.on('line',l=>{if(l.length>2)p.evaluate(l=>{for(const f of (window.__evL||[]))f(l)},l).catch(()=>{})});
+const asks=[];rl.on('line',l=>{const f=asks.shift();if(f)f(l)});await p.route('**/hxev*',async r=>{const l=await new Promise(f=>{asks.push(f);host.stdin.write('{"pull":1}\n')});await r.fulfill({status:200,contentType:'application/octet-stream',body:Buffer.from(l,'base64')}).catch(()=>{})});
 await p.addInitScript(()=>{window.__evL=[];window.__JUCE__={backend:{emitEvent:(id,pl)=>{if(id==='hx')window.__hxSend(pl)},addEventListener:(id,f)=>{if(id==='hxev')window.__evL.push(f)}}}});
 const tick=setInterval(()=>host.stdin.write(JSON.stringify({render:1920})+'\n'),40);
 await p.goto('http://localhost:8765/nt/index.html');await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(2500);

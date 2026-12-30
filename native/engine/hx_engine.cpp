@@ -114,7 +114,7 @@ void Engine::post(const json& batch) {
       else if (op == "msg") { Node* n = get(c[1].get<int>()); if (n) n->onMsg(c[2]); }
       else if (op == "anreq") {   // analyser snapshots for the meters, tuner and EQ display (read directly, UI thread)
         for (auto& a : c[1]) { Node* n = get(a[0].get<int>()); auto* an = dynamic_cast<AnalyserNode*>(n); if (!an) continue; int fs = a.size() > 1 ? a[1].get<int>() : an->fftSize;
-          auto snap = an->snapshot(fs); emit({{"t", "an"}, {"id", n->id}, {"d", f32b64(snap.data(), snap.size())}}); }
+          auto snap = an->snapshot(fs); emitSamples({{"t", "an"}, {"id", n->id}}, snap.data(), snap.size()); }
       }
       else if (op == "reset") {   // a new page or a new AudioContext: drop every node but keep the clock running
         std::vector<Node*> victims; for (auto& kv : nodes) if (kv.second.get() != dest) victims.push_back(kv.second.get());
@@ -132,11 +132,23 @@ void Engine::retire(Node* n) {   // take it out of the id table now (the id may 
 }
 
 std::vector<json> Engine::takeEvents() {
-  std::vector<json> e; { std::lock_guard<std::mutex> l(em); e.swap(events); }
+  std::vector<json> e; { std::lock_guard<std::mutex> l(em); e.swap(events); blobs.clear(); }
+  freeRetired(); return e;
+}
+
+std::vector<char> Engine::packEvents(std::vector<json> extra) {
+  std::vector<json> e; std::vector<std::vector<float>> b; { std::lock_guard<std::mutex> l(em); e.swap(events); b.swap(blobs); }
+  json all = json::array(); for (auto& j : e) all.push_back(std::move(j)); for (auto& j : extra) all.push_back(std::move(j));
+  std::string s = all.dump(-1, ' ', false, json::error_handler_t::replace); while (s.size() % 4) s.push_back(' ');
+  size_t n = 0; for (auto& v : b) n += v.size(); std::vector<char> o(4 + s.size() + n * 4); uint32_t len = (uint32_t)s.size(); std::memcpy(o.data(), &len, 4); std::memcpy(o.data() + 4, s.data(), s.size());
+  size_t p = 4 + s.size(); for (auto& v : b) { if (!v.empty()) std::memcpy(o.data() + p, v.data(), v.size() * 4); p += v.size() * 4; }
+  return o;
+}
+
+void Engine::freeRetired() {
   std::vector<Node*> d; std::vector<ConvState*> dc; { std::lock_guard<std::mutex> l(dm); d.swap(dead); dc.swap(deadConv); }
   for (auto* n : d) retired.erase(std::remove_if(retired.begin(), retired.end(), [n](const std::unique_ptr<Node>& u) { return u.get() == n; }), retired.end());
   for (auto* c : dc) delete c;
-  return e;
 }
 
 void Engine::renderQuantum() {

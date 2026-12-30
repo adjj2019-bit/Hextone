@@ -11,7 +11,7 @@ int main(int argc, char** argv) {
     json j = json::parse(line, nullptr, false); if (j.is_discarded()) continue;
     if (j.contains("cmd")) { json b = json::parse(j["cmd"].get<std::string>(), nullptr, false); if (!b.is_discarded()) E.post(b); }
     if (j.contains("render")) { int n = j["render"].get<int>(); for (int k = 0; k < n; k += Q) { const float* ins[1] = {a.data()}; float* outs[2] = {oL.data(), oR.data()}; E.processDevice(ins, 1, outs, 2, Q); for (int i = 0; i < Q; i++) { il[2 * i] = oL[i]; il[2 * i + 1] = oR[i]; } std::fwrite(il.data(), 4, il.size(), fo); } std::fflush(fo); }
-    auto ev = E.takeEvents(); std::cout << json(ev).dump() << "\n" << std::flush;
+    E.freeRetired(); if (j.contains("pull")) { auto v = E.packEvents({}); v.resize((v.size() + 3) / 4 * 4); std::vector<float> f(v.size() / 4); std::memcpy(f.data(), v.data(), v.size()); std::cout << f32b64(f.data(), f.size()) << "\n" << std::flush; }
   }
   std::fclose(fo); return 0;
 }

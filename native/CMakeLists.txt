@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.22)
 if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)
 endif()
-project(HEXTONE VERSION 2.0.0 LANGUAGES C CXX)
+project(HEXTONE VERSION 2.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -20,7 +20,7 @@ FetchContent_MakeAvailable(juce namcore eigen)
 
 juce_add_gui_app(HEXTONE
     PRODUCT_NAME "HEXTONE"
-    VERSION 2.0.0
+    VERSION 2.1.0
     COMPANY_NAME "Dave Smethurst"
     BUNDLE_ID "io.github.adjj2019bit.hextone"
     ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/app/icon.png"
@@ -55,6 +55,7 @@ target_compile_definitions(HEXTONE PRIVATE
     JUCE_USE_CURL=0
     JUCE_USE_WIN_WEBVIEW2_WITH_STATIC_LINKING=1
     JUCE_DISPLAY_SPLASH_SCREEN=0
+    JUCE_ASIO=1
     NAM_SAMPLE_FLOAT
     NOMINMAX
     _USE_MATH_DEFINES)
