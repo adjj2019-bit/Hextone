@@ -565,7 +565,7 @@ private:
 
             if (! shared->getDeviceNames (true).contains (in))
             {
-                low.note = "Plug in your amp or interface, or pick it below, then try again.";
+                low.note = "HEXTONE can't tell which input is your guitar. Pick it below, then press the button again.";
                 return;
             }
         }
@@ -868,7 +868,9 @@ private:
            #if JUCE_IOS
             const int total = reported + 2 * bs + ownBuffer;   // iOS reports the hardware alone; the buffer counts once on the way in and once on the way out
            #else
-            const int total = jmax (reported, 2 * bs) + ownBuffer;
+            // the shared modes also pass through Windows' own mixer, which holds a buffer of its own and doesn't report it
+            const bool mixer = deviceManager.getCurrentAudioDeviceType().startsWith ("Windows Audio") && ! deviceManager.getCurrentAudioDeviceType().contains ("Exclusive");
+            const int total = jmax (reported, 2 * bs) + ownBuffer + (mixer ? bs : 0);
            #endif
             latencyMs = 1000.0 * total / rate;
         }

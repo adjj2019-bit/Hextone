@@ -29,6 +29,7 @@ int main()
     T ("the one already chosen", findInterface ({ "Line (Thing A)", "Line (Thing B)" }, {}, "Line (Thing B)") == "Line (Thing B)");
     T ("can't tell: leaves it", findInterface ({ "Line (Thing A)", "Line (Thing B)" }, {}, "x").isEmpty());
     T ("the amp beats an interface", findInterface ({ "Analogue 1 + 2 (Focusrite USB Audio)", in[1] }, dr, "x") == in[1]);
+    T ("the Sky Recorder, not the headset", findInterface ({ "Microphone (USB Audio Device)", "Microphone (SKY RECORDER)" }, dr, "Microphone (USB Audio Device)") == "Microphone (SKY RECORDER)");
     T ("nothing but the computer's own", findInterface ({ "Microphone (Realtek(R) Audio)", "Microphone Array (Intel)" }, dr, "Microphone (Realtek(R) Audio)").isEmpty());
     std::printf ("%d right, %d wrong\n", ok, bad); return bad;
 }

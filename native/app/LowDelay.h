@@ -78,6 +78,16 @@ inline bool isBuiltIn (const String& n)
     return n.trim().isEmpty();
 }
 
+/** Names that guitar gear goes by, for picking it out from a headset or some other USB sound device. */
+inline bool isGuitarGear (const String& n)
+{
+    static const StringArray words { "sky", "recorder", "guitar", "instrument", "irig", "rocksmith", "focusrite", "scarlett", "behringer", "umc", "u-phoria", "steinberg", "ur12", "ur22", "ur24", "m-audio", "m-track",
+                                     "presonus", "audiobox", "audient", "evo", "motu", "rme", "zoom", "line 6", "helix", "hx stomp", "pod ", "boss", "katana", "roland", "yamaha", "thr", "mooer", "valeton", "hotone",
+                                     "ampero", "spark", "positive grid", "fender", "mustang", "komplete", "volt", "universal audio", "tascam", "native instruments", "arturia", "minifuse", "ssl", "headrush", "flamma", "sonicake", "donner" };
+    for (auto& w : words) if (n.containsIgnoreCase (w)) return true;
+    return false;
+}
+
 /** The input the guitar is most likely plugged into: the NUX amp, then an interface whose maker's driver is installed, then the one already chosen, then the only candidate. */
 inline String findInterface (const StringArray& inputs, const StringArray& asioDrivers, const String& current)
 {
@@ -85,6 +95,8 @@ inline String findInterface (const StringArray& inputs, const StringArray& asioD
 
     StringArray maybe;
     for (auto& n : inputs) if (! isBuiltIn (n)) maybe.add (n);
+    if (maybe.contains (current) && isGuitarGear (current)) return current;
+    for (auto& n : maybe) if (isGuitarGear (n)) return n;
     if (maybe.contains (current)) return current;
     for (auto& n : maybe) if (const auto d = ownAsioDriver (asioDrivers, n); d.isNotEmpty() && ! isBuiltIn (d)) return n;
 
